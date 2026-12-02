@@ -1,0 +1,28 @@
+/* Imitação de Cristo — scriptorium do séc. XV: velino, tinta ferrogálica e rubricas em vermelhão; à noite, a cela à luz de vela. */
+@fonte uncial-antiqua "Uncial Antiqua" 400;
+@fonte alegreya "Alegreya" 400;
+@fonte alegreya "Alegreya" 400 italic;
+@fonte alegreya "Alegreya" 700;
+:root{ --serif:"Alegreya","Iowan Old Style",Georgia,serif; --display:"Uncial Antiqua","Alegreya",Georgia,serif; --radius-l:6px; --radius-m:4px; }
+:root,[data-theme="light"]{
+  --bg:#EFE7D6;--bg-elevated:#F6F0E2;--card:#FBF7EC;--text:#1F1A15;--text-soft:#6A5E50;--border:#DCCFB5;
+  --accent:#A3301F;--accent-strong:#86241A;--accent-contrast:#FBF7EC;--wine:#86241A;
+}
+[data-theme="dark"]{
+  --bg:#14110D;--bg-elevated:#1C1813;--card:#201B15;--text:#ECE2CC;--text-soft:#A99A80;--border:#3A3128;
+  --accent:#E08A6A;--accent-strong:#F0A585;--accent-contrast:#1A120C;--wine:#E08A6A;
+}
+@media (prefers-color-scheme:dark){[data-theme="auto"]{
+  --bg:#14110D;--bg-elevated:#1C1813;--card:#201B15;--text:#ECE2CC;--text-soft:#A99A80;--border:#3A3128;
+  --accent:#E08A6A;--accent-strong:#F0A585;--accent-contrast:#1A120C;--wine:#E08A6A;}}
+body{font-family:var(--serif)}
+.brand-text strong,.view-title,#hoje-titulo,#capitulo-titulo{font-family:var(--display);font-weight:400;letter-spacing:.01em}
+.brand-mark{border-radius:4px;background:var(--accent);box-shadow:none}
+.card{box-shadow:none;border-color:var(--border);background:var(--card)}
+.today-card{border-top:3px double var(--accent)}
+.eyebrow{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:15px;font-weight:400;color:var(--accent)}
+#capitulo-texto>p:first-of-type::first-letter,#hoje-texto>p:first-of-type::first-letter{font-family:var(--display);float:left;font-size:3.3em;line-height:.82;margin:.06em .1em 0 0;color:var(--accent)}
+.prose{font-size:1.12em;line-height:1.7}
+#nav .nav-btn.is-active{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+#nav .nav-btn.is-active svg{fill:none}
+.brand-text strong{font-size:17px}

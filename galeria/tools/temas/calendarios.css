@@ -1,0 +1,13 @@
+/* Kalendars — almanaque: papel de efemérides, tinta azul-noite e ouro de astrolábio; à noite, o céu de observatório. */
+@fonte cormorant-garamond "Cormorant Garamond" 500;
+@fonte cormorant-garamond "Cormorant Garamond" 600;
+@fonte eb-garamond "EB Garamond" 400;
+@fonte eb-garamond "EB Garamond" 400 italic;
+@fonte ibm-plex-mono "IBM Plex Mono" 400;
+:root{--serif:"EB Garamond",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+h2,.brand h1,.grupo h3,.sobre h3{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;font-weight:600}
+h2{font-size:2rem}
+.brand h1{font-size:1.45rem;letter-spacing:.14em;text-transform:uppercase}
+.cal .dt{font-size:1.2rem}
+main{background:radial-gradient(circle at 100% 0,rgba(169,128,47,.10),transparent 42%),var(--bg);background-attachment:local}
+html[data-theme="dark"] main{background:radial-gradient(circle at 100% 0,rgba(216,184,104,.10),transparent 45%),var(--bg);background-attachment:local}

@@ -1,0 +1,748 @@
+76|Athletic
+77|Fat
+78|Thin
+79|Tall
+80|Short
+81|Tattoo
+82|Many tattoos
+83|Lots of hair
+84|Striking eyebrows
+85|Red-haired
+86|Unruly hair
+87|Grey-haired
+88|Bald
+89|Sex appeal
+90|Light eyes
+91|Wears a mask
+92|Expressionless
+93|White hair
+94|Birthmark
+95|Androgynous
+96|Albino
+97|Gigantism
+98|Blind
+99|Striking voice
+100|Disfigured face
+101|Bluish hair
+102|Red eyes
+103|Utterly pale
+105|Katana. Combat +2; Block 2.
+107|Katana. Combat +4 on the first roll of each duel; Block 2.
+109|Katana and wakizashi. Combat +1; Block 3.
+111|Polearm. Combat +2; Block 2.
+113|Combat +1; on a tie, breaks the opponent’s blade. Block 2.
+115|Staff. Combat +4 against swords (+0 against everything else); Block 2.
+117|Combat +0; when blocking, +4 on the next roll. Block 2.
+119|Sickles. Combat +0; when blocking, +2 on the next roll. Block 3.
+121|Combat +2 against any weapon that is not a sword; Block 3.
+123|Very long sword. Combat +3; Block 1.
+125|Combat +0; Block 4.
+126|UNUSUAL
+127|Samurai of a Noble Clan. You were cast out of the family in disgrace.
+128|Samurai of a clan wiped out after losing a war to another Noble Clan.
+129|Commoner family murdered by a Noble Clan for failing to pay tribute to the Daimyo.
+130|Commoner family that rose against the ruling Noble Clan and is now hunted by it.
+131|Family of renowned artisans. Before dying, your father or mother revealed a terrible secret to you.
+132|Orphan. Raised as a servant by a samurai family of a Noble Clan until you were thrown out.
+133|Cut on the face
+134|Cut across the nose
+135|Cuts on the chest
+136|Cuts on one leg
+137|Cut on the arm
+138|Long cut down the back
+139|Cut across the mouth
+140|Cut over a blind eye
+141|Long cut on the chest
+142|Long cut on one leg
+143|Cut on the hand
+144|Cuts all over the body
+145|Burn on the face
+146|Burns over the whole head
+147|Burn on the chest
+148|Burn on one leg
+149|Burns along the whole arm
+150|Burns all over the body
+151|Severed ear
+152|Severed nose
+153|Missing eye
+154|Severed foot
+155|FINGERS
+156|TWO
+157|Disappointment
+158|Someone very close to you betrayed you.
+159|Honesty
+160|You will give your life to keep your word.
+161|Regret
+162|In the past, you were extremely cruel and inhuman.
+163|Grief
+164|Someone you love died.
+165|Duty
+166|You have a very clear mission in life and know what you must do.
+167|Revenge
+168|Whoever did this will pay for it.
+169|A child playing in a garden with her back to you, until she turns and you see she has no face.
+170|You carrying someone in your arms while struggling through deep snow.
+171|You lie on a street in the rain while someone walks away.
+172|Someone crying at the bottom of a well.
+173|You inside a coffin being buried while someone outside laughs.
+174|Someone leaving in the distance while a japamala appears in your hand.
+175|You dig up a human skull and, as you look at it, it starts to crumble.
+176|A table covered in scrolls and a person slumped over them.
+177|A hideous creature bursts out from behind a bush and you run in despair.
+178|A wall of shadowy figures around you, laughing.
+179|Someone under water. They are still, but look very sad.
+180|A giant octopus devouring an animal while it struggles.
+181|A scrap of cloth or a scarf carried off by the wind.
+182|You on your knees watching the sun set on the horizon.
+183|Someone laughing uncontrollably while blood runs down their face.
+184|Wheat fields dancing in the wind under the moonlight.
+185|A great shadow behind a bed where someone sleeps.
+186|The sound of chains coming from a small house high on a mountain.
+187|One of the most powerful in the region. Arrogant, forever stirring up friction and war.
+188|Has a rival clan and is always ready for war against it.
+189|Known for its military use of ninjas. Has a network of contacts and always knows everything.
+190|One of the oldest and most famous. Small today, but planning a return to its days of glory.
+191|A new clan, formed just after another clan was wiped out in the region.
+192|A minor clan, vassal of a greater one.
+193|Ukiryuu (Dragon)
+194|Kitsune (Fox)
+195|Nezumi (Rat)
+196|Kasaitori (Bird)
+197|Tsukiinu (Dog)
+198|Mushi (Insect)
+199|Akaitora (Tiger)
+200|Yamabuta (Boar)
+201|Osuushi (Bull)
+202|Shiroiuma (Horse)
+203|Kinsaru (Monkey)
+204|Fuyukumo (Spider)
+205|Kazekani (Crab)
+206|Tetsukoi (Carp)
+207|Harihebi (Serpent)
+208|Kuroineko (Cat)
+209|Usagi (Rabbit)
+210|Karasu (Crow)
+211|Ondori (Rooster)
+212|Shinkame (Turtle)
+213|Ushi (Cow)
+214|Kuma (Bear)
+215|Ookami (Wolf)
+216|Tokage (Lizard)
+217|Akirisu (Squirrel)
+218|Shimayagi (Goat)
+219|Ahiru (Duck)
+220|Natsusai (Rhinoceros)
+221|Umisame (Shark)
+222|Yukiga (Moth)
+223|Sasori (Scorpion)
+224|Suzume (Sparrow)
+225|Washi (Eagle)
+226|Tsuru (Crane)
+227|Yorutako (Octopus)
+228|Kaeru (Toad)
+229|Mentor
+230|Blacksmith
+231|Healer
+232|Fighter
+233|Defenceless Innocent
+234|Trains you: their technique becomes available on your sheet.
+235|Forges a Special Weapon (+1 Combat), delivered in the next large city.
+236|You cannot die when defeated in combat.
+237|Fights a Villain before you. If they win, they go their own way; if they lose, they die.
+238|+1 Combat at all times. When you meet a Villain, roll 1d6: on a 1 or 2 the villain kills this ally (and you lose 2 Determination).
+239|Tells you the secret of another person or clan. Possibly someone you have not met yet.
+240|Tells you something from their past that makes you understand their actions now.
+241|You notice that, despite what they do, they hate their own condition.
+242|A fervent idealist who will die defending what they believe is right.
+243|Says almost nothing. Very closed, but lets slip a connection to one of your allies.
+244|Has no interesting past and no useful information.
+245|Fought in a war and lost someone very important in it.
+246|Was the victim of a tragedy much like yours.
+247|Is related to someone who caused you pain in the past.
+248|Caused a great deal of pain, but now regrets it.
+249|Has a crazy dream that may not be impossible.
+250|Is in love with you.
+251|A bamboo grove
+252|A cherry blossom forest
+253|The stone stairway of a temple
+254|A deserted beach
+255|A great wooden bridge
+256|A deserted road
+257|at night, under the moonlight
+258|late in the afternoon
+259|at sunrise
+260|in a gale
+261|in the middle of the rain
+262|while light snow falls
+263|Someone involved in your past. Probably one of those behind your tragedy, though not the main one.
+264|A lackey of the Final Villain. Speaks of their master and his motives.
+265|A mercenary hired by the Final Villain. You do not know who he is yet, but you know his name and that he wants you dead.
+266|In truth, someone who loves you. Something in your past made your destruction matter more than your bond. You lose 2 Compassion if you kill them.
+267|Your brother. He was there with you when you got your scar. But he blames you for everything and now wants you dead.
+268|An honourable samurai who wants to rid the land of ronin and dishonoured samurai. He has no goal beyond his code. Belongs to a Noble Clan.
+269|The one to blame for your scar. He always knew — and may have planned your ruin. He laughs at your existence: the fight will be fun for him.
+270|Your former master. Revealed as a power-hungry megalomaniac you should be standing beside. If you will not join him, you must be eliminated.
+271|Caused many of the tragedies and conflicts you witnessed on your journey. He pulled the strings from behind the curtain — and now you are in the way.
+272|A powerful, tyrannical Daimyo of a Noble Clan who rules the neighbouring region and wants to start a war. You stand in his path.
+273|In truth, the first Villain who appeared. Now he has transformed, changed shape or revealed himself — and has the Unique Advantage.
+274|Revealed as the first Possible Ally you met. If he became your ally, it was only to deceive you. He too has a scar, and you may be one of its causes.
+275|Very observant: gains +1 Combat each time he spends a Block point.
+276|Very fast: has 2 extra Block points.
+277|Wields fire: +1 Combat (+2 if your scar is a burn).
+278|Before facing him, you must defeat a servant: the last Possible Ally you did not win over.
+279|He holds one of your allies. He blocks the first attack against him using the ally as a shield, killing them.
+280|One of your allies reveals himself as his servant — and you will have to face that ally first.
+281|Your character became bitter — or even the villain of someone else’s story.
+282|Despite what he did, your character feels frustrated. His story ends living on the streets of some city.
+283|Your character feels he did not do enough. He sails to another continent in search of a new life.
+284|Your character feels he did his part and decides to join his allies somewhere far away.
+285|Your character became a better person and found his redemption. No one ever heard of him again.
+286|You find what you were looking for, but first you must face an Enemy.
+287|You find what you were looking for, but you drew a lot of attention.
+288|You find what you were looking for, but it is not quite what you expected.
+289|You do not find what you were looking for.
+290|You do not find what you were looking for, and you drew a lot of attention.
+291|You do not find what you were looking for, and you still had to face an Enemy.
+293|A solo narrative game: you build the story of a wanderer seeking redemption in a fictional feudal Japan. The whole journey is resolved with two six-sided dice — a dark one (Yin, the opponent) and a light one (Yang, you).<br><br>The cycle is always the same: a Route, a Location, another Route, another Location. Along the way you gain Reputation, meet allies and enemies and, as your fame grows, the Villains start hunting you. There are three — the third is the Final Villain, and defeating him ends the story.
+294|Building the Ronin
+295|Roll (or choose) Name, Appearance, Technique, Family, Scar, Meaning of the Scar and Recurring Nightmare. Then weave it all into a single story: ask where he got the scar, why he was cast out of the family, who torments him in his nightmares.<br><br>Do not be afraid to leave loose ends — they can come back later as an ally or a villain. You start with Reputation 0, Compassion 2 and Determination 2.
+296|The journey
+297|Each cycle has two scenes: a Route (what happened on the road) and a Location (where you arrived and what happened there).<br><br>High Reputation draws Villains on the Route. Large cities raise your Reputation. Villages let you help the people (+1 Compassion) or take shelter (+1 Determination).<br><br>Leaving the trail means doing something other than wandering: looking for an acquaintance, hunting an enemy who fled, finding a blacksmith.
+298|Rolls
+299|The dark die (Yin) is the opponent; the light one (Yang) is you. On the tables, the dark die gives the row and the light die the column.<br><br>Extra Effort: at any moment you may spend 1 Determination point to reroll any die, as many times as you like, until Determination runs out.
+300|Interacting
+301|Four ways to deal with whoever you meet:<br><br><b>Talk</b> — light die + Determination against the dark die. Success reveals something from their past; a second successful talk (with +2 on the dark die) reveals the Skeleton in the Closet.<br><b>Win over</b> — light die + Compassion. Only for Possible Allies, and not while they are in danger.<br><b>Intimidate</b> — light die + Reputation. Success drives the opponent off; failure gives them +1 in the next fight. Villains cannot be intimidated.<br><b>Fight</b> — light die + your Combat against dark die + their Combat.
+302|Duel
+303|Compare the two totals: the higher wins the roll. A tie does nothing. Whoever loses the roll may spend 1 Block point to cancel the attack — Blocks reset at the end of the scene.<br><br>If you win and the opponent does not Block, choose: knock out (+1 Reputation) or kill (−1 Compassion).<br><br>If you lose, roll 1d6: on a 1 you die; on 2 or more you wake up Wounded (−1 Combat) with Determination at zero. With a Healer among your allies, you cannot die.
+304|The sheet
+305|Your three attributes range from 0 to 6. Reputation opens the way to the Villains and helps you intimidate; Compassion wins allies; Determination fuels Extra Effort and talking.<br><br>At the end, Honour is Determination × 2 + Compassion.
+306|Writing your saga
+307|Each Route and each Location is a scene. The diary keeps everything that happened — and you can add your own notes, in the third person or as the character’s diary.
+308|Redemption
+309|Honour = Determination × 2 + Compassion. If honour is low, Seppuku remains: the ronin takes his own life and adds 2d6 to the result, revealing the path his spirit will follow.
+310|Male
+311|Reputation
+312|Compassion
+313|Determination
+315|1d6 severed fingers (
+316|Female
+317|ordinary appearance
+318|. Occupation:
+319|Die
+320|Continue the journey
+321| — scene
+322|New journey
+323|Create a ronin from scratch
+324|Resuming
+325|You wake with the road ahead of you and the journey unfinished.
+326|Creation · 1 of 8
+327|First of all: who is this wanderer?
+328|Male ronin
+329|Female ronin
+330|Roll the dice
+331|Choose from the table
+332|Creation · 2 of 8
+333|The ronin’s name. Roll the dark die for the row and the light die for the column, or choose from Table 1.
+334|Your name is <em>
+335|Continue
+336|Table 1 — Name
+337|Yin (row)
+338|Yang (column)
+339|Creation · 3 of 8
+340|Appearance. Some results call for extra rolls — they are added automatically.
+341|Appearance: <em>
+342|Table 2 — Appearance
+343| (+ extra roll)
+344|Creation · 4 of 8
+345|Your fighting technique sets your Combat and your Block points.
+346|Technique: <em>
+347|Table 3 — Technique
+348|Result 1: your technique is unusual.
+349|Table 4 — Unusual technique
+350|Creation · 5 of 8
+351|Where does this ronin come from?
+352|Clan involved: <em>
+353|Your family’s clan was wiped out — give it any name you like in your backstory.
+354|Table 5 — Family
+355|Creation · 6 of 8
+356|Every story begins with a mark. What is yours?
+357|Scar: <em>
+358|Table 6 — Scar
+359|Two scars.
+360|Creation · 7 of 8
+361|What does this scar mean to you?
+362|Table 7 — Meaning of the scar
+363|Creation · 8 of 8
+364|The nightmare that returns every night.
+365|Weave the story
+366|Table 8 — Recurring nightmare
+367|Yang (range)
+368|Weaving the story
+369|Bring the fragments together into one past. Where did he get the scar? Why was he cast out? Who torments him in his nightmares? Loose ends are welcome — they may return as allies or villains.
+370|Begin the journey
+371|The road
+372|You are a wave-man: no lord, no home, no order in the universe. But a sword in your hand.
+373|Follow the road
+374|Scene
+375| · roll on Table 11 — Route
+376|Reach the location
+377| · roll on Table 12 — Location
+378|Leave the trail
+379|Look for someone or something
+380|Look for a blacksmith
+381|Your weapon is damaged: −1 Combat
+382|At the end of the road, the spirit rises before you again.
+383|Spirit of a victim
+384|Route
+385|The road stretches ahead, with no certain destination.
+386|Table 11 — Route
+387|Nothing happened.
+388|Location
+389|Rooftops appear in the distance.
+390|Table 12 — Location
+391|a large city
+392|a city
+393|a small town
+394|a port
+395|a village
+396|a small village
+397|You arrived at
+398|The place is ruled by the clan <em>
+399|You are wounded. You will try to recover here.
+400|Recovery (4 or more)
+401|<em>You have recovered.</em>
+402|The wound still hurts. Perhaps at the next location.
+403|You deliver the samurai’s letter to his family.
+404|letter delivered
+405|You deliver the object the musician entrusted to you.
+406|parcel delivered
+407|At a forge in the city, your blacksmith ally hands over the promised <em>Special Weapon</em>: +1 Combat.
+408|Your fame arrived before you:
+409| of the clan approach.
+410|Soldier
+411|pass through a city
+412|Walk around the port
+413|Urban encounter (Table 14)
+414|Take shelter and rest
+415|+1 Determination
+416|Help the people
+417|+1 Compassion
+418|You stay a few days, carry what needs carrying and mend what you can.
+419|help the village
+420|Just take shelter
+421|You sleep under a roof and leave before sunrise.
+422|No one you spared crosses your path today.
+423| reappears on your path — this time with more hatred.
+424|You found a Buddhist temple. A monk invites you to spend a few days in meditation.
+425|Stay a week at the temple
+426|A week of meditation
+427|On the seventh day, the spirit of one of your victims rises before you. It will only vanish if it kills you.
+428|The spirit dissolves — but it will return at the end of every road.
+429|The week passes in silence. The world forgets you a little.
+430|Thank them and move on
+431|A large wild animal is on the loose. Farmers say it has killed herds and attacked villagers.
+432|Follow the trail
+433|What lurks in the woods
+434|It is no animal: it is a <em>Nue</em>, a chimeric creature.
+436|A great wolf, thin and starving.
+437|Wolf
+438|the beast slain
+439|Move on
+440|You spent the night at a simple roadside inn. Before dawn, cries for help come from a field of tall grass.
+441|Go and see
+442|In the tall grass
+443|Someone is being attacked by a wolf:
+444|A naked person lies on the ground. As you approach, they turn into a three-metre spider: a <em>Jorogumo</em>. It leaves no one alive.
+446|Just children playing far from home.
+447|Ignore the cries
+448|−1 Compassion
+449|ignore the cries
+450|A broken umbrella lies by the roadside.
+451|Keep it to mend later
+452|You tie it to your back. Perhaps someone knows how to fix it.
+453|Leave it where it is
+454|The umbrella
+455|The next night, the umbrella rises on a single foot: a <em>Kasa-obake</em> has come to make you pay for abandoning it.
+457|It is just an old umbrella.
+458|A family passes with their cart and offers you a ride.
+459|Accept the ride
+460|The trip
+461|One of the family is a <em>Kitsune</em>. It cannot be intimidated.
+463|A pleasant trip to the next city. Nothing happened.
+464|Decline and go on foot
+465|Three children have vanished in recent weeks. People say a Kappa lives in the nearby river — nothing but rumours.
+466|Explore the river at night
+467|The river
+468|Among the rocks, the <em>Kappa</em> emerges.
+470|You slip on the rocks and hurt yourself badly.
+471|Nothing but dark water and frogs.
+472|Move on
+473|An abandoned house by the road. They say it is haunted.
+474|Search the house
+475|Inside the house
+476|A pale shape passes through the wall: a <em>Ghost</em>.
+477|Ghost
+478|A homeless person lives there. They ask you not to tell anyone.
+479|Nothing but dust and leaks.
+480|Keep well away
+481|A farm along the way. The family is welcoming and offers shelter and food.
+482|Stay the night
+483|The night at the farm
+484|You wake locked in a cell: the family imprisons travellers to make soup from human flesh. Only a stick lies within reach.
+485|Cannibal
+486|Stick
+487|You escape and recover your weapon.
+488|You sleep as you have not slept in months.
+489|a night of peace
+490|Thank them and go on
+491|A Ninja Master and two Ninjas are threatening a man in the middle of the road.
+493|Ninja Master
+494|Who was the man?
+495|The man was a Samurai of the clan <em>
+496|</em>, carrying two hidden jitte. He thanks you and vanishes into the woods.
+497|Just a lost merchant, who thanks you in tears.
+498|Step in
+499|They attack you anyway
+500|They do not like witnesses.
+501|An old man approaches you with an old rusty sword. Raving, he says he must kill you to restore his family’s honour.
+502|Old man
+503|A man lies on the ground. As you approach, three mercenaries step out from behind the trees with naginatas.
+504|Mercenary
+505|A familiar face blocks the road.
+506|On the road, someone is surrounded by two armoured samurai with katanas.
+507|By their robes, they are of the clan <em>
+508|</em>. The person surrounded:
+509|Face the samurai
+510|Move on without getting involved
+511|Someone is being attacked by a samurai with a shiny new katana.
+512|The person attacked:
+513|A young samurai attacks innocents on the road to “practise” — the old tsujigiri.
+514|Face him
+515|defend the innocent
+516|Young Samurai
+517|A wild tiger attacks a family by the roadside.
+518|Face the tiger
+519|Wild tiger
+520|Ignore
+521|ignore the family
+522|A letter on the ground, written by a samurai before going into battle. It is addressed to his family, who seem to live in the next location.
+523|Keep the letter to deliver it
+524|+1 Determination on delivery
+525|You keep the letter close to your chest.
+526|At an inn full of cats, a musician with a covered face plays an incredible melody. When it ends, he says he must talk to you.
+527|Listen to the musician
+528|The musician
+529|The face under the cloth is not human: a <em>Nekomata</em>.
+531|He asks you to carry an object to the next location.
+532|Refuse to talk
+533|A farm is on fire.
+534|Rescue survivors
+535|+1 Reputation · three searches
+536|go into the fire
+537|Search
+538| of 3
+539|You pull someone out of the flames:
+540|You save a person and take them far from the fire.
+541|a life saved
+542|Smoke and falling beams. There is no one else there.
+543|A beam collapses on top of you.
+544|Stay out of it
+545|let the farm burn
+546|You were eating in a tavern when a noble-looking man approaches: his lord wants to talk to you.
+547|Go with the man
+548|The invitation
+549|He leads you into a dead end.
+550|Guard
+551|In a carriage, a noble offers “a lot of money” for you to kill a samurai of the clan <em>
+552|</em>, who will be at the next location.
+553|Accept the contract
+554|You accept. A promise weighs more than a coin.
+555|Refuse
+556|You refuse and leave without looking back.
+557|Turn down the invitation
+558|The refusal
+559|A guard steps into your path.
+560|The man backs away without resistance.
+561|Four local guards surround you: they are looking for a thief and want to question you.
+562|Give yourself up
+563|A few days in jail
+564|After a few days in the cell, they find the real thief and you are released.
+565|Fight your way out
+566|You are arrested. Days later, they find the real thief and you are released.
+567|A child carries a naginata bigger than herself. Shaken, she says she will kill the ronin who murdered her family — and she thinks it was you.
+568|Face the child
+569|not ignore the child
+570|Child with naginata
+571|Ignore and move on
+572|A mercenary attacks you — but first he speaks of the Final Villain.
+573|He spits out the name: <em>
+574|Among his things is an object that reveals how terrible the Final Villain is. While you carry it: <em>+1 Combat against any villain</em>.
+575|A shuriken strikes your back. A ninja steps out from behind a tree.
+576|You will have −1 on your next attack.
+577|A samurai of a Noble Clan confronts you. He does not like your face — any excuse will do.
+578|He bears the crest of the clan <em>
+579|Someone is lying by the roadside.
+580|, your ally, wounded. He tells you it was <em>
+581|</em> who wounded him.
+582|the news spreads
+583|Someone walking along the road:
+584|Someone is lying in the middle of the road, with a head wound.
+585|Help and look for the attacker
+586|After the attacker
+587|You catch up with an arrogant samurai — possibly the attacker.
+588|No trail. You go back and tend the wound.
+589|Just help
+590|Move on without stopping
+591|Someone has come to collect a death.
+592|But no one shows up: you owe no family a death.
+593|A relative of someone you killed appears to take revenge. Also a samurai.
+594|Avenging samurai
+595|A wild dog charges, snarling.
+596|Wild dog
+597|A bear blocks the trail.
+598|Bear
+599|Three gang members surround you with clubs.
+600|Gang member
+601|Two robbers want something of value — or they will attack.
+602|Hand over what you have
+603|You hand over the little you carry. They vanish into the woods.
+604|Draw your weapon
+605|Robber
+606|Your weapon was damaged in the last fight. Until you find a blacksmith, you will have −1 Combat.
+607|Table 13 — Road encounter
+608|Someone strikes up a conversation with you in the streets.
+609|Someone bumps into you in the busy streets — running from someone, or in a great hurry.
+610|In a tavern, a conversation starts slowly and you get to know each other.
+611|In the streets you meet someone from your past.
+612|In an alley, someone is being attacked by an enemy.
+613|Enemy
+614|Walk past
+615|You learn that a well-known blacksmith lives here.
+616|Look for the blacksmith
+617|Let it go
+618|A familiar face in the crowd.
+619|It is the enemy you let live. Without a sword in hand, he seems a different person.
+620|At the inn where you are staying, someone strikes up a conversation.
+621|You pass a shop whose owner is a good soul.
+622|You see someone being thrown out of a shop.
+623|At the inn, you share a room with another traveller.
+624|Someone is being attacked by a robber.
+625|Face the robber
+626|Do nothing
+627|The robber flees with a belonging
+628|The robber disappears around a corner with one of the victim’s belongings.
+629|You learn that a well-known master lives here.
+630|Look for the master
+631|A storm breaks. Houses are not holding up and many people lose everything they have.
+632|Help the people
+633|In the rain
+634|You mend roofs and walls until dawn. Everything stays standing.
+635|the night of work
+636|You manage to help a few families.
+637|A roof gives way on you and few people are helped.
+638|Look after yourself only
+639|ignore the storm
+640|The people here are strange: they treat you oddly and their expressions seem false.
+641|Investigate
+642|What is going on here
+643|They are under the control of a sect. The leader is a madman who sacrifices humans every new moon.
+644|Face the leader
+645| step in front of him to protect him with their lives.
+646|Innocent person
+647|Sect leader
+648|Leave the city
+649|It is just how people are around here.
+650|Go your way
+651|A pickpocket brushes past you and takes everything you carried — except your weapon.
+652|Chase the thief
+653|Pickpocket
+654|You get your things back.
+655|Let him go
+656|An army of soldiers from a Noble Clan is in the city.
+657|They are of the clan <em>
+658|Go near the camp
+659|soldier approaches
+660|soldiers approach
+661|Keep your distance
+662|A samurai of a Noble Clan confronts you. He does not like your face.
+663|Crest of the clan <em>
+664|You learn that a doctor lives here.
+665|Look for the doctor
+666|Table 14 — Urban encounter
+667|Leaving the trail
+668|You leave the road to look for something: an acquaintance, an enemy who fled, a place you have heard of.
+669|Looking for something
+670|draw attention
+671|Looking for a blacksmith
+672|Your weapon needs an anvil and hands that know what they are doing.
+673|<em>The weapon is repaired.</em>
+674|Talk
+675|Light die + Determination (
+676|Win over
+677|Light die + Compassion (
+678|Win over —
+679|Yin — resistance
+680|Yang — your empathy
+681| is now your ally.</em>
+682|He trains you: the technique <em>
+683|</em> becomes available on your sheet.
+684|Not this time.
+685| is not convinced.
+686|Talk —
+687|Yang — your eloquence
+688|<em>Something from the past:</em>
+689|<em>Skeleton in the closet:</em>
+690|The conversation goes nowhere.
+691|<em>You are wounded: −1 Combat until you recover.</em>
+692|<em>The ronin is dead.</em>
+693|Fight
+694|You
+695|Intimidate
+696|Light die + Reputation (
+697|The skeleton in the closet opened a gap
+698| lowers the weapon.
+699|Surrender
+700|Loses the duel automatically
+701|Duel —
+703|Yang — you
+704| as a shield.</em> Your ally dies in his place.
+705| blocks and reads your strike: +1 Combat for him.
+706| blocks with the chain and readies a counter.
+707| blocks with the sickles.
+708| blocks your attack. Remaining:
+709| Block.
+710|You block with the chain: +4 on the next roll.
+711|You block with the sickles: +2 on the next roll.
+712|You block the attack. Remaining:
+713| Block points.
+714|The attacks cancel out.
+715|Your jitte catches the blade and breaks it.
+716| is left with Combat
+717|You win the duel.
+718| is at your mercy.
+719|Knock out
+720|+1 Reputation
+721|leave the opponent alive
+722|Kill
+723|take a life
+724|The next opponent steps forward.
+725|You lose the duel and are at the mercy of
+726|This creature leaves no one alive.
+727|A healer among your allies did what they could: you do not die.
+728|The Ronin’s death (1 = death)
+729|You wake somewhere, wounded and drained. Determination is at zero.
+730|Intimidate —
+731|Yang — your fame
+732| sees it is not worth it and leaves.
+733| finds it amusing: +1 for him on the next fight roll.
+734|You lower your weapon. The duel is lost.
+735| as a prisoner.
+736|He decides (1 = death)
+737|He does not kill you. You wake wounded — but with your Determination intact.
+738| Belongs to the clan
+739| The Final Villain goes by
+740|The Final Villain
+741|A Villain
+742|. That is where he waits for you.
+743|. Technique:
+744|He bears a scar:
+745|<em>Unique advantage:</em>
+746|The defenceless innocent (1 or 2 = death)
+747| was killed by the villain.</em> You lose the bonus and 2 Determination.
+748|the death of the innocent
+749|Your defenceless ally escaped this time.
+750|Before him, a servant blocks the way: <em>
+751|</em>, the possible ally you never won over.
+752| reveals himself as the Final Villain’s servant.</em> You will have to face him first.
+753|He keeps
+754| captive at his side.
+755|</em> steps between you and the villain and strikes first.
+756| defeats the villain and, satisfied, goes his own way.
+757| falls before the villain. You lose 1 Determination.
+758|the death of the ally
+759|The villain does not recover the Blocks spent against him: remaining
+760|The two part without a winner.
+761|The villain is defeated.
+762|The villain is at your mercy.
+763|leave the villain alive
+764| Compassion
+765|kill the villain
+766|The Final Villain is defeated. Determination (
+767|) × 2 + Compassion (
+768|) = <em>Honour
+770|Adds 2d6 to Honour and reveals the path of your spirit
+772|He kneels, opens his own belly and adds
+773| to his honour: <em>Honour
+774|Read the diary
+775|Erases the saved progress
+776|The Ronin’s death
+777|The road ended here. But the story may not be over: an ally — or someone from your past — can take it up, with the same villains.
+778|Continue as
+779|Took up the journey of
+780|The journey goes on
+781|</em> takes the road where
+782| left it. The villains are the same — and now there is a death to avenge.
+783|Scar:
+790|Roll
+793|the die
+795|">Reroll
+796| · −1 Determination</button>
+797|<div class="acoes" style="margin-top:12px"><button class="b principal" data-act="resolver">Accept the result</button></div>
+800|Villain
+801|Opponent
+802|<div class="sub">Combat
+803| · Block
+804|<div class="sub">You: Combat
+805|<div class="sub">Still remaining:
+806| after this one.</div>
+808|<p class="sub">A solo narrative game about a wanderer seeking redemption.<br>Rules by Tiago Junges · Coisinha Verde, 2019.</p>
+809|<div class="filete"><span>THE ROAD</span></div>
+810|<p>You are a wave-man: you lost your lord, your honour and your place in the world. What remains is the road, two dice and a sword.</p>
+811|<p class="vazio">No ronin created yet.</p>
+812|<div class="filete"><span>ATTRIBUTES</span></div>
+813|<span class="at rep">REPUTATION
+814|<span class="at comp">COMPASSION
+815|<span class="at det">DETERMINATION
+816|<p class="sub">State:
+817|wounded (−1 Combat)
+818| · base Combat
+819| · special weapon (+1)
+820| · damaged weapon (−1)
+821| · villain’s object (+1 against villains)
+822|<div class="filete"><span>TECHNIQUE IN USE</span></div><select data-act="tecnica">
+824|<div class="filete"><span>PAST</span></div><dl class="grade">
+825|<dt>TECHNIQUE</dt><dd>
+826|<dt>FAMILY</dt><dd>
+827|<dt>SCAR</dt><dd>
+828|<dt>MEANING</dt><dd>
+829|<dt>NIGHTMARE</dt><dd>
+830|<div class="filete"><span>INFLUENTIAL CLANS</span></div>
+831|<p class="vazio">No clan has appeared in the story yet.</p>
+832|<div class="filete"><span>ALLIES AND POSSIBLE ALLIES</span></div>
+833|ALLY
+834|POSSIBLE ALLY
+837|<div class="meta">Past:
+838|<div class="meta">Skeleton:
+839|<p class="vazio">You have not met anyone who matters yet.</p>
+840|<div class="filete"><span>VILLAINS</span></div>
+842|FINAL VILLAIN
+843|VILLAIN
+844|<div class="meta">Advantage:
+845|<div class="meta">Place:
+846|<p class="vazio">No villain has crossed your path. The higher your Reputation, the closer they get.</p>
+847|<div class="filete"><span>ENEMIES SPARED</span></div>
+848|<p class="vazio">No one.</p>
+849|<hr class="fina"><div class="linha-btn"><button class="b" data-act="reiniciar">New journey</button>
+850|<button class="b" data-act="baixar">Download the diary</button></div>
+851|<h1>Journey diary</h1><p class="sub">Each Route and each Location is a scene. Add whatever you like.</p>
+852|<div class="filete"><span>NOTES</span></div>
+853|<div class="acoes" style="margin-top:9px"><button class="b" data-act="nota">Save note to scene
+854|<p class="vazio" style="margin-top:20px">The diary is still blank.</p>
+855|<div class="filete"><span>SCENES</span></div>
+856|<div class="dia"><div class="cn">SCENE
+860|Choose from the table
+862|<div class="acoes fechar"><button class="b" data-act="fecha-modal">Close</button></div></div>
+864|Erase your progress and start a new journey?
+866|RONIN — diary of
+867|a wanderer
+868|— SCENE

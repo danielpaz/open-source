@@ -1,0 +1,7 @@
+/* O Jogo da Vida — Florence Scovel Shinn, 1925: verde e ouro de capa de livro, Didone para os títulos. */
+@fonte dm-serif-display "DM Serif Display" 400;
+@fonte dm-serif-display "DM Serif Display" 400 italic;
+@fonte lora "Lora" 400;
+@fonte lora "Lora" 400 italic;
+@fonte lora "Lora" 600;
+:root{--display:"DM Serif Display",Georgia,serif;--corpo:"Lora",Georgia,serif}

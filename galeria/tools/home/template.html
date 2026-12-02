@@ -1,0 +1,489 @@
+{{HEAD}}
+<style>
+/* Fontes embutidas: Spectral e Space Grotesk, SIL Open Font License 1.1, subconjunto latino */
+{{FONTS}}
+:root{
+  --lapis:#0E1F55; --lapis-2:#16296B; --ouro:#E6B547; --ouro-2:#F3CF73;
+  --papel:#F4F5F7; --cartao:#FFFFFF; --tinta:#14161B; --fraco:#5B606B; --fio:#DDE0E6;
+  --sagrado:#8C1C30; --silencio:#2D4B5E; --hermetica:#2A3F9A; --jogo:#1D6A4B; --dominio:#A0560F; --ferramentas:#3B3D45; --oficina:#5A3E7A;
+  --serif:"Spectral","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --ui:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:14px;
+}
+[data-theme="dark"]{ --papel:#0C0D10; --cartao:#16181D; --tinta:#EEF0F3; --fraco:#9AA0AB; --fio:#262931; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--ui);font-size:16px;line-height:1.55;transition:background-color .3s,color .3s}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed;left:12px;top:12px;z-index:60;width:auto;height:auto;clip:auto;background:var(--cartao);color:var(--tinta);padding:10px 14px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+/* ---------- topo ---------- */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:18px;padding-bottom:18px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.mark svg{width:30px;height:30px;display:block;border-radius:7px}
+.mark svg .q{fill:#fff} .mark svg .g{fill:var(--lapis)} .mark svg .p{fill:var(--ouro)}
+.mark b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.mark b em{font-style:normal;opacity:.6}
+.langs{display:flex;gap:2px;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.langs button{font-weight:500;font-size:13px;padding:6px 11px;border-radius:999px;color:rgba(255,255,255,.75)}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--lapis)}
+.icon{width:38px;height:38px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff}
+.icon:hover{background:rgba(255,255,255,.2)}
+.icon svg{width:18px;height:18px}
+
+/* ---------- herói ---------- */
+.hero{background:radial-gradient(120% 90% at 85% 0%,var(--lapis-2) 0%,var(--lapis) 55%);color:#fff;padding:110px 0 44px;overflow:hidden}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.4vw,26px);margin:0 0 clamp(28px,6vh,60px);color:rgba(255,255,255,.82)}
+.quero{font-family:var(--serif);font-weight:300;font-size:clamp(54px,10.5vw,148px);line-height:.98;letter-spacing:-.025em;margin:0}
+.quero .pre{display:block}
+.verbo{font-style:italic;color:var(--ouro);text-align:left;text-decoration:underline dotted rgba(230,181,71,.6);text-decoration-thickness:.045em;text-underline-offset:.14em}
+.verbo:hover{color:var(--ouro-2)}
+.verbo .w{display:inline-block}
+.verbo .w.in{animation:verbIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes verbIn{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+.verbos{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(26px,5vh,44px) 0 0}
+.verbos button{font-weight:500;font-size:15px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff}
+.verbos button:hover{border-color:#fff}
+.verbos button[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:var(--lapis)}
+.hero-pe{display:grid;gap:22px;margin-top:clamp(30px,6vh,56px);align-items:end}
+@media(min-width:900px){.hero-pe{grid-template-columns:1fr auto}}
+.lede{margin:0;max-width:58ch;color:rgba(255,255,255,.78);font-size:clamp(15px,1.6vw,17px)}
+.sorte{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;background:#fff;color:var(--lapis);justify-self:start}
+.sorte:hover{background:var(--ouro-2)}
+.sorte svg{width:20px;height:20px}
+/* mosaico: uma pedra por obra, na cor da sala; acende o que o filtro mostra */
+.mosaico{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(30px,6vh,52px)}
+.mosaico button{width:clamp(16px,2.1vw,24px);aspect-ratio:1;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:opacity .25s,transform .2s}
+.mosaico button:hover{transform:scale(1.25)}
+.mosaico button.off{opacity:.18}
+
+/* ---------- acervo ---------- */
+main{padding:clamp(36px,6vw,64px) 0 40px}
+.acervo-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-bottom:22px}
+.acervo-h h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em}
+.salas{display:flex;flex-wrap:wrap;gap:6px}
+.salas button{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:13.5px;padding:7px 12px 7px 9px;border-radius:999px;background:var(--cartao);border:1px solid var(--fio);color:var(--fraco)}
+.salas button i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.salas button:hover{color:var(--tinta)}
+.salas button[aria-pressed="true"]{color:var(--tinta);border-color:var(--tinta)}
+.grade{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);transition:opacity .15s}
+@media(min-width:700px){.grade{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:1040px){.grade{grid-template-columns:repeat(4,1fr)}.obra{aspect-ratio:6/7}}
+.grade.troca{opacity:0}
+.obra{--c:var(--ferramentas);position:relative;display:flex;flex-direction:column;aspect-ratio:4/5;padding:clamp(14px,1.8vw,20px);border-radius:var(--r);background:var(--c);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.obra-sala{font-size:12.5px;font-weight:500;opacity:.78}
+.obra-glifo{position:absolute;right:-.06em;bottom:-.28em;z-index:-1;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(150px,19vw,250px);line-height:1;color:#fff;opacity:.12;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.obra-nome{margin-top:auto;font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.3vw,30px);line-height:1.08;letter-spacing:-.01em}
+.obra-faz{margin-top:8px;font-size:13px;opacity:.8}
+@media(hover:hover){
+  .obra:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px var(--c)}
+  .obra:hover .obra-glifo{transform:scale(1.08) rotate(-4deg);opacity:.2}
+}
+.vazio{padding:56px 0;text-align:center;color:var(--fraco);font-size:17px}
+.vazio button{color:var(--tinta);font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-left:6px}
+[data-sala="sagrado"]{--c:var(--sagrado)} [data-sala="silencio"]{--c:var(--silencio)} [data-sala="hermetica"]{--c:var(--hermetica)}
+[data-sala="jogo"]{--c:var(--jogo)} [data-sala="dominio"]{--c:var(--dominio)} [data-sala="ferramentas"]{--c:var(--ferramentas)} [data-sala="oficina"]{--c:var(--oficina)}
+
+/* ---------- ficha da obra ---------- */
+dialog.ficha{outline:none;border:0;padding:0;border-radius:20px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--cartao);color:var(--tinta);overflow:auto}
+dialog.ficha::backdrop{background:rgba(8,12,30,.6);backdrop-filter:blur(4px)}
+dialog.ficha[open]{animation:fichaIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes fichaIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.ficha-capa{position:relative;background:var(--c);color:#fff;padding:22px 24px 26px;overflow:hidden;isolation:isolate}
+.ficha-capa .obra-glifo{font-size:220px;bottom:-.3em}
+.ficha-capa .obra-sala{display:block;margin-bottom:46px}
+.ficha-capa h3{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,6vw,44px);line-height:1.05;letter-spacing:-.015em}
+.ficha-capa .plaq{margin:8px 0 0;font-size:14px;opacity:.82}
+.ficha-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:999px;background:rgba(0,0,0,.22);color:#fff;display:flex;align-items:center;justify-content:center}
+.ficha-x svg{width:16px;height:16px}
+.ficha-corpo{padding:22px 24px 24px}
+.ficha-corpo p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.6}
+.ficha-corpo .meta{margin-top:16px;font-family:var(--ui);font-size:14px;line-height:1.5;color:var(--fraco)}
+.ficha-acoes{display:flex;align-items:center;gap:8px;margin-top:22px}
+.abrir{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;padding:14px 18px;border-radius:999px;background:var(--c);color:#fff;font-weight:700;text-decoration:none}
+.abrir:hover{filter:brightness(1.12)}
+.nav{width:46px;height:46px;border-radius:999px;border:1px solid var(--fio);display:flex;align-items:center;justify-content:center}
+.nav:hover{border-color:var(--tinta)}
+.nav svg{width:18px;height:18px}
+
+/* ---------- propor ---------- */
+.propor{margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--fio)}
+.propor summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0}
+.propor summary::-webkit-details-marker{display:none}
+.propor summary b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,28px)}
+.propor summary span{font-size:15px;color:var(--fraco);max-width:46ch}
+.propor summary .mais{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--fio);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.propor[open] summary .mais{transform:rotate(45deg)}
+.propor-in{display:grid;gap:26px;padding:4px 0 34px}
+@media(min-width:900px){.propor-in{grid-template-columns:1fr 1.5fr}}
+.rules{margin:0;padding:0 0 0 18px;display:grid;gap:8px;color:var(--fraco);font-size:15px}
+.form{display:grid;gap:14px}
+.f2{display:grid;gap:14px}
+@media(min-width:560px){.f2{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:6px}
+.field label{font-size:13.5px;font-weight:500;color:var(--fraco)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--cartao);border:1px solid var(--fio);border-radius:10px;padding:11px 12px;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--hermetica)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--fraco)}
+.check input{margin-top:4px;accent-color:var(--hermetica)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;background:var(--tinta);color:var(--papel);border:1px solid var(--tinta)}
+.btn.ghost{background:transparent;color:var(--tinta)}
+.hint{margin:0;min-height:1.2em;font-size:14px;color:var(--sagrado)}
+[data-theme="dark"] .hint{color:var(--ouro)}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--fio);padding:26px 0 40px;color:var(--fraco);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer p{margin:0}
+footer .suporte a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer .suporte a:hover{color:var(--tinta,inherit)}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#main" data-ui="skip">Ir para o acervo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="https://www.galer.ia.br/" id="home" aria-label="galer.ia.br">{{MARK}}<b>galer.ia<em>.br</em></b></a>
+    <div class="langs" id="langs" role="group" aria-label="Idioma"><button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></div>
+    <button class="icon" id="themeBtn" aria-label="Tema escuro"></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="h1">Sabedoria na prática.</h1>
+    <p class="quero"><span class="pre" id="pre">Hoje eu quero</span><button class="verbo" id="verbo" aria-describedby="h1"><span class="w">ler</span></button></p>
+    <div class="verbos" id="verbos" role="group" aria-label="O que você quer fazer hoje"></div>
+    <div class="hero-pe">
+      <p class="lede" data-ui="lede">Livros e tradições que atravessaram séculos, transformados em apps para ler, rezar, jogar e decidir — um arquivo cada, em três idiomas, sem cadastro e sem rastreamento.</p>
+      <button class="sorte" id="sorte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></svg><span data-ui="surprise">Surpreenda-me</span></button>
+    </div>
+    <div class="mosaico" id="mosaico" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap">
+    <div class="acervo-h">
+      <h2 id="contagem">{{COUNT_TEXT}}</h2>
+      <div class="salas" id="salas" role="group" aria-label="Filtrar por sala"></div>
+    </div>
+    <div class="grade" id="grade" aria-live="polite">{{STATIC}}</div>
+
+
+    <details class="propor" id="propor">
+      <summary><div><b data-ui="sTitle">Proponha uma obra</b><br><span data-ui="sLede">Transformou um conteúdo de valor em app? A galeria cresce por proposta; a curadoria responde por e-mail.</span></div><i class="mais" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></summary>
+      <div class="propor-in">
+        <ul class="rules" id="sRules"></ul>
+        <form class="form" id="sForm" novalidate>
+          <div class="f2">
+            <div class="field"><label for="fName" data-ui="fName">Nome da obra</label><input id="fName" name="name" required maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="fUrl" data-ui="fUrl">Endereço (se já publicada)</label><input id="fUrl" name="url" type="url" placeholder="https://" maxlength="200"></div>
+          </div>
+          <div class="f2">
+            <div class="field"><label for="fAuthor" data-ui="fAuthor">Seu nome</label><input id="fAuthor" name="author" required maxlength="80" autocomplete="name"></div>
+            <div class="field"><label for="fEmail" data-ui="fEmail">Seu e-mail</label><input id="fEmail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="fRoom" data-ui="fRoom">Sala sugerida</label><select id="fRoom" name="room"></select></div>
+          <div class="field"><label for="fDesc" data-ui="fDesc">O que é a obra, em poucas linhas</label><textarea id="fDesc" name="desc" required maxlength="600"></textarea></div>
+          <label class="check"><input type="checkbox" id="fOk" required><span data-ui="fOk">Confirmo que a obra cabe em um único arquivo HTML e não pede cadastro nem rastreia quem a visita.</span></label>
+          <div class="actions">
+            <button type="submit" class="btn" data-ui="fSend">Enviar por e-mail</button>
+            <button type="button" class="btn ghost" id="fCopy" data-ui="fCopy">Copiar texto</button>
+          </div>
+          <p class="hint" id="sHint" aria-live="polite"></p>
+        </form>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-ui="footA">Uma galeria, não uma loja. As obras vivem por conta própria — a galer.ia.br apenas abre a porta.</p>
+    <p data-ui="fine">Sem cadastro, sem rastreamento, um arquivo cada.</p>
+    <p class="suporte"><span data-ui="support">Suporte</span>: <a href="mailto:info@galer.ia.br">info@galer.ia.br</a></p>
+  </div>
+</footer>
+
+<dialog class="ficha" id="ficha" aria-labelledby="fichaNome" tabindex="-1"></dialog>
+
+<script>
+/* ============ DATA ============ */
+const DATA = {{DATA}};
+
+/* ============ UI ============ */
+const UI = {
+  pt:{h1:"Sabedoria na prática.",pre:"Hoje eu quero",verbsLabel:"O que você quer fazer hoje",
+      verb_ler:"ler",verb_rezar:"rezar",verb_praticar:"praticar",verb_contemplar:"contemplar",verb_conhecer:"me conhecer",verb_jogar:"jogar",verb_criar:"criar",verb_decidir:"decidir",all:"tudo",
+      lede:"Livros e tradições que atravessaram séculos, transformados em apps para ler, rezar, jogar e decidir — um arquivo cada, em três idiomas, sem cadastro e sem rastreamento.",
+      surprise:"Surpreenda-me",countAll:"Todas as {n} obras",countVerb:"{n} obras para {v}",countVerb1:"1 obra para {v}",countRoom:"{n} obras em {r}",countRoom1:"1 obra em {r}",countBoth:"{n} obras para {v} em {r}",countBoth1:"1 obra para {v} em {r}",
+      roomsLabel:"Filtrar por sala",langLabel:"Idioma",dark:"Tema escuro",light:"Tema claro",skip:"Ir para o acervo",
+      open:"Abrir obra",close:"Fechar",prev:"Obra anterior",next:"Próxima obra",
+      langNames:{pt:"português",en:"inglês",es:"espanhol",ar:"árabe",id:"indonésio"},inLangs:"Em {l}.",and:" e ",
+      empty:"Nenhuma obra nesta combinação.",clear:"Ver todas",
+      title:"galer.ia.br · sabedoria na prática",metaDesc:"Conteúdo de valor transmutado em apps interativos para ler, praticar e jogar todo dia — um arquivo, três idiomas, sem cadastro e sem rastreamento.",
+      sTitle:"Proponha uma obra",sLede:"Transformou um conteúdo de valor em app? A galeria cresce por proposta; a curadoria responde por e-mail.",
+      sRules:["Parte de um conteúdo de valor — um clássico ou um guia para a vida", "Interativa: leitura, prática, jogo ou ferramenta", "Um único arquivo HTML, sem cadastro nem rastreamento", "De preferência em mais de um idioma"],
+      fName:"Nome da obra",fUrl:"Endereço (se já publicada)",fAuthor:"Seu nome",fEmail:"Seu e-mail",fRoom:"Sala sugerida",fRoomAny:"Deixo com a curadoria",fDesc:"O que é a obra, em poucas linhas",
+      fOk:"Confirmo que a obra cabe em um único arquivo HTML e não pede cadastro nem rastreia quem a visita.",fSend:"Enviar por e-mail",fCopy:"Copiar texto",fCopied:"Copiado",
+      fMissing:"Preencha os campos obrigatórios e marque a confirmação.",
+      footA:"Uma galeria, não uma loja. As obras vivem por conta própria — a galer.ia.br apenas abre a porta.",fine:"Sem cadastro, sem rastreamento, um arquivo cada.",support:"Suporte"},
+  en:{h1:"Wisdom in practice.",pre:"Today I want to",verbsLabel:"What do you want to do today",
+      verb_ler:"read",verb_rezar:"pray",verb_praticar:"practice",verb_contemplar:"contemplate",verb_conhecer:"know myself",verb_jogar:"play",verb_criar:"create",verb_decidir:"decide",all:"everything",
+      lede:"Books and traditions that crossed centuries, turned into apps to read, pray, play and decide — one file each, in three languages, with no sign-up and no tracking.",
+      surprise:"Surprise me",countAll:"All {n} works",countVerb:"{n} works to {v}",countVerb1:"1 work to {v}",countRoom:"{n} works in {r}",countRoom1:"1 work in {r}",countBoth:"{n} works to {v} in {r}",countBoth1:"1 work to {v} in {r}",
+      roomsLabel:"Filter by room",langLabel:"Language",dark:"Dark theme",light:"Light theme",skip:"Skip to the collection",
+      open:"Open work",close:"Close",prev:"Previous work",next:"Next work",
+      langNames:{pt:"Portuguese",en:"English",es:"Spanish",ar:"Arabic",id:"Indonesian"},inLangs:"In {l}.",and:" and ",
+      empty:"No works match this combination.",clear:"See all",
+      title:"galer.ia.br · wisdom in practice",metaDesc:"Content of value transmuted into interactive apps to read, practice and play every day — one file, three languages, no sign-up and no tracking.",
+      sTitle:"Propose a work",sLede:"Turned content of value into an app? The gallery grows by proposal; curation replies by e-mail.",
+      sRules:["Based on content of value — a classic or a guide for living", "Interactive: reading, practice, game or tool", "A single HTML file, no sign-up, no tracking", "Preferably in more than one language"],
+      fName:"Name of the work",fUrl:"Address (if already published)",fAuthor:"Your name",fEmail:"Your e-mail",fRoom:"Suggested room",fRoomAny:"Leave it to curation",fDesc:"What the work is, in a few lines",
+      fOk:"I confirm the work fits in a single HTML file and asks for no sign-up nor tracks its visitors.",fSend:"Send by e-mail",fCopy:"Copy text",fCopied:"Copied",
+      fMissing:"Fill in the required fields and tick the confirmation.",
+      footA:"A gallery, not a store. The works live on their own — galer.ia.br only opens the door.",fine:"No sign-up, no tracking, one file each.",support:"Support"},
+  es:{h1:"Sabiduría en la práctica.",pre:"Hoy quiero",verbsLabel:"Qué quieres hacer hoy",
+      verb_ler:"leer",verb_rezar:"rezar",verb_praticar:"practicar",verb_contemplar:"contemplar",verb_conhecer:"conocerme",verb_jogar:"jugar",verb_criar:"crear",verb_decidir:"decidir",all:"todo",
+      lede:"Libros y tradiciones que atravesaron siglos, convertidos en apps para leer, rezar, jugar y decidir — un archivo cada una, en tres idiomas, sin registro y sin rastreo.",
+      surprise:"Sorpréndeme",countAll:"Las {n} obras",countVerb:"{n} obras para {v}",countVerb1:"1 obra para {v}",countRoom:"{n} obras en {r}",countRoom1:"1 obra en {r}",countBoth:"{n} obras para {v} en {r}",countBoth1:"1 obra para {v} en {r}",
+      roomsLabel:"Filtrar por sala",langLabel:"Idioma",dark:"Tema oscuro",light:"Tema claro",skip:"Ir al acervo",
+      open:"Abrir obra",close:"Cerrar",prev:"Obra anterior",next:"Obra siguiente",
+      langNames:{pt:"portugués",en:"inglés",es:"español",ar:"árabe",id:"indonesio"},inLangs:"En {l}.",and:" y ",
+      empty:"Ninguna obra en esta combinación.",clear:"Ver todas",
+      title:"galer.ia.br · sabiduría en la práctica",metaDesc:"Contenido de valor transmutado en apps interactivas para leer, practicar y jugar cada día — un archivo, tres idiomas, sin registro y sin rastreo.",
+      sTitle:"Propón una obra",sLede:"¿Convertiste un contenido de valor en app? La galería crece por propuesta; la curaduría responde por correo.",
+      sRules:["Parte de un contenido de valor — un clásico o una guía para la vida", "Interactiva: lectura, práctica, juego o herramienta", "Un solo archivo HTML, sin registro ni rastreo", "Preferiblemente en más de un idioma"],
+      fName:"Nombre de la obra",fUrl:"Dirección (si ya está publicada)",fAuthor:"Tu nombre",fEmail:"Tu correo",fRoom:"Sala sugerida",fRoomAny:"Lo dejo a la curaduría",fDesc:"Qué es la obra, en pocas líneas",
+      fOk:"Confirmo que la obra cabe en un solo archivo HTML y no pide registro ni rastrea a quien la visita.",fSend:"Enviar por correo",fCopy:"Copiar texto",fCopied:"Copiado",
+      fMissing:"Completa los campos obligatorios y marca la confirmación.",
+      footA:"Una galería, no una tienda. Las obras viven por su cuenta — galer.ia.br solo abre la puerta.",fine:"Sin registro, sin rastreo, un archivo cada una.",support:"Soporte"}
+};
+const EMAIL = "dominio.legal+galeria@gmail.com";
+const HTML_LANG = {pt:"pt-BR",en:"en",es:"es"};
+const VERBS = ["ler","rezar","praticar","contemplar","conhecer","jogar","criar","decidir"];
+const IC = {
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  out:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
+};
+
+/* ============ estado ============ */
+const mkStore = S => { let mem={}; try{ S.setItem("__t","1"); S.removeItem("__t");
+  return {get:k=>S.getItem(k), set:(k,v)=>S.setItem(k,v), del:k=>S.removeItem(k)}; }
+  catch(e){ return {get:k=>mem[k]??null, set:(k,v)=>{mem[k]=v}, del:k=>{delete mem[k]}}; } };
+const grab = n => { try{ return window[n]; }catch(e){ return null; } };  // sandboxes negam até a leitura da propriedade
+const store   = mkStore(grab("localStorage"));    // idioma: lembrado entre visitas
+const session = mkStore(grab("sessionStorage"));  // tema: só durante a visita — toda visita nova abre em claro
+const state = {
+  lang: store.get("galeria.lang") || (navigator.language||"pt").slice(0,2).replace(/^(?!en|es).*$/,"pt"),
+  theme: session.get("galeria.theme") || "light",
+  verb: "all", room: "all", ficha: null
+};
+if(!UI[state.lang]) state.lang = "pt";
+
+const $ = s => document.querySelector(s);
+const t = k => UI[state.lang][k];
+const L = obj => obj[state.lang] || obj.pt;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const room = id => DATA.rooms.find(r=>r.id===id);
+const glyph = w => (L(w.name).match(/\p{L}/u)||["·"])[0];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function filtered(){
+  return DATA.works.filter(w => (state.verb==="all" || (w.fazer||[]).includes(state.verb)) && (state.room==="all" || w.rooms.includes(state.room)));
+}
+
+/* ============ render ============ */
+function tile(w){
+  return `<a class="obra" href="${esc(w.url)}" data-id="${esc(w.id)}" data-sala="${esc(w.rooms[0])}" target="_blank" rel="noopener">`+
+    `<span class="obra-sala">${esc(L(room(w.rooms[0]).name))}</span>`+
+    `<span class="obra-glifo" aria-hidden="true">${esc(glyph(w))}</span>`+
+    `<span class="obra-nome">${esc(L(w.name))}</span>`+
+    `<span class="obra-faz">${esc((w.fazer||[]).map(v=>t("verb_"+v)).join(", "))}</span></a>`;
+}
+function countText(n){
+  const v = state.verb!=="all" ? t("verb_"+state.verb) : null;
+  const r = state.room!=="all" ? L(room(state.room).name) : null;
+  const one = n===1 ? "1" : "";
+  const key = v&&r ? "countBoth" : v ? "countVerb" : r ? "countRoom" : "countAll";
+  return (t(key+(one&&key!=="countAll"?"1":""))||t(key)).replace("{n}",n).replace("{v}",v||"").replace("{r}",r||"");
+}
+function renderStatic(){
+  document.documentElement.lang = HTML_LANG[state.lang];
+  document.querySelectorAll("[data-ui]").forEach(el=>{ el.textContent = t(el.dataset.ui); });
+  $("#h1").textContent = t("h1");
+  $("#pre").textContent = t("pre");
+  $("#verbos").setAttribute("aria-label", t("verbsLabel"));
+  $("#salas").setAttribute("aria-label", t("roomsLabel"));
+  $("#langs").setAttribute("aria-label", t("langLabel"));
+  $("#sRules").innerHTML = t("sRules").map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#sHint").textContent = "";
+  const cur = $("#fRoom").value;
+  $("#fRoom").innerHTML = `<option value="">${esc(t("fRoomAny"))}</option>` + DATA.rooms.map(r=>`<option value="${r.id}">${esc(L(r.name))}</option>`).join("");
+  $("#fRoom").value = cur;
+  document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===state.lang));
+  renderTheme();
+}
+function renderTheme(){
+  const dark = state.theme==="dark";
+  $("#themeBtn").innerHTML = dark ? IC.sun : IC.moon;
+  $("#themeBtn").setAttribute("aria-label", dark ? t("light") : t("dark"));
+}
+function renderControls(){
+  $("#verbos").innerHTML = [["all",t("all")]].concat(VERBS.map(v=>[v,t("verb_"+v)]))
+    .map(([v,lab])=>`<button data-verb="${v}" aria-pressed="${state.verb===v}">${esc(lab)}</button>`).join("");
+  $("#salas").innerHTML = DATA.rooms.map(r=>`<button data-room="${r.id}" data-sala="${r.id}" aria-pressed="${state.room===r.id}"><i></i>${esc(L(r.name))}</button>`).join("");
+  if(state.verb!=="all") showVerb(state.verb);
+}
+function render(animate){
+  renderControls();
+  const list = filtered(), ids = new Set(list.map(w=>w.id));
+  $("#contagem").textContent = countText(list.length);
+  $("#mosaico").innerHTML = DATA.works.map(w=>`<button data-open="${esc(w.id)}" data-sala="${esc(w.rooms[0])}" class="${ids.has(w.id)?"":"off"}" title="${esc(L(w.name))}" tabindex="-1"></button>`).join("");
+  const grade = $("#grade");
+  const html = list.length ? list.map(tile).join("")
+    : `<p class="vazio">${esc(t("empty"))}<button id="clear">${esc(t("clear"))}</button></p>`;
+  if(animate && !reduce){ grade.classList.add("troca"); setTimeout(()=>{ grade.innerHTML = html; grade.classList.remove("troca"); },150); }
+  else grade.innerHTML = html;
+  document.title = state.verb!=="all" ? `${t("pre")} ${t("verb_"+state.verb)} — galer.ia.br` : t("title");
+  document.querySelector('meta[name="description"]').setAttribute("content", t("metaDesc"));
+}
+function renderAll(){ renderStatic(); render(false); if(state.verb==="all") showVerb(VERBS[cycleI], true); }
+
+/* ============ o verbo do herói ============ */
+let cycleI = 0, cycleT = null;
+function showVerb(v, quiet){
+  const w = $("#verbo .w");
+  if(w.dataset.v===v && quiet) return;
+  w.dataset.v = v; w.textContent = t("verb_"+v);
+  if(!reduce && !quiet){ w.classList.remove("in"); void w.offsetWidth; w.classList.add("in"); }
+}
+function startCycle(){
+  stopCycle(); if(reduce) return;
+  cycleT = setInterval(()=>{ if(state.verb!=="all" || document.hidden) return; cycleI=(cycleI+1)%VERBS.length; showVerb(VERBS[cycleI]); }, 2300);
+}
+function stopCycle(){ if(cycleT){ clearInterval(cycleT); cycleT=null; } }
+
+/* ============ filtros e URL ============ */
+function setVerb(v){
+  state.verb = v;
+  if(v==="all"){ startCycle(); } else { stopCycle(); showVerb(v); }
+  render(true); writeHash();
+}
+function setRoom(r){ state.room = (state.room===r ? "all" : r); render(true); writeHash(); }
+function writeHash(){
+  const parts = [];
+  if(state.verb!=="all") parts.push("verbo-"+state.verb);
+  if(state.room!=="all") parts.push("sala-"+state.room);
+  const h = parts.length ? "#"+parts.join("&") : "";
+  if(location.hash === h) return;
+  try{ history.replaceState(null, "", h || location.pathname + location.search); }
+  catch(e){ /* pré-visualizações em iframe proíbem replaceState; o filtro funciona sem sincronizar a URL */ }
+}
+function readHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h==="propor"){ $("#propor").open = true; return; }
+  state.verb = "all"; state.room = "all";
+  h.split("&").forEach(p=>{
+    if(p.startsWith("verbo-") && VERBS.includes(p.slice(6))) state.verb = p.slice(6);
+    if(p.startsWith("sala-") && room(p.slice(5))) state.room = p.slice(5);
+  });
+}
+
+/* ============ ficha ============ */
+function listLangs(w){
+  const names = (w.langs||["pt-BR","en","es"]).map(l=>t("langNames")[l.split("-")[0]]||l);
+  const txt = names.length>1 ? names.slice(0,-1).join(", ")+t("and")+names.at(-1) : names[0];
+  return t("inLangs").replace("{l}", txt);
+}
+function openFicha(id){
+  const w = DATA.works.find(x=>x.id===id); if(!w) return;
+  state.ficha = id;
+  const d = $("#ficha");
+  d.dataset.sala = w.rooms[0];
+  d.innerHTML = `<div class="ficha-capa"><span class="obra-sala">${esc(w.rooms.map(r=>L(room(r).name)).join(" + "))}</span>`+
+    `<span class="obra-glifo" aria-hidden="true">${esc(glyph(w))}</span>`+
+    `<h3 id="fichaNome">${esc(L(w.name))}</h3><p class="plaq">${esc(L(w.plaq))}</p>`+
+    `<button class="ficha-x" id="fichaX" aria-label="${esc(t("close"))}">${IC.x}</button></div>`+
+    `<div class="ficha-corpo"><p>${esc(L(w.desc))}</p><p class="meta">${esc(listLangs(w))}</p>`+
+    `<div class="ficha-acoes"><button class="nav" data-step="-1" aria-label="${esc(t("prev"))}">${IC.prev}</button>`+
+    `<a class="abrir" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(t("open"))} ${IC.out}</a>`+
+    `<button class="nav" data-step="1" aria-label="${esc(t("next"))}">${IC.next}</button></div></div>`;
+  if(!d.open){ try{ d.showModal(); }catch(e){ d.setAttribute("open",""); } }
+  d.focus({preventScroll:true});
+}
+function stepFicha(n){
+  const list = filtered().length ? filtered() : DATA.works;
+  let i = list.findIndex(w=>w.id===state.ficha);
+  i = (i + n + list.length) % list.length;
+  openFicha(list[i].id);
+}
+function closeFicha(){ const d=$("#ficha"); state.ficha=null; if(d.open){ try{ d.close(); }catch(e){ d.removeAttribute("open"); } } }
+
+/* ============ proposta por e-mail (sem servidor) ============ */
+function proposalText(){
+  const v = id => $("#"+id).value.trim();
+  const r = room(v("fRoom"));
+  return [`${t("fName")}: ${v("fName")}`, `${t("fUrl")}: ${v("fUrl") || "—"}`, `${t("fAuthor")}: ${v("fAuthor")}`,
+    `${t("fEmail")}: ${v("fEmail")}`, `${t("fRoom")}: ${r ? L(r.name) : t("fRoomAny")}`, ``, v("fDesc"), ``, `[x] ${t("fOk")}`].join("\n");
+}
+function proposalValid(){
+  const f = $("#sForm"); if(f.checkValidity()) return true;
+  f.querySelector(":invalid")?.focus(); $("#sHint").textContent = t("fMissing"); return false;
+}
+function composeMailto(){
+  const subject = `galer.ia.br — ${$("#fName").value.trim() || "proposta"}`;
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(proposalText())}`;
+}
+$("#sForm").addEventListener("submit", e=>{ e.preventDefault(); if(proposalValid()) window.location.href = composeMailto(); });
+$("#fCopy").addEventListener("click", async ()=>{
+  if(!proposalValid()) return;
+  const txt = `${EMAIL}\n\n${proposalText()}`, b = $("#fCopy");
+  try{ await navigator.clipboard.writeText(txt); }catch(e){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  b.textContent = t("fCopied"); setTimeout(()=>{ b.textContent = t("fCopy"); }, 1800);
+});
+
+/* ============ eventos ============ */
+document.addEventListener("click", e=>{
+  const ob = e.target.closest("a.obra");
+  if(ob){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button) return; e.preventDefault(); openFicha(ob.dataset.id); return; }
+  const b = e.target.closest("button,a"); if(!b) return;
+  if(b.dataset.lang){ state.lang=b.dataset.lang; store.set("galeria.lang",state.lang); renderAll(); if(state.ficha) openFicha(state.ficha); return; }
+  if(b.id==="themeBtn"){ state.theme = state.theme==="dark"?"light":"dark"; session.set("galeria.theme",state.theme); document.documentElement.dataset.theme=state.theme; renderTheme(); return; }
+  if(b.dataset.verb){ setVerb(b.dataset.verb); return; }
+  if(b.dataset.room){ setRoom(b.dataset.room); return; }
+  if(b.dataset.open){ openFicha(b.dataset.open); return; }
+  if(b.dataset.step){ stepFicha(+b.dataset.step); return; }
+  if(b.id==="verbo"){ setVerb($("#verbo .w").dataset.v); $("#main").scrollIntoView({behavior:reduce?"auto":"smooth"}); return; }
+  if(b.id==="sorte"){ const list = filtered().length ? filtered() : DATA.works; openFicha(list[Math.floor(Math.random()*list.length)].id); return; }
+  if(b.id==="clear"){ state.room="all"; setVerb("all"); return; }
+  if(b.id==="fichaX"){ closeFicha(); return; }
+  if(b.id==="home"){ e.preventDefault(); state.room="all"; setVerb("all"); window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}); }
+});
+$("#ficha").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeFicha(); });  // clique no fundo fecha
+$("#ficha").addEventListener("close", ()=>{ state.ficha=null; });
+document.addEventListener("keydown", e=>{
+  if(!state.ficha) return;
+  if(e.key==="ArrowRight"){ stepFicha(1); } else if(e.key==="ArrowLeft"){ stepFicha(-1); }
+});
+
+document.documentElement.dataset.theme = state.theme;
+readHash(); renderAll(); if(state.verb==="all") startCycle();
+window.addEventListener("hashchange", ()=>{ readHash(); render(true); if(state.verb==="all") startCycle(); else { stopCycle(); showVerb(state.verb); } });
+</script>
+</body></html>

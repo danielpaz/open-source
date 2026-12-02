@@ -1,0 +1,8 @@
+/* Gliding — Transurfing: o espaço das variantes à noite, âmbar de farol e turquesa de maré. */
+@fonte jost "Jost" 300;
+@fonte jost "Jost" 400;
+@fonte jost "Jost" 500;
+@fonte fraunces "Fraunces" 400;
+@fonte fraunces "Fraunces" 400 italic;
+:root{--sans:"Jost",system-ui,sans-serif;--serif:"Fraunces",Georgia,serif}
+h1,h2,.brand{font-family:var(--serif);font-weight:400}

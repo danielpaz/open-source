@@ -1,0 +1,64 @@
+<!-- praia-trilho:inicio -->
+<style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#praia-app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+#praia-app>header{position:static!important;flex-shrink:0;padding-top:env(safe-area-inset-top)}
+#praia-app>header nav.hidden,#praia-app>header [aria-label="Toggle theme"],#praia-app>header #lang-selector-btn,#praia-app>header .lg\:hidden,#praia-app>header [x-show="mobileMenuOpen"]{display:none!important}
+#trilho-menu{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid rgb(226 232 240);flex-shrink:0;margin-right:6px}
+.dark #trilho-menu{border-color:rgb(30 41 59)}
+#trilho-menu svg,#praia-rail svg{width:22px;height:22px;fill:currentColor}
+.praia-row{flex:1;min-height:0;display:flex}
+#praia-rail{flex-shrink:0;width:84px;display:flex;flex-direction:column;gap:4px;padding:10px 6px calc(10px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));border-right:1px solid rgb(226 232 240);overflow-y:auto;overscroll-behavior:contain;background:#fff}
+.dark #praia-rail{background:rgb(15 23 42);border-color:rgb(30 41 59)}
+#praia-app.menu-off #praia-rail{display:none}
+#praia-rail nav{display:flex;flex-direction:column;gap:4px}
+#praia-rail button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:9px 2px;border-radius:10px;font-size:11px;line-height:1.15;text-align:center;color:rgb(71 85 105)}
+.dark #praia-rail button{color:rgb(148 163 184)}
+#praia-rail button.on{background:rgb(238 242 255);color:rgb(67 56 202);font-weight:700}
+.dark #praia-rail button.on{background:rgba(49,46,129,.35);color:rgb(165 180 252)}
+#praia-rail .praia-base{margin-top:6px;padding-top:8px;border-top:1px solid rgb(226 232 240);display:flex;flex-direction:column;gap:4px}
+.dark #praia-rail .praia-base{border-color:rgb(30 41 59)}
+#praia-rail .code{font-weight:800;letter-spacing:.08em}
+.praia-main{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (max-height:560px){#praia-rail{width:58px;gap:2px}#praia-rail button .lbl:not(.code){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+</style>
+<script>
+document.addEventListener('alpine:initialized',function(){
+  var A=Alpine.$data(document.body), I=window.__ICO||{};
+  function ic(n){return '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="'+(I[n]||'')+'"/></svg>'}
+  var hdr=document.querySelector('body>header'); if(!hdr) return;
+  var app=document.createElement('div'); app.id='praia-app'; document.body.insertBefore(app,hdr); app.appendChild(hdr);
+  var row=document.createElement('div'); row.className='praia-row'; app.appendChild(row);
+  var rail=document.createElement('aside'); rail.id='praia-rail'; row.appendChild(rail);
+  var main=document.createElement('div'); main.className='praia-main'; main.id='praia-main'; row.appendChild(main);
+  [].slice.call(document.body.children).forEach(function(el){ if(el===app||el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='TEMPLATE'||/^gx-/.test(el.className||'')||el.tagName==='DIALOG') return; main.appendChild(el); });
+  var TABS=[['home','home','navHome'],['prompts','terminal','navPrompts'],['prospec','architecture','navProspec'],['sandbox','dns','navSandbox'],['tools','explore','navTools'],['training','menu_book','navTraining'],['about','info','navAbout']];
+  var nav=document.createElement('nav'); nav.setAttribute('aria-label','Sections'); rail.appendChild(nav);
+  TABS.forEach(function(t){ var b=document.createElement('button'); b.type='button'; b.dataset.tela=t[0]; b.innerHTML=ic(t[1])+'<span class="lbl"></span>'; nav.appendChild(b); });
+  nav.addEventListener('click',function(e){ var b=e.target.closest('nav button[data-tela]'); if(!b) return; A.activeTab=b.dataset.tela; A.mobileMenuOpen=false; if(b.dataset.tela==='prompts'){A.selectedCategory='Todos';A.searchTerm=''} main.scrollTop=0; });
+  var base=document.createElement('div'); base.className='praia-base trilho-base'; rail.appendChild(base);
+  var lb=document.createElement('button'); lb.type='button'; lb.id='praia-lang'; lb.innerHTML=ic('language')+'<span class="lbl code"></span>'; base.appendChild(lb);
+  var tb=document.createElement('button'); tb.type='button'; tb.id='praia-tema'; tb.setAttribute('aria-label','Theme'); tb.innerHTML='<span class="ic"></span><span class="lbl"></span>'; base.appendChild(tb);
+  var L=['pt','en','es'];
+  lb.addEventListener('click',function(){ A.lang=L[(L.indexOf(A.lang)+1)%L.length]; try{localStorage.setItem('praia_lang',A.lang)}catch(e){} });
+  tb.addEventListener('click',function(){ A.darkMode=!A.darkMode; try{localStorage.setItem('praia_dark',A.darkMode)}catch(e){} });
+  var mb=document.createElement('button'); mb.type='button'; mb.id='trilho-menu'; mb.setAttribute('aria-controls','praia-rail'); mb.innerHTML=ic('menu');
+  var inner=hdr.querySelector('.flex.items-center.justify-between')||hdr; inner.insertBefore(mb,inner.firstChild);
+  var on=true; try{on=localStorage.getItem('praia.menu')!=='0'}catch(e){}
+  function ap(){ app.classList.toggle('menu-off',!on); mb.setAttribute('aria-expanded',String(on)); }
+  ap(); mb.addEventListener('click',function(){ on=!on; try{localStorage.setItem('praia.menu',on?'1':'0')}catch(e){} ap(); });
+  var R={pt:['Claro','Escuro','Seções'],en:['Light','Dark','Sections'],es:['Claro','Oscuro','Secciones']};
+  Alpine.effect(function(){
+    var t=A.activeTab, lang=A.lang, dk=A.darkMode;
+    [].slice.call(nav.children).forEach(function(b,i){ var on=b.dataset.tela===t||(TABS[i][0]==='prompts'&&false); b.classList.toggle('on',on); on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'); var k=TABS[i][2]; var tx=(A.t&&A.t(k))||k; if(tx===k&&k==='navHome') tx={pt:'Início',en:'Home',es:'Inicio'}[lang]||'Home'; b.querySelector('.lbl').textContent=tx; });
+    lb.querySelector('.lbl').textContent=(lang||'en').toUpperCase(); lb.setAttribute('aria-label',{pt:'Idioma: português',en:'Language: English',es:'Idioma: español'}[lang]||'Language');
+    tb.querySelector('.ic').innerHTML=ic(dk?'light_mode':'dark_mode'); var r=R[lang]||R.en; tb.querySelector('.lbl').textContent=dk?r[0]:r[1]; nav.setAttribute('aria-label',r[2]);
+    document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+  });
+  function fitVh(){var vv=window.visualViewport;app.style.top=(vv?vv.offsetTop:0)+'px';app.style.height=(vv?vv.height:innerHeight)+'px';app.style.bottom='auto'}
+  ['resize','orientationchange'].forEach(function(e){addEventListener(e,fitVh)}); if(window.visualViewport){visualViewport.addEventListener('resize',fitVh);visualViewport.addEventListener('scroll',fitVh)}
+  var n=0,p=setInterval(function(){fitVh();if(++n>=10)clearInterval(p)},500); fitVh();
+  var st=window.scrollTo; window.scrollTo=function(a,b){ main.scrollTop=(a&&typeof a==='object')?(a.top||0):(b||0); };
+});
+</script>
+<!-- praia-trilho:fim -->

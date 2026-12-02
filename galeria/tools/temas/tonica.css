@@ -1,0 +1,8 @@
+/* Tônica — laboratório de som: a placa de Chladni, latão e osso, números em grotesca de instrumento. */
+@fonte space-grotesk "Space Grotesk" 400;
+@fonte space-grotesk "Space Grotesk" 500;
+@fonte space-grotesk "Space Grotesk" 600;
+:root{--sans:"Space Grotesk",system-ui,sans-serif;--brass:#A8712A;--accent:#9B6522;--bg:#ECE8DD;--surface:#F7F5EF}
+html[data-theme="dark"]{--accent:#C9944A}
+.hz,.num{font-family:"Space Grotesk",var(--mono);font-weight:500;letter-spacing:-.02em}
+.title{font-family:"Space Grotesk",sans-serif;font-weight:500;letter-spacing:-.01em}

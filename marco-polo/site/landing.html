@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Polo · Free Gantt charts, roadmaps and portfolios</title>
+<meta name="description" content="Plan projects with Gantt charts, dependencies, critical path, milestones and executive roadmaps. Free, in your browser, offline or inside Google Sheets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1a20;--ink2:#3c4d57;--mute:#6a7a85;--line:#dfe6ea;--paper:#f5f8f9;--card:#ffffff;
+  --deep:#052a30;--deep2:#08454d;--teal:#0d7480;--teal2:#16a0ac;--mint:#bfe7ea;
+  --gold:#f2a93b;--crit:#e5533d;--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--gold);color:#2a1a00;box-shadow:0 10px 30px -10px rgba(242,169,59,.7)}
+.btn.pri:hover{box-shadow:0 14px 34px -10px rgba(242,169,59,.9)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.dark{background:var(--teal);color:#fff}
+.btn.line{border:1px solid var(--line);background:#fff;color:var(--ink)}
+
+/* ---------- topo ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 600px at 85% 20%,rgba(22,160,172,.45),transparent 60%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 60%,#0b5f69 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+nav.top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none;color:#fff}
+.brand svg{width:36px;height:36px}
+.navr{display:flex;align-items:center;gap:6px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:10px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font:500 12px var(--mono);padding:7px 10px;color:rgba(255,255,255,.75)}
+.lang button[aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff}
+.hgrid{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;padding:56px 0 110px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mint);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:7px 12px;border-radius:999px}
+.eyebrow i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);display:block}
+h1{font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 22px;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#ffd48a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,1.6vw,21px);color:rgba(255,255,255,.82);max-width:34em;margin:0 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:rgba(255,255,255,.75);font-size:15px}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks svg{width:16px;height:16px;color:var(--mint)}
+
+/* janela com o Gantt animado */
+.win{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);overflow:hidden;transform:perspective(1600px) rotateY(-7deg) rotateX(3deg);transform-origin:left center}
+.wbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#e1e7ea}
+.wbar b{margin-left:10px;font-size:13px;font-weight:600}
+.wbar span{margin-left:auto;font:500 11px var(--mono);color:var(--teal);background:#e3f3f4;padding:3px 8px;border-radius:6px}
+.gantt{display:block;width:100%;height:auto}
+.gantt text{font-family:var(--sans)}
+.bar{transform-box:fill-box;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.dep{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .8s ease-out forwards}
+.ms{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.today{animation:slide 6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(60px)}}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.55);font-size:13px;display:flex;align-items:center;gap:10px;animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-size:15px}
+.float small{color:var(--mute)}
+.float .dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.f1{left:-28px;bottom:-26px}.f2{right:-18px;top:-22px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.vis{position:relative}
+
+/* ---------- faixas ---------- */
+section{padding:110px 0}
+.kick{font:500 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);display:block}
+h2{font-size:clamp(32px,3.8vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+.sub{font-size:19px;color:var(--ink2);max-width:40em;margin:0}
+.strip{background:#fff;border-bottom:1px solid var(--line);padding:0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em;font-weight:700}
+.stat span{color:var(--mute);font-size:15px}
+
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(8,69,77,.45);border-color:#c8dadf}
+.ic{width:48px;height:48px;border-radius:13px;background:#e3f3f4;color:var(--teal);display:grid;place-items:center;margin-bottom:18px}
+.ic svg{width:24px;height:24px}
+.feat h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--ink2);font-size:16px}
+
+/* roadmap */
+.road{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.road::after{content:"";position:absolute;right:-200px;top:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(22,160,172,.35),transparent 65%)}
+.road .kick{color:var(--mint)}
+.road .sub{color:rgba(255,255,255,.78)}
+.rgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.checks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;color:rgba(255,255,255,.88)}
+.checks svg{flex:none;width:22px;height:22px;color:var(--gold);margin-top:2px}
+.slide{background:#fff;color:var(--ink);border-radius:16px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.slide h4{margin:0;font-size:20px;letter-spacing:-.01em}
+.slide .meta{color:var(--mute);font-size:13px;margin:2px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{color:var(--mute);font-size:12px;display:block}
+.kpi b{font-size:22px;letter-spacing:-.02em}
+.kpi .ok{color:#178a54}
+.lane{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #eef2f4;font-size:14px}
+.lane .tr{position:relative;height:24px}
+.lane .pb{position:absolute;top:2px;height:20px;border-radius:10px}
+.lane .pb::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:rgba(0,0,0,.18);border-radius:10px}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px}
+.c-ok{background:#ddf3e8;color:#167a4b}.c-risk{background:#fdebd2;color:#a2610c}
+.msr{position:absolute;top:4px;width:15px;height:15px;background:var(--gold);transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+
+/* formas de usar */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.way{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.way.hl{background:linear-gradient(170deg,#0b5f69,var(--deep));color:#fff;border:0}
+.way.hl p{color:rgba(255,255,255,.8)}
+.way .tag{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.way.hl .tag{color:var(--gold)}
+.way h3{font-size:24px;margin:10px 0 10px;letter-spacing:-.02em}
+.way p{color:var(--ink2);margin:0 0 26px;flex:1}
+.way .btn{align-self:flex-start}
+
+/* privacidade */
+.priv{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:44px}
+.shield{width:110px;height:110px;border-radius:28px;background:linear-gradient(160deg,var(--teal2),var(--teal));display:grid;place-items:center;color:#fff;box-shadow:0 20px 40px -20px rgba(13,116,128,.8)}
+.shield svg{width:54px;height:54px}
+.priv h2{font-size:clamp(26px,2.8vw,36px);margin-bottom:10px}
+.priv a{color:var(--teal);font-weight:600}
+
+/* chamada final */
+.final{padding:0 0 110px}
+.fbox{position:relative;overflow:hidden;border-radius:28px;padding:80px 40px;text-align:center;color:#fff;background:radial-gradient(800px 400px at 50% 0%,rgba(242,169,59,.28),transparent 60%),linear-gradient(160deg,var(--deep2),var(--deep))}
+.fbox h2{max-width:16em;margin:0 auto 16px}
+.fbox p{color:rgba(255,255,255,.8);font-size:19px;margin:0 auto 34px;max-width:32em}
+.fbox .ctas{justify-content:center}
+.fbox .dia{position:absolute;width:26px;height:26px;background:var(--gold);transform:rotate(45deg);opacity:.9}
+
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer a{text-decoration:none;color:var(--ink2)}
+footer a:hover{color:var(--teal)}
+
+/* aparecer ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hgrid,.rgrid{grid-template-columns:1fr;gap:48px}
+  .hgrid{padding:30px 0 90px}
+  .win{transform:none}
+  .feats,.ways{grid-template-columns:1fr 1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat{border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  section{padding:76px 0}
+  .feats,.ways{grid-template-columns:1fr}
+  .priv{grid-template-columns:1fr;padding:30px;gap:22px}
+  .f1{left:8px;bottom:-30px}.f2{right:8px;top:-26px}
+  .fbox{padding:56px 22px}
+  .lane{grid-template-columns:84px 1fr;font-size:13px}
+  .stat{padding:22px 16px}.stat b{font-size:22px;white-space:nowrap}
+  .f2{top:-50px}
+  .kpi b{font-size:18px}
+  .btn{width:100%;justify-content:center}
+  .way .btn{width:auto;align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="top">
+      <span class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d7480"/><rect x="10" y="14" width="26" height="9" rx="4.5" fill="#fff"/><rect x="18" y="27.5" width="26" height="9" rx="4.5" fill="#fff"/><rect x="26" y="41" width="13" height="9" rx="4.5" fill="#fff"/><path d="M49.5 37 L58 45.5 L49.5 54 L41 45.5 Z" fill="#f2a93b"/></svg>
+        Marco Polo
+      </span>
+      <div class="navr">
+        <div class="lang" role="group" aria-label="Language">
+          <button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="es">ES</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hgrid">
+      <div>
+        <span class="eyebrow"><i></i><span data-i="eyebrow"></span></span>
+        <h1 data-i="h1" data-html></h1>
+        <p class="lead" data-i="lead"></p>
+        <div class="ctas">
+          <a class="btn pri" href="https://www.marcopolo.website/app" target="_blank" rel="noopener"><span data-i="cta_app"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="https://www.marcopolo.website/sheets" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12"/></svg><span data-i="cta_sheets"></span></a>
+        </div>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="t1"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="t2"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="t3"></span></li>
+        </ul>
+      </div>
+
+      <div class="vis">
+        <div class="win" aria-hidden="true">
+          <div class="wbar"><i></i><i></i><i></i><b data-i="win_title"></b><span data-i="win_badge"></span></div>
+          <svg class="gantt" id="gantt" viewBox="0 0 640 372"></svg>
+        </div>
+        <div class="float f1" aria-hidden="true"><span class="dot" style="background:#fde6e2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5533d" stroke-width="2.6" stroke-linecap="round"><path d="M4 17l5-5 4 4 7-8"/></svg></span><span><b data-i="fl1_b"></b><small data-i="fl1_s"></small></span></div>
+        <div class="float f2" aria-hidden="true"><span class="dot" style="background:#fdf0da"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="#f2a93b"/></svg></span><span><b data-i="fl2_b"></b><small data-i="fl2_s"></small></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><b data-i="s1b"></b><span data-i="s1"></span></div>
+    <div class="stat"><b data-i="s2b"></b><span data-i="s2"></span></div>
+    <div class="stat"><b data-i="s3b"></b><span data-i="s3"></span></div>
+    <div class="stat"><b>EN · PT · ES</b><span data-i="s4"></span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <p class="kick rv"><i></i><span data-i="f_kick"></span></p>
+    <h2 class="rv" data-i="f_h"></h2>
+    <p class="sub rv" data-i="f_sub"></p>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="road" id="roadmap">
+  <div class="wrap rgrid">
+    <div>
+      <p class="kick rv"><i></i><span data-i="r_kick"></span></p>
+      <h2 class="rv" data-i="r_h"></h2>
+      <p class="sub rv" data-i="r_sub"></p>
+      <ul class="checks" id="checks"></ul>
+    </div>
+    <div class="slide rv" aria-hidden="true">
+      <h4 data-i="sl_t"></h4>
+      <p class="meta" data-i="sl_m"></p>
+      <div class="kpis">
+        <div class="kpi"><small data-i="k1"></small><b>64%</b></div>
+        <div class="kpi"><small data-i="k2"></small><b>3 / 5</b></div>
+        <div class="kpi"><small data-i="k3"></small><b class="ok" data-i="k3v"></b></div>
+      </div>
+      <div id="lanes"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ways">
+  <div class="wrap">
+    <p class="kick rv"><i></i><span data-i="w_kick"></span></p>
+    <h2 class="rv" data-i="w_h"></h2>
+    <div class="ways">
+      <div class="way rv">
+        <span class="tag" data-i="w1_tag"></span><h3 data-i="w1_h"></h3><p data-i="w1_p"></p>
+        <a class="btn dark" href="https://www.marcopolo.website/app" target="_blank" rel="noopener" data-i="w1_b"></a>
+      </div>
+      <div class="way hl rv">
+        <span class="tag" data-i="w2_tag"></span><h3 data-i="w2_h"></h3><p data-i="w2_p"></p>
+        <a class="btn pri" href="https://www.marcopolo.website/sheets" target="_blank" rel="noopener" data-i="w2_b"></a>
+      </div>
+      <div class="way rv">
+        <span class="tag" data-i="w3_tag"></span><h3 data-i="w3_h"></h3><p data-i="w3_p"></p>
+        <a class="btn line" href="https://github.com/danielpaz/marco-polo" target="_blank" rel="noopener" data-i="w3_b"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="priv rv">
+      <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke-linecap="round"/></svg></div>
+      <div><h2 data-i="p_h"></h2><p class="sub" data-i="p_p" data-html></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="fbox rv">
+      <span class="dia" style="left:8%;top:22%"></span><span class="dia" style="right:10%;bottom:20%;width:18px;height:18px"></span><span class="dia" style="right:22%;top:14%;width:12px;height:12px;opacity:.6"></span>
+      <h2 data-i="c_h"></h2>
+      <p data-i="c_p"></p>
+      <div class="ctas">
+        <a class="btn pri" href="https://www.marcopolo.website/app" target="_blank" rel="noopener"><span data-i="cta_app"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="https://www.marcopolo.website/sheets" target="_blank" rel="noopener" data-i="cta_sheets"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marco Polo · <a href="mailto:marcopolo.website@proton.me">marcopolo.website@proton.me</a></span>
+    <nav>
+      <a href="https://www.marcopolo.website/sheets" target="_blank" rel="noopener">Google Sheets</a>
+      <a href="https://www.marcopolo.website/privacy" target="_blank" rel="noopener" data-i="ft_priv"></a>
+      <a href="https://www.marcopolo.website/terms" target="_blank" rel="noopener" data-i="ft_terms"></a>
+      <a href="https://www.marcopolo.website/support" target="_blank" rel="noopener" data-i="ft_sup"></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const T={
+en:{nav_features:'Features',nav_roadmap:'Roadmap',eyebrow:'Free project planning',
+ h1:'Chart every project like an <em>expedition</em>.',
+ lead:'Gantt charts, dependencies, critical path, milestones and executive roadmaps. In your browser, offline or inside Google Sheets. No sign-up.',
+ cta_app:'Open Marco Polo',cta_sheets:'Get it for Google Sheets',t1:'Free',t2:'No account needed',t3:'Your data stays with you',
+ win_title:'Website relaunch',win_badge:'Critical path',fl1_b:'Critical path',fl1_s:'updated automatically',fl2_b:'Launch',fl2_s:'Milestone · Mar 14',
+ tasks:[['1','Discovery'],['1.1','Research'],['1.2','Requirements'],['2','Design'],['2.1','Prototype'],['3','Build'],['3.1','Develop'],['4','Launch']],
+ s1b:'0',s1:'sign-ups or servers',s2b:'1 click',s2:'to an executive roadmap',s3b:'1 file',s3:'that works offline',s4:'and light or dark theme',
+ f_kick:'Features',f_h:'Everything a plan needs. Nothing it doesn’t.',f_sub:'Built for people who run projects, not for people who configure tools.',
+ feats:[['bars','Drag-and-drop Gantt','Move and stretch bars to change dates. Parent tasks roll up their children with WBS numbering.'],
+  ['link','Dependencies','Finish-to-start links reschedule everything downstream the moment a date changes.'],
+  ['path','Critical path','See which tasks set your finish date, and how much slack the others have.'],
+  ['dia','Milestones','Mark the dates that matter. They show up as diamonds in the schedule and on the roadmap.'],
+  ['grid','Portfolios','Group projects into portfolios and see status and progress side by side.'],
+  ['swap','CSV and PNG','Import and export CSV, and export the chart or the roadmap as a crisp image.']],
+ r_kick:'Executive roadmap',r_h:'From schedule to boardroom in one click.',r_sub:'Marco Polo turns your plan into a clean, C-level summary of phases, milestones, status and indicators.',
+ checks:['Adjust labels, colors and visibility without touching the schedule','Show status per phase: on track, at risk or late','Export a presentation-ready PNG'],
+ sl_t:'Website relaunch · Roadmap',sl_m:'Q1 2027 · Executive summary',k1:'Progress',k2:'Milestones',k3:'Status',k3v:'On track',
+ lanes:[['Discovery','ok'],['Design','ok'],['Build','risk'],['Launch','ok']],ok:'On track',risk:'At risk',
+ w_kick:'Your way',w_h:'One planner, three places to use it.',
+ w1_tag:'Web app',w1_h:'In your browser',w1_p:'Open and start planning. Projects are saved on your device, never on a server.',w1_b:'Open the app',
+ w2_tag:'Google Sheets add-on',w2_h:'Inside your spreadsheet',w2_p:'Each spreadsheet is a portfolio and each project a tab you can share with your team.',w2_b:'Learn more',
+ w3_tag:'Offline file',w3_h:'On any computer',w3_p:'A single HTML file with everything built in. No internet, no install. Open source under MIT.',w3_b:'View on GitHub',
+ p_h:'Your plans never leave you.',p_p:'No cookies, no analytics, no advertising. In the browser your projects stay on your device; in Google Sheets they stay in your spreadsheet. Read the <a href="https://www.marcopolo.website/privacy" target="_blank" rel="noopener">Privacy Policy</a>.',
+ c_h:'Where does your next project go?',c_p:'Start in seconds. No account, no credit card, no setup.',
+ ft_priv:'Privacy',ft_terms:'Terms',ft_sup:'Support'},
+pt:{nav_features:'Recursos',nav_roadmap:'Roadmap',eyebrow:'Planejamento de projetos grátis',
+ h1:'Trace cada projeto como uma <em>expedição</em>.',
+ lead:'Gráfico de Gantt, dependências, caminho crítico, marcos e roadmaps executivos. No navegador, offline ou dentro do Google Sheets. Sem cadastro.',
+ cta_app:'Abrir o Marco Polo',cta_sheets:'Usar no Google Sheets',t1:'Grátis',t2:'Sem criar conta',t3:'Seus dados ficam com você',
+ win_title:'Relançamento do site',win_badge:'Caminho crítico',fl1_b:'Caminho crítico',fl1_s:'atualizado sozinho',fl2_b:'Lançamento',fl2_s:'Marco · 14 mar',
+ tasks:[['1','Descoberta'],['1.1','Pesquisa'],['1.2','Requisitos'],['2','Design'],['2.1','Protótipo'],['3','Construção'],['3.1','Desenvolvimento'],['4','Lançamento']],
+ s1b:'0',s1:'cadastros ou servidores',s2b:'1 clique',s2:'até o roadmap executivo',s3b:'1 arquivo',s3:'que funciona offline',s4:'e tema claro ou escuro',
+ f_kick:'Recursos',f_h:'Tudo o que um plano precisa. Nada além disso.',f_sub:'Feito para quem toca projetos, não para quem configura ferramentas.',
+ feats:[['bars','Gantt de arrastar e soltar','Mova e estique as barras para mudar datas. Tarefas-mãe resumem as filhas com numeração EAP.'],
+  ['link','Dependências','Ligações término-início reprogramam tudo o que vem depois assim que uma data muda.'],
+  ['path','Caminho crítico','Veja quais tarefas definem a data de término e quanta folga têm as outras.'],
+  ['dia','Marcos','Marque as datas que importam. Elas aparecem como losangos no cronograma e no roadmap.'],
+  ['grid','Portfólios','Agrupe projetos em portfólios e veja situação e andamento lado a lado.'],
+  ['swap','CSV e PNG','Importe e exporte CSV, e exporte o gráfico ou o roadmap como imagem nítida.']],
+ r_kick:'Roadmap executivo',r_h:'Do cronograma à diretoria em um clique.',r_sub:'O Marco Polo transforma o seu plano num resumo limpo, para a alta gestão, com fases, marcos, situação e indicadores.',
+ checks:['Ajuste rótulos, cores e o que aparece sem mexer no cronograma','Mostre a situação de cada fase: no prazo, em risco ou atrasada','Exporte um PNG pronto para apresentar'],
+ sl_t:'Relançamento do site · Roadmap',sl_m:'1º tri 2027 · Resumo executivo',k1:'Andamento',k2:'Marcos',k3:'Situação',k3v:'No prazo',
+ lanes:[['Descoberta','ok'],['Design','ok'],['Construção','risk'],['Lançamento','ok']],ok:'No prazo',risk:'Em risco',
+ w_kick:'Do seu jeito',w_h:'Um planejador, três lugares para usar.',
+ w1_tag:'App web',w1_h:'No navegador',w1_p:'Abra e comece a planejar. Os projetos ficam salvos no seu dispositivo, nunca num servidor.',w1_b:'Abrir o app',
+ w2_tag:'Complemento do Google Sheets',w2_h:'Dentro da sua planilha',w2_p:'Cada planilha é um portfólio e cada projeto uma aba que você compartilha com a equipe.',w2_b:'Saiba mais',
+ w3_tag:'Arquivo offline',w3_h:'Em qualquer computador',w3_p:'Um único arquivo HTML com tudo dentro. Sem internet, sem instalar. Código aberto sob licença MIT.',w3_b:'Ver no GitHub',
+ p_h:'Seus planos nunca saem de perto de você.',p_p:'Sem cookies, sem ferramentas de análise, sem publicidade. No navegador, os projetos ficam no seu dispositivo; no Google Sheets, na sua planilha. Leia a <a href="https://www.marcopolo.website/privacy" target="_blank" rel="noopener">Política de Privacidade</a>.',
+ c_h:'Para onde vai o seu próximo projeto?',c_p:'Comece em segundos. Sem conta, sem cartão, sem configuração.',
+ ft_priv:'Privacidade',ft_terms:'Termos',ft_sup:'Suporte'},
+es:{nav_features:'Funciones',nav_roadmap:'Roadmap',eyebrow:'Planificación de proyectos gratis',
+ h1:'Traza cada proyecto como una <em>expedición</em>.',
+ lead:'Diagramas de Gantt, dependencias, ruta crítica, hitos y roadmaps ejecutivos. En el navegador, sin conexión o dentro de Google Sheets. Sin registro.',
+ cta_app:'Abrir Marco Polo',cta_sheets:'Usar en Google Sheets',t1:'Gratis',t2:'Sin crear cuenta',t3:'Tus datos se quedan contigo',
+ win_title:'Relanzamiento del sitio',win_badge:'Ruta crítica',fl1_b:'Ruta crítica',fl1_s:'se actualiza sola',fl2_b:'Lanzamiento',fl2_s:'Hito · 14 mar',
+ tasks:[['1','Descubrimiento'],['1.1','Investigación'],['1.2','Requisitos'],['2','Diseño'],['2.1','Prototipo'],['3','Construcción'],['3.1','Desarrollo'],['4','Lanzamiento']],
+ s1b:'0',s1:'registros o servidores',s2b:'1 clic',s2:'hasta el roadmap ejecutivo',s3b:'1 archivo',s3:'que funciona sin conexión',s4:'y tema claro u oscuro',
+ f_kick:'Funciones',f_h:'Todo lo que un plan necesita. Nada más.',f_sub:'Hecho para quien gestiona proyectos, no para quien configura herramientas.',
+ feats:[['bars','Gantt de arrastrar y soltar','Mueve y estira las barras para cambiar fechas. Las tareas madre resumen a sus hijas con numeración EDT.'],
+  ['link','Dependencias','Los enlaces fin-inicio reprograman todo lo que sigue en cuanto cambia una fecha.'],
+  ['path','Ruta crítica','Ve qué tareas definen la fecha de fin y cuánta holgura tienen las demás.'],
+  ['dia','Hitos','Marca las fechas que importan. Aparecen como rombos en el cronograma y en el roadmap.'],
+  ['grid','Portafolios','Agrupa proyectos en portafolios y ve estado y avance uno al lado del otro.'],
+  ['swap','CSV y PNG','Importa y exporta CSV, y exporta el diagrama o el roadmap como imagen nítida.']],
+ r_kick:'Roadmap ejecutivo',r_h:'Del cronograma a la dirección en un clic.',r_sub:'Marco Polo convierte tu plan en un resumen limpio, para la alta dirección, con fases, hitos, estado e indicadores.',
+ checks:['Ajusta etiquetas, colores y lo que se muestra sin tocar el cronograma','Muestra el estado de cada fase: a tiempo, en riesgo o atrasada','Exporta un PNG listo para presentar'],
+ sl_t:'Relanzamiento del sitio · Roadmap',sl_m:'T1 2027 · Resumen ejecutivo',k1:'Avance',k2:'Hitos',k3:'Estado',k3v:'A tiempo',
+ lanes:[['Descubrimiento','ok'],['Diseño','ok'],['Construcción','risk'],['Lanzamiento','ok']],ok:'A tiempo',risk:'En riesgo',
+ w_kick:'A tu manera',w_h:'Un planificador, tres lugares para usarlo.',
+ w1_tag:'App web',w1_h:'En el navegador',w1_p:'Ábrelo y empieza a planificar. Los proyectos se guardan en tu dispositivo, nunca en un servidor.',w1_b:'Abrir la app',
+ w2_tag:'Complemento de Google Sheets',w2_h:'Dentro de tu hoja de cálculo',w2_p:'Cada hoja es un portafolio y cada proyecto una pestaña que compartes con tu equipo.',w2_b:'Más información',
+ w3_tag:'Archivo sin conexión',w3_h:'En cualquier computadora',w3_p:'Un solo archivo HTML con todo incluido. Sin internet, sin instalar. Código abierto con licencia MIT.',w3_b:'Ver en GitHub',
+ p_h:'Tus planes nunca se alejan de ti.',p_p:'Sin cookies, sin herramientas de análisis, sin publicidad. En el navegador, los proyectos quedan en tu dispositivo; en Google Sheets, en tu hoja de cálculo. Lee la <a href="https://www.marcopolo.website/privacy" target="_blank" rel="noopener">Política de Privacidad</a>.',
+ c_h:'¿Hacia dónde va tu próximo proyecto?',c_p:'Empieza en segundos. Sin cuenta, sin tarjeta, sin configuración.',
+ ft_priv:'Privacidad',ft_terms:'Términos',ft_sup:'Soporte'}};
+
+const ICON={bars:'<path d="M4 6h9M7 12h11M5 18h7"/>',link:'<path d="M5 6h6v5M11 11v7h8"/><path d="M16 15l3 3-3 3"/>',
+ path:'<path d="M4 18l5-6 4 3 7-9"/><circle cx="20" cy="6" r="1.6" fill="currentColor"/>',dia:'<path d="M12 3l9 9-9 9-9-9z"/>',
+ grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+ swap:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>'};
+const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const CHK='<svg viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/></svg>';
+
+// Gantt da janela: [nível, início, duração, tipo]  tipo: p=pai, c=crítica, n=normal, m=marco
+const ROWS=[[0,0,5,'p'],[1,0,2,'c'],[1,2,3,'c'],[0,5,4,'p'],[1,5,4,'c'],[0,9,6,'p'],[1,9,6,'c'],[0,15,0,'m']];
+function drawGantt(L){
+  const g=document.getElementById('gantt'),x0=176,dw=27,y0=42,rh=40,W=640;
+  let s=`<rect x="0" y="0" width="${W}" height="34" fill="#fbfcfd"/><line x1="0" y1="34" x2="${W}" y2="34" stroke="#dfe6ea"/><line x1="${x0-8}" y1="0" x2="${x0-8}" y2="372" stroke="#dfe6ea"/>`;
+  for(let i=0;i<17;i++){const x=x0+i*dw; if(i%5===3) s+=`<rect x="${x}" y="34" width="${dw*2}" height="338" fill="#f6f9fa"/>`;
+    s+=`<line x1="${x}" y1="34" x2="${x}" y2="372" stroke="#eef2f4"/>`; if(i%5===0) s+=`<text x="${x+4}" y="22" font-size="11" fill="#8796a2">${['Jan 4','Jan 11','Jan 18','Jan 25'][i/5]}</text>`;}
+  ROWS.forEach((r,i)=>{const [lv,st,du,t]=r,y=y0+i*rh,[wbs,name]=L.tasks[i],cy=y+rh/2-6;
+    s+=`<text x="${14+lv*14}" y="${cy+5}" font-size="12.5" fill="${lv?'#3c4d57':'#0b1a20'}" font-weight="${lv?500:700}"><tspan fill="#8796a2" font-family="IBM Plex Mono,monospace" font-size="10.5">${wbs}</tspan>  ${name}</text>`;
+    const x=x0+st*dw,w=du*dw,d=(.15+i*.12).toFixed(2);
+    if(t==='m') s+=`<path class="ms" style="animation-delay:${(+d+.3).toFixed(2)}s" d="M${x} ${cy-10} l10 10 -10 10 -10 -10z" fill="#f2a93b"/>`;
+    else if(t==='p') s+=`<rect class="bar" style="animation-delay:${d}s" x="${x}" y="${cy-4}" width="${w}" height="8" rx="2" fill="#2a3a47"/>`;
+    else s+=`<rect class="bar" style="animation-delay:${d}s" x="${x}" y="${cy-9}" width="${w}" height="18" rx="9" fill="${t==='c'?'#e5533d':'#16a0ac'}"/><rect class="bar" style="animation-delay:${d}s" x="${x}" y="${cy-9}" width="${w*(i<3?1:i<5?.6:.15)}" height="18" rx="9" fill="#000" fill-opacity=".16"/>`;
+  });
+  // dependências entre tarefas críticas
+  const link=(a,b)=>{const ra=ROWS[a],rb=ROWS[b],xa=x0+(ra[1]+ra[2])*dw,ya=y0+a*rh+rh/2-6,xb=x0+rb[1]*dw,yb=y0+b*rh+rh/2-6;
+    return `<path class="dep" style="animation-delay:${(1+a*.15).toFixed(2)}s" d="M${xa} ${ya} h8 V${yb} H${xb-(rb[3]==='m'?12:2)}" fill="none" stroke="#e5533d" stroke-width="1.6" stroke-opacity=".7"/>`};
+  s+=link(1,2)+link(2,4)+link(4,6)+link(6,7);
+  s+=`<g class="today"><line x1="${x0+7.5*dw}" y1="34" x2="${x0+7.5*dw}" y2="372" stroke="#f2a93b" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x0+7.5*dw}" cy="34" r="4" fill="#f2a93b"/></g>`;
+  g.innerHTML=s;
+}
+function lanes(L){
+  const pos=[[0,30,1],[24,30,1],[48,34,.45],[84,14,0]],col=['#0d7480','#16a0ac','#e5533d','#2a3a47'];
+  document.getElementById('lanes').innerHTML=L.lanes.map(([n,st],i)=>{const [l,w,p]=pos[i];
+    return `<div class="lane"><span>${n}<span class="chip ${st==='ok'?'c-ok':'c-risk'}">${L[st]}</span></span><div class="tr"><span class="pb" style="left:${l}%;width:${w}%;background:${col[i]};--p:${p*100}%"></span>${i===1?'<span class="msr" style="left:calc(54% - 8px)"></span>':''}${i===3?'<span class="msr" style="left:calc(97% - 8px)"></span>':''}${i===0?'<span class="msr" style="left:calc(30% - 8px)"></span>':''}</div></div>`}).join('');
+}
+function apply(l){
+  const L=T[l];document.documentElement.lang=l==='pt'?'pt-BR':l;
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=L[e.dataset.i];if(typeof v!=='string')return; if(e.hasAttribute('data-html'))e.innerHTML=v; else e.textContent=v;});
+  document.getElementById('feats').innerHTML=L.feats.map(([k,h,p])=>`<div class="feat rv in"><div class="ic">${svgI(k)}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+  document.getElementById('checks').innerHTML=L.checks.map(c=>`<li>${CHK}<span>${c}</span></li>`).join('');
+  drawGantt(L);lanes(L);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('mp-landing-lang',l)}catch(e){}
+}
+let lang='en';
+try{const s=localStorage.getItem('mp-landing-lang');if(T[s])lang=s;}catch(e){} // padrão: inglês; só muda se o visitante escolher outro idioma
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>apply(b.dataset.l));
+apply(lang);
+// aparecer ao rolar (com reserva: se o observador não existir, tudo aparece)
+const rv=document.querySelectorAll('.rv:not(.in)');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});rv.forEach(e=>io.observe(e));}
+else rv.forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>

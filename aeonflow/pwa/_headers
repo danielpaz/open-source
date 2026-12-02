@@ -1,0 +1,16 @@
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/icons/*
+  Cache-Control: public, max-age=604800
+  Access-Control-Allow-Origin: *
+/screenshots/*
+  Access-Control-Allow-Origin: *
+/store-assets/*
+  Access-Control-Allow-Origin: *

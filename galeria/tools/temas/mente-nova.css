@@ -1,0 +1,7 @@
+/* Mente Nova — o subconsciente como céu noturno: azul-índigo, turquesa de aurora e uma grotesca serena. */
+@fonte outfit "Outfit" 300;
+@fonte outfit "Outfit" 400;
+@fonte outfit "Outfit" 600;
+@fonte dm-serif-display "DM Serif Display" 400;
+:root{--sans:"Outfit",system-ui,sans-serif;--serif:"DM Serif Display",Georgia,serif}
+.brand h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.01em}

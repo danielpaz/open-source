@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MicroLearn — my progress</title>
+<link rel="canonical" href="https://app.microlearn.website/progress/">
+<meta name="description" content="Your MicroLearn progress: lessons finished, courses, exams, certificates, streak and activity across all __NC__ courses.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2026%2026%27%3E%3Crect%20x%3D%271%27%20y%3D%271%27%20width%3D%2711%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%23E08A00%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%271%27%20width%3D%2711%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%237C4DEB%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%2714%27%20width%3D%2711%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%234E9A0E%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%2711%27%20height%3D%2711%27%20rx%3D%273%27%20fill%3D%27%232B44E0%27%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#16171d;--mut:#5d606b;--line:#e3e3df;--acc:#2B44E0;--acc-ink:#fff;--ok:#2B8A3E;--warm:#E08A00;--c-code:#2B44E0;--c-data:#D9480F;--c-sci:#C2255C;--c-tech:#2B8A3E;--c-play:#7048E8;--c-work:#0F766E;--h0:#ebebe7;color-scheme:light}
+[data-theme=dark]{--bg:#121318;--card:#1b1d24;--ink:#eceef4;--mut:#a3a7b4;--line:#2d303a;--acc:#8392FF;--acc-ink:#0d0f18;--ok:#69DB7C;--warm:#FFB547;--c-code:#8392FF;--c-data:#FF8A55;--c-sci:#F783AC;--c-tech:#69DB7C;--c-play:#B197FC;--c-work:#5EEAD4;--h0:#24262e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px}
+nav.tabs{display:flex;gap:4px;margin-right:auto;margin-left:8px}
+nav.tabs a{white-space:nowrap;padding:6px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:600;font-size:.92rem}
+nav.tabs a[aria-current]{color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.ctl{display:inline-flex;align-items:center;justify-content:center;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:0 10px;cursor:pointer}
+.who{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.who img{width:30px;height:30px;border-radius:50%}
+main{padding:28px 0 56px}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 4px}
+h2{font-size:1.2rem;margin:0 0 4px}
+.sub{color:var(--mut);margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:var(--acc);color:var(--acc-ink);text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sync{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:18px 0 0;padding:14px 18px}
+.sync p{margin:0;flex:1;min-width:220px;color:var(--mut);font-size:.95rem}
+.sync b{color:var(--ink)}
+/* overview */
+.over{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-top:18px}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.big svg{width:150px;height:150px}
+.big .n{font-size:.95rem;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:1.75rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:.88rem}
+.kpi small{color:var(--mut);font-size:.78rem}
+.kpi.fire b{color:var(--warm)}
+/* two columns */
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hd .sub{font-size:.88rem}
+/* activity calendar */
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;width:max-content;max-width:100%}
+.cal i{width:13px;height:13px;border-radius:3px;background:var(--h0)}
+.cal i.l1{background:color-mix(in srgb,var(--acc) 30%,var(--h0))}.cal i.l2{background:color-mix(in srgb,var(--acc) 55%,var(--h0))}.cal i.l3{background:color-mix(in srgb,var(--acc) 80%,var(--h0))}.cal i.l4{background:var(--acc)}
+.cal i.fut{background:transparent}
+.calwrap{overflow-x:auto;padding-bottom:4px}
+.legend{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--mut);margin-top:10px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.wk{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.9rem;color:var(--mut)}.wk b{color:var(--ink)}
+.note{font-size:.8rem;color:var(--mut);margin:10px 0 0}
+/* areas */
+.area{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:12px;font-size:.92rem}
+.area .bar2{grid-column:1/-1;height:8px;border-radius:4px;background:var(--h0);overflow:hidden}
+.area .bar2 b{display:block;height:100%;background:var(--c)}
+.area span{color:var(--mut);font-variant-numeric:tabular-nums}
+/* next steps */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.nx{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:hidden}
+.nx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.nx em{font-style:normal;font-size:.8rem;font-weight:700;color:var(--c)}
+.nx p{margin:0;font-weight:700}
+.nx .btn{align-self:flex-start;margin-top:4px}
+/* course list */
+.list{margin-top:16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-size:.85rem;font-weight:600;border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rows{display:flex;flex-direction:column;margin-top:10px}
+.cr{display:grid;grid-template-columns:46px minmax(170px,1.3fr) minmax(140px,1fr) 150px 140px;gap:14px;align-items:center;padding:12px 4px;border-top:1px solid var(--line)}
+.cr:first-child{border-top:0}.cr .go{justify-self:end}
+.el{position:relative;width:46px;height:50px;border:1.5px solid var(--c);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.el s{position:absolute;top:3px;left:5px;font-size:.6rem;text-decoration:none;opacity:.75;font-weight:600}
+.cr h3{margin:0;font-size:1rem}.cr .s{margin:0;color:var(--mut);font-size:.84rem}
+.pg{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.pg i{height:7px;border-radius:4px;background:var(--h0);overflow:hidden}.pg i b{display:block;height:100%;background:var(--c)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid currentColor;width:max-content;color:var(--mut)}
+.chip.ok{color:var(--ok)}.chip.go{color:var(--acc)}.chip.run{color:var(--warm)}
+.empty{color:var(--mut);padding:18px 4px;margin:0}
+/* certificates */
+.certs{margin-top:16px;scroll-margin-top:76px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.cc{position:relative;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 7%,var(--card)),var(--card) 60%);overflow:hidden}
+.cc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.cc .top{display:flex;gap:12px;align-items:center}
+.cc h3{margin:0;font-size:1.02rem}.cc .s{margin:0;color:var(--mut);font-size:.84rem}
+.seal{margin-left:auto;flex:0 0 auto;width:38px;height:38px;color:var(--c)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.86rem;margin:0}
+.meta dt{color:var(--mut)}.meta dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.meta code{font:600 .84rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+.cact{display:flex;flex-wrap:wrap;gap:6px}
+.cact .btn{padding:7px 11px;font-size:.84rem}
+.cact .btn svg{width:16px;height:16px}
+.cmsg{font-size:.8rem;color:var(--mut);min-height:1em;margin:0}
+.avail{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.avail h3{margin:0 0 8px;font-size:.98rem}
+.av{display:flex;align-items:center;gap:12px;padding:8px 0;flex-wrap:wrap}
+.av .el{width:38px;height:42px;font-size:.92rem}
+.av p{margin:0;flex:1;min-width:180px;font-size:.92rem}.av p span{display:block;color:var(--mut);font-size:.82rem}
+.cnote{color:var(--mut);margin:0;font-size:.95rem}
+a.kpi{text-decoration:none;color:inherit}a.kpi:hover{border-color:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:20px 0 calc(20px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media (max-width:860px){.over,.cols,.next{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.cr{grid-template-columns:46px 1fr auto;gap:8px 12px}.cr .pg{grid-column:2/-1;grid-row:2}.cr .st{grid-column:2;grid-row:3}.cr .go{grid-column:3;grid-row:1}.cr .go .btn{padding:7px 10px}.who .nm{display:none}nav.tabs a{padding:6px 8px}}
+@media (max-width:520px){.brand span{display:none}.bar{gap:5px}.wrap.bar{padding:0 10px}.who img{display:none}.ctl{padding:0 7px}nav.tabs{gap:2px}nav.tabs{margin-left:0}nav.tabs a{font-size:.85rem;padding:5px 7px}h1{font-size:1.55rem}.kpi b{font-size:1.45rem}}
+@media print{header,.sync,.acts,.filters,footer,.go,.cact,.cmsg{display:none!important}.cc{break-inside:avoid}body{background:#fff}.box,.kpi,.nx{break-inside:avoid}}
+@media (prefers-reduced-motion:no-preference){.big circle.arc{transition:stroke-dasharray .8s ease-out}}
+</style>
+__GA__</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="/" aria-label="MicroLearn"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#E08A00"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#7C4DEB"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#4E9A0E"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#2B44E0"/></svg><span>MicroLearn</span></a>
+  <nav class="tabs"><a href="/" data-t="navHome"></a><a href="/progress/" aria-current="page" data-t="navProg"></a></nav>
+  <div class="who" id="who" hidden><img id="pic" alt=""><span class="nm" id="nm"></span><button class="ctl" id="out" data-t="out"></button></div>
+  <select class="ctl" id="langSel" aria-label="Language"><option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option></select>
+  <button class="ctl" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="lead"></p>
+
+  <div class="box sync" id="sync">
+    <p id="syncP"></p>
+    <div id="gbtn"></div>
+  </div>
+
+  <section class="box certs" id="certs" aria-labelledby="certT">
+    <div class="hd"><h2 id="certT" data-t="certT"></h2><span class="sub" id="certN"></span></div>
+    <div id="certBody"></div>
+  </section>
+
+  <section class="over" aria-labelledby="title">
+    <div class="box big">
+      <svg viewBox="0 0 120 120" role="img" id="ringSvg"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--h0)" stroke-width="12"/><circle class="arc" id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 315" transform="rotate(-90 60 60)"/><text id="pct" x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor"></text></svg>
+      <span class="n" id="ringN"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="next" id="next" aria-label="Next steps"></section>
+
+  <div class="cols">
+    <section class="box">
+      <div class="hd"><h2 data-t="actT"></h2><span class="sub" id="actRange"></span></div>
+      <div class="calwrap"><div class="cal" id="cal" role="img"></div></div>
+      <div class="legend"><span data-t="less"></span><i style="background:var(--h0)"></i><i class="l1" style="background:color-mix(in srgb,var(--acc) 30%,var(--h0))"></i><i style="background:color-mix(in srgb,var(--acc) 55%,var(--h0))"></i><i style="background:color-mix(in srgb,var(--acc) 80%,var(--h0))"></i><i style="background:var(--acc)"></i><span data-t="more"></span></div>
+      <div class="wk" id="wk"></div>
+      <p class="note" id="actNote"></p>
+    </section>
+    <section class="box">
+      <div class="hd"><h2 data-t="areaT"></h2></div>
+      <div id="areas"></div>
+    </section>
+  </div>
+
+  <section class="box list">
+    <div class="hd"><h2 data-t="coursesT"></h2>
+      <div class="filters" id="filters" role="group"></div>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <div class="acts">
+    <a class="btn ghost" href="/" data-t="allC"></a>
+    <button class="btn ghost" type="button" id="printBtn" data-t="print"></button>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 MicroLearn</span>
+  <span><a href="/privacy/" data-t="priv"></a> · <a href="/terms/" data-t="terms"></a> · <a href="/verify/" data-t="verify"></a> · <a href="https://www.microlearn.website/" target="_blank" rel="noopener">www.microlearn.website</a></span>
+</div></footer>
+
+<script>
+/* MicroLearn · Meu progresso (/progress/), 2026-11-27.
+   Junta o progresso guardado neste navegador por cada plataforma (mesmas chaves do painel) com o resumo do servidor
+   (Apps Script "summary", quando a pessoa entra com o Google) e o registro de atividade diário "microlearn.activity"
+   gravado pelo script data-micro-activity em todas as páginas. Gerado por tools/build_progress.py a partir do index.html. */
+(function () {
+  var CLIENT = "591496138393-0eqssugl8v8bj6rraccftjfatil6qrqv.apps.googleusercontent.com";
+  var API = "__API__";
+  var TOKKEY = "micro.cert.tok", PREFS = "microlearn.prefs", RECENT = "microlearn.app.recent", ACT = "microlearn.activity";
+__DATA__
+  var T = {
+    en: { navHome: "Dashboard", navProg: "My progress", out: "Sign out", title: "My progress", titleN: "{n}'s progress", lead: "Everything you have learned across the {c} MicroLearn courses.",
+      guest: "Showing the progress saved in <b>this browser</b>. Sign in with Google to add your exams, certificates and lessons from other devices.", signed: "Synced with your Google account <b>{e}</b>. Lessons from this browser and from your account are combined.", loading: "Loading your account progress…", offline: "Couldn't reach the server, so only this browser's progress is shown.",
+      ofL: "{d} of {n} lessons", kL: "lessons finished", kS: "courses started", kC: "courses completed", kE: "exams passed", kCe: "certificates", kSt: "day streak", best: "best: {n} days", best1: "best: 1 day", today: "Nothing yet today", todayN: "{n} today",
+      actT: "Activity", less: "Less", more: "More", w7: "Last 7 days: <b>{n}</b> lessons", w30: "Last 30 days: <b>{n}</b>", days: "Active days: <b>{n}</b>", since: "Activity is recorded on this device from {d}. Lessons finished before that count in the totals but not in the calendar.", calLbl: "Lessons finished per day, last {w} weeks", cell: "{d}: {n} lessons",
+      areaT: "By area", coursesT: "Courses", fAll: "All", fRun: "In progress", fDone: "Completed", fNew: "Not started", none: "Nothing here yet.",
+      sNew: "Not started", sRun: "In progress", sReady: "Exam unlocked", sPass: "Passed · {s}", sCert: "Certificate",
+      bStart: "Start", bCont: "Continue", bExam: "Take the exam", bView: "View result", bCert: "Certificate",
+      nExam: "Exam unlocked", nNear: "Almost there", nCont: "Pick up where you left", nNew: "Try something new", nLeft: "{k} lessons left in {n}", nLeft1: "1 lesson left in {n}", nReady: "{n}: you finished every lesson", nNewP: "{n} · {s}",
+      certT: "Certificates", certN1: "1 certificate", certNn: "{n} certificates", cGuest: "Sign in with Google to see your certificates. They are kept in your account, not in this browser.", cLoad: "Loading your certificates…", cErr: "Couldn't load your certificates. Try again in a moment.",
+      cNone: "No certificates yet. Finish every lesson of a course and pass its exam (80% or more) to earn one.", cCode: "Code", cIssued: "Issued", cScore: "Exam score", cHours: "Workload", cName: "Name", hrs: "{n} h",
+      cVerify: "Verify", cPdf: "PDF", cLi: "Add to LinkedIn", cCopy: "Copy link", cCopied: "Link copied", cPdfW: "Preparing the PDF…", cPdfE: "Couldn't create the PDF. Try again.",
+      avT: "Ready to earn", avPass: "Passed with {s}. Issue the certificate.", avReady: "Every lesson done. Take the exam.", avNear: "{k} lessons to unlock the exam.", bIssue: "Get the certificate",
+      allC: "All courses", print: "Print or save as PDF", priv: "Privacy", terms: "Terms", verify: "Verify a certificate" },
+    pt: { navHome: "Painel", navProg: "Meu progresso", out: "Sair", title: "Meu progresso", titleN: "Progresso de {n}", lead: "Tudo o que você já aprendeu nos {c} cursos do MicroLearn.",
+      guest: "Mostrando o progresso salvo <b>neste navegador</b>. Entre com o Google para somar suas provas, certificados e as lições feitas em outros aparelhos.", signed: "Sincronizado com sua conta Google <b>{e}</b>. As lições deste navegador e da sua conta são somadas.", loading: "Carregando o progresso da sua conta…", offline: "Não foi possível falar com o servidor; aparece só o progresso deste navegador.",
+      ofL: "{d} de {n} lições", kL: "lições concluídas", kS: "cursos iniciados", kC: "cursos concluídos", kE: "provas aprovadas", kCe: "certificados", kSt: "dias seguidos", best: "recorde: {n} dias", best1: "recorde: 1 dia", today: "Nada hoje ainda", todayN: "{n} hoje",
+      actT: "Atividade", less: "Menos", more: "Mais", w7: "Últimos 7 dias: <b>{n}</b> lições", w30: "Últimos 30 dias: <b>{n}</b>", days: "Dias ativos: <b>{n}</b>", since: "A atividade é registrada neste aparelho desde {d}. Lições feitas antes disso entram nos totais, mas não no calendário.", calLbl: "Lições concluídas por dia, últimas {w} semanas", cell: "{d}: {n} lições",
+      areaT: "Por área", coursesT: "Cursos", fAll: "Todos", fRun: "Em andamento", fDone: "Concluídos", fNew: "Não iniciados", none: "Nada aqui ainda.",
+      sNew: "Não iniciado", sRun: "Em andamento", sReady: "Prova liberada", sPass: "Aprovado · {s}", sCert: "Certificado",
+      bStart: "Começar", bCont: "Continuar", bExam: "Fazer a prova", bView: "Ver resultado", bCert: "Certificado",
+      nExam: "Prova liberada", nNear: "Quase lá", nCont: "Continue de onde parou", nNew: "Experimente algo novo", nLeft: "Faltam {k} lições em {n}", nLeft1: "Falta 1 lição em {n}", nReady: "{n}: você concluiu todas as lições", nNewP: "{n} · {s}",
+      certT: "Certificados", certN1: "1 certificado", certNn: "{n} certificados", cGuest: "Entre com o Google para ver seus certificados. Eles ficam na sua conta, não neste navegador.", cLoad: "Carregando seus certificados…", cErr: "Não foi possível carregar seus certificados. Tente de novo em instantes.",
+      cNone: "Nenhum certificado ainda. Conclua todas as lições de um curso e passe na prova (80% ou mais) para receber o seu.", cCode: "Código", cIssued: "Emitido em", cScore: "Nota da prova", cHours: "Carga horária", cName: "Nome", hrs: "{n} h",
+      cVerify: "Verificar", cPdf: "PDF", cLi: "Adicionar ao LinkedIn", cCopy: "Copiar link", cCopied: "Link copiado", cPdfW: "Preparando o PDF…", cPdfE: "Não foi possível gerar o PDF. Tente de novo.",
+      avT: "Prontos para obter", avPass: "Aprovado com {s}. Emita o certificado.", avReady: "Todas as lições concluídas. Faça a prova.", avNear: "Faltam {k} lições para liberar a prova.", bIssue: "Emitir certificado",
+      allC: "Todos os cursos", print: "Imprimir ou salvar em PDF", priv: "Privacidade", terms: "Termos", verify: "Verificar um certificado" },
+    es: { navHome: "Panel", navProg: "Mi progreso", out: "Salir", title: "Mi progreso", titleN: "Progreso de {n}", lead: "Todo lo que ya aprendiste en los {c} cursos de MicroLearn.",
+      guest: "Mostrando el progreso guardado en <b>este navegador</b>. Inicia sesión con Google para sumar tus exámenes, certificados y las lecciones de otros dispositivos.", signed: "Sincronizado con tu cuenta de Google <b>{e}</b>. Se suman las lecciones de este navegador y de tu cuenta.", loading: "Cargando el progreso de tu cuenta…", offline: "No se pudo contactar con el servidor; solo se muestra el progreso de este navegador.",
+      ofL: "{d} de {n} lecciones", kL: "lecciones completadas", kS: "cursos iniciados", kC: "cursos completados", kE: "exámenes aprobados", kCe: "certificados", kSt: "días seguidos", best: "récord: {n} días", best1: "récord: 1 día", today: "Nada hoy todavía", todayN: "{n} hoy",
+      actT: "Actividad", less: "Menos", more: "Más", w7: "Últimos 7 días: <b>{n}</b> lecciones", w30: "Últimos 30 días: <b>{n}</b>", days: "Días activos: <b>{n}</b>", since: "La actividad se registra en este dispositivo desde el {d}. Las lecciones anteriores cuentan en los totales, pero no en el calendario.", calLbl: "Lecciones completadas por día, últimas {w} semanas", cell: "{d}: {n} lecciones",
+      areaT: "Por área", coursesT: "Cursos", fAll: "Todos", fRun: "En curso", fDone: "Completados", fNew: "Sin empezar", none: "Nada aquí todavía.",
+      sNew: "Sin empezar", sRun: "En curso", sReady: "Examen disponible", sPass: "Aprobado · {s}", sCert: "Certificado",
+      bStart: "Empezar", bCont: "Continuar", bExam: "Hacer el examen", bView: "Ver resultado", bCert: "Certificado",
+      nExam: "Examen disponible", nNear: "Casi listo", nCont: "Sigue donde lo dejaste", nNew: "Prueba algo nuevo", nLeft: "Faltan {k} lecciones en {n}", nLeft1: "Falta 1 lección en {n}", nReady: "{n}: terminaste todas las lecciones", nNewP: "{n} · {s}",
+      certT: "Certificados", certN1: "1 certificado", certNn: "{n} certificados", cGuest: "Inicia sesión con Google para ver tus certificados. Se guardan en tu cuenta, no en este navegador.", cLoad: "Cargando tus certificados…", cErr: "No se pudieron cargar tus certificados. Inténtalo de nuevo en un momento.",
+      cNone: "Todavía no tienes certificados. Completa todas las lecciones de un curso y aprueba su examen (80% o más) para obtener uno.", cCode: "Código", cIssued: "Emitido el", cScore: "Nota del examen", cHours: "Carga horaria", cName: "Nombre", hrs: "{n} h",
+      cVerify: "Verificar", cPdf: "PDF", cLi: "Añadir a LinkedIn", cCopy: "Copiar enlace", cCopied: "Enlace copiado", cPdfW: "Preparando el PDF…", cPdfE: "No se pudo generar el PDF. Inténtalo de nuevo.",
+      avT: "Listos para obtener", avPass: "Aprobado con {s}. Emite el certificado.", avReady: "Todas las lecciones completadas. Haz el examen.", avNear: "Faltan {k} lecciones para el examen.", bIssue: "Emitir certificado",
+      allC: "Todos los cursos", print: "Imprimir o guardar en PDF", priv: "Privacidad", terms: "Términos", verify: "Verificar un certificado" }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var pref = ls(PREFS) || {};
+  var nl = (navigator.language || "en").slice(0, 2);
+  var lang = T[pref.lang] ? pref.lang : T[nl] ? nl : "en";
+  var theme = pref.theme === "dark" ? "dark" : "light";
+  function t(k, v) { var s = (T[lang] || T.en)[k] || T.en[k] || ""; if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
+  function savePref() { ls(PREFS, { theme: theme, lang: lang, t: Date.now() }); }
+  function loc() { return lang === "pt" ? "pt-BR" : lang; }
+
+  /* ---------- sessão (mesmas chaves do painel e da prova) ---------- */
+  var tok = null, user = null, status = null, loading = false, failed = false;
+  function jwt(s) { try { var p = s.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(p)))); } catch (e) { return {}; } }
+  function setTok(s) {
+    var c = jwt(s); tok = s; user = { name: c.given_name || c.name || c.email || "", full: c.name || "", email: c.email || "", pic: c.picture || "" };
+    try { sessionStorage.setItem(TOKKEY, JSON.stringify({ tok: s, user: { name: c.name || c.email || "", email: c.email || "" }, exp: (Number(c.exp) || 0) * 1000 })); } catch (e) {}
+  }
+  try { var sv = JSON.parse(sessionStorage.getItem(TOKKEY) || "null"); if (sv && sv.tok && sv.exp > Date.now() + 60000) setTok(sv.tok); } catch (e) {}
+  function signOut() { tok = null; user = null; status = null; try { sessionStorage.removeItem(TOKKEY); } catch (e) {} try { google.accounts.id.disableAutoSelect(); } catch (e) {} render(); }
+  function loadStatus() {
+    if (!tok) return; loading = true; failed = false; render();
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "summary", token: tok, lang: lang }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) { var e = new Error(j.error); e.code = j.error; throw e; } status = {}; (j.summary || []).forEach(function (x) { status[x.p] = x; }); loading = false; render(); })
+      .catch(function (e) { loading = false; if (e.code === "auth") return signOut(); failed = true; render(); });
+  }
+  function gis() {
+    var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = function () {
+      if (!(window.google && google.accounts && google.accounts.id)) return;
+      google.accounts.id.initialize({ client_id: CLIENT, auto_select: true, use_fedcm_for_prompt: true, callback: function (r) { if (r && r.credential) { setTok(r.credential); render(); loadStatus(); } } });
+      drawBtn(); if (!tok) try { google.accounts.id.prompt(); } catch (e) {}
+    };
+    document.head.appendChild(s);
+  }
+  function drawBtn() {
+    var b = $("gbtn"); if (!b || tok || !(window.google && google.accounts && google.accounts.id)) { if (b && tok) b.innerHTML = ""; return; }
+    b.innerHTML = "";
+    google.accounts.id.renderButton(b, { type: "standard", theme: theme === "dark" ? "filled_black" : "outline", size: "large", text: "signin_with", shape: "pill", locale: loc() });
+  }
+
+  /* ---------- dados ---------- */
+  function localDone(p) {
+    var c = LP[p]; if (!c) return 0; var st = ls(c[0]) || (c[2] ? ls(c[2]) : null); if (!st) return 0;
+    var n = 0, D = c[1] === "ai2" ? st.prog || {} : c[1] === "bq" || c[1] === "obj" ? st : st.done || {};
+    if (c[1] === "arr") n = (st || []).length;
+    else for (var k in D) { var v = D[k]; if (c[1] === "ai2" ? v && v.c : c[1] === "mq" ? v && v.m && v.q : c[1] === "bq" ? v && v.b && v.q : !!v) n++; }
+    return Math.min(n, N[p] || n);
+  }
+  function info(p) {
+    var s = status && status[p.id] || null, n = s && s.lessons ? s.lessons : N[p.id] || 0, d = Math.min(n, Math.max(localDone(p.id), s ? s.done || 0 : 0));
+    var i = { p: p, done: d, n: n, passed: !!(s && s.passed), best: s ? s.best : null, cert: s ? s.cert : null };
+    i.state = i.cert ? "cert" : i.passed ? "pass" : n && d >= n ? "ready" : d ? "run" : "new";
+    return i;
+  }
+  function day(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function activity() {
+    var a = ls(ACT) || {}, m = {}, first = null;
+    for (var k in a) { if (!/^\d{4}-\d\d-\d\d$/.test(k)) continue; var s = 0, o = a[k] || {}; for (var c in o) s += Number(o[c]) || 0; if (s) { m[k] = s; if (!first || k < first) first = k; } }
+    return { m: m, first: first || a._since || null };
+  }
+  function streaks(m) {
+    var d = new Date(), cur = 0, best = 0, run = 0;
+    if (!m[day(d)]) d.setDate(d.getDate() - 1); // ainda vale a sequência se ontem teve lição
+    while (m[day(d)]) { cur++; d.setDate(d.getDate() - 1); }
+    var ks = Object.keys(m).sort(), prev = null;
+    ks.forEach(function (k) { var x = new Date(k + "T12:00:00"); run = prev && (x - prev) / 864e5 < 1.5 ? run + 1 : 1; prev = x; if (run > best) best = run; });
+    return { cur: cur, best: Math.max(best, cur) };
+  }
+  function sumDays(m, n) { var d = new Date(), s = 0; for (var i = 0; i < n; i++) { s += m[day(d)] || 0; d.setDate(d.getDate() - 1); } return s; }
+
+  /* ---------- tela ---------- */
+  var filter = "all";
+  function action(i) {
+    var u = "/" + i.p.id + "/";
+    if (i.state === "cert") return '<a class="btn ghost" href="' + esc(i.cert.url) + '" target="_blank" rel="noopener">' + t("bCert") + "</a>";
+    if (i.state === "pass") return '<a class="btn ghost" href="' + u + '#/cert">' + t("bView") + "</a>";
+    if (i.state === "ready") return '<a class="btn" href="' + u + '#/cert">' + t("bExam") + "</a>";
+    return '<a class="btn' + (i.state === "new" ? " ghost" : "") + '" href="' + u + '" data-open="' + i.p.id + '">' + t(i.state === "new" ? "bStart" : "bCont") + "</a>";
+  }
+  function chip(i) {
+    return i.state === "cert" ? '<span class="chip ok">✓ ' + t("sCert") + "</span>" : i.state === "pass" ? '<span class="chip ok">' + t("sPass", { s: i.best }) + "</span>"
+      : i.state === "ready" ? '<span class="chip go">' + t("sReady") + "</span>" : i.state === "run" ? '<span class="chip run">' + t("sRun") + "</span>" : '<span class="chip">' + t("sNew") + "</span>";
+  }
+  /* ---------- certificados (servidor: summary → cert {code, url, name, score, hours, issued}) ---------- */
+  var SEAL = '<svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="16" r="7" fill="currentColor" opacity=".18"/><path d="m15.5 16 3 3 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m13 26-3 11 6-3 3 5 1.5-10M27 26l3 11-6-3-3 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  var IC = { v: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
+    li: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="#0A66C2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+    c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>' };
+  function fdate(s) { var d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" }); }
+  function linkedin(i) {
+    var c = i.cert, d = new Date(c.issued), q = { startTask: "CERTIFICATION_NAME", name: i.p.name + " · " + (i.p.subj.en || i.p.name), organizationName: "MicroLearn", certUrl: c.url, certId: c.code };
+    if (!isNaN(d)) { q.issueYear = d.getFullYear(); q.issueMonth = d.getMonth() + 1; }
+    return "https://www.linkedin.com/profile/add?" + Object.keys(q).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
+  }
+  function certs(all, inn) {
+    var mine = all.filter(function (i) { return i.cert; }).sort(function (a, b) { return String(b.cert.issued).localeCompare(String(a.cert.issued)); });
+    $("certN").textContent = mine.length ? t(mine.length === 1 ? "certN1" : "certNn", { n: mine.length }) : "";
+    if (!inn) { $("certBody").innerHTML = '<p class="cnote">' + t("cGuest") + "</p>" + avail(all); return; }
+    if (loading && !status) { $("certBody").innerHTML = '<p class="cnote">' + t("cLoad") + "</p>"; return; }
+    var h = "";
+    if (failed && !status) h = '<p class="cnote">' + t("cErr") + "</p>";
+    else if (!mine.length) h = '<p class="cnote">' + t("cNone") + "</p>";
+    else h = '<div class="cgrid">' + mine.map(function (i) {
+      var c = i.cert, rows = "";
+      if (c.name) rows += "<dt>" + t("cName") + "</dt><dd>" + esc(c.name) + "</dd>";
+      rows += "<dt>" + t("cCode") + "</dt><dd><code>" + esc(c.code) + "</code></dd>";
+      if (fdate(c.issued)) rows += "<dt>" + t("cIssued") + "</dt><dd>" + fdate(c.issued) + "</dd>";
+      var sc = c.score != null ? c.score : i.best; if (sc != null) rows += "<dt>" + t("cScore") + "</dt><dd>" + esc(sc) + "%</dd>";
+      if (c.hours) rows += "<dt>" + t("cHours") + "</dt><dd>" + t("hrs", { n: c.hours }) + "</dd>";
+      return '<article class="cc" style="--c:var(--c-' + i.p.cat + ')"><div class="top"><div class="el"><s>' + String(i.p.n).padStart(2, "0") + "</s>" + i.p.sym + "</div><div><h3>" + esc(i.p.name) + '</h3><p class="s">' + esc(i.p.subj[lang]) + "</p></div>" + SEAL + "</div>" +
+        '<dl class="meta">' + rows + "</dl>" +
+        '<div class="cact"><a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + IC.v + t("cVerify") + "</a>" +
+        '<button type="button" class="btn ghost" data-pdf="' + i.p.id + '">' + IC.d + t("cPdf") + "</button>" +
+        '<a class="btn ghost" href="' + esc(linkedin(i)) + '" target="_blank" rel="noopener">' + IC.li + t("cLi") + "</a>" +
+        '<button type="button" class="btn ghost" data-copy="' + esc(c.url) + '" data-p="' + i.p.id + '">' + IC.c + t("cCopy") + "</button></div>" +
+        '<p class="cmsg" id="cm-' + i.p.id + '" aria-live="polite"></p></article>';
+    }).join("") + "</div>";
+    $("certBody").innerHTML = h + avail(all);
+  }
+  function avail(all) {
+    var L = all.filter(function (i) { return !i.cert && (i.state === "pass" || i.state === "ready"); })
+      .concat(all.filter(function (i) { return i.state === "run" && i.n - i.done <= 3; }));
+    if (!L.length) return "";
+    return '<div class="avail"><h3>' + t("avT") + "</h3>" + L.slice(0, 6).map(function (i) {
+      var l = i.n - i.done, line = i.state === "pass" ? t("avPass", { s: i.best + "%" }) : i.state === "ready" ? t("avReady") : t("avNear", { k: l });
+      var b = i.state === "pass" ? '<a class="btn" href="/' + i.p.id + '/#/cert">' + t("bIssue") + "</a>" : action(i);
+      return '<div class="av" style="--c:var(--c-' + i.p.cat + ')"><div class="el"><s>' + String(i.p.n).padStart(2, "0") + "</s>" + i.p.sym + "</div><p><b>" + esc(i.p.name) + "</b><span>" + esc(line) + "</span></p>" + b + "</div>";
+    }).join("") + "</div>";
+  }
+  function pdf(p, btn) {
+    var m = $("cm-" + p); btn.disabled = true; m.textContent = t("cPdfW");
+    fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cert.pdf", token: tok, p: p, lang: lang }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok || !j.pdf) throw new Error(j.error || "pdf");
+        var b = atob(j.pdf.data), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([u], { type: "application/pdf" })), a = document.createElement("a");
+        a.href = url; a.download = j.pdf.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+        m.textContent = "";
+      })
+      .catch(function (e) { if (e && e.message === "auth") return signOut(); m.textContent = t("cPdfE"); })
+      .then(function () { btn.disabled = false; });
+  }
+  var ORDER = { run: 0, ready: 1, pass: 2, cert: 3, "new": 4 };
+  function render() {
+    var de = document.documentElement; de.lang = lang; de.setAttribute("data-theme", theme);
+    $("langSel").value = lang;
+    [].forEach.call(document.querySelectorAll("[data-t]"), function (el) { el.textContent = t(el.getAttribute("data-t")); });
+    var inn = !!tok;
+    $("who").hidden = !inn;
+    if (inn) { $("nm").textContent = user.full || user.email; $("pic").src = user.pic || ""; $("pic").hidden = !user.pic; }
+    $("title").textContent = inn && user.name ? t("titleN", { n: user.name }) : t("title");
+    $("lead").textContent = t("lead", { c: P.length });
+    document.title = "MicroLearn — " + t("title");
+    $("syncP").innerHTML = !inn ? t("guest") : loading ? t("loading") : failed ? t("offline") : t("signed", { e: esc(user.email) });
+    drawBtn();
+
+    var all = P.map(info), tot = 0, dn = 0, st = 0, cp = 0, ex = 0, ce = 0;
+    all.forEach(function (i) { tot += i.n; dn += i.done; if (i.done || i.passed) st++; if (i.state !== "new" && i.state !== "run") cp++; if (i.passed) ex++; if (i.cert) ce++; });
+    var pct = tot ? Math.round(100 * dn / tot) : 0;
+    $("arc").setAttribute("stroke-dasharray", (3.1416 * pct).toFixed(1) + " 315");
+    $("pct").textContent = pct + "%"; $("ringN").textContent = t("ofL", { d: dn, n: tot });
+    $("ringSvg").setAttribute("aria-label", pct + "% · " + t("ofL", { d: dn, n: tot }));
+
+    var A = activity(), S = streaks(A.m), td = A.m[day(new Date())] || 0;
+    function k(v, l, sm, cls, href) { var tg = href ? 'a href="' + href + '"' : "div"; return "<" + tg + ' class="kpi' + (cls ? " " + cls : "") + '"><b>' + v + "</b><span>" + l + "</span>" + (sm ? "<small>" + sm + "</small>" : "") + "</" + (href ? "a" : "div") + ">"; }
+    $("kpis").innerHTML = k(dn, t("kL"), td ? t("todayN", { n: td }) : t("today")) + k(st, t("kS"), "") + k(cp, t("kC"), "") +
+      k(S.cur, t("kSt"), t(S.best === 1 ? "best1" : "best", { n: S.best }), "fire") + k(ex, t("kE"), "") + k(ce, t("kCe"), "", "", "#certs");
+
+    /* próximos passos: prova liberada, mais perto de acabar, mais recente, um curso novo da área preferida */
+    var rec = ls(RECENT) || {}, nx = [], used = {};
+    function add(i, kind, line) { if (!i || used[i.p.id] || nx.length >= 3) return; used[i.p.id] = 1; nx.push({ i: i, kind: kind, line: line }); }
+    all.filter(function (i) { return i.state === "ready"; }).forEach(function (i) { add(i, "nExam", t("nReady", { n: i.p.name })); });
+    var run = all.filter(function (i) { return i.state === "run"; });
+    run.slice().sort(function (a, b) { return (a.n - a.done) - (b.n - b.done); }).slice(0, 1).forEach(function (i) { var l = i.n - i.done; add(i, "nNear", t(l === 1 ? "nLeft1" : "nLeft", { k: l, n: i.p.name })); });
+    run.slice().sort(function (a, b) { return (rec[b.p.id] || 0) - (rec[a.p.id] || 0); }).forEach(function (i) { var l = i.n - i.done; add(i, "nCont", t(l === 1 ? "nLeft1" : "nLeft", { k: l, n: i.p.name })); });
+    if (nx.length < 3) {
+      var cc = {}; all.forEach(function (i) { if (i.done) cc[i.p.cat] = (cc[i.p.cat] || 0) + i.done; });
+      all.filter(function (i) { return i.state === "new"; }).sort(function (a, b) { return (cc[b.p.cat] || 0) - (cc[a.p.cat] || 0) || a.p.n - b.p.n; })
+        .forEach(function (i) { add(i, "nNew", t("nNewP", { n: i.p.name, s: i.p.subj[lang] })); });
+    }
+    $("next").innerHTML = nx.map(function (x) {
+      return '<article class="nx" style="--c:var(--c-' + x.i.p.cat + ')"><em>' + t(x.kind) + "</em><p>" + esc(x.line) + "</p>" + action(x.i) + "</article>";
+    }).join("");
+
+    certs(all, inn);
+
+    /* calendário: 18 semanas, colunas = semanas (domingo no topo) */
+    var W = innerWidth < 600 ? 18 : 26, end = new Date(), start = new Date(); start.setDate(end.getDate() - end.getDay() - 7 * (W - 1));
+    var cells = "", d = new Date(start), fmt = { day: "numeric", month: "short" };
+    for (var c = 0; c < W * 7; c++) {
+      var key = day(d), v = A.m[key] || 0, fut = d > end, lv = v >= 8 ? 4 : v >= 5 ? 3 : v >= 3 ? 2 : v ? 1 : 0;
+      cells += '<i class="' + (fut ? "fut" : lv ? "l" + lv : "") + '"' + (fut ? "" : ' title="' + esc(t("cell", { d: d.toLocaleDateString(loc(), fmt), n: v })) + '"') + "></i>";
+      d.setDate(d.getDate() + 1);
+    }
+    $("cal").innerHTML = cells; $("cal").setAttribute("aria-label", t("calLbl", { w: W }));
+    $("actRange").textContent = start.toLocaleDateString(loc(), fmt) + " – " + end.toLocaleDateString(loc(), fmt);
+    $("wk").innerHTML = "<span>" + t("w7", { n: sumDays(A.m, 7) }) + "</span><span>" + t("w30", { n: sumDays(A.m, 30) }) + "</span><span>" + t("days", { n: Object.keys(A.m).length }) + "</span>";
+    $("actNote").textContent = A.first ? t("since", { d: new Date(A.first + "T12:00:00").toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" }) }) : t("since", { d: new Date().toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" }) });
+
+    /* por área */
+    $("areas").innerHTML = CATS.map(function (c) {
+      var a = 0, b = 0, m = 0; all.forEach(function (i) { if (i.p.cat === c.id) { a += i.done; b += i.n; m++; } });
+      if (!m) return "";
+      var q = b ? Math.round(100 * a / b) : 0;
+      return '<div class="area" style="--c:var(--c-' + c.id + ')"><b>' + esc(c.name[lang] || c.name.en) + "</b><span>" + a + " / " + b + " · " + q + '%</span><div class="bar2"><b style="width:' + q + '%"></b></div></div>';
+    }).join("");
+
+    /* lista de cursos */
+    var F = [["all", "fAll"], ["run", "fRun"], ["done", "fDone"], ["new", "fNew"]];
+    function inF(i) { return filter === "all" || (filter === "run" ? i.state === "run" : filter === "new" ? i.state === "new" : i.state !== "run" && i.state !== "new"); }
+    $("filters").innerHTML = F.map(function (f) {
+      var n = all.filter(function (i) { var o = filter; filter = f[0]; var r = inF(i); filter = o; return r; }).length;
+      return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + t(f[1]) + " · " + n + "</button>";
+    }).join("");
+    var list = all.filter(inF).sort(function (a, b) { return ORDER[a.state] - ORDER[b.state] || (b.n ? b.done / b.n : 0) - (a.n ? a.done / a.n : 0) || a.p.n - b.p.n; });
+    $("rows").innerHTML = list.length ? list.map(function (i) {
+      var q = i.n ? Math.round(100 * i.done / i.n) : 0;
+      return '<div class="cr" style="--c:var(--c-' + i.p.cat + ')"><div class="el"><s>' + String(i.p.n).padStart(2, "0") + "</s>" + i.p.sym + "</div>" +
+        "<div><h3>" + esc(i.p.name) + '</h3><p class="s">' + esc(i.p.subj[lang]) + "</p></div>" +
+        '<div class="pg"><i><b style="width:' + q + '%"></b></i>' + t("ofL", { d: i.done, n: i.n }) + "</div>" +
+        '<div class="st">' + chip(i) + '</div><div class="go">' + action(i) + "</div></div>";
+    }).join("") : '<p class="empty">' + t("none") + "</p>";
+  }
+
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest && e.target.closest("[data-f]"); if (f) { filter = f.getAttribute("data-f"); render(); return; }
+    var pd = e.target.closest && e.target.closest("[data-pdf]"); if (pd) { pdf(pd.getAttribute("data-pdf"), pd); return; }
+    var cp = e.target.closest && e.target.closest("[data-copy]");
+    if (cp) { var u = cp.getAttribute("data-copy"), m = $("cm-" + cp.getAttribute("data-p"));
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { m.textContent = t("cCopied"); }, function () { m.textContent = u; }); return; }
+    var a = e.target.closest && e.target.closest("[data-open]"); if (a) { var r = ls(RECENT) || {}; r[a.getAttribute("data-open")] = Date.now(); ls(RECENT, r); }
+  });
+  $("out").onclick = signOut;
+  $("printBtn").onclick = function () { window.print(); };
+  $("langSel").onchange = function () { lang = this.value; savePref(); render(); };
+  $("themeBtn").onclick = function () { theme = theme === "dark" ? "light" : "dark"; savePref(); render(); };
+  window.addEventListener("storage", function (e) {
+    if (e.key === PREFS) { var p = ls(PREFS) || {}; if (T[p.lang]) lang = p.lang; theme = p.theme === "dark" ? "dark" : "light"; }
+    render(); // progresso ou atividade mudou em outra aba
+  });
+  render(); gis(); if (tok) loadStatus();
+})();
+</script>
+</body>
+</html>

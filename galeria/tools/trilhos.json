@@ -1,0 +1,101 @@
+{
+ "imsak": {
+  "nav": "nav#nav",
+  "main": "main#main",
+  "header": "header",
+  "lang": null,
+  "theme": "#btnTheme",
+  "item": "data-s",
+  "langOpts": "#langs button",
+  "hide": "#langs"
+ },
+ "specforge": {
+  "nav": "nav#nav",
+  "main": "main#main",
+  "header": "header",
+  "lang": null,
+  "theme": "#themebtn",
+  "item": "data-v",
+  "langSelect": "#langsel"
+ },
+ "mindset-hill": {
+  "nav": "nav.tabbar",
+  "main": "main",
+  "header": "header.masthead",
+  "lang": "#langBtn",
+  "theme": "#themeBtn",
+  "item": "data-view"
+ },
+ "o-jogo-da-vida": {
+  "nav": "nav.nav",
+  "main": "main",
+  "header": "header.topo",
+  "langOpts": "button.lang-b",
+  "theme": "#btnTema",
+  "item": "data-view",
+  "hide": "button.lang-b"
+ },
+ "it-works": {
+  "nav": "nav.nav",
+  "main": "main.wrap",
+  "header": "header.topbar",
+  "item": "data-tab",
+  "langJs": "var L=LANGS; state.lang=L[(L.indexOf(state.lang)+1)%L.length]; save(); applyStaticI18n(); render();",
+  "themeJs": "state.theme=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; save(); applyTheme(); render();"
+ },
+ "mente-nova": {
+  "nav": "nav#tabs",
+  "main": null,
+  "wrap": "#app > section.view",
+  "header": "header.top",
+  "langOpts": "button.lang",
+  "theme": "#themeBtn",
+  "item": "data-view"
+ },
+ "gliding": {
+  "nav": "nav#tabbar",
+  "main": "main#mainScroll",
+  "header": "header.topbar",
+  "lang": null,
+  "theme": "#themeToggle",
+  "item": "data-screen",
+  "langOpts": "button.lang-opt"
+ },
+ "meliora": {
+  "nav": "nav#nav",
+  "main": "main#main",
+  "header": "header",
+  "langOpts": "#segLang button",
+  "themeOpts": "#segTheme button",
+  "item": "data-tab"
+ },
+ "herbarium": {
+  "nav": "nav.nav-tabs",
+  "main": "main.app-container",
+  "header": "header",
+  "lang": null,
+  "theme": "#theme-toggle-btn",
+  "item": "data-tab",
+  "langSelect": "#lang-picker"
+ },
+ "mahalilah": {
+  "nav": "#mh-nav",
+  "main": "main",
+  "header": null,
+  "titulo": "Mahalilah",
+  "langOpts": "#idiomas button",
+  "theme": "#btnTema",
+  "item": "data-tela",
+  "hide": "#idiomas"
+ },
+ "astrocat": {
+  "nav": "nav#nav-abas",
+  "main": "main#conteudo",
+  "header": "header.topo-app",
+  "lang": null,
+  "theme": "#btn-tema",
+  "item": "data-alvo",
+  "langOpts": "#seg-lang button",
+  "hide": ".barra"
+ }
+}

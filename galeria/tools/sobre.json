@@ -1,0 +1,478 @@
+{
+ "_nota": "Histórico do livro (ou jogo) de origem de cada obra, em PT/EN/ES, injetado por tools/sobre.py na tela Sobre do app. modo 'novo': cria a tela Sobre (último item do trilho, com a ficha da obra do index.html + o histórico); modo 'existente': acrescenta o histórico à tela Sobre que o app já tem (alvo = seletor da tela; onde = inicio | fim | depois-titulo; botao = item do menu que a abre, quando a tela é desenhada na hora). fonte = livro (padrão) | jogo | fontes muda o rótulo do histórico. modo 'atalho': o app já tem a tela Sobre, aberta por um botão fora do menu (botao); o item do trilho passa a abri-la e o botão antigo some (o 'livro' fica só como registro). 'como' = como a obra funciona, para as obras que não vêm de livro.",
+ "apps": {
+  "tao": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Tao Te Ching",
+     "en": "Tao Te Ching",
+     "es": "Tao Te Ching"
+    },
+    "ficha": {
+     "pt": "Atribuído a Laozi · China · séc. VI–III a.C.",
+     "en": "Attributed to Laozi · China · 6th–3rd century BC",
+     "es": "Atribuido a Laozi · China · siglos VI–III a. C."
+    },
+    "texto": {
+     "pt": "A tradição conta que Laozi, guardião dos arquivos da corte de Zhou, deixou a China montado num búfalo e, na passagem da fronteira, a pedido do guarda Yinxi, escreveu cerca de cinco mil caracteres sobre o Caminho (Tao) e a Virtude (Te). Os historiadores veem no livro uma coletânea formada aos poucos, entre os séculos VI e III a.C.; as cópias mais antigas conhecidas são as tiras de bambu de Guodian (c. 300 a.C., achadas em 1993) e os rolos de seda de Mawangdui (séc. II a.C., achados em 1973).\n\nSão 81 capítulos curtos, em verso, divididos em duas partes. Base do taoísmo filosófico e religioso, lido também por confucianos e budistas, é um dos textos mais traduzidos do mundo.",
+     "en": "Tradition says that Laozi, keeper of the archives at the Zhou court, left China on a water buffalo and, at the frontier pass, at the request of the guard Yinxi, wrote some five thousand characters on the Way (Tao) and Virtue (Te). Historians see the book as a collection that took shape gradually between the 6th and 3rd centuries BC; the oldest known copies are the Guodian bamboo slips (c. 300 BC, found in 1993) and the Mawangdui silk scrolls (2nd century BC, found in 1973).\n\nIts 81 short chapters, in verse, fall into two parts. The foundation of philosophical and religious Taoism, read by Confucians and Buddhists alike, it is one of the most translated texts in the world.",
+     "es": "La tradición cuenta que Laozi, guardián de los archivos de la corte de Zhou, dejó China montado en un búfalo y, en el paso de la frontera, a pedido del guardia Yinxi, escribió unos cinco mil caracteres sobre el Camino (Tao) y la Virtud (Te). Los historiadores ven en el libro una colección formada poco a poco entre los siglos VI y III a. C.; las copias más antiguas conocidas son las tiras de bambú de Guodian (c. 300 a. C., halladas en 1993) y los rollos de seda de Mawangdui (siglo II a. C., hallados en 1973).\n\nSon 81 capítulos breves, en verso, divididos en dos partes. Base del taoísmo filosófico y religioso, leído también por confucianos y budistas, es uno de los textos más traducidos del mundo."
+    }
+   }
+  },
+  "a-mim-mesmo": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Meditações",
+     "en": "Meditations",
+     "es": "Meditaciones"
+    },
+    "ficha": {
+     "pt": "Marco Aurélio · Roma · c. 170–180",
+     "en": "Marcus Aurelius · Rome · c. 170–180",
+     "es": "Marco Aurelio · Roma · c. 170–180"
+    },
+    "texto": {
+     "pt": "Marco Aurélio (121–180) governou o Império Romano de 161 até a morte, boa parte do tempo em campanha nas fronteiras do Danúbio. Ali, em grego, escreveu notas para si mesmo — o título que os manuscritos trazem, Ta eis heauton, significa justamente «a si mesmo». Não pensava em publicá-las: são exercícios diários de um estoico para lembrar o que importa, aceitar o que não depende dele e agir com justiça.\n\nO texto sobreviveu em poucos manuscritos e só foi impresso em 1559, em Zurique. Desde então, os doze livros das Meditações se tornaram um dos clássicos mais lidos da filosofia antiga.",
+     "en": "Marcus Aurelius (121–180) ruled the Roman Empire from 161 until his death, much of the time on campaign along the Danube frontier. There he wrote notes to himself in Greek; the title in the manuscripts, Ta eis heauton, means exactly “to himself.” He did not intend to publish them: they are a Stoic's daily exercises to remember what matters, accept what is not up to him and act justly.\n\nThe text survived in only a few manuscripts and was first printed in 1559, in Zurich. Since then the twelve books of the Meditations have become one of the most widely read classics of ancient philosophy.",
+     "es": "Marco Aurelio (121–180) gobernó el Imperio romano desde 161 hasta su muerte, buena parte del tiempo en campaña en la frontera del Danubio. Allí escribió en griego notas para sí mismo; el título de los manuscritos, Ta eis heauton, significa precisamente «a sí mismo». No pensaba publicarlas: son ejercicios diarios de un estoico para recordar lo que importa, aceptar lo que no depende de él y obrar con justicia.\n\nEl texto sobrevivió en pocos manuscritos y no se imprimió hasta 1559, en Zúrich. Desde entonces, los doce libros de las Meditaciones se han convertido en uno de los clásicos más leídos de la filosofía antigua."
+    }
+   }
+  },
+  "imitacao-de-cristo": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "A Imitação de Cristo",
+     "en": "The Imitation of Christ",
+     "es": "La imitación de Cristo"
+    },
+    "ficha": {
+     "pt": "Atribuída a Tomás de Kempis · Países Baixos · c. 1418–1427",
+     "en": "Attributed to Thomas à Kempis · Low Countries · c. 1418–1427",
+     "es": "Atribuida a Tomás de Kempis · Países Bajos · c. 1418–1427"
+    },
+    "texto": {
+     "pt": "Escrita em latim no começo do século XV, a Imitação nasceu da Devotio Moderna, movimento de renovação espiritual dos Países Baixos que propunha uma fé simples, interior e vivida no dia a dia. A autoria é tradicionalmente atribuída a Tomás de Kempis (c. 1380–1471), cônego agostiniano do mosteiro de Monte Santa Inês, perto de Zwolle; um manuscrito de sua mão, de 1441, está hoje em Bruxelas.\n\nSão quatro livros de capítulos breves sobre a vida interior, o desapego e a Eucaristia. Circulou primeiro em cópias manuscritas e, depois da imprensa, teve milhares de edições: costuma ser lembrada como o livro cristão mais lido depois da Bíblia.",
+     "en": "Written in Latin in the early 15th century, the Imitation grew out of the Devotio Moderna, a movement of spiritual renewal in the Low Countries that called for a simple, inward faith lived day to day. It is traditionally attributed to Thomas à Kempis (c. 1380–1471), an Augustinian canon of the monastery of Mount Saint Agnes near Zwolle; a manuscript in his own hand, dated 1441, is now in Brussels.\n\nIts four books of short chapters deal with the inner life, detachment and the Eucharist. It first spread in handwritten copies and, after printing, went through thousands of editions: it is often called the most widely read Christian book after the Bible.",
+     "es": "Escrita en latín a comienzos del siglo XV, la Imitación nació de la Devotio Moderna, movimiento de renovación espiritual de los Países Bajos que proponía una fe sencilla, interior y vivida en lo cotidiano. La autoría se atribuye tradicionalmente a Tomás de Kempis (c. 1380–1471), canónigo agustino del monasterio de Monte Santa Inés, cerca de Zwolle; un manuscrito de su mano, de 1441, se conserva hoy en Bruselas.\n\nSon cuatro libros de capítulos breves sobre la vida interior, el desprendimiento y la Eucaristía. Circuló primero en copias manuscritas y, tras la imprenta, tuvo miles de ediciones: suele recordarse como el libro cristiano más leído después de la Biblia."
+    }
+   }
+  },
+  "enoch": {
+   "modo": "existente",
+   "botao": "button[data-tela=sobre]",
+   "alvo": "main .wrap",
+   "onde": "depois-titulo",
+   "livro": {
+    "titulo": {
+     "pt": "O Livro de Enoque (1 Enoque)",
+     "en": "The Book of Enoch (1 Enoch)",
+     "es": "El Libro de Enoc (1 Enoc)"
+    },
+    "ficha": {
+     "pt": "Tradição judaica · séc. III a.C. – séc. I",
+     "en": "Jewish tradition · 3rd century BC – 1st century AD",
+     "es": "Tradición judía · siglo III a. C. – siglo I"
+    },
+    "texto": {
+     "pt": "O 1 Enoque reúne cinco livros escritos em épocas diferentes e atribuídos a Enoque, o patriarca que «andou com Deus» (Gênesis 5). O mais antigo, o Livro dos Vigilantes, conta a queda dos anjos e é do século III a.C.; o Livro das Parábolas é provavelmente do século I. Foi lido por judeus do Segundo Templo e por cristãos dos primeiros séculos — a Epístola de Judas o cita —, mas acabou fora dos cânones judaico e da maioria das igrejas.\n\nSobreviveu completo apenas em ge'ez, a língua litúrgica da Etiópia, onde a Igreja Ortodoxa Tewahedo o mantém na Bíblia. Manuscritos etíopes chegaram à Europa em 1773, com o viajante James Bruce, e a primeira tradução inglesa, de Richard Laurence, saiu em 1821. Fragmentos em aramaico foram achados entre os Manuscritos do Mar Morto, em Qumran.",
+     "en": "1 Enoch gathers five books written at different times and attributed to Enoch, the patriarch who “walked with God” (Genesis 5). The oldest, the Book of the Watchers, tells of the fall of the angels and dates from the 3rd century BC; the Book of Parables is probably from the 1st century AD. It was read by Second Temple Jews and by early Christians (the Epistle of Jude quotes it) but ended up outside the Jewish canon and that of most churches.\n\nIt survived complete only in Ge'ez, the liturgical language of Ethiopia, where the Orthodox Tewahedo Church keeps it in its Bible. Ethiopian manuscripts reached Europe in 1773 with the traveller James Bruce, and the first English translation, by Richard Laurence, appeared in 1821. Aramaic fragments were found among the Dead Sea Scrolls at Qumran.",
+     "es": "1 Enoc reúne cinco libros escritos en épocas distintas y atribuidos a Enoc, el patriarca que «anduvo con Dios» (Génesis 5). El más antiguo, el Libro de los Vigilantes, narra la caída de los ángeles y es del siglo III a. C.; el Libro de las Parábolas es probablemente del siglo I. Lo leyeron judíos del Segundo Templo y cristianos de los primeros siglos (la Epístola de Judas lo cita), pero quedó fuera del canon judío y del de la mayoría de las iglesias.\n\nSobrevivió completo solo en ge'ez, la lengua litúrgica de Etiopía, donde la Iglesia ortodoxa Tewahedo lo mantiene en su Biblia. Manuscritos etíopes llegaron a Europa en 1773 con el viajero James Bruce, y la primera traducción inglesa, de Richard Laurence, salió en 1821. Fragmentos en arameo aparecieron entre los Manuscritos del Mar Muerto, en Qumrán."
+    }
+   }
+  },
+  "iching": {
+   "modo": "existente",
+   "alvo": "#t-sobre",
+   "onde": "fim",
+   "livro": {
+    "titulo": {
+     "pt": "I Ching, o Livro das Mutações",
+     "en": "I Ching, the Book of Changes",
+     "es": "I Ching, el Libro de las Mutaciones"
+    },
+    "ficha": {
+     "pt": "China · núcleo c. séc. IX a.C. · comentários c. séc. IV–II a.C.",
+     "en": "China · core c. 9th century BC · commentaries c. 4th–2nd century BC",
+     "es": "China · núcleo c. siglo IX a. C. · comentarios c. siglos IV–II a. C."
+    },
+    "texto": {
+     "pt": "A tradição liga os oito trigramas ao lendário Fu Xi e os textos dos hexagramas ao rei Wen e ao duque de Zhou, fundadores da dinastia Zhou. O núcleo, o Zhouyi, era um manual de adivinhação da corte; as «Dez Asas», atribuídas a Confúcio mas escritas por seus seguidores séculos depois, fizeram dele um livro de filosofia. Em 136 a.C., a dinastia Han o incluiu entre os Cinco Clássicos que formavam os letrados chineses.\n\nNo Ocidente, Leibniz viu em 1703 nos hexagramas um paralelo do seu sistema binário. A tradução alemã de Richard Wilhelm (1924), vertida ao inglês em 1950 com prefácio de Carl Jung, tornou o I Ching um dos livros chineses mais lidos fora da China.",
+     "en": "Tradition links the eight trigrams to the legendary Fu Xi and the hexagram texts to King Wen and the Duke of Zhou, founders of the Zhou dynasty. The core, the Zhouyi, was a court divination manual; the “Ten Wings,” attributed to Confucius but written by his followers centuries later, turned it into a book of philosophy. In 136 BC the Han dynasty made it one of the Five Classics on which Chinese scholars were trained.\n\nIn the West, Leibniz saw in the hexagrams in 1703 a parallel to his binary system. Richard Wilhelm's German translation (1924), rendered into English in 1950 with a foreword by Carl Jung, made the I Ching one of the most widely read Chinese books outside China.",
+     "es": "La tradición vincula los ocho trigramas al legendario Fu Xi y los textos de los hexagramas al rey Wen y al duque de Zhou, fundadores de la dinastía Zhou. El núcleo, el Zhouyi, era un manual de adivinación de la corte; las «Diez Alas», atribuidas a Confucio pero escritas por sus seguidores siglos después, lo convirtieron en un libro de filosofía. En 136 a. C. la dinastía Han lo incluyó entre los Cinco Clásicos con que se formaban los letrados chinos.\n\nEn Occidente, Leibniz vio en 1703 en los hexagramas un paralelo de su sistema binario. La traducción alemana de Richard Wilhelm (1924), vertida al inglés en 1950 con prólogo de Carl Jung, hizo del I Ching uno de los libros chinos más leídos fuera de China."
+    }
+   }
+  },
+  "mindset-hill": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Pense e Enriqueça",
+     "en": "Think and Grow Rich",
+     "es": "Piense y hágase rico"
+    },
+    "ficha": {
+     "pt": "Napoleon Hill · Estados Unidos · 1937",
+     "en": "Napoleon Hill · United States · 1937",
+     "es": "Napoleon Hill · Estados Unidos · 1937"
+    },
+    "texto": {
+     "pt": "Napoleon Hill (1883–1970), jornalista e conferencista, contava que em 1908 o industrial Andrew Carnegie o desafiou a estudar as pessoas de maior sucesso do país e a reduzir o que tinham em comum a uma filosofia ao alcance de qualquer um. Os historiadores não encontraram provas desse encontro nem de muitas das entrevistas citadas, mas a ideia guiou duas décadas de trabalho de Hill.\n\nPense e Enriqueça saiu em 1937, no fim da Grande Depressão, e organiza o método em treze princípios — do desejo ardente à fé, à autossugestão e ao «grupo de mentes mestras». Tornou-se um dos livros de autoajuda mais vendidos da história e matriz de boa parte da literatura de sucesso pessoal do século XX.",
+     "en": "Napoleon Hill (1883–1970), a journalist and lecturer, said that in 1908 the industrialist Andrew Carnegie challenged him to study the most successful people in the country and boil what they had in common down to a philosophy anyone could use. Historians have found no proof of that meeting or of many of the interviews he cited, but the idea drove two decades of Hill's work.\n\nThink and Grow Rich came out in 1937, at the tail end of the Great Depression, and sets the method out in thirteen principles, from burning desire to faith, autosuggestion and the “master mind” group. It became one of the best-selling self-help books in history and a model for much of the 20th-century literature of personal success.",
+     "es": "Napoleon Hill (1883–1970), periodista y conferenciante, contaba que en 1908 el industrial Andrew Carnegie lo desafió a estudiar a las personas de mayor éxito del país y a reducir lo que tenían en común a una filosofía al alcance de cualquiera. Los historiadores no han hallado pruebas de ese encuentro ni de muchas de las entrevistas citadas, pero la idea guio dos décadas de trabajo de Hill.\n\nPiense y hágase rico salió en 1937, al final de la Gran Depresión, y ordena el método en trece principios, del deseo ardiente a la fe, la autosugestión y el «grupo de mentes maestras». Se convirtió en uno de los libros de autoayuda más vendidos de la historia y en modelo de buena parte de la literatura de éxito personal del siglo XX."
+    }
+   }
+  },
+  "o-jogo-da-vida": {
+   "modo": "atalho",
+   "botao": "#btnSobre",
+   "livro": {
+    "titulo": {
+     "pt": "O Jogo da Vida e Como Jogá-lo",
+     "en": "The Game of Life and How to Play It",
+     "es": "El juego de la vida y cómo jugarlo"
+    },
+    "ficha": {
+     "pt": "Florence Scovel Shinn · Nova York · 1925",
+     "en": "Florence Scovel Shinn · New York · 1925",
+     "es": "Florence Scovel Shinn · Nueva York · 1925"
+    },
+    "texto": {
+     "pt": "Florence Scovel Shinn (1871–1940) foi ilustradora de livros e revistas em Nova York antes de se tornar professora de metafísica ligada ao Novo Pensamento, movimento americano que via na mente e na palavra forças capazes de moldar a vida. Sem encontrar editora, publicou O Jogo da Vida por conta própria em 1925.\n\nO livro compara a vida a um jogo cujas regras são espirituais: o que se dá volta, a palavra falada cria, o medo atrai o que teme. Em dez capítulos curtos, cheios de casos de seus consultórios e de afirmações para repetir, conquistou leitores por gerações. Shinn escreveu ainda A Palavra É Sua Varinha Mágica (1928) e A Porta Secreta para o Sucesso (1940).",
+     "en": "Florence Scovel Shinn (1871–1940) was a book and magazine illustrator in New York before becoming a metaphysical teacher linked to New Thought, an American movement that saw the mind and the spoken word as forces able to shape life. Unable to find a publisher, she brought out The Game of Life herself in 1925.\n\nThe book likens life to a game whose rules are spiritual: what you give comes back, the spoken word creates, fear attracts what it fears. In ten short chapters full of cases from her consultations and affirmations to repeat, it won readers for generations. Shinn also wrote Your Word Is Your Wand (1928) and The Secret Door to Success (1940).",
+     "es": "Florence Scovel Shinn (1871–1940) fue ilustradora de libros y revistas en Nueva York antes de convertirse en maestra de metafísica vinculada al Nuevo Pensamiento, movimiento estadounidense que veía en la mente y la palabra fuerzas capaces de moldear la vida. Sin encontrar editorial, publicó El juego de la vida por su cuenta en 1925.\n\nEl libro compara la vida con un juego cuyas reglas son espirituales: lo que se da vuelve, la palabra hablada crea, el miedo atrae lo que teme. En diez capítulos breves, llenos de casos de su consulta y de afirmaciones para repetir, conquistó lectores durante generaciones. Shinn escribió además Tu palabra es tu varita mágica (1928) y La puerta secreta hacia el éxito (1940)."
+    }
+   }
+  },
+  "it-works": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "It Works",
+     "en": "It Works",
+     "es": "It Works"
+    },
+    "ficha": {
+     "pt": "R.H.J. · Estados Unidos · 1926",
+     "en": "R.H.J. · United States · 1926",
+     "es": "R.H.J. · Estados Unidos · 1926"
+    },
+    "texto": {
+     "pt": "It Works saiu em 1926 nos Estados Unidos: um folheto de poucas páginas, de capa vermelha, assinado só com as iniciais R.H.J. — geralmente identificadas como Roy Herbert Jarrett, um homem de negócios que dizia ter testado o método na própria vida. Por isso ficou conhecido como «o livrinho vermelho».\n\nO método cabe em três passos: escrever com clareza o que se deseja, ler a lista de manhã, à tarde e à noite, e não falar dela com ninguém. Ligado às ideias do Novo Pensamento sobre o poder da mente, o folheto passou de mão em mão por décadas, foi reimpresso inúmeras vezes e segue em circulação quase um século depois.",
+     "en": "It Works came out in 1926 in the United States: a booklet of just a few pages with a red cover, signed only with the initials R.H.J., usually identified as Roy Herbert Jarrett, a businessman who said he had tested the method in his own life. Hence its nickname, “the little red book.”\n\nThe method fits in three steps: write down clearly what you want, read the list in the morning, afternoon and evening, and tell no one about it. Rooted in New Thought ideas about the power of the mind, the booklet was passed from hand to hand for decades, reprinted countless times and is still in circulation almost a century later.",
+     "es": "It Works salió en 1926 en Estados Unidos: un folleto de pocas páginas, de tapa roja, firmado solo con las iniciales R.H.J., que suelen identificarse con Roy Herbert Jarrett, un hombre de negocios que decía haber probado el método en su propia vida. Por eso se lo conoce como «el librito rojo».\n\nEl método cabe en tres pasos: escribir con claridad lo que se desea, leer la lista por la mañana, la tarde y la noche, y no hablar de ella con nadie. Ligado a las ideas del Nuevo Pensamiento sobre el poder de la mente, el folleto pasó de mano en mano durante décadas, se reimprimió innumerables veces y sigue circulando casi un siglo después."
+    }
+   }
+  },
+  "meliora": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "O Domínio de Si Mesmo pela Autossugestão Consciente",
+     "en": "Self-Mastery Through Conscious Autosuggestion",
+     "es": "El dominio de sí mismo por la autosugestión consciente"
+    },
+    "ficha": {
+     "pt": "Émile Coué · França · início dos anos 1920",
+     "en": "Émile Coué · France · early 1920s",
+     "es": "Émile Coué · Francia · comienzos de los años 1920"
+    },
+    "texto": {
+     "pt": "Émile Coué (1857–1926) era farmacêutico em Troyes quando notou que os remédios pareciam agir melhor quando ele os entregava com palavras de confiança. Estudou hipnose e, em Nancy, passou a atender gratuitamente centenas de pessoas, ensinando-as a sugestionar a si mesmas em vez de depender do terapeuta.\n\nO pequeno livro em que expôs o método, publicado no início dos anos 1920 e logo traduzido para o inglês, popularizou a fórmula «Todos os dias, sob todos os pontos de vista, vou cada vez melhor», a ser repetida vinte vezes, contando os nós de um cordão. Coué fez turnês triunfais pela Europa e pelos Estados Unidos, e sua ideia de que a imaginação vence a força de vontade marcou a psicologia popular do século XX.",
+     "en": "Émile Coué (1857–1926) was a pharmacist in Troyes when he noticed that remedies seemed to work better when he handed them over with words of confidence. He studied hypnosis and, in Nancy, began seeing hundreds of people free of charge, teaching them to suggest things to themselves instead of depending on a therapist.\n\nThe short book in which he set out the method, published in the early 1920s and soon translated into English, made famous the formula “Every day, in every way, I am getting better and better,” to be repeated twenty times while counting the knots of a string. Coué made triumphant tours of Europe and the United States, and his idea that imagination beats willpower left its mark on 20th-century popular psychology.",
+     "es": "Émile Coué (1857–1926) era farmacéutico en Troyes cuando notó que los remedios parecían actuar mejor si los entregaba con palabras de confianza. Estudió hipnosis y, en Nancy, empezó a atender gratuitamente a cientos de personas, enseñándoles a sugestionarse a sí mismas en lugar de depender del terapeuta.\n\nEl pequeño libro en que expuso el método, publicado a comienzos de los años 1920 y pronto traducido al inglés, popularizó la fórmula «Todos los días, desde todos los puntos de vista, voy cada vez mejor», que se repite veinte veces contando los nudos de un cordón. Coué hizo giras triunfales por Europa y Estados Unidos, y su idea de que la imaginación vence a la voluntad marcó la psicología popular del siglo XX."
+    }
+   }
+  },
+  "kriya": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Autobiografia de um Iogue",
+     "en": "Autobiography of a Yogi",
+     "es": "Autobiografía de un yogui"
+    },
+    "ficha": {
+     "pt": "Paramahansa Yogananda · Nova York · 1946",
+     "en": "Paramahansa Yogananda · New York · 1946",
+     "es": "Paramahansa Yogananda · Nueva York · 1946"
+    },
+    "texto": {
+     "pt": "Paramahansa Yogananda (1893–1952) nasceu em Gorakhpur, na Índia, como Mukunda Lal Ghosh. Discípulo de Sri Yukteswar, chegou aos Estados Unidos em 1920 para um congresso de religiões em Boston, fundou a Self-Realization Fellowship e passou o resto da vida ensinando o Kriya Yoga no Ocidente.\n\nA Autobiografia, publicada em 1946 pela Philosophical Library, de Nova York, narra sua formação e os encontros com santos e mestres da Índia — Lahiri Mahasaya, Babaji, Anandamayi Ma — e com figuras como Gandhi e Tagore. Foi traduzida para dezenas de línguas e, em 1999, apareceu numa lista dos cem livros espirituais mais importantes do século XX. Este app usa a primeira edição, de 1946.",
+     "en": "Paramahansa Yogananda (1893–1952) was born Mukunda Lal Ghosh in Gorakhpur, India. A disciple of Sri Yukteswar, he came to the United States in 1920 for a congress of religions in Boston, founded the Self-Realization Fellowship and spent the rest of his life teaching Kriya Yoga in the West.\n\nThe Autobiography, published in 1946 by the Philosophical Library in New York, tells of his training and his encounters with the saints and masters of India (Lahiri Mahasaya, Babaji, Anandamayi Ma) and with figures such as Gandhi and Tagore. It has been translated into dozens of languages and in 1999 was named one of the 100 most important spiritual books of the 20th century. This app uses the first edition, of 1946.",
+     "es": "Paramahansa Yogananda (1893–1952) nació en Gorakhpur, India, como Mukunda Lal Ghosh. Discípulo de Sri Yukteswar, llegó a Estados Unidos en 1920 para un congreso de religiones en Boston, fundó la Self-Realization Fellowship y dedicó el resto de su vida a enseñar el Kriya Yoga en Occidente.\n\nLa Autobiografía, publicada en 1946 por la Philosophical Library de Nueva York, narra su formación y sus encuentros con santos y maestros de la India (Lahiri Mahasaya, Babaji, Anandamayi Ma) y con figuras como Gandhi y Tagore. Se ha traducido a decenas de lenguas y en 1999 figuró en una lista de los cien libros espirituales más importantes del siglo XX. Esta app usa la primera edición, de 1946."
+    }
+   }
+  },
+  "jyotisa": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Bṛhat Parāśara Horā Śāstra",
+     "en": "Bṛhat Parāśara Horā Śāstra",
+     "es": "Bṛhat Parāśara Horā Śāstra"
+    },
+    "ficha": {
+     "pt": "Atribuído ao sábio Parāśara · Índia · redação ao longo de séculos",
+     "en": "Attributed to the sage Parāśara · India · compiled over centuries",
+     "es": "Atribuido al sabio Parāśara · India · redactado a lo largo de siglos"
+    },
+    "texto": {
+     "pt": "O Jyotiṣa, «ciência da luz», é uma das seis disciplinas auxiliares dos Vedas, criada para marcar o tempo certo dos ritos pelo céu. A astrologia natal indiana tomou forma nos primeiros séculos da era comum, em diálogo com a astrologia helenística, e teve em Varāhamihira (séc. VI) um de seus grandes autores.\n\nSua obra de referência é o Bṛhat Parāśara Horā Śāstra, um diálogo em que o sábio Parāśara, pai de Vyāsa, ensina a seu discípulo Maitreya os planetas (grahas), as casas, os ciclos de daśā e os yogas. O texto que conhecemos foi compilado ao longo de séculos, a partir de manuscritos que divergem entre si; só ganhou edições impressas e traduções no século XX, quando se tornou a base do Jyotiṣa praticado hoje.",
+     "en": "Jyotiṣa, the “science of light,” is one of the six auxiliary disciplines of the Vedas, devised to time the rites by the sky. Indian natal astrology took shape in the first centuries AD, in dialogue with Hellenistic astrology, and had one of its great authors in Varāhamihira (6th century).\n\nIts reference work is the Bṛhat Parāśara Horā Śāstra, a dialogue in which the sage Parāśara, father of Vyāsa, teaches his disciple Maitreya the planets (grahas), the houses, the daśā cycles and the yogas. The text we know was compiled over centuries from manuscripts that differ from one another; it only gained printed editions and translations in the 20th century, when it became the basis of Jyotiṣa as practised today.",
+     "es": "El Jyotiṣa, «ciencia de la luz», es una de las seis disciplinas auxiliares de los Vedas, creada para fijar por el cielo el momento de los ritos. La astrología natal india tomó forma en los primeros siglos de nuestra era, en diálogo con la astrología helenística, y tuvo en Varāhamihira (siglo VI) a uno de sus grandes autores.\n\nSu obra de referencia es el Bṛhat Parāśara Horā Śāstra, un diálogo en el que el sabio Parāśara, padre de Vyāsa, enseña a su discípulo Maitreya los planetas (grahas), las casas, los ciclos de daśā y los yogas. El texto que conocemos se compiló a lo largo de siglos a partir de manuscritos que difieren entre sí; recién tuvo ediciones impresas y traducciones en el siglo XX, cuando se convirtió en la base del Jyotiṣa que se practica hoy."
+    }
+   }
+  },
+  "trinta-e-dois": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Sefer Yetzirá e os 32 Caminhos da Sabedoria",
+     "en": "Sefer Yetzirah and the 32 Paths of Wisdom",
+     "es": "Séfer Yetsirá y los 32 Senderos de la Sabiduría"
+    },
+    "ficha": {
+     "pt": "Tradição judaica · Sefer Yetzirá, séc. III–VI · Cabala, séc. XII–XIII",
+     "en": "Jewish tradition · Sefer Yetzirah, 3rd–6th century · Kabbalah, 12th–13th century",
+     "es": "Tradición judía · Séfer Yetsirá, siglos III–VI · Cábala, siglos XII–XIII"
+    },
+    "texto": {
+     "pt": "O Sefer Yetzirá, o «Livro da Formação», é um texto hebraico breve e enigmático, de data incerta (entre os séculos III e VI), atribuído pela tradição ao patriarca Abraão. Começa dizendo que Deus criou o mundo por «trinta e dois caminhos maravilhosos de sabedoria»: os dez números primordiais, as sefirot, e as vinte e duas letras do alfabeto hebraico.\n\nA partir do século XII, na Provença e na Catalunha, os cabalistas fizeram das sefirot o eixo de sua mística; na mesma tradição medieval circulou um pequeno texto, de autoria incerta, que dá a cada um dos 32 caminhos o nome de uma «Inteligência». O desenho da Árvore da Vida com dez esferas ligadas por 22 caminhos se fixou nos séculos XVI e XVII — a versão de Athanasius Kircher é de 1652 — e foi retomado pelo ocultismo moderno, que associou os caminhos às letras e aos arcanos do tarô.",
+     "en": "Sefer Yetzirah, the “Book of Formation,” is a short and enigmatic Hebrew text of uncertain date (between the 3rd and 6th centuries), attributed by tradition to the patriarch Abraham. It opens by saying that God created the world through “thirty-two wondrous paths of wisdom”: the ten primordial numbers, the sefirot, and the twenty-two letters of the Hebrew alphabet.\n\nFrom the 12th century on, in Provence and Catalonia, the kabbalists made the sefirot the axis of their mysticism; within the same medieval tradition a short text of uncertain authorship circulated that gives each of the 32 paths the name of an “Intelligence.” The drawing of the Tree of Life with ten spheres joined by 22 paths settled in the 16th and 17th centuries (Athanasius Kircher's version dates from 1652) and was taken up by modern occultism, which linked the paths to the letters and to the tarot trumps.",
+     "es": "El Séfer Yetsirá, el «Libro de la Formación», es un texto hebreo breve y enigmático, de fecha incierta (entre los siglos III y VI), atribuido por la tradición al patriarca Abraham. Empieza diciendo que Dios creó el mundo por «treinta y dos senderos maravillosos de sabiduría»: los diez números primordiales, las sefirot, y las veintidós letras del alfabeto hebreo.\n\nDesde el siglo XII, en Provenza y Cataluña, los cabalistas hicieron de las sefirot el eje de su mística; en la misma tradición medieval circuló un breve texto, de autoría incierta, que da a cada uno de los 32 senderos el nombre de una «Inteligencia». El dibujo del Árbol de la Vida con diez esferas unidas por 22 senderos se fijó en los siglos XVI y XVII (la versión de Athanasius Kircher es de 1652) y fue retomado por el ocultismo moderno, que asoció los senderos a las letras y a los arcanos del tarot."
+    }
+   }
+  },
+  "anjos": {
+   "modo": "existente",
+   "alvo": "#t-sobre",
+   "onde": "inicio",
+   "livro": {
+    "titulo": {
+     "pt": "Os 72 anjos e a hierarquia celeste",
+     "en": "The 72 angels and the celestial hierarchy",
+     "es": "Los 72 ángeles y la jerarquía celeste"
+    },
+    "ficha": {
+     "pt": "Êxodo 14 · Pseudo-Dionísio, c. 500 · Lenain, 1823",
+     "en": "Exodus 14 · Pseudo-Dionysius, c. 500 · Lenain, 1823",
+     "es": "Éxodo 14 · Pseudo Dionisio, c. 500 · Lenain, 1823"
+    },
+    "texto": {
+     "pt": "Os nomes dos 72 anjos vêm de uma leitura cabalística de três versículos do Êxodo (14,19–21), com 72 letras cada um: lidos em ziguezague, eles formam 72 nomes de três letras, o «Nome Explícito» de Deus (Shem ha-Meforash), já conhecido na mística judaica medieval. Os nove coros — de Serafins a Anjos — vêm de outra fonte: A Hierarquia Celeste, escrita por volta do ano 500 por um autor cristão que assinava como Dionísio, o Areopagita.\n\nA ideia de que cada anjo rege cinco dias do ano e protege quem nasce neles é bem mais recente. Ela se popularizou com La Science cabalistique (1823), do francês Lazare Lenain, e com os ocultistas que o seguiram; por isso as tabelas variam de um autor para outro.",
+     "en": "The names of the 72 angels come from a kabbalistic reading of three verses of Exodus (14:19–21), each 72 letters long: read in a zigzag, they yield 72 three-letter names, the “Explicit Name” of God (Shem ha-Meforash), already known in medieval Jewish mysticism. The nine choirs, from Seraphim to Angels, come from another source: The Celestial Hierarchy, written around the year 500 by a Christian author who signed himself Dionysius the Areopagite.\n\nThe idea that each angel rules five days of the year and protects those born on them is much more recent. It became popular through La Science cabalistique (1823), by the Frenchman Lazare Lenain, and the occultists who followed him, which is why the tables vary from one author to another.",
+     "es": "Los nombres de los 72 ángeles proceden de una lectura cabalística de tres versículos del Éxodo (14,19–21), de 72 letras cada uno: leídos en zigzag, forman 72 nombres de tres letras, el «Nombre Explícito» de Dios (Shem ha-Meforash), ya conocido en la mística judía medieval. Los nueve coros, de Serafines a Ángeles, vienen de otra fuente: La jerarquía celeste, escrita hacia el año 500 por un autor cristiano que firmaba como Dionisio Areopagita.\n\nLa idea de que cada ángel rige cinco días del año y protege a quien nace en ellos es mucho más reciente. Se popularizó con La Science cabalistique (1823), del francés Lazare Lenain, y con los ocultistas que lo siguieron; por eso las tablas varían de un autor a otro."
+    }
+   },
+   "fonte": "fontes"
+  },
+  "santoral": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "O Martirológio Romano",
+     "en": "The Roman Martyrology",
+     "es": "El Martirologio romano"
+    },
+    "ficha": {
+     "pt": "Igreja Católica · 1584 · edição atual de 2004",
+     "en": "Catholic Church · 1584 · current edition 2004",
+     "es": "Iglesia católica · 1584 · edición actual de 2004"
+    },
+    "texto": {
+     "pt": "Desde os primeiros séculos, as igrejas cristãs guardavam listas dos mártires com o dia de sua morte — o «dia natalício» para o céu —, lidas na oração comunitária. Na Idade Média, essas listas cresceram em martirológios como os de Beda (séc. VIII) e de Usuardo (séc. IX), o mais usado no Ocidente.\n\nDepois do Concílio de Trento, o papa Gregório XIII publicou em 1584 o Martyrologium Romanum, obrigatório para toda a Igreja latina, e o cardeal Cesare Baronio o anotou e corrigiu nos anos seguintes. Revisto muitas vezes, o martirológio foi reformado depois do Concílio Vaticano II; a edição típica atual, de 2004, registra milhares de santos e beatos, dia a dia, com uma nota breve sobre cada um.",
+     "en": "From the earliest centuries, Christian churches kept lists of martyrs with the day of their death, their “birthday” into heaven, read out in common prayer. In the Middle Ages these lists grew into martyrologies such as those of Bede (8th century) and Usuard (9th century), the most widely used in the West.\n\nAfter the Council of Trent, Pope Gregory XIII issued the Martyrologium Romanum in 1584, binding on the whole Latin Church, and Cardinal Cesare Baronius annotated and corrected it in the following years. Revised many times, the martyrology was reformed after the Second Vatican Council; the current typical edition, of 2004, lists thousands of saints and blesseds, day by day, with a brief note on each.",
+     "es": "Desde los primeros siglos, las iglesias cristianas guardaban listas de los mártires con el día de su muerte, su «natalicio» para el cielo, que se leían en la oración comunitaria. En la Edad Media esas listas crecieron en martirologios como los de Beda (siglo VIII) y Usuardo (siglo IX), el más usado en Occidente.\n\nTras el Concilio de Trento, el papa Gregorio XIII publicó en 1584 el Martyrologium Romanum, obligatorio para toda la Iglesia latina, y el cardenal César Baronio lo anotó y corrigió en los años siguientes. Revisado muchas veces, el martirologio se reformó después del Concilio Vaticano II; la edición típica actual, de 2004, registra miles de santos y beatos, día por día, con una breve nota sobre cada uno."
+    }
+   }
+  },
+  "astrocat": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Cat Astrology",
+     "en": "Cat Astrology",
+     "es": "Cat Astrology"
+    },
+    "ficha": {
+     "pt": "Mary Daniels · Nova York · 1976",
+     "en": "Mary Daniels · New York · 1976",
+     "es": "Mary Daniels · Nueva York · 1976"
+    },
+    "texto": {
+     "pt": "Cat Astrology foi publicado em 1976 pela editora William Morrow, de Nova York, em plena onda de livros de astrologia popular que marcou os Estados Unidos dos anos 1970. Mary Daniels aplicou aos gatos o vocabulário dos doze signos: para cada um, descreveu o temperamento felino típico, o jeito de brincar, de dormir e de se relacionar, e as combinações mais e menos felizes entre gato e tutor.\n\nO livro é uma obra de humor afetuoso e observação de quem convive com gatos, não um tratado astrológico, e é assim que este app o lê: como um jogo para olhar o próprio gato com mais atenção.",
+     "en": "Cat Astrology was published in 1976 by William Morrow in New York, at the height of the wave of popular astrology books that swept the United States in the 1970s. Mary Daniels applied the vocabulary of the twelve signs to cats: for each one she described the typical feline temperament, its way of playing, sleeping and relating, and the happiest and least happy matches between cat and owner.\n\nThe book is a work of affectionate humour and of observation by someone who lives with cats, not an astrological treatise, and that is how this app reads it: as a game for looking at your own cat more closely.",
+     "es": "Cat Astrology se publicó en 1976 en la editorial William Morrow, de Nueva York, en plena ola de libros de astrología popular que marcó los Estados Unidos de los años setenta. Mary Daniels aplicó a los gatos el vocabulario de los doce signos: para cada uno describió el temperamento felino típico, su modo de jugar, dormir y relacionarse, y las combinaciones más y menos felices entre gato y dueño.\n\nEl libro es una obra de humor afectuoso y de observación de quien convive con gatos, no un tratado astrológico, y así lo lee esta app: como un juego para mirar al propio gato con más atención."
+    }
+   }
+  },
+  "gliding": {
+   "modo": "novo",
+   "livro": {
+    "titulo": {
+     "pt": "Reality Transurfing",
+     "en": "Reality Transurfing",
+     "es": "Reality Transurfing"
+    },
+    "ficha": {
+     "pt": "Vadim Zeland · Rússia · 2004–2006",
+     "en": "Vadim Zeland · Russia · 2004–2006",
+     "es": "Vadim Zeland · Rusia · 2004–2006"
+    },
+    "texto": {
+     "pt": "Vadim Zeland é o pseudônimo de um autor russo que se apresenta como ex-físico e quase não aparece em público. O primeiro volume de Reality Transurfing, O Espaço das Variantes, saiu em Moscou em 2004; até 2006 vieram mais quatro, e a série virou um fenômeno editorial na Rússia antes de ser traduzida para dezenas de línguas.\n\nA obra descreve a realidade como um espaço infinito de variantes, entre as quais cada pessoa desliza de acordo com suas intenções. Daí vêm conceitos como pêndulos — estruturas que se alimentam da energia de quem as segue —, importância excessiva e intenção externa. Zeland publicou depois guias práticos e livros derivados do método.",
+     "en": "Vadim Zeland is the pen name of a Russian author who describes himself as a former physicist and rarely appears in public. The first volume of Reality Transurfing, The Space of Variations, came out in Moscow in 2004; four more followed by 2006, and the series became a publishing phenomenon in Russia before being translated into dozens of languages.\n\nThe work describes reality as an infinite space of variations through which each person glides according to their intentions. From this come concepts such as pendulums (structures that feed on the energy of their followers), excess importance and outer intention. Zeland later published practical guides and books derived from the method.",
+     "es": "Vadim Zeland es el seudónimo de un autor ruso que se presenta como ex físico y casi no aparece en público. El primer volumen de Reality Transurfing, El espacio de las variantes, salió en Moscú en 2004; hasta 2006 llegaron otros cuatro, y la serie se convirtió en un fenómeno editorial en Rusia antes de traducirse a decenas de lenguas.\n\nLa obra describe la realidad como un espacio infinito de variantes, entre las que cada persona se desliza según sus intenciones. De ahí vienen conceptos como los péndulos (estructuras que se alimentan de la energía de quienes los siguen), la importancia excesiva y la intención externa. Zeland publicó después guías prácticas y libros derivados del método."
+    }
+   }
+  },
+  "ronin": {
+   "modo": "novo",
+   "fonte": "jogo",
+   "livro": {
+    "titulo": {
+     "pt": "Ronin",
+     "en": "Ronin",
+     "es": "Ronin"
+    },
+    "ficha": {
+     "pt": "Tiago Junges · Coisinha Verde · 2019",
+     "en": "Tiago Junges · Coisinha Verde · 2019",
+     "es": "Tiago Junges · Coisinha Verde · 2019"
+    },
+    "texto": {
+     "pt": "Ronin é um jogo narrativo solo do designer brasileiro Tiago Junges, publicado em 2019 pelo selo Coisinha Verde. O jogador conduz um rōnin — um samurai sem senhor, que perdeu a honra e o lugar no mundo — pela estrada do Japão feudal, em busca de redenção.\n\nCom dois dados e poucas regras, cada sessão gera encontros, escolhas e duelos que o próprio jogador narra. O jogo pertence à tradição dos RPGs solo, em que a história nasce do diálogo entre as regras e a imaginação de quem joga; este app automatiza as tabelas e guarda a jornada.",
+     "en": "Ronin is a solo narrative game by the Brazilian designer Tiago Junges, published in 2019 under the Coisinha Verde label. The player guides a rōnin (a masterless samurai who has lost his honour and his place in the world) along the roads of feudal Japan in search of redemption.\n\nWith two dice and a handful of rules, each session produces encounters, choices and duels that the player narrates. The game belongs to the tradition of solo RPGs, in which the story arises from the dialogue between the rules and the player's imagination; this app automates the tables and keeps the journey.",
+     "es": "Ronin es un juego narrativo en solitario del diseñador brasileño Tiago Junges, publicado en 2019 por el sello Coisinha Verde. El jugador guía a un rōnin (un samurái sin señor, que perdió el honor y su lugar en el mundo) por los caminos del Japón feudal, en busca de redención.\n\nCon dos dados y pocas reglas, cada sesión genera encuentros, decisiones y duelos que el propio jugador narra. El juego pertenece a la tradición de los RPG en solitario, en los que la historia nace del diálogo entre las reglas y la imaginación de quien juega; esta app automatiza las tablas y guarda el viaje."
+    }
+   }
+  },
+  "dons-e-sombras": {
+   "modo": "novo",
+   "como": {
+    "pt": "Toque um glifo na roda do Céu para abrir o signo: elemento, modalidade, regente, e o dom e a sombra que ele traz. Em Signos e Astros estão as fichas dos doze signos e dos planetas, luminares, Quíron e nodos. Em Meu Mapa, escolha o signo de cada astro ou calcule pelo nascimento (data, hora e local), e leia o dom e a sombra de cada posicionamento; tudo fica salvo no seu aparelho.\n\nSaber reúne os aspectos maiores e um pequeno glossário. Os textos resumem e adaptam The Astrology Guide, de Claudia Trivelas (2023), para estudo pessoal. Astrologia é uma linguagem simbólica, não uma previsão.",
+    "en": "Tap a glyph on the Sky wheel to open a sign: element, modality, ruler, and the gift and shadow it carries. Signs and Planets hold the profiles of the twelve signs and of the planets, luminaries, Chiron and nodes. In My Chart, choose the sign of each planet or calculate them from your birth (date, time and place), and read the gift and shadow of each placement; everything is saved on your device.\n\nLearn gathers the major aspects and a short glossary. The texts summarise and adapt Claudia Trivelas's The Astrology Guide (2023) for personal study. Astrology is a symbolic language, not a forecast.",
+    "es": "Toca un glifo en la rueda del Cielo para abrir el signo: elemento, modalidad, regente, y el don y la sombra que trae. En Signos y Astros están las fichas de los doce signos y de los planetas, luminarias, Quirón y nodos. En Mi Carta, elige el signo de cada astro o calcúlalo por el nacimiento (fecha, hora y lugar), y lee el don y la sombra de cada posición; todo queda guardado en tu dispositivo.\n\nSaber reúne los aspectos mayores y un pequeño glosario. Los textos resumen y adaptan The Astrology Guide, de Claudia Trivelas (2023), para estudio personal. La astrología es un lenguaje simbólico, no una predicción."
+   }
+  },
+  "eneagram": {
+   "modo": "novo",
+   "como": {
+    "pt": "O Teste traz 36 afirmações; para cada uma, você indica o quanto ela descreve como você costuma ser na maior parte da vida, não só hoje. Ao final, o app soma as respostas por tipo e mostra o seu tipo mais provável e os mais próximos; leva cerca de cinco minutos.\n\nEm Tipos está o guia dos nove tipos — medos, desejos, asas, caminhos de crescimento e de estresse — e em Relações, como cada par de tipos tende a se combinar. O conteúdo se baseia em The Complete Guide to the Enneagram, de Sierra Mackenzie. É um instrumento de autoconhecimento, não um diagnóstico psicológico.",
+    "en": "The Test has 36 statements; for each one you say how well it describes how you usually are for most of your life, not just today. At the end the app adds up the answers by type and shows your most likely type and the closest ones; it takes about five minutes.\n\nTypes holds the guide to the nine types (fears, desires, wings, paths of growth and stress) and Relationships shows how each pair of types tends to combine. The content is based on Sierra Mackenzie's The Complete Guide to the Enneagram. It is a tool for self-knowledge, not a psychological diagnosis.",
+    "es": "El Test trae 36 afirmaciones; para cada una indicas cuánto describe cómo sueles ser la mayor parte de tu vida, no solo hoy. Al final la app suma las respuestas por tipo y muestra tu tipo más probable y los más cercanos; lleva unos cinco minutos.\n\nEn Tipos está la guía de los nueve tipos (miedos, deseos, alas, caminos de crecimiento y de estrés) y en Relaciones, cómo tiende a combinarse cada par de tipos. El contenido se basa en The Complete Guide to the Enneagram, de Sierra Mackenzie. Es una herramienta de autoconocimiento, no un diagnóstico psicológico."
+   }
+  },
+  "herbarium": {
+   "modo": "novo",
+   "como": {
+    "pt": "Em Plantas Medicinais, busque por nome, sintoma, propriedade ou contraindicação, e filtre por categoria e sistema do corpo; cada ficha traz nome científico, origem, ações, modo de uso e cuidados. O Guia Rápido organiza as plantas por queixa — dor de cabeça, insônia, digestão, gripe e outras.\n\nMétodos & Receitas ensina os preparos caseiros (infusão, decocção, tintura, compressa e outros). A Ficha de Saúde calcula a meta diária de água pelo seu peso e traz uma lista de hábitos e cuidados de segurança; Favoritos reúne as plantas marcadas. O uso de plantas medicinais não substitui orientação médica.",
+    "en": "In Medicinal Plants, search by name, symptom, property or contraindication and filter by category and body system; each profile gives the scientific name, origin, actions, how to use it and precautions. The Quick Guide arranges the plants by complaint: headache, insomnia, digestion, flu and others.\n\nMethods & Recipes teaches home preparations (infusion, decoction, tincture, compress and more). The Health Record works out a daily water target from your weight and offers a checklist of habits and safety precautions; Favourites gathers the plants you mark. Using medicinal plants does not replace medical advice.",
+    "es": "En Plantas Medicinales, busca por nombre, síntoma, propiedad o contraindicación, y filtra por categoría y sistema del cuerpo; cada ficha trae nombre científico, origen, acciones, modo de uso y cuidados. La Guía Rápida ordena las plantas por dolencia: dolor de cabeza, insomnio, digestión, gripe y otras.\n\nMétodos y Recetas enseña los preparados caseros (infusión, decocción, tintura, compresa y otros). La Ficha de Salud calcula la meta diaria de agua según tu peso y trae una lista de hábitos y cuidados de seguridad; Favoritos reúne las plantas marcadas. El uso de plantas medicinales no sustituye la orientación médica."
+   }
+  },
+  "mahalilah": {
+   "modo": "novo",
+   "como": {
+    "pt": "Mahalilah é um jogo de autoconhecimento de 72 casas, distribuídas em 8 planos, jogado com um único dado, na linhagem do antigo Leela indiano. A alma começa repousando na casa 68, a Plena Consciência; para nascer no jogo, lança-se o dado até sair o 6, e cada número anterior traz uma mensagem.\n\nDepois, caminha-se casa a casa: as espadas (virtudes) elevam, as serpentes (vícios) devolvem a uma lição anterior, e nas últimas casas o dado vai e volta até o retorno exato à casa 68. Em cada casa, leia a mensagem e, se quiser, anote o que ela espelha na sua vida. O app segue o manual do jogador de Beto Mancini.",
+    "en": "Mahalilah is a self-knowledge game of 72 houses arranged in 8 planes and played with a single die, in the lineage of the ancient Indian Leela. The soul begins resting in house 68, Full Consciousness; to be born into the game you throw the die until a 6 comes up, and each earlier number brings a message.\n\nThen you move house by house: swords (virtues) lift you up, serpents (vices) send you back to an earlier lesson, and in the last houses the die goes back and forth until you return exactly to house 68. In each house, read the message and, if you like, note what it mirrors in your life. The app follows Beto Mancini's player's handbook.",
+    "es": "Mahalilah es un juego de autoconocimiento de 72 casas, repartidas en 8 planos y jugado con un solo dado, en la línea del antiguo Leela indio. El alma empieza descansando en la casa 68, la Plena Conciencia; para nacer en el juego se lanza el dado hasta que sale el 6, y cada número anterior trae un mensaje.\n\nDespués se avanza casa por casa: las espadas (virtudes) elevan, las serpientes (vicios) devuelven a una lección anterior, y en las últimas casas el dado va y vuelve hasta regresar exactamente a la casa 68. En cada casa, lee el mensaje y, si quieres, anota lo que refleja en tu vida. La app sigue el manual del jugador de Beto Mancini."
+   }
+  },
+  "mente-nova": {
+   "modo": "novo",
+   "como": {
+    "pt": "Mente Nova é um companheiro diário de transformação pessoal. Em Hoje, um princípio do dia orienta a reflexão. Em Prática, uma respiração guiada: siga o orbe, que cresce na inspiração e recolhe na expiração, nos ritmos 4·2·6, coerência cardíaca 5·5 ou silêncio, por 3 a 15 minutos.\n\nEm Ensaio, você ensaia mentalmente quem quer se tornar — como pensa, sente e age esse novo eu — e registra a prática. Jornada mostra o caminho percorrido dia a dia. Tudo o que você escreve fica guardado só no seu aparelho.",
+    "en": "New Mind is a daily companion for personal change. In Today, a principle of the day guides your reflection. In Practice, a guided breath: follow the orb, which grows as you breathe in and draws back as you breathe out, in the 4·2·6 rhythm, 5·5 heart coherence or silence, for 3 to 15 minutes.\n\nIn Rehearsal you mentally rehearse who you want to become (how that new self thinks, feels and acts) and record the practice. Journey shows the path walked day by day. Everything you write is stored only on your device.",
+    "es": "Mente Nueva es un compañero diario de transformación personal. En Hoy, un principio del día orienta la reflexión. En Práctica, una respiración guiada: sigue el orbe, que crece al inspirar y se recoge al espirar, en los ritmos 4·2·6, coherencia cardíaca 5·5 o silencio, de 3 a 15 minutos.\n\nEn Ensayo ensayas mentalmente quién quieres llegar a ser (cómo piensa, siente y actúa ese nuevo yo) y registras la práctica. Jornada muestra el camino recorrido día a día. Todo lo que escribes se guarda solo en tu dispositivo."
+   }
+  },
+  "microgames": {
+   "modo": "novo",
+   "como": {
+    "pt": "Microgames é um fliperama de bolso com seis jogos curtos: Pong, Tijolos, Malabares, Flappy, Dino Run e Jetpack. Escolha o jogo, o adversário (computador ou dois jogadores, quando houver) e o controle: toque, teclado, câmera ou microfone.\n\nCom a câmera, o jogo segue o seu movimento diante da tela; com o microfone, reage ao volume da sua voz. A imagem e o som são processados no próprio navegador e não saem do aparelho. Placar guarda os recordes de cada jogo, e Ajustes muda a dificuldade, a velocidade, o som e a sensibilidade do microfone.",
+    "en": "Microgames is a pocket arcade with six short games: Pong, Bricks, Juggling, Flappy, Dino Run and Jetpack. Choose the game, the opponent (computer or two players, where available) and the control: touch, keyboard, camera or microphone.\n\nWith the camera, the game follows your movement in front of the screen; with the microphone, it responds to how loud your voice is. Image and sound are processed in the browser itself and never leave the device. Scores keeps each game's records, and Settings changes the difficulty, speed, sound and microphone sensitivity.",
+    "es": "Microgames es un arcade de bolsillo con seis juegos cortos: Pong, Ladrillos, Malabares, Flappy, Dino Run y Jetpack. Elige el juego, el rival (computadora o dos jugadores, cuando lo hay) y el control: toque, teclado, cámara o micrófono.\n\nCon la cámara, el juego sigue tu movimiento frente a la pantalla; con el micrófono, reacciona al volumen de tu voz. La imagen y el sonido se procesan en el propio navegador y no salen del dispositivo. Marcador guarda los récords de cada juego, y Ajustes cambia la dificultad, la velocidad, el sonido y la sensibilidad del micrófono."
+   }
+  },
+  "novenario": {
+   "modo": "novo",
+   "como": {
+    "pt": "Uma novena é uma oração feita durante nove dias seguidos, em geral para pedir uma graça ou preparar uma festa. O Novenário reúne 29 novenas do Compêndio de Novenas — a Nossa Senhora, ao Sagrado Coração, a santos e para os tempos litúrgicos — com o texto de cada um dos nove dias.\n\nEm Hoje aparecem as novenas da época, que começam nove dias antes de cada festa. Em Novenas está a lista completa, ordenada pelo calendário. Ao começar uma novena, o app marca o dia em que você está e o progresso até o nono; em Guardados ficam as favoritas. Tudo fica no seu aparelho, e o botão Letra ajusta o tamanho do texto.",
+    "en": "A novena is a prayer said over nine consecutive days, usually to ask for a grace or to prepare for a feast. Novenário gathers 29 novenas from the Compêndio de Novenas (to Our Lady, the Sacred Heart, the saints and for the liturgical seasons) with the text for each of the nine days.\n\nToday shows the novenas of the season, which begin nine days before each feast. Novenas holds the full list, ordered by the calendar. When you start a novena, the app marks the day you are on and your progress to the ninth; Saved keeps your favourites. Everything stays on your device, and the Text button adjusts the font size.",
+    "es": "Una novena es una oración que se reza durante nueve días seguidos, por lo general para pedir una gracia o preparar una fiesta. El Novenario reúne 29 novenas del Compêndio de Novenas (a Nuestra Señora, al Sagrado Corazón, a los santos y para los tiempos litúrgicos) con el texto de cada uno de los nueve días.\n\nEn Hoy aparecen las novenas de la época, que empiezan nueve días antes de cada fiesta. En Novenas está la lista completa, ordenada por el calendario. Al empezar una novena, la app marca el día en que estás y el avance hasta el noveno; en Guardados quedan las favoritas. Todo queda en tu dispositivo, y el botón Letra ajusta el tamaño del texto."
+   }
+  },
+  "rosario": {
+   "modo": "novo",
+   "como": {
+    "pt": "Em Rezar, o Rosário é percorrido conta a conta, em 74 passos: sinal da cruz, Credo, as orações de abertura e, em cada mistério, o Pai-Nosso, as dez Ave-Marias e o Glória. Toque numa conta do terço para ir até ela, ou avance com os botões e as setas do teclado; cada oração pode ser lida no idioma do app ou em latim.\n\nO app sugere os mistérios do dia — gozosos, dolorosos, gloriosos e luminosos — e em Mistérios traz a meditação de cada um. Orações reúne os textos completos, e Progresso registra os terços rezados, guardados só no seu aparelho.",
+    "en": "In Pray, the Rosary is walked bead by bead in 74 steps: sign of the cross, Creed, the opening prayers and, for each mystery, the Our Father, ten Hail Marys and the Glory Be. Tap a bead to jump to it, or move on with the buttons and the keyboard arrows; each prayer can be read in the app's language or in Latin.\n\nThe app suggests the mysteries of the day (joyful, sorrowful, glorious and luminous) and Mysteries offers a meditation on each. Prayers gathers the full texts, and Progress records the rosaries prayed, stored only on your device.",
+    "es": "En Rezar, el Rosario se recorre cuenta por cuenta, en 74 pasos: señal de la cruz, Credo, las oraciones de apertura y, en cada misterio, el Padrenuestro, las diez Avemarías y el Gloria. Toca una cuenta para ir a ella, o avanza con los botones y las flechas del teclado; cada oración puede leerse en el idioma de la app o en latín.\n\nLa app sugiere los misterios del día (gozosos, dolorosos, gloriosos y luminosos) y en Misterios trae la meditación de cada uno. Oraciones reúne los textos completos, y Progreso registra los rosarios rezados, guardados solo en tu dispositivo."
+   }
+  },
+  "tonica": {
+   "modo": "novo",
+   "como": {
+    "pt": "Tônica é um gerador de tons. Em tocar, escolha uma frequência — a escala Solfeggio, os tons dos chakras com os mantras bija e as vogais, os tons planetários calculados por Hans Cousto e afinações como 432 Hz — e ela soa como uma onda pura, gerada pelo próprio navegador, sem gravações. Com fones, o modo binaural toca uma frequência ligeiramente diferente em cada ouvido.\n\nO afinador usa o microfone para mostrar a nota e a frequência do que você canta ou toca, e o catálogo descreve os trinta tons. Prática guarda suas sessões, e o guia sugere como usar: volume baixo e alguns minutos todos os dias. As descrições vêm de tradições de trabalho com o som, não de evidência médica.",
+    "en": "Tônica is a tone generator. In play, choose a frequency (the Solfeggio scale, the chakra tones with their bija mantras and vowels, the planetary tones calculated by Hans Cousto, and tunings such as 432 Hz) and it sounds as a pure wave generated by the browser itself, with no recordings. With headphones, binaural mode plays a slightly different frequency in each ear.\n\nThe tuner uses the microphone to show the note and frequency of what you sing or play, and the catalogue describes the thirty tones. Practice keeps your sessions, and the guide suggests how to use it: low volume and a few minutes every day. The descriptions come from traditions of sound work, not from medical evidence.",
+    "es": "Tônica es un generador de tonos. En tocar, elige una frecuencia (la escala Solfeggio, los tonos de los chakras con sus mantras bija y vocales, los tonos planetarios calculados por Hans Cousto y afinaciones como 432 Hz) y suena como una onda pura, generada por el propio navegador, sin grabaciones. Con auriculares, el modo binaural toca una frecuencia ligeramente distinta en cada oído.\n\nEl afinador usa el micrófono para mostrar la nota y la frecuencia de lo que cantas o tocas, y el catálogo describe los treinta tonos. Práctica guarda tus sesiones, y la guía sugiere cómo usarla: volumen bajo y unos minutos cada día. Las descripciones vienen de tradiciones de trabajo con el sonido, no de evidencia médica."
+   }
+  },
+  "trigono": {
+   "modo": "novo",
+   "como": {
+    "pt": "Trígono é um jogo de pinos e elásticos para 2 a 4 jogadores, ou contra o computador. Cada lance estica um elástico em linha reta por quatro pinos; a partir do segundo, ele precisa passar por um pino que já tenha elástico, e o caminho tem de estar livre. Toque num pino para ver os destinos possíveis e toque no destino para esticar.\n\nQuem fecha um triângulo pequeno o conquista e marca com uma ficha da sua cor — um lance pode fechar até seis. A partida acaba quando alguém usa as 21 fichas ou não há mais lances, e vence quem tiver mais triângulos. É uma versão digital do jogo conhecido como Triggle.",
+    "en": "Trígono is a game of pegs and rubber bands for 2 to 4 players, or against the computer. Each move stretches a band in a straight line across four pegs; from the second move on it must pass through a peg that already has a band, and the path must be clear. Tap a peg to see the possible endpoints and tap one to stretch the band.\n\nWhoever closes a small triangle claims it and marks it with a token of their colour (one move can close up to six). The game ends when someone uses all 21 tokens or no moves remain, and the player with the most triangles wins. It is a digital version of the game known as Triggle.",
+    "es": "Trígono es un juego de clavijas y elásticos para 2 a 4 jugadores, o contra la computadora. Cada jugada estira un elástico en línea recta por cuatro clavijas; desde la segunda, debe pasar por una clavija que ya tenga elástico, y el camino tiene que estar libre. Toca una clavija para ver los destinos posibles y toca uno para estirar.\n\nQuien cierra un triángulo pequeño lo conquista y lo marca con una ficha de su color (una jugada puede cerrar hasta seis). La partida termina cuando alguien usa sus 21 fichas o no quedan jugadas, y gana quien tenga más triángulos. Es una versión digital del juego conocido como Triggle."
+   }
+  },
+  "regio": {
+   "modo": "novo",
+   "como": {
+    "pt": "Regio é um quebra-cabeça de xadrez num tabuleiro 3×3, inspirado no jogo de tabuleiro The Royal Study. Cada cartão mostra uma posição-alvo, e o desafio é levar as peças até ela no menor número de lances. As peças andam como no xadrez, mas sem capturas: só vão para casas vazias, e dama, torre e bispo não saltam outras peças.\n\nNa partida, os dois jogadores estudam o cartão e fazem apostas cada vez menores de quantos lances precisam; quem fizer a menor aposta tem de provar no tabuleiro, e vence quem chegar a 6 pontos. Fora da mesa, há o desafio do dia, uma campanha de estudos, provas contra o relógio, o ateliê para criar posições e os recordes.",
+    "en": "Regio is a chess puzzle on a 3×3 board, inspired by the board game The Royal Study. Each card shows a target position, and the challenge is to bring the pieces to it in the fewest moves. The pieces move as in chess but without captures: they only go to empty squares, and queen, rook and bishop cannot jump over other pieces.\n\nIn a match, the two players study the card and bid ever lower numbers of moves; whoever makes the lowest bid must prove it on the board, and the first to 6 points wins. Away from the table there is the daily challenge, a campaign of studies, races against the clock, the workshop for creating positions and the records.",
+    "es": "Regio es un rompecabezas de ajedrez en un tablero de 3×3, inspirado en el juego de mesa The Royal Study. Cada tarjeta muestra una posición objetivo, y el desafío es llevar las piezas hasta ella en el menor número de jugadas. Las piezas se mueven como en el ajedrez, pero sin capturas: solo van a casillas vacías, y dama, torre y alfil no saltan otras piezas.\n\nEn la partida, los dos jugadores estudian la tarjeta y hacen apuestas cada vez menores de cuántas jugadas necesitan; quien hace la menor apuesta debe demostrarla en el tablero, y gana quien llega a 6 puntos. Fuera de la mesa están el desafío del día, una campaña de estudios, pruebas contra reloj, el taller para crear posiciones y los récords."
+   }
+  },
+  "imsak": {
+   "modo": "novo",
+   "como": {
+    "pt": "Imsak calcula os horários de oração e de jejum — imsak, suhoor, fajr e iftar no maghrib — para o lugar que você escolher, com o algoritmo astronômico do PrayTimes.org. Você escolhe a convenção da sua comunidade: Liga Mundial Muçulmana, ISNA, Egito, Umm al-Qura, Karachi, Teerã, Jafari ou Kemenag (Indonésia).\n\nO Calendário mostra o mês hijri com os dias de jejum sunnah — seis dias de Shawwal, segundas e quintas, os dias brancos, Arafah e Ashura. Em Meu jejum você marca os dias jejuados e segue um plano para continuar depois do Ramadã: dias sunnah, janela 16:8 ou 5:2. Aprender reúne hadices sobre o jejum, em tradução livre. A localização e os registros ficam no seu aparelho.",
+    "en": "Imsak calculates prayer and fasting times (imsak, suhoor, fajr and iftar at maghrib) for the place you choose, using the PrayTimes.org astronomical algorithm. You pick your community's convention: Muslim World League, ISNA, Egypt, Umm al-Qura, Karachi, Tehran, Jafari or Kemenag (Indonesia).\n\nThe Calendar shows the Hijri month with the sunnah fasting days: six days of Shawwal, Mondays and Thursdays, the white days, Arafah and Ashura. In My fast you mark the days you fasted and follow a plan to keep going after Ramadan: sunnah days, a 16:8 window or 5:2. Learn gathers hadiths on fasting in free translation. Your location and records stay on your device.",
+    "es": "Imsak calcula los horarios de oración y de ayuno (imsak, suhoor, fajr e iftar en el maghrib) para el lugar que elijas, con el algoritmo astronómico de PrayTimes.org. Eliges la convención de tu comunidad: Liga Mundial Musulmana, ISNA, Egipto, Umm al-Qura, Karachi, Teherán, Jafari o Kemenag (Indonesia).\n\nEl Calendario muestra el mes hiyrí con los días de ayuno sunnah: seis días de Shawwal, lunes y jueves, los días blancos, Arafah y Ashura. En Mi ayuno marcas los días ayunados y sigues un plan para continuar después del Ramadán: días sunnah, ventana 16:8 o 5:2. Aprender reúne hadices sobre el ayuno, en traducción libre. La ubicación y los registros quedan en tu dispositivo."
+   }
+  },
+  "specforge": {
+   "modo": "novo",
+   "como": {
+    "pt": "SpecForge monta a constitution de um projeto do GitHub Spec Kit — o arquivo .specify/memory/constitution.md, com os princípios não negociáveis que o agente relê em cada comando, de /speckit.specify a /speckit.implement. Em Projeto, descreva o produto e a stack; em Princípios, escolha entre 35 princípios prontos e ajuste o texto de cada um.\n\nEm Design, defina o design system, com checagem de contraste WCAG das cores; em Regras, as regras de governança e de revisão. Exportar gera o constitution.md, pronto para colar no repositório, e o Guia explica o que deve e o que não deve entrar numa constitution. Nada sai do seu navegador.",
+    "en": "SpecForge builds the constitution of a GitHub Spec Kit project: the .specify/memory/constitution.md file, with the non-negotiable principles the agent rereads at every command, from /speckit.specify to /speckit.implement. In Project, describe the product and the stack; in Principles, choose from 35 ready-made principles and adjust the wording of each.\n\nIn Design, define the design system, with WCAG contrast checks on the colours; in Rules, the governance and review rules. Export generates constitution.md, ready to drop into the repository, and the Guide explains what belongs in a constitution and what does not. Nothing leaves your browser.",
+    "es": "SpecForge arma la constitution de un proyecto de GitHub Spec Kit: el archivo .specify/memory/constitution.md, con los principios no negociables que el agente relee en cada comando, de /speckit.specify a /speckit.implement. En Proyecto, describe el producto y la stack; en Principios, elige entre 35 principios listos y ajusta el texto de cada uno.\n\nEn Diseño, define el design system, con comprobación de contraste WCAG de los colores; en Reglas, las reglas de gobernanza y de revisión. Exportar genera el constitution.md, listo para el repositorio, y la Guía explica qué debe y qué no debe entrar en una constitution. Nada sale de tu navegador."
+   }
+  },
+  "piqup": {
+   "modo": "novo",
+   "como": {
+    "pt": "Piqup é uma caixa de ferramentas do acaso: dados e cartas para jogos, números aleatórios, cara ou coroa, loterias e keno, roleta, sorteio de nomes e de equipes, senhas e textos. Os números vêm do gerador criptográfico do navegador (crypto.getRandomValues), com amostragem sem viés, e nada é enviado a servidores.\n\nCada sorteio pode gerar um comprovante, que depois se confere em Aprender para saber se o resultado foi alterado. Ali também há um teste de aleatoriedade, que gera uma amostra e aplica quatro testes estatísticos, e a explicação da origem dos números, dos limites e dos atalhos de teclado.",
+    "en": "Piqup is a toolbox of chance: dice and cards for games, random numbers, heads or tails, lotteries and keno, roulette, drawing names and teams, passwords and texts. The numbers come from the browser's cryptographic generator (crypto.getRandomValues), with unbiased sampling, and nothing is sent to servers.\n\nEach draw can produce a receipt, which can later be checked in Learn to see whether the result was altered. Learn also has a randomness test, which generates a sample and runs four statistical tests, and an explanation of where the numbers come from, the limits and the keyboard shortcuts.",
+    "es": "Piqup es una caja de herramientas del azar: dados y cartas para juegos, números aleatorios, cara o cruz, loterías y keno, ruleta, sorteo de nombres y de equipos, contraseñas y textos. Los números vienen del generador criptográfico del navegador (crypto.getRandomValues), con muestreo sin sesgo, y nada se envía a servidores.\n\nCada sorteo puede generar un comprobante, que luego se verifica en Aprender para saber si el resultado fue alterado. Allí también hay una prueba de aleatoriedad, que genera una muestra y aplica cuatro pruebas estadísticas, y la explicación del origen de los números, los límites y los atajos de teclado."
+   }
+  },
+  "praia": {
+   "modo": "existente",
+   "botao": "button[data-tela=about]",
+   "alvo": "main section.animate-fade-in, .trilho-main section.animate-fade-in",
+   "onde": "depois-titulo",
+   "como": {
+    "pt": "A PRAIA reúne ferramentas para escrever prompts melhores. O Otimizador Lyra, no Sandbox, transforma um pedido solto num prompt estruturado, com persona, raciocínio passo a passo e delimitadores. O PRO-SPEC organiza uma especificação em cinco camadas — Intenção, Contratos, Segurança, Motor e Orquestração — e compila o prompt a partir dela.\n\nEm Prompts está uma biblioteca de prompts de sistema prontos; em Tools, um catálogo comentado de ferramentas de IA; e em Training, material para aprender engenharia de prompts. Tudo roda no navegador: o que você escreve não é enviado a nenhum modelo nem servidor.",
+    "en": "PRAIA brings together tools for writing better prompts. The Lyra Optimizer, in the Sandbox, turns a loose request into a structured prompt with persona, step-by-step reasoning and delimiters. PRO-SPEC organises a specification into five layers (Intent, Contracts, Security, Engine and Orchestration) and compiles the prompt from it.\n\nPrompts holds a library of ready-made system prompts; Tools, an annotated catalogue of AI tools; and Training, material for learning prompt engineering. Everything runs in the browser: what you write is not sent to any model or server.",
+    "es": "PRAIA reúne herramientas para escribir mejores prompts. El Optimizador Lyra, en el Sandbox, convierte un pedido suelto en un prompt estructurado, con persona, razonamiento paso a paso y delimitadores. PRO-SPEC organiza una especificación en cinco capas (Intención, Contratos, Seguridad, Motor y Orquestación) y compila el prompt a partir de ella.\n\nEn Prompts hay una biblioteca de prompts de sistema listos; en Tools, un catálogo comentado de herramientas de IA; y en Training, material para aprender ingeniería de prompts. Todo funciona en el navegador: lo que escribes no se envía a ningún modelo ni servidor."
+   }
+  }
+ }
+}

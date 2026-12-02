@@ -1,0 +1,13 @@
+/* Oitava — numerologia cabalística: a oitava esfera, Hod; púrpura de templo, ouro de sinete e letras hebraicas em brasa. */
+@fonte cinzel-decorative "Cinzel Decorative" 400;
+@fonte cinzel-decorative "Cinzel Decorative" 700;
+@fonte cormorant-garamond "Cormorant Garamond" 500;
+@fonte cormorant-garamond "Cormorant Garamond" 500 italic;
+@fonte cormorant-garamond "Cormorant Garamond" 600;
+:root{--bg:#120C20;--bg2:#1B1430;--bg3:#231A3E;--ink:#EEE6D1;--muted:#ABA0C4;--gold:#D4AA55;--gold-soft:rgba(212,170,85,.28);--violet:#A688E0;
+  --serif:"Cormorant Garamond",Georgia,serif}
+[data-theme="light"]{--bg:#F1EAD9;--bg2:#FBF6EA;--bg3:#E9DFC8;--ink:#261A3E;--muted:#685D80;--gold:#86651A;--gold-soft:rgba(134,101,26,.30);--violet:#56359F}
+body{font-size:18.5px}
+h1,h2,h3,.brand h1{font-family:"Cinzel Decorative",Georgia,serif;font-weight:400;letter-spacing:.04em}
+.nav-base{margin-top:6px}
+main{background:radial-gradient(circle at 50% -60px,color-mix(in srgb,var(--violet) 18%,transparent),transparent 360px) no-repeat,var(--bg);background-attachment:local}

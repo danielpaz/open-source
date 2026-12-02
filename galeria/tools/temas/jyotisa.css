@@ -1,0 +1,9 @@
+/* Jyotiṣa — o céu védico: índigo de noite de templo, açafrão e kumkum; de dia, marfim de manuscrito em folha de palmeira. */
+@fonte laila "Laila" 400;
+@fonte laila "Laila" 500;
+@fonte laila "Laila" 600;
+:root{--f-display:"Laila",Georgia,serif;--indigo-noite:#12153A;--indigo-tinta:#1E2352;--indigo-veu:#2F3672;--acafrao:#EBA932;--kumkum:#C3352A}
+[data-theme="light"]{--bg:#F6EEDC;--superficie:#FFFAEF;--superficie-2:#EEE1C4;--texto:#1A1D45;--texto-suave:#6A6248;--acento:#A86A0A}
+h1,h2,h3,.painel h2,.aba .gl{font-family:var(--f-display)}
+#app>header{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acento) 10%,transparent),transparent)}
+[data-theme="dark"] main#main{background:radial-gradient(1px 1px at 18% 24%,rgba(255,240,200,.55),transparent 60%) repeat 0 0/260px 260px,radial-gradient(1.3px 1.3px at 70% 60%,rgba(235,169,50,.5),transparent 60%) repeat 0 0/340px 340px,var(--bg);background-attachment:local}

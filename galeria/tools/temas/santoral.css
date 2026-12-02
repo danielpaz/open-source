@@ -1,0 +1,20 @@
+/* Santoral — o Martirológio impresso: papel branco de missal, rubricas em vermelho, cores litúrgicas; à noite, vitral contra a pedra. */
+@fonte crimson-pro "Crimson Pro" 400;
+@fonte crimson-pro "Crimson Pro" 400 italic;
+@fonte crimson-pro "Crimson Pro" 600;
+@fonte cinzel "Cinzel" 400;
+:root{
+  --bg:#F5F3EE;--surface:#FFFFFF;--bg3:#EAE6DD;--ink:#1D1B22;--muted:#66606B;--rubric:#B3261E;--gold:#9C7A2B;--line:#DDD8CD;
+  --serif:"Cinzel","Trajan Pro",Georgia,serif;--text:"Crimson Pro",Georgia,serif;
+  --lit-verde:#2F6B45;--lit-roxo:#5B3A7A;--lit-branco:#C9A84A;
+}
+html[data-theme="dark"]{--bg:#100F16;--surface:#191823;--bg3:#211F2D;--ink:#ECE7DD;--muted:#A19BAA;--rubric:#F07B6C;--gold:#E0BD62;--line:#2D2A3B;--lit-verde:#6FBF8A;--lit-roxo:#B79BE0}
+body{font-size:19px}
+.brand h1{font-variant:normal;font-weight:400;letter-spacing:.22em;font-size:1.05rem}
+header{border-bottom:0;box-shadow:0 1px 0 var(--line),0 3px 0 var(--surface),0 4px 0 var(--rubric)}
+html[data-theme="dark"] header{box-shadow:0 1px 0 var(--line),0 4px 0 -1px var(--rubric)}
+h2.sec,h3.rub{font-family:var(--serif);font-weight:400;letter-spacing:.08em}
+.datemark .num{font-family:var(--serif)}
+ol.elogios li.first::first-letter{color:var(--rubric);font-family:var(--serif);font-size:1.6em}
+html[data-theme="dark"] main{background:radial-gradient(ellipse 40% 180px at 15% -30px,rgba(240,123,108,.12),transparent 70%) no-repeat,radial-gradient(ellipse 40% 180px at 85% -30px,rgba(111,140,224,.12),transparent 70%) no-repeat,var(--bg);background-attachment:local}
+h3.rub{font-style:normal}

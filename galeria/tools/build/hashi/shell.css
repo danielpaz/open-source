@@ -1,0 +1,37 @@
+/* ---- shell padrão do acervo ---- */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;margin:0}
+#root{height:100%}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:var(--hx-bg)}
+:root{--hx-bg:#F6F4EF;--hx-surface:#FFFFFF;--hx-ink:#14213D;--hx-muted:#5C6478;--hx-line:#E3DED3;--hx-acc:#1E3A8A;--hx-on:#E8EDF7}
+html[data-theme="dark"]{--hx-bg:#0D1220;--hx-surface:#141B2D;--hx-ink:#E6E9F2;--hx-muted:#98A1B8;--hx-line:#26304A;--hx-acc:#93B4FF;--hx-on:#1C2742}
+body{background:var(--hx-bg)!important;color:var(--hx-ink)!important}
+.hx-hdr{flex-shrink:0;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px calc(12px + env(safe-area-inset-left));border-bottom:1px solid var(--hx-line);background:var(--hx-surface)}
+.hx-brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--hx-acc);cursor:pointer}
+#btn-menu{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--hx-line);border-radius:10px;color:var(--hx-acc);background:none;cursor:pointer;flex-shrink:0}
+.hx-ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.body-row{flex:1;min-height:0;display:flex}
+#nav{flex-shrink:0;width:82px;display:flex;flex-direction:column;gap:4px;padding:10px 6px calc(10px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));border-right:1px solid var(--hx-line);overflow-y:auto;overscroll-behavior:contain;background:var(--hx-surface)}
+#app.menu-off #nav{display:none}
+#nav button{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:9px 2px;border-radius:10px;font-size:11px;line-height:1.15;text-align:center;color:var(--hx-muted);background:none;border:0;cursor:pointer}
+#nav button .hx-ico{width:22px;height:22px}
+#nav button.on{background:var(--hx-on);color:var(--hx-acc);font-weight:700}
+#nav .nav-base{margin-top:6px;padding-top:8px;border-top:1px solid var(--hx-line);display:flex;flex-direction:column;gap:4px}
+#nav .code{font-weight:800;letter-spacing:.08em}
+.hx-main{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (max-height:560px){#nav{width:58px;gap:2px}#nav .lbl:not(.code){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.material-symbols-outlined{display:inline-block;width:1em;height:1em;overflow:hidden;text-indent:-9999px;position:relative;vertical-align:-.15em}
+.material-symbols-outlined::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:__SHIELD__ center/contain no-repeat;mask:__SHIELD__ center/contain no-repeat}
+/* modo escuro: remapeia as classes claras do Tailwind usadas pelo app */
+html[data-theme="dark"] .bg-white{background-color:var(--hx-surface)!important}
+html[data-theme="dark"] .bg-gray-50,html[data-theme="dark"] .bg-gray-100{background-color:#10172A!important}
+html[data-theme="dark"] .text-gray-900,html[data-theme="dark"] .text-gray-800{color:#E6E9F2!important}
+html[data-theme="dark"] .text-gray-700,html[data-theme="dark"] .text-gray-600{color:#B7BFD3!important}
+html[data-theme="dark"] .text-gray-500,html[data-theme="dark"] .text-gray-400{color:#8D97AE!important}
+html[data-theme="dark"] .text-blue-900{color:#9DB8FF!important}
+html[data-theme="dark"] .border-gray-100,html[data-theme="dark"] .border-gray-200,html[data-theme="dark"] .border-gray-300{border-color:var(--hx-line)!important}
+html[data-theme="dark"] .divide-gray-50>*+*{border-color:var(--hx-line)!important}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background-color:#0F1626!important;color:#E6E9F2!important;border-color:var(--hx-line)!important}
+html[data-theme="dark"] .shadow-sm,html[data-theme="dark"] .shadow,html[data-theme="dark"] .shadow-md,html[data-theme="dark"] .shadow-lg{box-shadow:0 1px 2px rgba(0,0,0,.5)!important}
+html[data-theme="dark"] .bg-blue-50{background-color:#18233F!important}
+html[data-theme="dark"] .bg-green-50{background-color:#12291F!important}
+html[data-theme="dark"] .bg-red-50{background-color:#2D1517!important}

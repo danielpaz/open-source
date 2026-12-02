@@ -1,0 +1,4 @@
+@fonte shippori-mincho "Shippori Mincho" 400;
+@fonte shippori-mincho "Shippori Mincho" 600;
+:root{--serif:"Shippori Mincho","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.marca{font-weight:600}

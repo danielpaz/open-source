@@ -1,0 +1,9 @@
+/* Meliora — Émile Coué em Nancy, 1920: verde de farmácia, ouro de rótulo e a elegância da Belle Époque. */
+@fonte cormorant-garamond "Cormorant Garamond" 500;
+@fonte cormorant-garamond "Cormorant Garamond" 500 italic;
+@fonte cormorant-garamond "Cormorant Garamond" 600;
+@fonte jost "Jost" 400;
+@fonte jost "Jost" 500;
+:root{--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+body{font-size:17px}
+blockquote,#hojeFormula{font-family:var(--serif);font-style:italic;font-size:1.35em}

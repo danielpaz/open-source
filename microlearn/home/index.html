@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microlearn — learn something real in three minutes</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://app.microlearn.website/og/home.jpg">
+<meta property="og:image" content="https://app.microlearn.website/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="canonical" href="https://app.microlearn.website/home/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://app.microlearn.website/home/">
+<meta property="og:title" content="Microlearn — learn something real in three minutes">
+<meta property="og:description" content="Thirty short, hands-on courses with real tools: apps, code, data, AI, science, electronics, games and music. Free, in English, Portuguese and Spanish.">
+<meta name="description" content="Thirty short, hands-on courses with real tools: apps, code, data, AI, science, electronics, games and music. Free, in English, Portuguese and Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6FC; --card:#FFFFFF; --ink:#151B33; --mut:#5A6385; --line:#D9DFEE; --acc:#2B44E0; --acc-ink:#FFFFFF; --ok:#2B8A3E; --bad:#C2255C;
+  --code:#2B44E0; --data:#D9480F; --sci:#C2255C; --tech:#2B8A3E; --play:#7048E8; --work:#0F766E;
+  --tile:#FFFFFF; --shadow:0 1px 0 rgba(21,27,51,.06),0 10px 30px -18px rgba(21,27,51,.35);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+html[data-theme=dark]{
+  --paper:#0F1428; --card:#161D38; --ink:#E9EDFA; --mut:#9BA4C6; --line:#28304F; --acc:#8392FF; --acc-ink:#0F1428; --ok:#69DB7C; --bad:#F783AC;
+  --code:#8392FF; --data:#FF8A55; --sci:#F783AC; --tech:#69DB7C; --play:#B197FC; --work:#5EEAD4; --tile:#161D38;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 12px 30px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;flex:none}
+.logo{display:grid;grid-template-columns:repeat(2,11px);gap:3px}
+.logo i{width:11px;height:11px;border-radius:3px;display:block}
+nav.pages{display:flex;gap:4px;flex:1;min-width:0}
+nav.pages button{background:none;border:0;padding:8px 12px;border-radius:999px;font-weight:700;font-size:.93rem;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav.pages button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ctrl{display:flex;align-items:center;gap:8px;flex:none}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.langs button{border:0;background:none;border-radius:999px;padding:5px 10px;font-weight:700;font-size:.8rem;color:var(--mut);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#themeBtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+#themeBtn svg{width:18px;height:18px}
+.hdr-cta{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 20px;line-height:1.2;border:2px solid transparent;cursor:pointer}
+.btn-main{background:var(--acc);color:var(--acc-ink)}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-sec{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-sec:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;padding-top:64px;padding-bottom:72px}
+h1{font:800 clamp(2.6rem,5.4vw,4.6rem)/.98 var(--display);letter-spacing:-.035em;margin:0 0 24px;font-variation-settings:"opsz" 96}
+.lead{font-size:1.2rem;color:var(--mut);max-width:34ch;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.fine{font-size:.9rem;color:var(--mut);max-width:42ch;margin:0}
+.fine b{color:var(--ink)}
+
+/* periodic table */
+.table{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.el{position:relative;aspect-ratio:1/.82;border-radius:14px;background:var(--tile);border:2px solid var(--line);padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s ease,opacity .25s ease}
+.el .no{font-size:.78rem;color:var(--mut);font-weight:700}
+.el .sym{font:800 clamp(1.6rem,3vw,2.3rem)/1 var(--display);letter-spacing:-.02em;color:var(--c)}
+.el .nm{font-size:.78rem;font-weight:700;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.el::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:3px;border-radius:3px;background:var(--c);opacity:.85}
+.el:hover{transform:translateY(-3px);border-color:var(--c)}
+.el[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--tile))}
+.el.dim{opacity:.28}
+.el.lit{animation:lit .7s ease both}
+@keyframes lit{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.legend button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--ink)}
+.legend button i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.legend button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.pick{margin-top:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;box-shadow:var(--shadow)}
+.pick .big{grid-row:span 3;width:84px;height:92px;border-radius:14px;border:2px solid var(--c);display:flex;flex-direction:column;justify-content:center;align-items:center;font:800 2.4rem/1 var(--display);color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
+.pick .big small{font:700 .7rem/1 var(--body);color:var(--mut);margin-bottom:6px}
+.pick h3{margin:0;font:700 1.35rem/1.2 var(--display)}
+.pick .sub{color:var(--mut);font-size:.95rem}
+.pick p{margin:4px 0 0}
+.pick .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pick .acts a{font-size:.95rem;padding:10px 16px;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;grid-column:2}
+.chips span{font-size:.8rem;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
+
+/* sections */
+section.band{padding:88px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(2rem,3.6vw,3rem)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 14px;max-width:18ch}
+.intro{color:var(--mut);font-size:1.12rem;max-width:56ch;margin:0 0 44px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:18px}
+.steps li::before{content:counter(s);display:block;font:800 2.8rem/1 var(--display);color:var(--acc);margin-bottom:12px}
+.steps h3{font:700 1.2rem/1.25 var(--display);margin:0 0 8px}
+.steps p{margin:0;color:var(--mut);font-size:1rem}
+
+.quiz{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:.9rem;color:var(--mut);font-weight:700}
+.qmeta .tag{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.qmeta .tag i{width:22px;height:22px;border-radius:6px;background:var(--c);color:#fff;font:800 .72rem/22px var(--display);text-align:center;font-style:normal}
+.dots{display:flex;gap:6px}.dots b{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots b.on{background:var(--acc)}.dots b.ok{background:var(--ok)}.dots b.no{background:var(--bad)}
+.qtext{font:700 1.45rem/1.25 var(--display);margin:0 0 20px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:13px 16px;font-weight:700;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--acc)}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.opts button:disabled{cursor:default}
+.fb{margin-top:16px;font-size:1rem}.fb:empty{margin:0}
+.fb strong{display:block}
+.qnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qnav a:not(.btn){font-weight:700;color:var(--acc)}
+.side h3{font:700 1.3rem/1.25 var(--display);margin:0 0 10px}
+.side p{color:var(--mut);margin:0 0 14px}
+.score{font:800 3.4rem/1 var(--display);letter-spacing:-.03em;margin:0 0 8px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.feat svg{width:34px;height:34px;color:var(--acc);margin-bottom:14px}
+.feat h3{font:700 1.35rem/1.25 var(--display);margin:0 0 10px}
+.feat p{margin:0;color:var(--mut)}
+
+.final{padding:96px 0;border-top:1px solid var(--line);text-align:left}
+.final .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px}
+.final h2{max-width:14ch;margin:0}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mut);font-size:.92rem}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer .tm{flex-basis:100%;order:3;font-size:.8rem}footer a{color:var(--mut)}footer a:hover{color:var(--ink)}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:44px}
+  .steps{grid-template-columns:1fr 1fr}
+  .quiz{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 18px}
+  nav.pages{display:none}
+  .bar{justify-content:space-between}
+  .two{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .table{gap:7px}
+  .el{padding:7px 8px;border-radius:11px}
+  .el .nm{display:none}
+  .el .no{font-size:.68rem}
+  .pick{grid-template-columns:1fr;padding:18px}
+  .pick .big{grid-row:auto;width:64px;height:70px;font-size:1.8rem}
+  .pick .chips{grid-column:1/-1}
+  .el{aspect-ratio:1/1}
+  .el::after{bottom:6px;left:8px;right:8px;height:2px}
+  .el .sym{font-size:1.45rem}
+  section.band{padding:64px 0}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!--micro-ld--><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://app.microlearn.website/#org", "name": "Microlearn", "alternateName": ["microlearn.website", "Microlearn micro-learning"], "url": "https://www.microlearn.website/", "logo": "https://app.microlearn.website/logo.png", "description": "30 free, hands-on micro-courses with real tools in the browser: programming, data, AI, science, electronics, games and music. 3-minute lessons in English, Portuguese and Spanish.", "sameAs": ["https://workspace.google.com/marketplace/app/microlearn/591496138393", "https://www.linkedin.com/company/microlearn-website/"]}, {"@type": "WebSite", "@id": "https://app.microlearn.website/#website", "name": "Microlearn", "url": "https://app.microlearn.website/home/", "inLanguage": ["en", "pt-BR", "es"], "publisher": {"@id": "https://app.microlearn.website/#org"}, "description": "30 free, hands-on micro-courses with real tools in the browser: programming, data, AI, science, electronics, games and music. 3-minute lessons in English, Portuguese and Spanish."}, {"@type": "ItemList", "name": "Microlearn courses", "numberOfItems": 30, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Course", "name": "Agile.Micro — Agile", "url": "https://app.microlearn.website/agile/", "description": "Free micro-lessons on project management and agile: the iron triangle, risks, work breakdown, Gantt and critical path, estimates, Scrum roles and events, user stories, burndown, Kanban and WIP limits, Little's law, bottlenecks, cost of delay, planning poker, velocity, Monte Carlo forecasts and retro", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Course", "name": "AI.Micro — generative AI", "url": "https://app.microlearn.website/ai/", "description": "Free micro-lessons on generative AI with tiny models you can watch: tokens, next-word prediction and temperature, prompting, embeddings and semantic search, RAG, tool use, agents, evaluation, prompt injection, privacy and cost.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Course", "name": "AI2.Micro — MIT App Inventor", "url": "https://app.microlearn.website/ai2/", "description": "Free 3-minute micro-lessons to learn MIT App Inventor: snap blocks, test on a simulated phone and build apps. Computational thinking path, 8 languages.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT60M"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Course", "name": "Algo.Micro — algorithms", "url": "https://app.microlearn.website/algo/", "description": "Free algorithms micro-lessons: every idea is an animation you step through. Searching, Big-O, sorting, stacks, queues, hash tables, heaps, trees, BFS, DFS, Dijkstra, recursion, dynamic programming and greedy algorithms.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Course", "name": "API.Micro — REST APIs", "url": "https://app.microlearn.website/api/", "description": "Free micro-lessons on web APIs: HTTP requests and responses, status codes, JSON, REST and CRUD, pagination, caching, versions, API keys and tokens, CORS, rate limits, webhooks and OpenAPI, with a live simulated API.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Course", "name": "Astro.Micro — astronomy", "url": "https://app.microlearn.website/astro/", "description": "Free astronomy micro-lessons with a live sky map: constellations, star brightness, the moving sky, Moon phases and eclipses, planets, Kepler's laws and galaxies.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Course", "name": "Career.Micro — career skills", "url": "https://app.microlearn.website/career/", "description": "Free career micro-lessons with practice tools: daily learning, T-shaped skills, networking, résumé bullets, keyword matching, LinkedIn, STAR interview answers, salary negotiation, total compensation, priorities, clear emails and feedback.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Course", "name": "Check.Micro — draughts", "url": "https://app.microlearn.website/check/", "description": "Free draughts (checkers, damas) micro-lessons for international 10×10 and Brazilian 8×8 rules: captures, majority rule, flying kings, shots and endgames, plus a Lab to play the computer.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Course", "name": "Chem.Micro — chemistry", "url": "https://app.microlearn.website/chem/", "description": "Chem.Micro: interactive micro-learning of chemistry with real 3D molecular structures powered by Mol*. Part of Microlearn.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT60M"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Course", "name": "Chess.Micro — chess", "url": "https://app.microlearn.website/chess/", "description": "Free chess micro-lessons from beginner to advanced: how the pieces move, checkmate patterns, tactics, openings and endgames, on an interactive board.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Course", "name": "Cipher.Micro — cryptography", "url": "https://app.microlearn.website/cipher/", "description": "Free cryptography micro-lessons with a live workbench: Caesar and Vigenère, frequency analysis, XOR and the one-time pad, key sizes, SHA-256, password hashing, AES modes, Diffie–Hellman, RSA, signatures, TLS and certificates.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Course", "name": "Circuit.Micro — digital circuits", "url": "https://app.microlearn.website/circuit/", "description": "Circuit.Micro: free micro-lessons in digital circuits with a live simulator based on CircuitVerse: logic gates, adders, flip-flops.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "Course", "name": "DS.Micro — data science", "url": "https://app.microlearn.website/ds/", "description": "DS.Micro: free micro-lessons in data science with Orange Data Mining, from data tables to an advanced Machine Learning track.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT90M"}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "Course", "name": "Fin.Micro — personal finance", "url": "https://app.microlearn.website/fin/", "description": "Free personal finance micro-lessons with live simulators: budgeting, compound interest, debt, inflation, investing and retirement planning.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "Course", "name": "GDev.Micro — game design", "url": "https://app.microlearn.website/gdev/", "description": "GDev.Micro: micro-learning platform for game design with GDevelop events.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT80M"}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "Course", "name": "Git.Micro — Git", "url": "https://app.microlearn.website/git/", "description": "Free Git micro-lessons with a real terminal in your browser: commits, staging, branches, merges and conflicts, remotes, push and pull, reset, revert and rebase.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "Course", "name": "Go.Micro — Go (baduk)", "url": "https://app.microlearn.website/go/", "description": "Free Go (weiqi, baduk) micro-lessons on a real board: liberties, capture, ko, ladders, life and death, plus a Lab to play the computer on 9×9, 13×13 and 19×19.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "Course", "name": "Math.Micro — maths", "url": "https://app.microlearn.website/math/", "description": "Free maths micro-lessons with interactive figures: fractions, percentages, equations, functions and graphs, parabolas, exponential growth, Pythagoras, π, sine and cosine, vectors, limits, derivatives, integrals, logarithms and modelling.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "Course", "name": "MCU.Micro — electronics and Arduino", "url": "https://app.microlearn.website/mcu/", "description": "MCU.Micro — micro-learning of electronics and microcontrollers with real ATmega328P simulation (Wokwi avr8js + wokwi-elements).", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT150M"}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "Course", "name": "ML.Micro — machine learning", "url": "https://app.microlearn.website/ml/", "description": "Free machine learning micro-lessons: models train live in your browser. Regression, gradient descent, overfitting, k-NN, logistic regression, decision trees, neural networks, k-means and responsible ML.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 21, "item": {"@type": "Course", "name": "Music.Micro — music theory", "url": "https://app.microlearn.website/music/", "description": "Free music theory micro-lessons with a playable piano and real sheet music: notes, reading, rhythm, intervals, scales, key signatures and chords.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 22, "item": {"@type": "Course", "name": "Ops.Micro — DevOps", "url": "https://app.microlearn.website/ops/", "description": "Free DevOps micro-lessons with a simulated terminal: containers and Dockerfiles, Compose, CI/CD pipelines with quality gates, Kubernetes deployments, self-healing, scaling, rolling updates, rollbacks, observability and GitOps.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 23, "item": {"@type": "Course", "name": "Phys.Micro — physics", "url": "https://app.microlearn.website/phys/", "description": "Phys.Micro — high school physics micro-learning with interactive simulations.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 24, "item": {"@type": "Course", "name": "Py.Micro — Python", "url": "https://app.microlearn.website/py/", "description": "Free Python micro-lessons with real Python 3 in the browser: print, variables, decisions, loops, lists, dictionaries, functions, errors and classes, with a step-by-step view of every variable.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 25, "item": {"@type": "Course", "name": "Sec.Micro — cybersecurity", "url": "https://app.microlearn.website/sec/", "description": "Free cybersecurity micro-lessons with safe simulations: password strength, password managers, two-factor and passkeys, phishing, reading links, social engineering, updates, SQL injection, XSS, session cookies, least privilege, password storage, HTTPS, personal data, backups, threat modeling, detecti", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 26, "item": {"@type": "Course", "name": "SQL.Micro — SQL", "url": "https://app.microlearn.website/sql/", "description": "Free SQL micro-lessons with a real database in your browser: SELECT, filters, GROUP BY, joins, subqueries, window functions and indexes. No installation.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT120M"}}}, {"@type": "ListItem", "position": 27, "item": {"@type": "Course", "name": "Stats.Micro — statistics", "url": "https://app.microlearn.website/stats/", "description": "Free micro-lessons to learn probability and statistics with live simulations in your browser: Law of Large Numbers, Bayes, distributions, Central Limit Theorem, confidence intervals, bootstrap and regression.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT75M"}}}, {"@type": "ListItem", "position": 28, "item": {"@type": "Course", "name": "Sys.Micro — system design", "url": "https://app.microlearn.website/sys/", "description": "Free system design micro-lessons: every idea is an animated diagram you step through. Load balancing, caching, sharding, replication, consensus, queues, reliability and complete system designs.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT200M"}}}, {"@type": "ListItem", "position": 29, "item": {"@type": "Course", "name": "Term.Micro — the Linux terminal", "url": "https://app.microlearn.website/term/", "description": "Free Linux terminal micro-lessons with a real shell in your browser: files and folders, grep, find, pipes, redirection, permissions, processes, variables and shell scripts.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}, {"@type": "ListItem", "position": 30, "item": {"@type": "Course", "name": "Web.Micro — HTML, CSS and JavaScript", "url": "https://app.microlearn.website/web/", "description": "Free web development micro-lessons with a live editor: HTML structure, CSS, flexbox and responsive design, JavaScript, the DOM and events, fetch and APIs, localStorage and a complete to-do app.", "provider": {"@id": "https://app.microlearn.website/#org"}, "isAccessibleForFree": true, "inLanguage": ["en", "pt-BR", "es"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT100M"}}}]}]}</script><!--/micro-ld-->
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="brand"><span class="logo" aria-hidden="true"><i style="background:#D9480F"></i><i style="background:#7048E8"></i><i style="background:#2B8A3E"></i><i style="background:#2B44E0"></i></span>Microlearn</span>
+    <nav class="pages" aria-label="Page">
+      <button data-go="courses" data-t="navCourses"></button>
+      <button data-go="how" data-t="navHow"></button>
+      <button data-go="try" data-t="navTry"></button>
+      <button data-go="teach" data-t="navTeach"></button>
+    </nav>
+    <div class="ctrl">
+      <div class="langs" id="langMenu" role="group" aria-label="Language">
+        <button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="es">ES</button>
+      </div>
+      <button id="themeBtn" aria-label="Theme"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero" id="courses">
+    <div>
+      <h1 data-t="h1">Learn something real in three minutes.</h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="ctas">
+        <a class="btn btn-main" data-link="install" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="ctaInstall"></span></a>
+        <a class="btn btn-sec" data-link="app" target="_blank" rel="noopener"><span data-t="ctaApp"></span></a>
+      </div>
+      <p class="fine" data-t="fine"></p>
+    </div>
+    <div>
+      <div class="table" id="table" role="group"></div>
+      <div class="legend" id="legend" role="group"></div>
+      <div class="pick" id="pick" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2 data-t="howH"></h2>
+      <p class="intro" data-t="howP"></p>
+      <ol class="steps">
+        <li><h3 data-t="s1h"></h3><p data-t="s1p"></p></li>
+        <li><h3 data-t="s2h"></h3><p data-t="s2p"></p></li>
+        <li><h3 data-t="s3h"></h3><p data-t="s3p"></p></li>
+        <li><h3 data-t="s4h"></h3><p data-t="s4p"></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="try">
+    <div class="wrap">
+      <h2 data-t="tryH"></h2>
+      <p class="intro" data-t="tryP"></p>
+      <div class="quiz">
+        <div class="qcard" id="qcard"></div>
+        <div class="side" id="qside"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="teach">
+    <div class="wrap">
+      <h2 data-t="teachH"></h2>
+      <p class="intro" data-t="teachP"></p>
+      <div class="two">
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="2.5"/></svg><h3 data-t="t1h"></h3><p data-t="t1p"></p></div>
+        <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg><h3 data-t="t2h"></h3><p data-t="t2p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap row">
+      <h2 data-t="finalH"></h2>
+      <a class="btn btn-main" data-link="install" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-t="ctaInstall"></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span data-t="foot"></span>
+    <small class="tm" data-t="tm"></small>
+    <nav>
+      <a data-link="catalog" target="_blank" rel="noopener" data-t="fCat"></a>
+      <a data-link="learn" data-t="fLearn"></a>
+      <a data-link="privacy" target="_blank" rel="noopener" data-t="fPriv"></a>
+      <a data-link="terms" target="_blank" rel="noopener" data-t="fTerms"></a>
+      <a data-link="listing" target="_blank" rel="noopener">Google Workspace™ Marketplace</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+var P=[{"id": "ai2", "path": "ai2", "sym": "Ap", "name": "AI2.Micro", "cat": "code", "subj": {"en": "App programming", "pt": "Programação de apps", "es": "Programación de apps"}, "tag": {"en": "Build real phone apps with blocks.", "pt": "Crie apps de celular de verdade com blocos.", "es": "Crea apps móviles reales con bloques."}, "tool": "MIT App Inventor", "topics": {"en": ["Events", "Variables", "Lists", "Sensors", "Computational thinking"], "pt": ["Eventos", "Variáveis", "Listas", "Sensores", "Pensamento computacional"], "es": ["Eventos", "Variables", "Listas", "Sensores", "Pensamiento computacional"]}, "web": "https://app.microlearn.website/ai2/", "n": 1}, {"id": "ds", "path": "ds", "sym": "Ds", "name": "DS.Micro", "cat": "data", "subj": {"en": "Data science", "pt": "Ciência de dados", "es": "Ciencia de datos"}, "tag": {"en": "Data science without writing code.", "pt": "Ciência de dados sem escrever código.", "es": "Ciencia de datos sin escribir código."}, "tool": "Orange Data Mining", "topics": {"en": ["Data tables", "Visualization", "Clustering", "Classification", "Machine Learning"], "pt": ["Tabelas de dados", "Visualização", "Agrupamento", "Classificação", "Machine Learning"], "es": ["Tablas de datos", "Visualización", "Agrupamiento", "Clasificación", "Machine Learning"]}, "web": "https://app.microlearn.website/ds/", "n": 2}, {"id": "gdev", "path": "gdev", "sym": "Gv", "name": "GDev.Micro", "cat": "code", "subj": {"en": "Game design", "pt": "Game design", "es": "Diseño de juegos"}, "tag": {"en": "Make games with events, not boilerplate.", "pt": "Faça jogos com eventos, sem código repetitivo.", "es": "Haz juegos con eventos, sin código repetitivo."}, "tool": "GDevelop", "topics": {"en": ["Scenes", "Behaviors", "Events", "Level design", "Procedural generation"], "pt": ["Cenas", "Comportamentos", "Eventos", "Level design", "Geração procedural"], "es": ["Escenas", "Comportamientos", "Eventos", "Diseño de niveles", "Generación procedural"]}, "web": "https://app.microlearn.website/gdev/", "n": 3}, {"id": "stats", "path": "stats", "sym": "St", "name": "Stats.Micro", "cat": "data", "subj": {"en": "Probability & statistics", "pt": "Probabilidade e estatística", "es": "Probabilidad y estadística"}, "tag": {"en": "Probability you can see.", "pt": "Probabilidade que dá para ver.", "es": "Probabilidad que se puede ver."}, "tool": "Alea", "topics": {"en": ["Chance", "Distributions", "Sampling", "Inference", "Glossary"], "pt": ["Acaso", "Distribuições", "Amostragem", "Inferência", "Glossário"], "es": ["Azar", "Distribuciones", "Muestreo", "Inferencia", "Glosario"]}, "web": "https://app.microlearn.website/stats/", "n": 4}, {"id": "mcu", "path": "mcu", "sym": "Mc", "name": "MCU.Micro", "cat": "tech", "subj": {"en": "Electronics & microcontrollers", "pt": "Eletrônica e microcontroladores", "es": "Electrónica y microcontroladores"}, "tag": {"en": "Blink your first LED in the browser.", "pt": "Pisque seu primeiro LED no navegador.", "es": "Enciende tu primer LED en el navegador."}, "tool": "Wokwi", "topics": {"en": ["Ohm's law", "Arduino", "Digital I/O", "PWM", "Sensors"], "pt": ["Lei de Ohm", "Arduino", "E/S digital", "PWM", "Sensores"], "es": ["Ley de Ohm", "Arduino", "E/S digital", "PWM", "Sensores"]}, "web": "https://app.microlearn.website/mcu/", "n": 5}, {"id": "circuit", "path": "circuit", "sym": "Ci", "name": "Circuit.Micro", "cat": "tech", "subj": {"en": "Digital circuits", "pt": "Circuitos digitais", "es": "Circuitos digitales"}, "tag": {"en": "From one gate to a whole CPU.", "pt": "De uma porta lógica a uma CPU inteira.", "es": "De una compuerta a una CPU completa."}, "tool": "CircuitVerse", "topics": {"en": ["Logic gates", "Boolean algebra", "Adders", "Flip-flops", "Counters"], "pt": ["Portas lógicas", "Álgebra booleana", "Somadores", "Flip-flops", "Contadores"], "es": ["Compuertas", "Álgebra booleana", "Sumadores", "Flip-flops", "Contadores"]}, "web": "https://app.microlearn.website/circuit/", "n": 6}, {"id": "phys", "path": "phys", "sym": "Ph", "name": "Phys.Micro", "cat": "sci", "subj": {"en": "Physics", "pt": "Física", "es": "Física"}, "tag": {"en": "High-school physics you can throw around.", "pt": "Física do ensino médio que você pode arremessar.", "es": "Física de secundaria que puedes lanzar."}, "tool": "matter.js · JSXGraph", "topics": {"en": ["Mechanics", "Gravitation", "Collisions", "Optics", "Waves", "Electromagnetism"], "pt": ["Mecânica", "Gravitação", "Colisões", "Óptica", "Ondas", "Eletromagnetismo"], "es": ["Mecánica", "Gravitación", "Colisiones", "Óptica", "Ondas", "Electromagnetismo"]}, "web": "https://app.microlearn.website/phys/", "n": 7}, {"id": "chem", "path": "chem", "sym": "Ch", "name": "Chem.Micro", "cat": "sci", "subj": {"en": "Chemistry", "pt": "Química", "es": "Química"}, "tag": {"en": "Chemistry you can balance with your fingers.", "pt": "Química que você equilibra com os dedos.", "es": "Química que equilibras con los dedos."}, "tool": "Mol*", "topics": {"en": ["Atoms", "Periodic table", "Bonds", "Reactions", "Stoichiometry"], "pt": ["Átomos", "Tabela periódica", "Ligações", "Reações", "Estequiometria"], "es": ["Átomos", "Tabla periódica", "Enlaces", "Reacciones", "Estequiometría"]}, "web": "https://app.microlearn.website/chem/", "n": 8}, {"id": "chess", "path": "chess", "sym": "Cs", "name": "Chess.Micro", "cat": "play", "subj": {"en": "Chess", "pt": "Xadrez", "es": "Ajedrez"}, "tag": {"en": "Learn chess one move at a time.", "pt": "Aprenda xadrez um lance por vez.", "es": "Aprende ajedrez jugada a jugada."}, "tool": "chess.js", "topics": {"en": ["The pieces", "Checkmate", "Tactics", "Openings", "Endgames"], "pt": ["As peças", "Xeque-mate", "Táticas", "Aberturas", "Finais"], "es": ["Las piezas", "Jaque mate", "Táctica", "Aperturas", "Finales"]}, "web": "https://app.microlearn.website/chess/", "n": 9}, {"id": "sql", "path": "sql", "sym": "Sq", "name": "SQL.Micro", "cat": "data", "subj": {"en": "SQL & databases", "pt": "SQL e bancos de dados", "es": "SQL y bases de datos"}, "tag": {"en": "Ask your data anything.", "pt": "Pergunte qualquer coisa aos seus dados.", "es": "Pregunta lo que quieras a tus datos."}, "tool": "SQLite · sql.js", "topics": {"en": ["SELECT", "WHERE", "GROUP BY", "Joins", "Window functions"], "pt": ["SELECT", "WHERE", "GROUP BY", "Junções", "Funções de janela"], "es": ["SELECT", "WHERE", "GROUP BY", "JOIN", "Funciones de ventana"]}, "web": "https://app.microlearn.website/sql/", "n": 10}, {"id": "fin", "path": "fin", "sym": "Fn", "name": "Fin.Micro", "cat": "data", "subj": {"en": "Personal finance", "pt": "Finanças pessoais", "es": "Finanzas personales"}, "tag": {"en": "Make your money work for you.", "pt": "Faça seu dinheiro trabalhar por você.", "es": "Haz que tu dinero trabaje para ti."}, "tool": {"en": "Live simulators", "pt": "Simuladores ao vivo", "es": "Simuladores en vivo"}, "topics": {"en": ["Budget", "Compound interest", "Debt", "Inflation", "Investing"], "pt": ["Orçamento", "Juros compostos", "Dívidas", "Inflação", "Investimentos"], "es": ["Presupuesto", "Interés compuesto", "Deudas", "Inflación", "Inversión"]}, "web": "https://app.microlearn.website/fin/", "n": 11}, {"id": "go", "path": "go", "sym": "Go", "name": "Go.Micro", "cat": "play", "subj": {"en": "Go (weiqi, baduk)", "pt": "Go (weiqi, baduk)", "es": "Go (weiqi, baduk)"}, "tag": {"en": "Simple rules. Endless depth.", "pt": "Regras simples. Profundidade sem fim.", "es": "Reglas sencillas. Profundidad sin fin."}, "tool": {"en": "Go engine + Monte Carlo", "pt": "Motor de Go + Monte Carlo", "es": "Motor de Go + Monte Carlo"}, "topics": {"en": ["Liberties", "Ko", "Ladders", "Life and death", "Scoring"], "pt": ["Liberdades", "Ko", "Escadas", "Vida e morte", "Contagem"], "es": ["Libertades", "Ko", "Escaleras", "Vida y muerte", "Recuento"]}, "web": "https://app.microlearn.website/go/", "n": 12}, {"id": "check", "path": "check", "sym": "Ck", "name": "Check.Micro", "cat": "play", "subj": {"en": "Draughts (checkers)", "pt": "Damas", "es": "Damas"}, "tag": {"en": "Every capture is compulsory. Use it.", "pt": "Toda captura é obrigatória. Use isso.", "es": "Toda captura es obligatoria. Aprovéchalo."}, "tool": {"en": "Draughts engine · 10×10 and 8×8", "pt": "Motor de damas · 10×10 e 8×8", "es": "Motor de damas · 10×10 y 8×8"}, "topics": {"en": ["Captures", "Majority rule", "Flying king", "Shots", "Endgames"], "pt": ["Capturas", "Lei da maioria", "Dama voadora", "Golpes", "Finais"], "es": ["Capturas", "Ley de la mayoría", "Dama voladora", "Golpes", "Finales"]}, "web": "https://app.microlearn.website/check/", "n": 13}, {"id": "music", "path": "music", "sym": "Mu", "name": "Music.Micro", "cat": "play", "subj": {"en": "Music theory", "pt": "Teoria musical", "es": "Teoría musical"}, "tag": {"en": "Hear it, read it, play it.", "pt": "Ouça, leia, toque.", "es": "Escúchalo, léelo, tócalo."}, "tool": {"en": "Piano + sheet music · Web Audio", "pt": "Piano + partitura · Web Audio", "es": "Piano + partitura · Web Audio"}, "topics": {"en": ["Notes", "Rhythm", "Scales", "Intervals", "Chords"], "pt": ["Notas", "Ritmo", "Escalas", "Intervalos", "Acordes"], "es": ["Notas", "Ritmo", "Escalas", "Intervalos", "Acordes"]}, "web": "https://app.microlearn.website/music/", "n": 14}, {"id": "astro", "path": "astro", "sym": "As", "name": "Astro.Micro", "cat": "sci", "subj": {"en": "Astronomy", "pt": "Astronomia", "es": "Astronomía"}, "tag": {"en": "Your sky, tonight.", "pt": "O seu céu, esta noite.", "es": "Tu cielo, esta noche."}, "tool": {"en": "Own sky engine · d3-celestial data", "pt": "Motor astronômico próprio · dados d3-celestial", "es": "Motor astronómico propio · datos d3-celestial"}, "topics": {"en": ["Night sky", "Moon phases", "Planets", "Kepler orbits", "Stars"], "pt": ["Céu noturno", "Fases da Lua", "Planetas", "Órbitas de Kepler", "Estrelas"], "es": ["Cielo nocturno", "Fases lunares", "Planetas", "Órbitas de Kepler", "Estrellas"]}, "web": "https://app.microlearn.website/astro/", "n": 15}, {"id": "git", "path": "git", "sym": "Gt", "name": "Git.Micro", "cat": "code", "subj": {"en": "Git and version control", "pt": "Git e versionamento", "es": "Git y control de versiones"}, "tag": {"en": "See your history grow.", "pt": "Veja seu histórico crescer.", "es": "Mira crecer tu historial."}, "tool": {"en": "Git engine · same hashes as Git", "pt": "Motor Git · mesmos hashes do Git", "es": "Motor Git · mismos hashes que Git"}, "topics": {"en": ["Commits", "Branches", "Merge", "Conflicts", "Remotes"], "pt": ["Commits", "Branches", "Merge", "Conflitos", "Remotos"], "es": ["Commits", "Ramas", "Merge", "Conflictos", "Remotos"]}, "web": "https://app.microlearn.website/git/", "n": 16}, {"id": "py", "n": 17, "path": "py", "sym": "Py", "name": "Py.Micro", "cat": "code", "subj": {"en": "Python programming", "pt": "Programação em Python", "es": "Programación en Python"}, "tag": {"en": "Your code, running.", "pt": "Seu código, rodando.", "es": "Tu código, en marcha."}, "tool": {"en": "Real Python 3 (CPython) in the browser", "pt": "Python 3 de verdade (CPython) no navegador", "es": "Python 3 real (CPython) en el navegador"}, "topics": {"en": ["Variables", "Decisions", "Loops", "Lists and dictionaries", "Functions and classes"], "pt": ["Variáveis", "Decisões", "Repetição", "Listas e dicionários", "Funções e classes"], "es": ["Variables", "Decisiones", "Bucles", "Listas y diccionarios", "Funciones y clases"]}, "web": "https://app.microlearn.website/py/"}, {"id": "sys", "n": 18, "path": "sys", "sym": "Sy", "name": "Sys.Micro", "cat": "code", "subj": {"en": "System design", "pt": "Design de sistemas", "es": "Diseño de sistemas"}, "tag": {"en": "Design systems that scale, step by step.", "pt": "Projete sistemas que escalam, passo a passo.", "es": "Diseña sistemas que escalan, paso a paso."}, "tool": {"en": "Animated architecture diagrams", "pt": "Diagramas de arquitetura animados", "es": "Diagramas de arquitectura animados"}, "topics": {"en": ["Load balancing", "Caching", "Sharding", "Queues", "Consensus"], "pt": ["Balanceamento de carga", "Cache", "Sharding", "Filas", "Consenso"], "es": ["Balanceo de carga", "Caché", "Sharding", "Colas", "Consenso"]}, "web": "https://app.microlearn.website/sys/"}, {"id": "term", "n": 19, "path": "term", "sym": "Tm", "name": "Term.Micro", "cat": "code", "subj": {"en": "The Linux command line", "pt": "Linha de comando do Linux", "es": "Línea de comandos de Linux"}, "tag": {"en": "A real shell, right in your browser.", "pt": "Um shell de verdade, no seu navegador.", "es": "Un shell de verdad, en tu navegador."}, "tool": {"en": "Linux shell in the browser", "pt": "Shell Linux no navegador", "es": "Shell Linux en el navegador"}, "topics": {"en": ["Files", "grep and find", "Pipes", "Permissions", "Shell scripts"], "pt": ["Arquivos", "grep e find", "Pipes", "Permissões", "Scripts"], "es": ["Archivos", "grep y find", "Tuberías", "Permisos", "Scripts"]}, "web": "https://app.microlearn.website/term/"}, {"id": "ml", "n": 20, "path": "ml", "sym": "Ml", "name": "ML.Micro", "cat": "data", "subj": {"en": "Machine learning", "pt": "Aprendizado de máquina", "es": "Aprendizaje automático"}, "tag": {"en": "Watch models learn, live.", "pt": "Veja modelos aprenderem, ao vivo.", "es": "Mira cómo aprenden los modelos, en vivo."}, "tool": {"en": "Models trained in the browser", "pt": "Modelos treinados no navegador", "es": "Modelos entrenados en el navegador"}, "topics": {"en": ["Regression", "Overfitting", "Classification", "Neural networks", "k-means"], "pt": ["Regressão", "Overfitting", "Classificação", "Redes neurais", "k-means"], "es": ["Regresión", "Sobreajuste", "Clasificación", "Redes neuronales", "k-means"]}, "web": "https://app.microlearn.website/ml/"}, {"id": "algo", "n": 21, "path": "algo", "sym": "Al", "name": "Algo.Micro", "cat": "code", "subj": {"en": "Algorithms and data structures", "pt": "Algoritmos e estruturas de dados", "es": "Algoritmos y estructuras de datos"}, "tag": {"en": "Watch the algorithm think.", "pt": "Veja o algoritmo pensar.", "es": "Mira pensar al algoritmo."}, "tool": {"en": "Step-by-step animations", "pt": "Animações passo a passo", "es": "Animaciones paso a paso"}, "topics": {"en": ["Big-O", "Sorting", "Hash tables", "Graphs", "Dynamic programming"], "pt": ["Big-O", "Ordenação", "Tabelas hash", "Grafos", "Programação dinâmica"], "es": ["Big-O", "Ordenación", "Tablas hash", "Grafos", "Programación dinámica"]}, "web": "https://app.microlearn.website/algo/"}, {"id": "web", "n": 22, "path": "web", "sym": "Wb", "name": "Web.Micro", "cat": "code", "subj": {"en": "HTML, CSS and JavaScript", "pt": "HTML, CSS e JavaScript", "es": "HTML, CSS y JavaScript"}, "tag": {"en": "Write code. See it live.", "pt": "Escreva código. Veja ao vivo.", "es": "Escribe código. Míralo en vivo."}, "tool": {"en": "Live editor and preview", "pt": "Editor e prévia ao vivo", "es": "Editor y vista previa en vivo"}, "topics": {"en": ["HTML", "CSS", "Flexbox", "JavaScript", "DOM and events", "fetch"], "pt": ["HTML", "CSS", "Flexbox", "JavaScript", "DOM e eventos", "fetch"], "es": ["HTML", "CSS", "Flexbox", "JavaScript", "DOM y eventos", "fetch"]}, "web": "https://app.microlearn.website/web/"}, {"id": "ops", "n": 23, "path": "ops", "sym": "Op", "name": "Ops.Micro", "cat": "code", "subj": {"en": "Docker, CI/CD and Kubernetes", "pt": "Docker, CI/CD e Kubernetes", "es": "Docker, CI/CD y Kubernetes"}, "tag": {"en": "Ship it. Keep it running.", "pt": "Publique. Mantenha no ar.", "es": "Despliégalo. Mantenlo en marcha."}, "tool": {"en": "Simulated terminal and cluster", "pt": "Terminal e cluster simulados", "es": "Terminal y clúster simulados"}, "topics": {"en": ["Docker", "Compose", "CI/CD", "Kubernetes", "Rolling updates", "GitOps"], "pt": ["Docker", "Compose", "CI/CD", "Kubernetes", "Atualização gradual", "GitOps"], "es": ["Docker", "Compose", "CI/CD", "Kubernetes", "Actualización gradual", "GitOps"]}, "web": "https://app.microlearn.website/ops/"}, {"id": "ai", "n": 24, "path": "ai", "sym": "Ai", "name": "AI.Micro", "cat": "data", "subj": {"en": "LLMs, prompts, RAG and agents", "pt": "LLMs, prompts, RAG e agentes", "es": "LLMs, prompts, RAG y agentes"}, "tag": {"en": "See inside the model.", "pt": "Veja por dentro do modelo.", "es": "Mira dentro del modelo."}, "tool": {"en": "Tiny transparent models", "pt": "Modelos minúsculos e transparentes", "es": "Modelos diminutos y transparentes"}, "topics": {"en": ["Tokens", "Temperature", "Prompting", "Embeddings", "RAG", "Agents"], "pt": ["Tokens", "Temperatura", "Prompts", "Embeddings", "RAG", "Agentes"], "es": ["Tokens", "Temperatura", "Prompts", "Embeddings", "RAG", "Agentes"]}, "web": "https://app.microlearn.website/ai/"}, {"id": "api", "n": 25, "path": "api", "sym": "Rq", "name": "API.Micro", "cat": "code", "subj": {"en": "Web APIs: HTTP and REST", "pt": "APIs web: HTTP e REST", "es": "APIs web: HTTP y REST"}, "tag": {"en": "Talk to a server.", "pt": "Converse com um servidor.", "es": "Habla con un servidor."}, "tool": {"en": "A live simulated API", "pt": "Uma API simulada ao vivo", "es": "Una API simulada en vivo"}, "topics": {"en": ["HTTP", "Status codes", "REST and CRUD", "Tokens and CORS", "Webhooks"], "pt": ["HTTP", "Códigos de status", "REST e CRUD", "Tokens e CORS", "Webhooks"], "es": ["HTTP", "Códigos de estado", "REST y CRUD", "Tokens y CORS", "Webhooks"]}, "web": "https://app.microlearn.website/api/"}, {"id": "cipher", "n": 26, "path": "cipher", "sym": "Cy", "name": "Cipher.Micro", "cat": "code", "subj": {"en": "Cryptography", "pt": "Criptografia", "es": "Criptografía"}, "tag": {"en": "Secrets, by the numbers.", "pt": "Segredos, em números.", "es": "Secretos, en números."}, "tool": {"en": "A live crypto workbench", "pt": "Uma bancada de criptografia ao vivo", "es": "Un banco criptográfico en vivo"}, "topics": {"en": ["Classical ciphers", "XOR and keys", "SHA-256", "RSA and Diffie–Hellman", "TLS"], "pt": ["Cifras clássicas", "XOR e chaves", "SHA-256", "RSA e Diffie–Hellman", "TLS"], "es": ["Cifrados clásicos", "XOR y claves", "SHA-256", "RSA y Diffie–Hellman", "TLS"]}, "web": "https://app.microlearn.website/cipher/"}, {"id": "math", "n": 27, "path": "math", "sym": "Mx", "name": "Math.Micro", "cat": "data", "subj": {"en": "Mathematics", "pt": "Matemática", "es": "Matemáticas"}, "tag": {"en": "Maths you can move.", "pt": "Matemática que se mexe.", "es": "Matemáticas que se mueven."}, "tool": {"en": "Interactive figures with sliders", "pt": "Figuras interativas com controles", "es": "Figuras interactivas con controles"}, "topics": {"en": ["Fractions and equations", "Functions", "Geometry and trig", "Derivatives", "Integrals"], "pt": ["Frações e equações", "Funções", "Geometria e trigonometria", "Derivadas", "Integrais"], "es": ["Fracciones y ecuaciones", "Funciones", "Geometría y trigonometría", "Derivadas", "Integrales"]}, "web": "https://app.microlearn.website/math/"}, {"id": "career", "n": 28, "path": "career", "sym": "Cr", "name": "Career.Micro", "cat": "work", "subj": {"en": "Career skills", "pt": "Habilidades de carreira", "es": "Habilidades profesionales"}, "tag": {"en": "Get the job. Grow in it.", "pt": "Conquiste a vaga. Cresça nela.", "es": "Consigue el puesto. Crece en él."}, "tool": {"en": "Practice tools and simulations", "pt": "Ferramentas de prática e simulações", "es": "Herramientas de práctica y simulaciones"}, "topics": {"en": ["Résumé", "LinkedIn", "STAR interviews", "Negotiation", "Priorities"], "pt": ["Currículo", "LinkedIn", "Entrevistas STAR", "Negociação", "Prioridades"], "es": ["Currículum", "LinkedIn", "Entrevistas STAR", "Negociación", "Prioridades"]}, "web": "https://app.microlearn.website/career/"}, {"id": "agile", "n": 29, "path": "agile", "sym": "Ag", "name": "Agile.Micro", "cat": "work", "subj": {"en": "Projects and agile", "pt": "Projetos e métodos ágeis", "es": "Proyectos y métodos ágiles"}, "tag": {"en": "Plan less, deliver more.", "pt": "Planeje menos, entregue mais.", "es": "Planifica menos, entrega más."}, "tool": {"en": "Kanban, Gantt and forecast simulators", "pt": "Simuladores de Kanban, Gantt e previsão", "es": "Simuladores de Kanban, Gantt y previsión"}, "topics": {"en": ["Iron triangle", "Critical path", "Scrum", "Kanban", "Monte Carlo"], "pt": ["Triângulo de ferro", "Caminho crítico", "Scrum", "Kanban", "Monte Carlo"], "es": ["Triángulo de hierro", "Ruta crítica", "Scrum", "Kanban", "Monte Carlo"]}, "web": "https://app.microlearn.website/agile/"}, {"id": "sec", "n": 30, "path": "sec", "sym": "Se", "name": "Sec.Micro", "cat": "code", "subj": {"en": "Cybersecurity", "pt": "Cibersegurança", "es": "Ciberseguridad"}, "tag": {"en": "Think like an attacker. Defend like a pro.", "pt": "Pense como atacante. Defenda como profissional.", "es": "Piensa como atacante. Defiende como profesional."}, "tool": {"en": "Attack-and-defend simulators", "pt": "Simuladores de ataque e defesa", "es": "Simuladores de ataque y defensa"}, "topics": {"en": ["Passwords and 2FA", "Phishing", "SQL injection", "XSS", "Incident response"], "pt": ["Senhas e 2FA", "Phishing", "Injeção de SQL", "XSS", "Resposta a incidentes"], "es": ["Contraseñas y 2FA", "Phishing", "Inyección SQL", "XSS", "Respuesta a incidentes"]}, "web": "https://app.microlearn.website/sec/"}];
+var Q=[{"p": "sql", "a": 1, "q": {"en": "Which SQL clause keeps only the rows that match a condition?", "pt": "Qual cláusula SQL mantém só as linhas que atendem a uma condição?", "es": "¿Qué cláusula SQL deja solo las filas que cumplen una condición?"}, "o": {"en": ["ORDER BY", "WHERE", "GROUP BY", "SELECT"], "pt": ["ORDER BY", "WHERE", "GROUP BY", "SELECT"], "es": ["ORDER BY", "WHERE", "GROUP BY", "SELECT"]}, "e": {"en": "WHERE filters rows. ORDER BY sorts them and GROUP BY groups them.", "pt": "WHERE filtra as linhas. ORDER BY ordena e GROUP BY agrupa.", "es": "WHERE filtra las filas. ORDER BY las ordena y GROUP BY las agrupa."}}, {"p": "stats", "a": 2, "q": {"en": "You flip a fair coin twice. What is the chance of two heads?", "pt": "Você joga uma moeda honesta duas vezes. Qual a chance de dar cara nas duas?", "es": "Lanzas una moneda justa dos veces. ¿Qué probabilidad hay de dos caras?"}, "o": {"en": ["1/2", "1/3", "1/4", "2/3"], "pt": ["1/2", "1/3", "1/4", "2/3"], "es": ["1/2", "1/3", "1/4", "2/3"]}, "e": {"en": "Each flip is 1/2, and the flips are independent: 1/2 × 1/2 = 1/4.", "pt": "Cada jogada tem 1/2, e as jogadas são independentes: 1/2 × 1/2 = 1/4.", "es": "Cada lanzamiento es 1/2 y son independientes: 1/2 × 1/2 = 1/4."}}, {"p": "phys", "a": 0, "q": {"en": "Without air resistance, you drop a heavy ball and a light ball from the same height. Which lands first?", "pt": "Sem resistência do ar, você solta uma bola pesada e uma leve da mesma altura. Qual chega primeiro ao chão?", "es": "Sin resistencia del aire, sueltas una bola pesada y una ligera desde la misma altura. ¿Cuál llega primero?"}, "o": {"en": ["Both at the same time", "The heavy ball", "The light ball", "It depends on the size"], "pt": ["As duas juntas", "A pesada", "A leve", "Depende do tamanho"], "es": ["Las dos a la vez", "La pesada", "La ligera", "Depende del tamaño"]}, "e": {"en": "Gravity gives every object the same acceleration, about 9.8 m/s², whatever its mass.", "pt": "A gravidade dá a mesma aceleração a todos os corpos, cerca de 9,8 m/s², qualquer que seja a massa.", "es": "La gravedad da la misma aceleración a todos los cuerpos, unos 9,8 m/s², sea cual sea su masa."}}, {"p": "circuit", "a": 3, "q": {"en": "When does an AND gate output 1?", "pt": "Quando uma porta AND dá saída 1?", "es": "¿Cuándo da salida 1 una puerta AND?"}, "o": {"en": ["When any input is 1", "When both inputs are 0", "When the inputs are different", "Only when both inputs are 1"], "pt": ["Quando alguma entrada é 1", "Quando as duas entradas são 0", "Quando as entradas são diferentes", "Só quando as duas entradas são 1"], "es": ["Cuando alguna entrada es 1", "Cuando las dos entradas son 0", "Cuando las entradas son distintas", "Solo cuando las dos entradas son 1"]}, "e": {"en": "AND needs every input on. \"Any input\" is OR, and \"different inputs\" is XOR.", "pt": "A porta AND precisa de todas as entradas ligadas. \"Alguma entrada\" é OR, e \"entradas diferentes\" é XOR.", "es": "AND necesita todas las entradas encendidas. \"Alguna entrada\" es OR y \"entradas distintas\" es XOR."}}, {"p": "chess", "a": 1, "q": {"en": "Which chess piece moves in an L shape and can jump over other pieces?", "pt": "Qual peça do xadrez anda em L e pode pular outras peças?", "es": "¿Qué pieza de ajedrez se mueve en L y puede saltar otras piezas?"}, "o": {"en": ["Bishop", "Knight", "Rook", "Queen"], "pt": ["Bispo", "Cavalo", "Torre", "Dama"], "es": ["Alfil", "Caballo", "Torre", "Dama"]}, "e": {"en": "The knight moves two squares in one direction and one to the side, and it is the only piece that jumps.", "pt": "O cavalo anda duas casas numa direção e uma para o lado, e é a única peça que pula.", "es": "El caballo avanza dos casillas en una dirección y una al costado, y es la única pieza que salta."}}];
+var T={"en": {"title": "Microlearn: learn something real in three minutes", "navCourses": "Courses", "navHow": "How it works", "navTry": "Try a question", "navTeach": "Teachers", "toDark": "Switch to dark theme", "toLight": "Switch to light theme", "h1": "Learn something real in three minutes.", "lead": "Thirty short, hands-on courses with real tools, from phone apps, the Linux terminal and machine learning to circuits, chemistry and chess.", "ctaInstall": "Install free from Google Workspace™ Marketplace", "ctaApp": "Open the app", "fine": "<b>Free, with any Google™ account.<\/b> The app only reads your name, e-mail and profile photo, and saves your progress so you can switch between phone and computer.", "tableLbl": "The twenty Microlearn courses", "catLbl": "Filter by area", "cat_code": "Code & computing", "cat_data": "Data & numbers", "cat_sci": "Science", "cat_tech": "Electronics & logic", "cat_play": "Games & music", "cat_work": "Work & career", "introH": "Certified exam in all 30 courses", "introP": "Pick a course in the table to see its topics, try it free on the web or go straight to its certified exam in the app: 20 questions, pass with 80 or more.", "pickApp": "Learn it in the app", "pickCert": "Take the certified exam in the app", "pickWeb": "Try it free on the web", "howH": "From install to certified in four steps", "howP": "Microlearn lives in your Google™ account, next to Gmail™ and Drive™. Lessons are short: a clear explanation, a hands-on task with a real tool and a quick check.", "s1h": "Install", "s1p": "Open the Marketplace page and click Install. It takes a few seconds and costs nothing.", "s2h": "Open it from your Google™ apps", "s2p": "Microlearn shows up in the Google™ apps menu, the nine dots at the top of Gmail™, Drive™ and Calendar™.", "s3h": "Sign in with Google™", "s3p": "Your progress is saved to your account, so you can start on the computer and continue on your phone.", "s4h": "Pass the certified exam", "s4p": "Finish the lessons, then answer 20 questions. Score 80 or more to pass. Available in all 30 courses.", "tryH": "Try a question", "tryP": "Five questions from five different courses. No sign-in needed.", "right": "Correct. ", "wrong": "Not this one. ", "next": "Next question", "seeScore": "See my score", "learnIn": "Learn this in %s", "sideH": "Every lesson ends with a check like this", "sideP": "In the app, each answer counts toward your progress, and the certified exam draws 20 questions from a larger bank of each course.", "doneHi": "Nicely done. Imagine that with a hands-on lab behind every question.", "doneLo": "That is exactly what the lessons are for. Each one takes about three minutes.", "again": "Try again", "sideH2": "Keep your progress", "sideP2": "Install the app to save every lesson to your Google™ account and unlock the certified exam.", "teachH": "Built for classrooms too", "teachP": "Teachers use Microlearn as a three-minute warm-up or as a full unit with a lab. Students only need a Google™ account.", "t1h": "Share a course to Google Classroom™", "t1p": "Every course in the app has a Share to Classroom button. Pick the class, add instructions and post it as an assignment or material.", "t2h": "Install it for the whole school", "t2p": "Schools on Google Workspace™ can install Microlearn for every student at once from the Admin console, with no setup for each student.", "finalH": "Start with one lesson today.", "foot": "Microlearn is an independent educational project.", "tm": "Google™, Google Workspace™, Google Classroom™, Gmail™, Google Drive™ and Google Calendar™ are trademarks of Google LLC.", "fCat": "All courses and roadmap", "fLearn": "Free lessons", "fPriv": "Privacy", "fTerms": "Terms"}, "pt": {"title": "Microlearn: aprenda algo de verdade em três minutos", "navCourses": "Cursos", "navHow": "Como funciona", "navTry": "Responda uma pergunta", "navTeach": "Professores", "toDark": "Mudar para o tema escuro", "toLight": "Mudar para o tema claro", "h1": "Aprenda algo de verdade em três minutos.", "lead": "Trinta cursos curtos e práticos, com ferramentas reais: de apps de celular, terminal Linux e aprendizado de máquina a circuitos, química e xadrez.", "ctaInstall": "Instale grátis pelo Google Workspace™ Marketplace", "ctaApp": "Abrir o app", "fine": "<b>Grátis, com qualquer conta Google™.<\/b> O app só lê seu nome, e-mail e foto do perfil, e salva seu progresso para você alternar entre o celular e o computador.", "tableLbl": "Os vinte cursos do Microlearn", "catLbl": "Filtrar por área", "cat_code": "Código e computação", "cat_data": "Dados e números", "cat_sci": "Ciências", "cat_tech": "Eletrônica e lógica", "cat_play": "Jogos e música", "cat_work": "Trabalho e carreira", "introH": "Prova certificada nos 30 cursos", "introP": "Escolha um curso na tabela para ver os tópicos, experimentar grátis na web ou ir direto à prova certificada no app: 20 perguntas, aprovação com 80 ou mais.", "pickApp": "Aprender no app", "pickCert": "Fazer a prova certificada no app", "pickWeb": "Experimentar grátis na web", "howH": "Da instalação ao certificado em quatro passos", "howP": "O Microlearn fica na sua conta Google™, ao lado do Gmail™ e do Drive™. As lições são curtas: uma explicação clara, uma tarefa prática com uma ferramenta real e uma verificação rápida.", "s1h": "Instale", "s1p": "Abra a página do Marketplace e clique em Instalar. Leva poucos segundos e não custa nada.", "s2h": "Abra pelos apps do Google™", "s2p": "O Microlearn aparece no menu de apps do Google™, os nove pontinhos no alto do Gmail™, do Drive™ e da Agenda.", "s3h": "Entre com o Google™", "s3p": "Seu progresso fica salvo na sua conta: comece no computador e continue no celular.", "s4h": "Passe na prova certificada", "s4p": "Conclua as lições e responda 20 perguntas. Com 80 ou mais, você é aprovado. Disponível nos 30 cursos.", "tryH": "Responda uma pergunta", "tryP": "Cinco perguntas de cinco cursos diferentes. Sem precisar entrar.", "right": "Certo. ", "wrong": "Não é essa. ", "next": "Próxima pergunta", "seeScore": "Ver meu resultado", "learnIn": "Aprenda isso no %s", "sideH": "Toda lição termina com uma verificação assim", "sideP": "No app, cada resposta conta para o seu progresso, e a prova certificada sorteia 20 perguntas de um banco maior de cada curso.", "doneHi": "Muito bem. Imagine isso com um laboratório prático por trás de cada pergunta.", "doneLo": "É exatamente para isso que servem as lições. Cada uma leva cerca de três minutos.", "again": "Tentar de novo", "sideH2": "Guarde seu progresso", "sideP2": "Instale o app para salvar cada lição na sua conta Google™ e liberar a prova certificada.", "teachH": "Feito também para a sala de aula", "teachP": "Professores usam o Microlearn como aquecimento de três minutos ou como uma unidade completa com laboratório. Os alunos só precisam de uma conta Google™.", "t1h": "Compartilhe um curso no Google Classroom™", "t1p": "Cada curso no app tem o botão Compartilhar no Classroom. Escolha a turma, escreva as instruções e publique como atividade ou material.", "t2h": "Instale para a escola inteira", "t2p": "Escolas com Google Workspace™ podem instalar o Microlearn para todos os alunos de uma vez pelo Admin Console, sem configurar aluno por aluno.", "finalH": "Comece hoje com uma lição.", "foot": "O Microlearn é um projeto educacional independente.", "tm": "Google™, Google Workspace™, Google Classroom™, Gmail™, Google Drive™ e Google Agenda™ são marcas registradas da Google LLC.", "fCat": "Todos os cursos e o roadmap", "fLearn": "Aulas grátis", "fPriv": "Privacidade", "fTerms": "Termos"}, "es": {"title": "Microlearn: aprende algo de verdad en tres minutos", "navCourses": "Cursos", "navHow": "Cómo funciona", "navTry": "Responde una pregunta", "navTeach": "Docentes", "toDark": "Cambiar al tema oscuro", "toLight": "Cambiar al tema claro", "h1": "Aprende algo de verdad en tres minutos.", "lead": "Treinta cursos cortos y prácticos, con herramientas reales: de apps móviles, la terminal Linux y el aprendizaje automático a circuitos, química y ajedrez.", "ctaInstall": "Instala gratis desde Google Workspace™ Marketplace", "ctaApp": "Abrir la app", "fine": "<b>Gratis, con cualquier cuenta de Google™.<\/b> La app solo lee tu nombre, correo y foto de perfil, y guarda tu progreso para que pases del teléfono a la computadora.", "tableLbl": "Los veinte cursos de Microlearn", "catLbl": "Filtrar por área", "cat_code": "Código y computación", "cat_data": "Datos y números", "cat_sci": "Ciencias", "cat_tech": "Electrónica y lógica", "cat_play": "Juegos y música", "cat_work": "Trabajo y carrera", "introH": "Examen certificado en los 30 cursos", "introP": "Elige un curso en la tabla para ver sus temas, probarlo gratis en la web o ir directo a su examen certificado en la app: 20 preguntas, apruebas con 80 o más.", "pickApp": "Aprender en la app", "pickCert": "Hacer el examen certificado en la app", "pickWeb": "Probar gratis en la web", "howH": "De la instalación al certificado en cuatro pasos", "howP": "Microlearn vive en tu cuenta de Google™, junto a Gmail™ y Drive™. Las lecciones son cortas: una explicación clara, una tarea práctica con una herramienta real y una verificación rápida.", "s1h": "Instala", "s1p": "Abre la página del Marketplace y haz clic en Instalar. Tarda unos segundos y no cuesta nada.", "s2h": "Ábrela desde tus apps de Google™", "s2p": "Microlearn aparece en el menú de apps de Google™, los nueve puntos arriba en Gmail™, Drive™ y Calendar™.", "s3h": "Inicia sesión con Google™", "s3p": "Tu progreso se guarda en tu cuenta: empieza en la computadora y sigue en el teléfono.", "s4h": "Aprueba el examen certificado", "s4p": "Termina las lecciones y responde 20 preguntas. Con 80 o más, apruebas. Disponible en los 30 cursos.", "tryH": "Responde una pregunta", "tryP": "Cinco preguntas de cinco cursos distintos. Sin iniciar sesión.", "right": "Correcto. ", "wrong": "No es esa. ", "next": "Siguiente pregunta", "seeScore": "Ver mi resultado", "learnIn": "Aprende esto en %s", "sideH": "Cada lección termina con una verificación así", "sideP": "En la app, cada respuesta cuenta para tu progreso, y el examen certificado sortea 20 preguntas de un banco más grande de cada curso.", "doneHi": "Muy bien. Imagina eso con un laboratorio práctico detrás de cada pregunta.", "doneLo": "Para eso están las lecciones. Cada una dura unos tres minutos.", "again": "Intentar de nuevo", "sideH2": "Guarda tu progreso", "sideP2": "Instala la app para guardar cada lección en tu cuenta de Google™ y desbloquear el examen certificado.", "teachH": "Hecho también para el aula", "teachP": "Los docentes usan Microlearn como calentamiento de tres minutos o como una unidad completa con laboratorio. Los alumnos solo necesitan una cuenta de Google™.", "t1h": "Comparte un curso en Google Classroom™", "t1p": "Cada curso de la app tiene el botón Compartir en Classroom. Elige la clase, escribe las instrucciones y publícalo como tarea o material.", "t2h": "Instálala para toda la escuela", "t2p": "Las escuelas con Google Workspace™ pueden instalar Microlearn para todos los alumnos a la vez desde la Consola del administrador, sin configurar alumno por alumno.", "finalH": "Empieza hoy con una lección.", "foot": "Microlearn es un proyecto educativo independiente.", "tm": "Google™, Google Workspace™, Google Classroom™, Gmail™, Google Drive™ y Google Calendar™ son marcas comerciales de Google LLC.", "fCat": "Todos los cursos y la hoja de ruta", "fLearn": "Clases gratis", "fPriv": "Privacidad", "fTerms": "Términos"}};
+var CAT=["code","data","sci","tech","play","work"];
+function NO(p,i){return p.n||i+1}
+var SITE="https://app.microlearn.website/", APP="https://app.microlearn.website/";
+var UTM="utm_source=microlearn.website&utm_medium=landing&utm_campaign=";
+var de=document.documentElement, L="en", cur=null, filt=null, qi=0, right=0, answered=false, res=[];
+function t(k){return (T[L]&&T[L][k])||T.en[k]||"";}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function v(o){return o&&typeof o==="object"?(o[L]||o.en):o}
+function links(){
+  var lq=L==="en"?"":"lang="+L+"&";
+  var M={install:APP+"install/?"+UTM+"install&src=landing", app:APP+"?"+UTM+"open_app",
+    catalog:APP+"portal/?"+UTM+"catalog", learn:APP+"learn/"+(L==="pt"||L==="es"?L:"en")+"/", privacy:APP+"privacy/?"+lq.replace(/&$/,""), terms:APP+"terms/?"+lq.replace(/&$/,""),
+    listing:"https://workspace.google.com/marketplace/app/microlearn/591496138393"};
+  [].forEach.call(document.querySelectorAll("[data-link]"),function(a){a.href=M[a.dataset.link]});
+}
+function texts(){
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.innerHTML=t(e.dataset.t)});
+  document.title=t("title"); de.lang=L==="pt"?"pt-BR":L;
+  [].forEach.call(document.querySelectorAll("#langMenu button"),function(b){b.setAttribute("aria-pressed",b.dataset.l===L)});
+}
+// periodic table
+function table(){
+  var tb=document.getElementById("table"); tb.setAttribute("aria-label",t("tableLbl"));
+  tb.innerHTML=P.map(function(p,i){return '<button class="el" data-i="'+i+'" style="--c:var(--'+p.cat+')" aria-pressed="'+(cur===i)+'" aria-label="'+esc(p.name+", "+v(p.subj))+'"><span class="no">'+(NO(p,i)<10?"0":"")+NO(p,i)+'</span><span class="sym">'+p.sym+'</span><span class="nm">'+esc(p.name)+'</span></button>'}).join("");
+  [].forEach.call(tb.children,function(b){b.onclick=function(){select(+b.dataset.i,true)}});
+  var lg=document.getElementById("legend"); lg.setAttribute("aria-label",t("catLbl"));
+  lg.innerHTML=CAT.map(function(c){return '<button data-c="'+c+'" style="--c:var(--'+c+')" aria-pressed="'+(filt===c)+'"><i></i>'+t("cat_"+c)+'</button>'}).join("");
+  [].forEach.call(lg.children,function(b){b.onclick=function(){filt=filt===b.dataset.c?null:b.dataset.c;dim();[].forEach.call(lg.children,function(x){x.setAttribute("aria-pressed",x.dataset.c===filt)});
+    if(filt&&(cur==null||P[cur].cat!==filt)){for(var i=0;i<P.length;i++)if(P[i].cat===filt){select(i,false);break}}}});
+  dim();
+}
+function dim(){[].forEach.call(document.querySelectorAll("#table .el"),function(b){b.classList.toggle("dim",!!filt&&P[+b.dataset.i].cat!==filt)})}
+function intro(){
+  var el=document.getElementById("pick"); el.style.setProperty("--c","var(--code)");
+  el.innerHTML='<div class="big">'+P.length+'</div><h3>'+t("introH")+'</h3><p>'+t("introP")+'</p>';
+}
+function select(i,user){
+  cur=i; var p=P[i];
+  [].forEach.call(document.querySelectorAll("#table .el"),function(b){b.setAttribute("aria-pressed",+b.dataset.i===i)});
+  var tl=v(p.tool), tp=v(p.topics)||[];
+  var cert=true;
+  document.getElementById("pick").style.setProperty("--c","var(--"+p.cat+")");
+  document.getElementById("pick").innerHTML='<div class="big"><small>'+(NO(p,i)<10?"0":"")+NO(p,i)+'</small>'+p.sym+'</div>'+
+    '<h3>'+esc(p.name)+'</h3><div class="sub">'+esc(v(p.subj))+(tl?' · '+esc(tl):'')+'</div><p>'+esc(v(p.tag))+'</p>'+
+    (tp.length?'<div class="chips">'+tp.slice(0,5).map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div>':'')+
+    '<div class="acts"><a class="btn btn-main" target="_blank" rel="noopener" href="'+APP+(cert?p.id+"/?":"?")+UTM+"pick_"+p.id+(cert?"#/cert":"")+'">'+t(cert?"pickCert":"pickApp")+'</a>'+
+    '<a class="btn btn-sec" target="_blank" rel="noopener" href="'+(p.web||SITE+p.path)+'">'+t("pickWeb")+'</a></div>';
+}
+// quiz
+function quiz(){
+  var c=document.getElementById("qcard"), s=document.getElementById("qside");
+  if(qi>=Q.length){
+    c.innerHTML='<p class="score">'+right+'/'+Q.length+'</p><p class="qtext">'+t(right>=4?"doneHi":"doneLo")+'</p><div class="qnav"><a class="btn btn-main" target="_blank" rel="noopener" href="'+APP+"install/?"+UTM+"install&src=quiz"+'">'+t("ctaInstall")+'</a><button class="btn btn-sec" id="again">'+t("again")+'</button></div>';
+    document.getElementById("again").onclick=function(){qi=0;right=0;res=[];answered=false;quiz()};
+    s.innerHTML='<h3>'+t("sideH2")+'</h3><p>'+t("sideP2")+'</p>'; return;
+  }
+  var q=Q[qi], p=P.filter(function(x){return x.id===q.p})[0];
+  c.style.setProperty("--c","var(--"+p.cat+")");
+  c.innerHTML='<div class="qmeta"><span class="tag"><i>'+p.sym+'</i>'+esc(p.name)+'</span><span class="dots">'+Q.map(function(_,k){return '<b class="'+(k<res.length?(res[k]?"ok":"no"):(k===qi?"on":""))+'"></b>'}).join("")+'</span></div>'+
+    '<p class="qtext">'+esc(v(q.q))+'</p><div class="opts">'+v(q.o).map(function(o,k){return '<button data-k="'+k+'">'+esc(o)+'</button>'}).join("")+'</div><div class="fb" id="fb" aria-live="polite"></div>';
+  answered=false;
+  [].forEach.call(c.querySelectorAll(".opts button"),function(b){b.onclick=function(){
+    if(answered)return; answered=true; var k=+b.dataset.k, ok=k===q.a; if(ok)right++; res.push(ok);
+    [].forEach.call(c.querySelectorAll(".opts button"),function(x){x.disabled=true; if(+x.dataset.k===q.a)x.classList.add("ok")}); if(!ok)b.classList.add("no");
+    document.getElementById("fb").innerHTML='<strong>'+t(ok?"right":"wrong")+'</strong>'+esc(v(q.e))+
+      '<div class="qnav" style="margin-top:14px"><button class="btn btn-main" id="next">'+t(qi===Q.length-1?"seeScore":"next")+'</button><a target="_blank" rel="noopener" href="'+(p.web||SITE+p.path)+'">'+t("learnIn").replace("%s",esc(p.name))+'</a></div>';
+    var d=c.querySelectorAll(".dots b")[qi]; d.className=ok?"ok":"no";
+    document.getElementById("next").onclick=function(){qi++;quiz();document.getElementById("try").scrollIntoView({behavior:"smooth",block:"start"})};
+    document.getElementById("next").focus();
+  }});
+  s.innerHTML='<h3>'+t("sideH")+'</h3><p>'+t("sideP")+'</p>';
+}
+// theme
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var tb=document.getElementById("themeBtn");
+function theme(x){de.setAttribute("data-theme",x);tb.innerHTML=x==="dark"?SUN:MOON;tb.setAttribute("aria-label",t(x==="dark"?"toLight":"toDark"))}
+tb.onclick=function(){theme(de.getAttribute("data-theme")==="dark"?"light":"dark")};
+function lang(x){if(!T[x])return;L=x;texts();links();table();(cur==null?intro():select(cur,false));quiz();theme(de.getAttribute("data-theme"))}
+[].forEach.call(document.querySelectorAll("#langMenu button"),function(b){b.onclick=function(){lang(b.dataset.l)}});
+[].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth",block:"start"})}});
+// start: saved prefs (same domain) or browser language
+var pr=null;try{pr=JSON.parse(localStorage.getItem("microlearn.prefs")||"null")}catch(e){}
+var bl=(navigator.language||"en").slice(0,2).toLowerCase();
+L=pr&&T[pr.lang]?pr.lang:(T[bl]?bl:"en");
+theme(pr&&pr.theme==="dark"?"dark":(!pr&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+lang(L);
+// one orchestrated moment: the table lights up once
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+  [].forEach.call(document.querySelectorAll("#table .el"),function(b,i){b.style.animationDelay=(i*45)+"ms";b.classList.add("lit")});
+}
+})();
+</script>
+<script data-micro-activity>
+/* .Micro activity log (MicroLearn, 2026-11-27). Records, per day, how many lessons the person finished in each course,
+   so the progress panel (app.microlearn.website/progress/) can show the streak and the activity calendar.
+   Key "microlearn.activity" = { "_since": "YYYY-MM-DD", "YYYY-MM-DD": { course: lessons } }, last 400 days, this browser only.
+   It watches the course's own progress key (same keys the dashboard reads) and never changes what the course saves.
+   Generated by tools/build_progress.py. */
+(function () {
+  if (window.__microAct) return; window.__microAct = 1;
+  var K = "microlearn.activity";
+  var N = { sec: 20, agile: 20, career: 20, math: 20, cipher: 20, api: 20, py: 20, ai: 20, ops: 20, web: 20, ai2: 12, sql: 24, ds: 18, stats: 15, gdev: 16, git: 24, fin: 24, astro: 24, music: 24, chess: 24, go: 24, check: 24, circuit: 20, mcu: 30, phys: 20, chem: 12, sys: 40, term: 20, ml: 20, algo: 20 };
+  var LP = { ai2: ["ai2micro.v1", "ai2"], ds: ["pomar.micro.v2", "done", "pomar.micro.v1"], stats: ["statsmicro.v1", "done"], gdev: ["gdevmicro.prog", "bq"],
+    circuit: ["circuitmicro.done", "obj"], mcu: ["mcu.micro.done", "arr"], phys: ["physmicro.progress", "done"], chem: ["chemmicro.progress", "done"] };
+  ["sql", "git", "fin", "astro", "music", "chess", "go", "check", "sys", "term", "ml", "algo", "web", "ops", "ai", "py", "api", "cipher", "math", "career", "agile", "sec"].forEach(function (p) { LP[p] = [p + "micro.progress", "mq"]; });
+  var KEY = {};
+  for (var p in LP) { KEY[LP[p][0]] = p; if (LP[p][2]) KEY[LP[p][2]] = p; }
+  function count(p, raw) {
+    var c = LP[p], st; try { st = JSON.parse(raw || "null"); } catch (e) { return 0; } if (!st) return 0;
+    var n = 0, D = c[1] === "ai2" ? st.prog || {} : c[1] === "bq" || c[1] === "obj" ? st : st.done || {};
+    if (c[1] === "arr") n = (st || []).length;
+    else for (var k in D) { var v = D[k]; if (c[1] === "ai2" ? v && v.c : c[1] === "mq" ? v && v.m && v.q : c[1] === "bq" ? v && v.b && v.q : !!v) n++; }
+    return Math.min(n, N[p] || n);
+  }
+  function day(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var S; try { S = window.localStorage; } catch (e) { return; } if (!S) return;
+  var set = Storage.prototype.setItem;
+  function log(p, n) {
+    var a; try { a = JSON.parse(S.getItem(K) || "{}") || {}; } catch (e) { a = {}; }
+    var t = day(new Date()); a._since = a._since || t; a[t] = a[t] || {}; a[t][p] = (a[t][p] || 0) + n;
+    var ks = Object.keys(a).filter(function (k) { return k !== "_since"; }).sort();
+    while (ks.length > 400) delete a[ks.shift()];
+    try { set.call(S, K, JSON.stringify(a)); } catch (e) {}
+  }
+  try { if (!S.getItem(K)) set.call(S, K, JSON.stringify({ _since: day(new Date()) })); } catch (e) {}
+  Storage.prototype.setItem = function (k, v) {
+    var p = this === S && KEY[k], before = 0;
+    if (p) try { before = count(p, this.getItem(k)); } catch (e) {}
+    var r = set.apply(this, arguments);
+    if (p) try { var after = count(p, String(v)); if (after > before) log(p, after - before); } catch (e) {}
+    return r;
+  };
+})();
+</script>
+<script data-micro-prefs>
+/* .Micro shared theme and language (standard 2026-11-15). Last script of every Microlearn page.
+   When the person picks a theme or a language in any project (or in the portal), every other project and the portal
+   open with the same choice.
+   - Own domain (www.microlearn.website/<project>) and offline package (file://): pages share the browser storage,
+     key "microlearn.prefs" = { theme, lang, t }.
+   - Inside an embed (Google Sites gives every embed a random googleusercontent.com address, so storage is never shared):
+     the page talks to a hidden iframe at https://app.microlearn.website/prefs.html, which keeps the same key for all pages
+     of the site and announces changes to the pages that are open.
+   The page's own controls are used to apply a choice (theme button, language select or language menu), so each app keeps
+   its own behaviour; a language the app does not have is ignored. */
+(function () {
+  if (window.MicroPrefs) return;
+  var K = "microlearn.prefs", HUB = "https://app.microlearn.website/prefs.html";
+  var de = document.documentElement, busy = 0, lastT = 0, hub = null;
+  function theme() { var t = de.getAttribute("data-theme") || (document.body && document.body.getAttribute("data-theme")); return t === "dark" ? "dark" : "light"; }
+  function lang() { return (de.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); }
+  function head() { return document.querySelector("header") || document; }
+  function setTheme(t) {
+    if ((t !== "light" && t !== "dark") || theme() === t) return;
+    var b = head().querySelector("#themeBtn, #theme, [data-do='theme']") || document.querySelector("#themeBtn, #theme, [data-do='theme']");
+    if (b) b.click();
+  }
+  function setLang(l) {
+    if (!l || lang() === l) return;
+    var s = head().querySelector("#langSel, select#lang, .mstd-lang select, select[aria-label*='ang' i]");
+    if (s) {
+      var o = [].filter.call(s.options, function (x) { return x.value.slice(0, 2).toLowerCase() === l; })[0];
+      if (o) { s.value = o.value; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); }
+      return;
+    }
+    var b = document.querySelector('#langMenu [data-l="' + l + '"], #langMenu [data-lang="' + l + '"], [data-l="' + l + '"], [data-lang="' + l + '"]');
+    if (b) b.click();
+  }
+  function valid(v) { return v && typeof v === "object" && typeof v.t === "number"; }
+  function readLocal() { try { var v = JSON.parse(localStorage.getItem(K) || "null"); return valid(v) ? v : null; } catch (e) { return null; } }
+  function writeLocal(v) { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} }
+  function apply(v) {
+    if (!valid(v) || v.t <= lastT) return;
+    lastT = v.t; busy++;
+    try { setTheme(v.theme); setLang(v.lang); } catch (e) {}
+    setTimeout(function () { busy--; cur = { theme: theme(), lang: lang() }; }, 120);
+  }
+  // the person changed the theme or the language here: save and tell the other pages
+  var cur = { theme: theme(), lang: lang() };
+  function changed() {
+    if (busy) return;
+    var now = { theme: theme(), lang: lang() };
+    if (now.theme === cur.theme && now.lang === cur.lang) return;
+    cur = now;
+    var v = { theme: now.theme, lang: now.lang, t: Date.now() }; lastT = v.t;
+    writeLocal(v);
+    if (hub && hub.contentWindow) try { hub.contentWindow.postMessage({ mp: "set", v: v }, "*"); } catch (e) {}
+  }
+  new MutationObserver(function () { setTimeout(changed, 0); }).observe(de, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+  if (document.body) new MutationObserver(function () { setTimeout(changed, 0); }).observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+  // same storage (own domain, offline package): apply what was saved, and follow other tabs
+  apply(readLocal());
+  addEventListener("storage", function (e) { if (e.key === K) try { apply(JSON.parse(e.newValue || "null")); } catch (x) {} });
+  // inside an embed: the shared hub
+  var embedded = window.MicroRoute ? window.MicroRoute.embedded : (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
+  if (embedded && /^https?:$/.test(location.protocol) || embedded && location.protocol === "about:") {
+    addEventListener("message", function (e) {
+      var d = e.data; if (!hub || e.source !== hub.contentWindow || !d || d.mp !== "prefs") return;
+      if (valid(d.v)) { writeLocal(d.v); apply(d.v); }
+      else if (d.ready && readLocal()) try { hub.contentWindow.postMessage({ mp: "set", v: readLocal() }, "*"); } catch (x) {}
+    });
+    hub = document.createElement("iframe");
+    hub.src = HUB; hub.title = "Microlearn preferences"; hub.setAttribute("aria-hidden", "true"); hub.tabIndex = -1;
+    hub.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;border:0!important;left:-9999px!important;top:0!important;opacity:0!important;pointer-events:none!important";
+    (document.body || de).appendChild(hub);
+  }
+  window.MicroPrefs = { get: function () { return { theme: theme(), lang: lang() }; }, apply: apply };
+})();
+</script>
+</body>
+</html>

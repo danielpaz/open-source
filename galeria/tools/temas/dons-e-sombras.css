@@ -1,0 +1,10 @@
+/* Dons e Sombras — atlas celeste: de dia, a carta estelar impressa (azul de prússia e ouro); à noite, o céu de anil. */
+@fonte philosopher "Philosopher" 400;
+@fonte philosopher "Philosopher" 400 italic;
+@fonte philosopher "Philosopher" 700;
+:root{--bg:#0A0D21;--bg2:#121735;--bg3:#1A2046;--ink:#ECE6D4;--muted:#959BC0;--line:#262D58;--gold:#DDB66C;--gold-soft:#8F7A45}
+html[data-theme="light"]{--bg:#E8ECF3;--bg2:#F6F7FB;--bg3:#DCE2EE;--ink:#18203F;--muted:#5E6688;--line:#C9D1E3;--gold:#9A7426;--gold-soft:#B99B55;--shadow-ink:#4A4F80}
+body{font-family:"Philosopher",Georgia,serif}
+.brand h1,h2.section{font-family:"Philosopher",Georgia,serif;font-weight:700}
+html[data-theme="light"] body::before{opacity:.35}
+nav.rail .rail-base{margin-top:6px}

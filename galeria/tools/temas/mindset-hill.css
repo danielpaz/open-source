@@ -1,0 +1,11 @@
+/* Mindset Hill — a página impressa de 1937: verde de banco, ouro de selo e títulos art déco. */
+@fonte playfair-display "Playfair Display" 600;
+@fonte playfair-display "Playfair Display" 400 italic;
+@fonte libre-baskerville "Libre Baskerville" 400;
+@fonte libre-baskerville "Libre Baskerville" 400 italic;
+@fonte libre-baskerville "Libre Baskerville" 700;
+:root{--serif:"Libre Baskerville",Georgia,serif}
+.title,h2,.principle-name{font-family:"Playfair Display",Georgia,serif}
+body{font-size:16.5px}
+/* Telas baixas (celular deitado): cabeçalho compacto para o trilho caber sem rolar */
+@media (max-height:560px){header.masthead{padding:6px 0 4px}header.masthead .tagline,header.masthead .mast-rules{display:none}header.masthead .title{font-size:1.15rem;margin:0}}

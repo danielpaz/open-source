@@ -1,0 +1,870 @@
+0|&amp;
+1|&lt;
+2|&gt;
+3|&quot;
+4|Haruto
+5|Yamato
+6|Yoshiro
+7|Kentaro
+8|Shin
+9|Tadashi
+10|Riku
+11|Benjiro
+12|Akira
+13|Kioshi
+14|Ichiro
+15|Takahiro
+16|Haru
+17|Ginjiro
+18|Yuuto
+19|Kyo
+20|Ryuu
+21|Takuma
+22|Hinata
+23|Hansuke
+24|Takashi
+25|Raiden
+26|Kouki
+27|Toshiro
+28|Kaito
+29|Hideo
+30|Itsuki
+31|Ringo
+32|Makoto
+33|Hanzo
+34|Asahi
+35|Kenji
+36|Reo
+37|Sasuke
+38|Nobu
+39|Mitsukun
+40|Kokoro
+41|Hana
+42|Kaoru
+43|Mei
+44|Sora
+45|Ren
+46|Aika
+47|Himari
+48|Katara
+49|Sakura
+50|Suki
+51|Aina
+52|Emi
+53|Akari
+54|Kimiko
+55|Michi
+56|Tamura
+57|Takara
+58|Fumiko
+59|Ichika
+60|Masami
+61|Atsuko
+62|Tomoe
+63|Shizuka
+64|Kagami
+65|Sara
+66|Mayuko
+67|Izumi
+68|Yumi
+69|Shiori
+70|Kaida
+71|Yui
+72|Saori
+73|Nanami
+74|Yoshihime
+75|Noriko
+76|Atlético
+77|Gordo
+78|Magro
+79|Alto
+80|Baixa estatura
+81|Tatuagem
+82|Muitas tatuagens
+83|Muito cabelo
+84|Sobrancelhas marcantes
+85|Ruivo
+86|Cabelo errado
+87|Grisalho
+88|Careca
+89|Sex appeal
+90|Olhos claros
+91|Usa máscara
+92|Sem expressão
+93|Cabelo branco
+94|Mancha de pele
+95|Andrógeno
+96|Albino
+97|Gigantismo
+98|Cego
+99|Voz marcante
+100|Rosto deformado
+101|Cabelo azulado
+102|Olhos vermelhos
+103|Totalmente pálido
+104|Kenjutsu
+105|Katana. Combate +2; Bloqueio 2.
+106|Iaijutsu
+107|Katana. Combate +4 na primeira rolagem de cada duelo; Bloqueio 2.
+108|Niten Ichi-ryu
+109|Katana e wakizashi. Combate +1; Bloqueio 3.
+110|Naginata
+111|Arma de haste. Combate +2; Bloqueio 2.
+112|Jitte
+113|Combate +1; no empate, destrói a lâmina do oponente. Bloqueio 2.
+114|Bojutsu
+115|Bastão. Combate +4 contra espadas (+0 contra o resto); Bloqueio 2.
+116|Kusarigama
+117|Combate +0; ao bloquear, +4 na próxima rolagem. Bloqueio 2.
+118|Kama
+119|Foices. Combate +0; ao bloquear, +2 na próxima rolagem. Bloqueio 3.
+120|Kanabo
+121|Combate +2 contra qualquer arma que não seja espada; Bloqueio 3.
+122|Odachi
+123|Espada longuíssima. Combate +3; Bloqueio 1.
+124|Tonfa
+125|Combate +0; Bloqueio 4.
+126|INCOMUM
+127|Samurais de um Clã Nobre. Você foi expulso da família por desonra.
+128|Samurais de um clã extinto depois de perderem uma guerra para outro Clã Nobre.
+129|Família plebeia assassinada por um Clã Nobre por não pagarem tributo ao Daimiô.
+130|Família plebeia que se revoltou contra o Clã Nobre dominante e hoje é perseguida por ele.
+131|Família de artesãos renomados. Seu pai ou sua mãe lhe revelou um segredo terrível antes de falecer.
+132|Órfão. Foi criado por uma família de samurais de um Clã Nobre como serviçal até ser expulso.
+133|Corte no rosto
+134|Corte sobre o nariz
+135|Cortes no peito
+136|Cortes em uma perna
+137|Corte no braço
+138|Corte longo pelas costas
+139|Corte sobre a boca
+140|Corte sobre um olho cego
+141|Corte longo no peito
+142|Corte longo em uma perna
+143|Corte na mão
+144|Cortes pelo corpo todo
+145|Queimadura no rosto
+146|Queimadura por toda a cabeça
+147|Queimadura no peito
+148|Queimadura em uma perna
+149|Queimadura em todo o braço
+150|Queimadura pelo corpo todo
+151|Orelha amputada
+152|Nariz amputado
+153|Olho faltante
+154|Pé amputado
+155|DEDOS
+156|DUAS
+157|Decepção
+158|Alguém muito próximo te traiu.
+159|Honestidade
+160|Você dará sua vida para cumprir o que prometeu.
+161|Arrependimento
+162|No passado, você foi extremamente cruel e desumano.
+163|Lamentação
+164|Alguém que você ama morreu.
+165|Dever
+166|Você tem uma missão bem clara de vida e sabe o que deve fazer.
+167|Vingança
+168|Quem fez isso irá pagar pelo que fez.
+169|Uma criança brincando num jardim, de costas, até que ela se vira e você percebe que ela não tem rosto.
+170|Você carregando alguém no colo enquanto anda com dificuldade na neve espessa.
+171|Você está no chão de uma rua durante a chuva, enquanto uma pessoa está indo embora.
+172|Uma pessoa chorando dentro de um poço.
+173|Você dentro de um caixão enquanto é enterrado e uma pessoa lá fora rindo.
+174|Uma pessoa partindo ao longe enquanto, na sua mão, aparece um japamala.
+175|Você desenterrando um crânio humano e, ao olhar, ele começa a se desmanchar.
+176|Uma mesa com diversos pergaminhos e uma pessoa caída sobre eles.
+177|Uma criatura horrenda sai de trás de um arbusto e você corre desesperadamente.
+178|Uma muralha de vultos de pessoas à sua volta rindo.
+179|Uma pessoa embaixo d\u2019água. Ela está parada, mas parece muito triste.
+180|Um polvo gigante devorando um animal enquanto ele se debate.
+181|Um pedaço de roupa ou lenço sendo levado pelo vento.
+182|Você de joelhos olhando o sol se pondo no horizonte.
+183|Uma pessoa rindo descontroladamente enquanto sangue escorre em seu rosto.
+184|Campos de trigo dançando com o vento sob a luz da lua.
+185|Uma grande sombra detrás de uma cama com alguém dormindo nela.
+186|O som de correntes vindo de uma pequena casa no alto de uma montanha.
+187|Um dos mais poderosos da região. São arrogantes e vivem causando atrito e guerras.
+188|Possui um clã rival e está sempre preparado para a guerra contra ele.
+189|Conhecido pelo uso militar de ninjas. Possui uma rede de contatos e sabe sempre de tudo.
+190|Um dos mais antigos e famosos. Hoje são pequenos, mas planejam voltar aos tempos de glória.
+191|Clã novo. Acabou de se formar depois que outro clã foi exterminado na região.
+192|Clã menor, vassalo de um clã maior.
+193|Ukiryuu (Dragão)
+194|Kitsune (Raposa)
+195|Nezumi (Rato)
+196|Kasaitori (Ave)
+197|Tsukiinu (Cão)
+198|Mushi (Inseto)
+199|Akaitora (Tigre)
+200|Yamabuta (Javali)
+201|Osuushi (Touro)
+202|Shiroiuma (Cavalo)
+203|Kinsaru (Macaco)
+204|Fuyukumo (Aranha)
+205|Kazekani (Caranguejo)
+206|Tetsukoi (Carpa)
+207|Harihebi (Serpente)
+208|Kuroineko (Gato)
+209|Usagi (Coelho)
+210|Karasu (Corvo)
+211|Ondori (Galo)
+212|Shinkame (Tartaruga)
+213|Ushi (Vaca)
+214|Kuma (Urso)
+215|Ookami (Lobo)
+216|Tokage (Lagarto)
+217|Akirisu (Esquilo)
+218|Shimayagi (Bode)
+219|Ahiru (Pato)
+220|Natsusai (Rinoceronte)
+221|Umisame (Tubarão)
+222|Yukiga (Mariposa)
+223|Sasori (Escorpião)
+224|Suzume (Pardal)
+225|Washi (Águia)
+226|Tsuru (Garça)
+227|Yorutako (Polvo)
+228|Kaeru (Sapo)
+229|Mentor
+230|Ferreiro
+231|Curandeiro
+232|Combatente
+233|Inocente Indefeso
+234|Treina você: sua técnica passa a estar disponível na ficha.
+235|Forja uma Arma Especial (+1 de Combate), entregue na próxima grande cidade.
+236|Você não pode morrer ao ser derrotado em combate.
+237|Luta antes de você contra um Vilão. Se vencer, segue seu rumo; se perder, morre.
+238|+1 de Combate sempre. Ao encontrar um Vilão, role 1d6: com 1 ou 2 ele mata o aliado (e você perde 2 de Determinação).
+239|Conta sobre o segredo de outra pessoa ou clã. Possivelmente alguém que você ainda não conheceu.
+240|Conta algo do passado dele que faz você entender suas ações no presente.
+241|Você percebe que, apesar do que faz, ele tem um certo ódio da própria condição.
+242|É um idealista fervoroso e vai morrer defendendo o que julga ser certo.
+243|Não conta quase nada. É muito fechado, mas deixa escapar que tem ligação com algum aliado seu.
+244|Não possui nenhum passado interessante nem informação pertinente.
+245|Lutou numa guerra e perdeu alguém muito importante nela.
+246|Foi vítima de uma tragédia parecida com a sua.
+247|É parente de alguém que te causou dor no passado.
+248|Foi o causador de muita dor, mas hoje está arrependido.
+249|Tem um sonho maluco, mas que talvez não seja impossível.
+250|Está apaixonado por você.
+251|Um bambuzal
+252|Uma floresta de cerejeiras
+253|A escadaria de pedra de um templo
+254|Uma praia deserta
+255|Uma grande ponte de madeira
+256|Uma estrada deserta
+257|à noite, sob a luz da lua
+258|no final da tarde
+259|ao nascer do sol
+260|durante uma ventania
+261|no meio de uma chuva
+262|enquanto neva levemente
+263|Foi um personagem envolvido no seu passado. Provavelmente um dos causadores da sua tragédia, mas não o principal.
+264|É lacaio do Vilão Final. Fala do seu mestre e das motivações dele.
+265|É um mercenário contratado pelo Vilão Final. Você ainda não sabe quem ele é, mas já sabe seu nome e que ele te quer morto.
+266|É, na verdade, alguém que te ama. Algo no seu passado fez com que a sua destruição fosse mais importante que os laços de vocês. Você perde 2 de Compaixão se matá-lo.
+267|É seu irmão. Ele esteve lá, junto de você, quando ganhou sua cicatriz. Mas te culpa por tudo e agora quer a sua morte.
+268|É um honrado samurai que quer acabar com os ronins e samurais sem honra. Não tem outro objetivo além do seu código. Pertence a um Clã Nobre.
+269|É o culpado pela sua cicatriz. Ele sempre soube — e talvez tenha planejado a sua desgraça. Ri da sua existência: a luta será diversão para ele.
+270|Era seu antigo mestre. Revela-se um megalomaníaco sedento de poder, ao lado de quem você deveria estar. Se não colaborar, deve ser eliminado.
+271|Causou diversas tragédias e conflitos que você presenciou na jornada. Esteve por trás das cortinas puxando as cordas — e agora você é um obstáculo.
+272|É um poderoso e tirânico Daimiô de um Clã Nobre que domina a região vizinha e deseja provocar uma guerra. Você está no caminho dele.
+273|É, na verdade, o primeiro Vilão que apareceu. Agora ele se transformou, mudou de forma ou se revelou — e tem a Vantagem Única.
+274|Revela-se como o primeiro Possível Aliado que você encontrou. Se virou seu aliado, foi só para te enganar. Ele também tem uma cicatriz, e você é um dos possíveis causadores dela.
+275|Muito observador: ganha +1 de Combate cada vez que gasta um ponto de Bloqueio.
+276|Muito rápido: tem 2 pontos extras de Bloqueio.
+277|Manipula fogo: +1 de Combate (+2 se a sua cicatriz for uma queimadura).
+278|Antes de enfrentá-lo, você terá que vencer um servo: o último Possível Aliado que você não cativou.
+279|Está com um dos seus aliados. Ele bloqueia o primeiro ataque recebido usando o aliado como escudo, matando-o.
+280|Um dos seus aliados se revela servo dele — e você terá que enfrentá-lo primeiro.
+281|Seu personagem se tornou alguém rancoroso — ou mesmo o vilão da história de outra pessoa.
+282|Apesar do que fez, seu personagem se sente frustrado. Acaba sua história vivendo nas ruas de alguma cidade.
+283|Seu personagem sente que não fez o suficiente. Decide ir para outro continente em busca de uma nova vida.
+284|Seu personagem sente que fez sua parte e decide se juntar aos seus aliados em algum lugar distante.
+285|Seu personagem se tornou uma pessoa melhor e atingiu sua redenção. Ninguém mais ouviu falar dele.
+286|Você encontra o que procurava, mas antes terá que enfrentar um Inimigo.
+287|Você encontra o que procurava, mas acabou chamando muita atenção.
+288|Você encontra o que procurava, mas não é bem o que você esperava.
+289|Você não encontra o que procurava.
+290|Você não encontra o que procurava e acabou chamando muita atenção.
+291|Você não encontra o que procurava e ainda teve que enfrentar um Inimigo.
+292|Ronin
+293|Um jogo narrativo solo: você constrói a história de um andarilho em busca de redenção num Japão feudal fictício. Toda a jornada é resolvida com dois dados de seis lados — um escuro (Yin, o oponente) e um claro (Yang, você).<br><br>O ciclo é sempre o mesmo: uma Rota, uma Localidade, outra Rota, outra Localidade. Pelo caminho você ganha Reputação, encontra aliados e inimigos e, quando sua fama cresce, os Vilões passam a te caçar. São três — o terceiro é o Vilão Final, e derrotá-lo encerra a história.
+294|Construindo o Ronin
+295|Role (ou escolha) Nome, Aparência, Técnica, Família, Cicatriz, Significado da Cicatriz e Pesadelo Constante. Depois costure tudo numa história única: pergunte-se onde ele conseguiu a cicatriz, por que foi expulso da família, quem o atormenta nos pesadelos.<br><br>Não tenha medo de deixar pontas soltas — elas podem reaparecer como um aliado ou vilão mais adiante. Você começa com Reputação 0, Compaixão 2 e Determinação 2.
+296|A jornada
+297|Cada ciclo tem duas cenas: uma Rota (o que aconteceu na estrada) e uma Localidade (onde você chegou e o que houve lá).<br><br>Reputação alta atrai os Vilões na Rota. Cidades grandes aumentam sua Reputação. Vilarejos permitem ajudar a população (+1 Compaixão) ou se abrigar (+1 Determinação).<br><br>Sair da trilha é fazer algo diferente de vagar: procurar um conhecido, caçar um inimigo que fugiu, achar um ferreiro.
+298|Rolagens
+299|O dado escuro (Yin) é o oponente; o claro (Yang) é você. Nas tabelas, o escuro indica a linha e o claro a coluna.<br><br>Esforço Extra: a qualquer momento você pode gastar 1 ponto de Determinação para rolar de novo um dado qualquer, quantas vezes quiser, até zerar a Determinação.
+300|Interagindo
+301|Quatro maneiras de tratar quem você encontra:<br><br><b>Dialogar</b> — dado claro + Determinação contra o escuro. Sucesso revela informações do passado; uma segunda conversa bem-sucedida (com +2 no dado escuro) revela o Esqueleto no Armário.<br><b>Cativar</b> — claro + Compaixão. Só vale para Possíveis Aliados, e não enquanto estiverem em perigo.<br><b>Intimidar</b> — claro + Reputação. Sucesso afasta o oponente; falha dá a ele +1 na próxima luta. Vilões não se intimidam.<br><b>Lutar</b> — claro + seu Combate contra escuro + o Combate dele.
+302|Duelo
+303|Compare os dois totais: o maior vence a rolagem. Empate não faz nada. Quem perde a rolagem pode gastar 1 ponto de Bloqueio para anular o ataque — os Bloqueios voltam ao normal no fim da cena.<br><br>Se você vence sem Bloqueio do oponente, escolhe: nocautear (+1 Reputação) ou matar (−1 Compaixão).<br><br>Se você perde, role 1d6: com 1 você morre; com 2 ou mais acorda Ferido (−1 Combate) e com a Determinação zerada. Com um Curandeiro entre seus aliados, você não pode morrer.
+304|A ficha
+305|Seus três atributos vão de 0 a 6. Reputação abre caminho para os Vilões e ajuda a intimidar; Compaixão cativa aliados; Determinação alimenta o Esforço Extra e o diálogo.<br><br>No fim, a Honra é Determinação × 2 + Compaixão.
+306|Escrevendo sua saga
+307|Cada Rota e cada Localidade é uma cena. O diário guarda tudo o que aconteceu — e você pode acrescentar suas próprias anotações, em terceira pessoa ou como o diário do personagem.
+308|A redenção
+309|Honra = Determinação × 2 + Compaixão. Se a honra ficou baixa, resta o Seppuku: o ronin tira a própria vida e soma 2d6 ao resultado, revelando o caminho que seu espírito seguirá.
+310|Masculino
+311|Reputação
+312|Compaixão
+313|Determinação
+314|Samurai
+315|1d6 dedos amputados (
+316|Feminino
+317|aparência comum
+318|. Ocupação: 
+319|Dado
+320|Continuar a jornada
+321| — cena 
+322|Nova jornada
+323|Criar um ronin do zero
+324|Retomando
+325|Você desperta com a estrada à sua frente e a jornada por terminar.
+326|Criação · 1 de 8
+327|Antes de tudo: quem é este andarilho?
+328|Ronin homem
+329|Ronin mulher
+330|Rolar os dados
+331|Escolher na tabela
+332|Criação · 2 de 8
+333|O nome do ronin. Role o dado escuro para a linha e o claro para a coluna, ou escolha na Tabela 1.
+334|Seu nome é <em>
+335|Continuar
+336|Tabela 1 — Nome
+337|Yin (linha)
+338|Yang (coluna)
+339|Criação · 3 de 8
+340|A aparência. Alguns resultados pedem rolagens extras — elas são somadas automaticamente.
+341|Aparência: <em>
+342|Tabela 2 — Aparência
+343| (+ rolagem extra)
+344|Criação · 4 de 8
+345|A técnica de luta define seu Combate e seus pontos de Bloqueio.
+346|Técnica: <em>
+347|Tabela 3 — Técnica
+348|Resultado 1: sua técnica é incomum.
+349|Tabela 4 — Técnica incomum
+350|Criação · 5 de 8
+351|De onde veio este ronin?
+352|Clã envolvido: <em>
+353|O clã da sua família foi extinto — dê a ele o nome que quiser no seu histórico.
+354|Tabela 5 — Família
+355|Criação · 6 de 8
+356|Toda história começa numa marca. Qual é a sua?
+357|Cicatriz: <em>
+358|Tabela 6 — Cicatriz
+359|Duas cicatrizes.
+360|Criação · 7 de 8
+361|O que essa cicatriz significa para você?
+362|Tabela 7 — Significado da cicatriz
+363|Criação · 8 de 8
+364|O pesadelo que se repete todas as noites.
+365|Costurar a história
+366|Tabela 8 — Pesadelo constante
+367|Yang (faixa)
+368|Costurando a história
+369|Junte os fragmentos num passado só. Onde ele conseguiu a cicatriz? Por que foi expulso? Quem o atormenta nos pesadelos? Pontas soltas são bem-vindas — podem voltar como aliados ou vilões.
+370|Começar a jornada
+371|A estrada
+372|Você é um homem-onda: sem senhor, sem lar, sem ordem no universo. Mas com uma espada na mão.
+373|Seguir pela estrada
+374|Cena 
+375| · rola na Tabela 11 — Rota
+376|Chegar à localidade
+377| · rola na Tabela 12 — Localidade
+378|Sair da trilha
+379|Procurar alguém ou alguma coisa
+380|Procurar um ferreiro
+381|Sua arma está danificada: −1 de Combate
+382|Ao fim da estrada, o espírito volta a se erguer diante de você.
+383|Espírito de uma vítima
+384|Rota
+385|A estrada se estende adiante, sem destino certo.
+386|Tabela 11 — Rota
+387|Nada aconteceu.
+388|Localidade
+389|Telhados aparecem ao longe.
+390|Tabela 12 — Localidade
+391|uma grande cidade
+392|uma cidade
+393|uma pequena cidade
+394|um porto
+395|um vilarejo
+396|um pequeno vilarejo
+397|Você chegou a 
+398|A localidade é comandada pelo clã <em>
+399|Você está ferido. Vai tentar se recuperar aqui.
+400|Recuperação (4 ou mais)
+401|<em>Você está recuperado.</em>
+402|O ferimento continua doendo. Talvez na próxima localidade.
+403|Você entrega a carta do samurai à família dele.
+404|carta entregue
+405|Você entrega o objeto que o músico confiou a você.
+406|encomenda entregue
+407|Numa forja da cidade, seu aliado ferreiro entrega a <em>Arma Especial</em> prometida: +1 de Combate.
+408|Sua fama chegou antes de você: 
+409| do clã se aproximam.
+410|Soldado
+411|passar por uma cidade
+412|Andar pelo porto
+413|Encontro urbano (Tabela 14)
+414|Abrigar-se e descansar
+415|+1 de Determinação
+416|Ajudar a população
+417|+1 de Compaixão
+418|Você fica alguns dias, carrega o que precisa ser carregado e conserta o que pode.
+419|ajudar o vilarejo
+420|Apenas se abrigar
+421|Você dorme sob um telhado e parte antes do sol.
+422|Ninguém que você tenha poupado cruza o seu caminho hoje.
+423| reaparece no seu caminho — desta vez com mais ódio.
+424|Você encontrou um templo budista. Um monge o convida a passar uns dias meditando.
+425|Ficar uma semana no templo
+426|Uma semana de meditação
+427|No sétimo dia, o espírito de uma de suas vítimas se ergue diante de você. Ele só some se te matar.
+428|O espírito se desfaz — mas voltará ao fim de cada estrada.
+429|A semana passa em silêncio. O mundo se esquece um pouco de você.
+430|Agradecer e seguir viagem
+431|Há um grande animal selvagem à solta. Fazendeiros dizem que ele já matou rebanhos e atacou moradores.
+432|Investigar o rastro
+433|O que há na mata
+434|Não é um animal: é um <em>Nue</em>, criatura quimérica.
+435|Nue
+436|É um grande lobo, magro e faminto.
+437|Lobo
+438|a fera abatida
+439|Seguir adiante
+440|Você passou a noite numa hospedaria simples à beira da estrada. De madrugada, gritos de socorro vêm de um campo de mato alto.
+441|Ir ver o que é
+442|No mato alto
+443|Alguém está sendo atacado por um lobo: 
+444|Uma pessoa nua caída no chão. Quando você se aproxima, ela se transforma numa aranha de três metros: um <em>Jorogumo</em>. Ele não deixa vítimas vivas.
+445|Jorogumo
+446|Eram apenas crianças brincando longe de casa.
+447|Ignorar os gritos
+448|−1 de Compaixão
+449|ignorar os gritos
+450|Um guarda-chuva estragado jaz à beira da estrada.
+451|Guardar para consertar depois
+452|Você o amarra às costas. Talvez alguém saiba consertá-lo.
+453|Deixar onde está
+454|O guarda-chuva
+455|Na noite seguinte, o guarda-chuva se ergue sobre um pé só: um <em>Kasa-obake</em> veio cobrar o abandono.
+456|Kasa-obake
+457|É só um guarda-chuva velho.
+458|Uma família passa com sua carroça e oferece carona.
+459|Aceitar a carona
+460|A viagem
+461|Um dos membros da família é um <em>Kitsune</em>. Ele não pode ser intimidado.
+462|Kitsune
+463|Boa viagem até a próxima cidade. Nada aconteceu.
+464|Recusar e seguir a pé
+465|Três crianças sumiram nas últimas semanas. Dizem que há um Kappa vivendo no rio próximo — nada além de rumores.
+466|Explorar o rio à noite
+467|O rio
+468|Entre as pedras, o <em>Kappa</em> emerge.
+469|Kappa
+470|Você escorrega nas pedras e se machuca feio.
+471|Nada além de água escura e sapos.
+472|Seguir viagem
+473|Uma casa abandonada à beira da estrada. Dizem que é mal-assombrada.
+474|Investigar a casa
+475|Dentro da casa
+476|Uma forma pálida atravessa a parede: um <em>Fantasma</em>.
+477|Fantasma
+478|Uma pessoa sem teto vive ali. Ela pede que você não conte a ninguém.
+479|Nada além de poeira e goteira.
+480|Passar longe
+481|Uma fazenda no meio do caminho. A família é receptiva e oferece abrigo e comida.
+482|Ficar para dormir
+483|A noite na fazenda
+484|Você acorda preso numa cela: a família aprisiona viajantes para fazer sopa com carne humana. Só há um pedaço de pau ao alcance.
+485|Canibal
+486|Pedaço de pau
+487|Você escapa e recupera sua arma.
+488|Você dorme como não dormia há meses.
+489|uma noite de paz
+490|Agradecer e seguir
+491|Um Mestre Ninja e dois Ninjas intimidam um homem no meio da estrada.
+492|Ninja
+493|Mestre Ninja
+494|Quem era o homem?
+495|O homem era um Samurai do clã <em>
+496|</em> e trazia dois jitte escondidos. Ele agradece e desaparece na mata.
+497|Era apenas um mercador perdido, que agradece chorando.
+498|Intervir
+499|Eles atacam você mesmo assim
+500|Eles não gostam de testemunhas.
+501|Um senhor idoso o aborda com uma velha espada enferrujada. Delirando, diz que precisa te matar para restaurar a honra de sua família.
+502|Senhor idoso
+503|Um homem caído no chão. Ao se aproximar, três mercenários saem de trás das árvores com naginatas.
+504|Mercenário
+505|Um rosto conhecido bloqueia a estrada.
+506|Na estrada, alguém está cercado por dois samurais de armadura e katanas.
+507|Pelas vestes, são do clã <em>
+508|</em>. A pessoa cercada: 
+509|Enfrentar os samurais
+510|Seguir sem se meter
+511|Alguém está sendo atacado por um samurai com uma katana nova e brilhante.
+512|A pessoa atacada: 
+513|Um jovem samurai ataca inocentes na estrada para "treinar" — o velho tsujigiri.
+514|Enfrentá-lo
+515|defender os inocentes
+516|Jovem Samurai
+517|Um tigre selvagem ataca uma família na beira da estrada.
+518|Enfrentar o tigre
+519|Tigre selvagem
+520|Ignorar
+521|ignorar a família
+522|Uma carta caída no chão, escrita por um samurai antes de entrar em batalha. É endereçada à família dele, que parece morar na próxima localidade.
+523|Guardar a carta para entregar
+524|+1 de Determinação ao entregar
+525|Você guarda a carta junto ao peito.
+526|Numa hospedaria cheia de gatos, um músico de rosto coberto toca uma melodia incrível. Ao terminar, diz que precisa conversar com você.
+527|Ouvir o músico
+528|O músico
+529|O rosto sob o pano não é humano: um <em>Nekomata</em>.
+530|Nekomata
+531|Ele pede que você leve um objeto até a próxima localidade. 
+532|Recusar a conversa
+533|Uma fazenda está em chamas.
+534|Resgatar sobreviventes
+535|+1 de Reputação · três buscas
+536|entrar no fogo
+537|Busca 
+538| de 3
+539|Você tira alguém das chamas: 
+540|Você salva uma pessoa e a leva para longe do fogo.
+541|uma vida salva
+542|Fumaça e vigas caindo. Não há mais ninguém ali.
+543|Uma viga desaba sobre você.
+544|Não se meter
+545|deixar a fazenda arder
+546|Você comia num bar quando um homem de aparência nobre se aproxima: seu senhor quer conversar com você.
+547|Ir com o homem
+548|O convite
+549|Ele o leva a um beco sem saída.
+550|Guarda
+551|Numa carruagem, um nobre oferece "muito dinheiro" para que você mate um samurai do clã <em>
+552|</em>, que estará na próxima localidade.
+553|Aceitar o contrato
+554|Você aceita. A palavra dada pesa mais que a moeda.
+555|Recusar
+556|Você recusa e sai sem olhar para trás.
+557|Recusar o convite
+558|A recusa
+559|Um guarda se põe no seu caminho.
+560|O homem se afasta sem resistência.
+561|Quatro guardas da região cercam você: procuram um ladrão e querem interrogá-lo.
+562|Entregar-se
+563|Alguns dias preso
+564|Depois de alguns dias na cela, encontram o verdadeiro ladrão e você é solto.
+565|Lutar para escapar
+566|Você é preso. Dias depois, encontram o verdadeiro ladrão e você é solto.
+567|Uma criança carrega uma naginata maior que ela. Abalada, diz que vai matar o ronin que assassinou sua família — e pensa que foi você.
+568|Encarar a criança
+569|não ignorar a criança
+570|Criança com naginata
+571|Ignorar e seguir
+572|Um mercenário ataca você — mas antes fala do Vilão Final.
+573|Ele cospe o nome: <em>
+574|Entre as coisas dele há um objeto que revela o quão terrível é o Vilão Final. Enquanto estiver com ele: <em>+1 de Combate contra qualquer vilão</em>.
+575|Uma shuriken acerta suas costas. Um ninja sai detrás de uma árvore.
+576|Você terá −1 no próximo ataque.
+577|Um samurai de um Clã Nobre aborda você. Ele não gosta da sua cara — qualquer coisa serve de motivo.
+578|Ele traz o brasão do clã <em>
+579|Alguém está caído à beira da estrada.
+580|, seu aliado, ferido. Ele conta que foi <em>
+581|</em> quem o feriu.
+582|a notícia se espalha
+583|É alguém andando pela estrada: 
+584|Alguém está caído no meio da estrada, com uma ferida na cabeça.
+585|Ajudar e procurar o agressor
+586|Atrás do agressor
+587|Você alcança um samurai arrogante — possivelmente o agressor.
+588|Nenhum rastro. Você volta e cuida do ferimento.
+589|Apenas ajudar
+590|Seguir sem parar
+591|Alguém veio cobrar uma morte.
+592|Mas ninguém aparece: você não deve mortes a família nenhuma.
+593|Um familiar de alguém que você matou aparece para se vingar. Também é um samurai.
+594|Samurai vingador
+595|Um cão selvagem avança rosnando.
+596|Cão selvagem
+597|Um urso bloqueia a trilha.
+598|Urso
+599|Três membros de uma gangue cercam você com porretes.
+600|Membro de gangue
+601|Dois assaltantes querem alguma coisa de valor — ou vão atacar.
+602|Entregar o que tem
+603|Você entrega o pouco que carrega. Eles somem na mata.
+604|Sacar a arma
+605|Assaltante
+606|Sua arma foi danificada no último combate. Até encontrar um ferreiro, você terá −1 de Combate.
+607|Tabela 13 — Encontro na estrada
+608|Alguém puxa conversa com você nas ruas da localidade.
+609|Alguém esbarra em você nas ruas movimentadas — fugia de alguém, ou tinha muita pressa.
+610|Num bar, uma conversa começa devagar e vocês vão se conhecendo.
+611|Você encontra nas ruas alguém do seu passado.
+612|Num beco, alguém está sendo atacado por um inimigo.
+613|Inimigo
+614|Passar direto
+615|Você descobre que nesta localidade vive um ferreiro conhecido.
+616|Procurar o ferreiro
+617|Deixar para lá
+618|Um rosto conhecido na multidão.
+619|É o inimigo que você deixou viver. Sem a espada na mão, ele parece outra pessoa. 
+620|Na estalagem onde você fica, alguém puxa conversa. 
+621|Você passa por um estabelecimento cujo dono é gente boa.
+622|Você vê alguém sendo expulso de um estabelecimento.
+623|Na estalagem, você divide o quarto com outro viajante.
+624|Alguém está sendo atacado por um assaltante.
+625|Enfrentar o assaltante
+626|Não fazer nada
+627|O assaltante foge com um pertence
+628|O assaltante some numa esquina levando um pertence da vítima.
+629|Você descobre que nesta localidade vive um mestre conhecido.
+630|Procurar o mestre
+631|Cai uma tempestade. Casas não estão aguentando e muita gente perde tudo o que tem.
+632|Ajudar as pessoas
+633|Sob a chuva
+634|Você conserta telhados e paredes até o amanhecer. Todos ficam de pé.
+635|a noite de trabalho
+636|Você consegue ajudar algumas famílias.
+637|Um telhado cede sobre você e pouca gente é ajudada.
+638|Cuidar só de si
+639|ignorar a tempestade
+640|As pessoas desta localidade são estranhas: tratam você de modo esquisito e suas expressões parecem falsas.
+641|Investigar
+642|O que há aqui
+643|Elas estão sob o controle de uma seita. O líder é um louco que sacrifica humanos a cada lua nova.
+644|Enfrentar o líder
+645| se põem na frente dele para protegê-lo com a vida.
+646|Pessoa inocente
+647|Líder da seita
+648|Ir embora da cidade
+649|É apenas o jeito normal das pessoas dali.
+650|Seguir seu caminho
+651|Um batedor de carteiras passa por você e leva tudo o que carregava — menos a sua arma.
+652|Perseguir o ladrão
+653|Batedor de carteiras
+654|Você recupera suas coisas.
+655|Deixá-lo ir
+656|Um exército de soldados de um Clã Nobre está na cidade.
+657|São do clã <em>
+658|Chegar perto do acampamento
+659|soldado se aproxima
+660|soldados se aproximam
+661|Manter distância
+662|Um samurai de um Clã Nobre aborda você. Ele não gosta da sua cara.
+663|Brasão do clã <em>
+664|Você descobre que nesta localidade vive um médico.
+665|Procurar o médico
+666|Tabela 14 — Encontro urbano
+667|Saindo da trilha
+668|Você deixa a estrada para procurar alguma coisa: um conhecido, um inimigo que fugiu, um lugar de que ouviu falar.
+669|Procurando por algo
+670|chamar atenção
+671|Procurando um ferreiro
+672|Sua arma precisa de uma bigorna e de mãos que saibam o que fazem.
+673|<em>A arma está consertada.</em>
+674|Dialogar
+675|Dado claro + Determinação (
+676|Cativar
+677|Dado claro + Compaixão (
+678|Cativar — 
+679|Yin — resistência
+680|Yang — sua empatia
+681| agora é seu aliado.</em> 
+682|Ele treina você: a técnica <em>
+683|</em> passa a estar disponível na sua ficha.
+684|Não desta vez. 
+685| não se deixa convencer.
+686|Dialogar — 
+687|Yang — sua articulação
+688|<em>Informação do passado:</em> 
+689|<em>Esqueleto no armário:</em> 
+690|A conversa não leva a lugar nenhum.
+691|<em>Você está ferido: −1 de Combate até se recuperar.</em>
+692|<em>O ronin está morto.</em>
+693|Lutar
+694|Você 
+695|Intimidar
+696|Dado claro + Reputação (
+697|O esqueleto no armário abriu uma brecha
+698| abaixa a arma. 
+699|Render-se
+700|Perde o duelo automaticamente
+701|Duelo — 
+702|Yin — 
+703|Yang — você
+704| como escudo.</em> O seu aliado morre no lugar dele.
+705| bloqueia e lê o seu golpe: +1 de Combate para ele.
+706| bloqueia com a corrente e prepara o contragolpe.
+707| bloqueia com as foices.
+708| bloqueia o seu ataque. Restam 
+709| de Bloqueio.
+710|Você bloqueia com a corrente: +4 na próxima rolagem.
+711|Você bloqueia com as foices: +2 na próxima rolagem.
+712|Você bloqueia o ataque. Restam 
+713| pontos de Bloqueio.
+714|Os ataques se anulam.
+715|Seu jitte prende a lâmina e a quebra. 
+716| fica com Combate 
+717|Você vence o duelo. 
+718| está à sua mercê.
+719|Nocautear
+720|+1 de Reputação
+721|deixar o oponente vivo
+722|Matar
+723|tirar uma vida
+724|O próximo oponente avança.
+725|Você perde o duelo e fica à mercê de 
+726|Esta criatura não deixa vítimas vivas.
+727|Um curandeiro entre seus aliados fez o que podia: você não morre.
+728|A morte do Ronin (1 = morte)
+729|Você acorda em algum lugar, ferido e sem forças. A Determinação zerou.
+730|Intimidar — 
+731|Yang — sua fama
+732| percebe que não vale a pena e vai embora.
+733| acha graça: +1 para ele na próxima rolagem de luta.
+734|Você abaixa a arma. O duelo está perdido.
+735| como prisioneiro.
+736|Ele decide (1 = morte)
+737|Ele não te mata. Você acorda ferido — mas com a Determinação intacta.
+738| Pertence ao clã 
+739| O Vilão Final atende por 
+740|O Vilão Final
+741|Um Vilão
+742|. É ali que ele espera por você.
+743|. Técnica: 
+744|Ele carrega uma cicatriz: 
+745|<em>Vantagem única:</em> 
+746|O inocente indefeso (1 ou 2 = morte)
+747| foi morto pelo vilão.</em> Você perde o bônus e 2 de Determinação.
+748|a morte do inocente
+749|Seu aliado indefeso escapou desta vez.
+750|Antes dele, um servo bloqueia o caminho: <em>
+751|</em>, o possível aliado que você nunca cativou.
+752| se revela servo do Vilão Final.</em> Você terá que enfrentá-lo primeiro.
+753|Ele mantém 
+754| preso a seu lado.
+755|</em> se põe entre você e o vilão e ataca primeiro.
+756| derrota o vilão e, satisfeito, segue seu próprio rumo.
+757| cai diante do vilão. Você perde 1 de Determinação.
+758|a morte do aliado
+759|O vilão não recupera os Bloqueios gastos contra ele: restam 
+760|Os dois se separam sem vencedor.
+761|O vilão está derrotado.
+762|O vilão está à sua mercê.
+763|deixar o vilão vivo
+764| de Compaixão
+765|matar o vilão
+766|O Vilão Final está derrotado. Determinação (
+767|) × 2 + Compaixão (
+768|) = <em>Honra 
+769|Seppuku
+770|Soma 2d6 à Honra e revela o caminho do seu espírito
+771|Seppuku — 2d6
+772|Ele ajoelha, abre o próprio ventre e soma 
+773| à sua honra: <em>Honra 
+774|Ler o diário
+775|Apaga o progresso salvo
+776|A morte do Ronin
+777|A estrada acabou aqui. Mas a história pode não ter acabado: um aliado — ou alguém do seu passado — pode retomá-la, com os mesmos vilões.
+778|Continuar como 
+779|Retomou a jornada de 
+780|A jornada continua
+781|</em> pega a estrada onde 
+782| a deixou. Os vilões são os mesmos — e agora há uma morte a vingar.
+783|Cicatriz: 
+784|<i class="
+785|<div class="dado 
+786|<button class="btn-ico btn-menu" id="bMenu" data-act="menu" aria-label="
+787|" aria-expanded="
+788|RONIN
+789|<button class="btn-ico" data-act="ajuda" aria-label="
+790|Rolagem
+791|Yin
+792|Yang
+793|o dado
+794|<button class="mini" data-act="reroll" data-i="
+795|">Refazer 
+796| · −1 Determinação</button>
+797|<div class="acoes" style="margin-top:12px"><button class="b principal" data-act="resolver">Aceitar o resultado</button></div>
+798|<button class="b
+799|" data-act="op" data-i="
+800|Vilão
+801|Oponente
+802|<div class="sub">Combate 
+803| · Bloqueio 
+804|<div class="sub">Você: Combate 
+805|<div class="sub">Ainda restam 
+806| depois deste.</div>
+807|<h1>Ronin</h1>
+808|<p class="sub">Jogo narrativo solo de um andarilho em busca de redenção.<br>Regras de Tiago Junges · Coisinha Verde, 2019.</p>
+809|<div class="filete"><span>A ESTRADA</span></div>
+810|<p>Você é um homem-onda: perdeu o senhor, a honra e o lugar no mundo. Resta a estrada, dois dados e uma espada.</p>
+811|<p class="vazio">Nenhum ronin criado ainda.</p>
+812|<div class="filete"><span>ATRIBUTOS</span></div>
+813|<span class="at rep">REPUTAÇÃO 
+814|<span class="at comp">COMPAIXÃO 
+815|<span class="at det">DETERMINAÇÃO 
+816|<p class="sub">Estado: 
+817|ferido (−1 de Combate)
+818| · Combate base 
+819| · arma especial (+1)
+820| · arma danificada (−1)
+821| · objeto do vilão (+1 contra vilões)
+822|<div class="filete"><span>TÉCNICA EM USO</span></div><select data-act="tecnica">
+823|<option value="
+824|<div class="filete"><span>PASSADO</span></div><dl class="grade">
+825|<dt>TÉCNICA</dt><dd>
+826|<dt>FAMÍLIA</dt><dd>
+827|<dt>CICATRIZ</dt><dd>
+828|<dt>SIGNIFICADO</dt><dd>
+829|<dt>PESADELO</dt><dd>
+830|<div class="filete"><span>CLÃS INFLUENTES</span></div>
+831|<p class="vazio">Nenhum clã apareceu na história ainda.</p>
+832|<div class="filete"><span>ALIADOS E POSSÍVEIS ALIADOS</span></div>
+833|ALIADO
+834|POSSÍVEL ALIADO
+835|<div class="pess 
+836| <span class="selo-est
+837|<div class="meta">Passado: 
+838|<div class="meta">Esqueleto: 
+839|<p class="vazio">Você ainda não conheceu ninguém que importe.</p>
+840|<div class="filete"><span>VILÕES</span></div>
+841|<div class="pess vilao
+842|VILÃO FINAL
+843|VILÃO 
+844|<div class="meta">Vantagem: 
+845|<div class="meta">Local: 
+846|<p class="vazio">Nenhum vilão cruzou o seu caminho. Quanto maior a Reputação, mais perto eles ficam.</p>
+847|<div class="filete"><span>INIMIGOS POUPADOS</span></div>
+848|<p class="vazio">Ninguém.</p>
+849|<hr class="fina"><div class="linha-btn"><button class="b" data-act="reiniciar">Nova jornada</button>
+850|<button class="b" data-act="baixar">Baixar o diário</button></div>
+851|<h1>Diário da jornada</h1><p class="sub">Cada Rota e cada Localidade é uma cena. Acrescente o que quiser.</p>
+852|<div class="filete"><span>ANOTAR</span></div>
+853|<div class="acoes" style="margin-top:9px"><button class="b" data-act="nota">Guardar anotação na cena 
+854|<p class="vazio" style="margin-top:20px">O diário ainda está em branco.</p>
+855|<div class="filete"><span>CENAS</span></div>
+856|<div class="dia"><div class="cn">CENA 
+857|<button type="button" class="tab
+858|" data-act="tab" data-t="
+859|" data-tela="
+860|Escolha na tabela
+861|<button class="b" data-act="escolha" data-i="
+862|<div class="acoes fechar"><button class="b" data-act="fecha-modal">Fechar</button></div></div>
+863|<p class="aviso" lang="
+864|Apagar o progresso e começar uma nova jornada?
+865|Escape
+866|RONIN — diário de 
+867|um andarilho
+868|— CENA 
+869|text/plain;charset=utf-8

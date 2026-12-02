@@ -1,0 +1,6 @@
+/* It Works — o livrinho vermelho de 1926: tipografia Caslon de folheto, vermelho de capa e papel creme. */
+@fonte libre-caslon-text "Libre Caslon Text" 400;
+@fonte libre-caslon-text "Libre Caslon Text" 400 italic;
+@fonte libre-caslon-text "Libre Caslon Text" 700;
+:root{--serif:"Libre Caslon Text",Georgia,serif}
+.brand,.page-title,h2,h3{font-family:var(--serif)}

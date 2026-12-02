@@ -1,0 +1,11 @@
+# Nunca versionar gabaritos, bancos de questões nem segredos
+**/Bank*.gs
+**/xbank*.csv
+**/*_content.py
+**/new_*.py
+src/cert/*.json
+.env
+*.pem
+node_modules/
+__pycache__/
+dist/

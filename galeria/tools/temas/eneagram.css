@@ -1,0 +1,7 @@
+/* Eneagrama — a figura de nove pontas: geometria limpa, papel claro, tinta azul-petróleo e um ocre que marca o centro. */
+:root{--cream:#F4F2EE;--cream2:#EAE6DF;--paper:#FBFAF7;--gold:#B7802A;--gold-soft:#E6D3AE;--navy:#173E4A;--navy-soft:#173E4A33;
+  --soft:#2F4F59;--soft2:#45626B;--muted:#7A6A4E;--border:#E2DDD3;--bg:#F4F2EE;--bg3:#E7E2D8;--line:#DCD5C7}
+[data-theme="dark"]{--cream:#0F1517;--cream2:#1B2427;--paper:#162023;--gold:#DDA750;--gold-soft:#4E4128;--navy:#E3EEF0;--navy-soft:#E3EEF033;
+  --soft:#BFD0D3;--soft2:#A6BABE;--muted:#C2A774;--border:#2A3639;--field:#1B2427;--bg:#0F1517;--bg3:#1E292C;--line:#2A3639}
+.nav-base{margin-top:6px}
+main{background:radial-gradient(circle at 50% 120px,transparent 118px,color-mix(in srgb,var(--navy) 5%,transparent) 119px,transparent 121px) no-repeat,var(--bg);background-attachment:local}

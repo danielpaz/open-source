@@ -1,0 +1,6 @@
+/* Imsak — a hora antes do amanhecer: céu noturno, âmbar da primeira luz e a caligrafia Naskh. */
+@fonte amiri "Amiri" 400;
+@fonte amiri "Amiri" 700;
+@fonte amiri "Amiri" 400 italic;
+:root{--display:"Amiri",Georgia,serif}
+.logo,h1,h2{font-family:var(--display)}

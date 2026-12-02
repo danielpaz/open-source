@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Microlearn prefs</title></head>
+<body>
+<script>
+/* Microlearn shared preferences hub (standard .Micro, 2026-11-15).
+   Every Microlearn page (portal and .Micro platforms) loads this page in a hidden iframe when it runs inside an embed
+   (Google Sites gives each embed a random googleusercontent.com address, so the page's own storage is never shared).
+   It keeps only { theme: "light"|"dark", lang: "en"|"pt"|..., t: timestamp } and tells every open page when it changes. */
+(function () {
+  var K = "microlearn.prefs";
+  function ok(v) { return v && typeof v === "object" && (v.theme === "light" || v.theme === "dark" || v.theme == null) && (v.lang == null || /^[a-z]{2,3}$/.test(v.lang)) && typeof v.t === "number"; }
+  function get() { try { var v = JSON.parse(localStorage.getItem(K) || "null"); return ok(v) ? v : null; } catch (e) { return null; } }
+  function put(v) { var c = get(); if (c && c.t >= v.t) return; try { localStorage.setItem(K, JSON.stringify({ theme: v.theme || (c && c.theme) || null, lang: v.lang || (c && c.lang) || null, t: v.t })); } catch (e) {} }
+  addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.mp == null) return;
+    if (d.mp === "set" && ok(d.v)) put(d.v);
+    if (d.mp === "set" || d.mp === "get") try { e.source.postMessage({ mp: "prefs", v: get() }, "*"); } catch (x) {}
+  });
+  addEventListener("storage", function (e) { if (e.key === K) try { parent.postMessage({ mp: "prefs", v: get() }, "*"); } catch (x) {} });
+  try { parent.postMessage({ mp: "prefs", v: get(), ready: true }, "*"); } catch (e) {}
+})();
+</script>
+</body></html>

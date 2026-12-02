@@ -1,0 +1,25 @@
+/* Novenário — velas votivas: cera, chama e carmim; nove luzes, uma por dia. */
+@fonte im-fell-english "IM Fell English" 400;
+@fonte im-fell-english "IM Fell English" 400 italic;
+@fonte cardo "Cardo" 400;
+@fonte cardo "Cardo" 400 italic;
+@fonte cardo "Cardo" 700;
+:root{
+  --bg:#F7F0EA;--bg2:#EEE1D6;--card:#FFFAF5;--ink:#2B1B1C;--ink2:#735F5B;--line:#E2D0C3;
+  --blue:#7A1D2C;--blue2:#9A2E3E;--red:#7A1D2C;--gold:#C88A2A;--gold2:#F0D7A8;--onblue:#FFF6EA;
+  --serif:"Cardo","Iowan Old Style",Georgia,serif;--display:"IM Fell English","Cardo",Georgia,serif;
+}
+html[data-theme=dark]{
+  --bg:#150C0F;--bg2:#211317;--card:#1E1215;--ink:#F2E4D4;--ink2:#B49C90;--line:#3A2428;
+  --blue:#EBA88F;--blue2:#F2C2A6;--red:#E89A86;--gold:#E8AE4C;--gold2:#4A3221;--onblue:#1A0E10;
+}
+html,body{font-family:var(--serif)}
+header h1,.hero h2,.read h2,.daytitle,.sect{font-family:var(--display);font-weight:400}
+header h1{letter-spacing:.02em;font-size:1.5rem}
+header h1 small{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.02em;font-size:.82rem}
+.hero{background:radial-gradient(circle at 88% 18%,rgba(255,196,110,.38),transparent 38%),linear-gradient(160deg,#7A1D2C,#4E0F1B);border-color:#5E1522;color:#FFF3E2}
+html[data-theme=dark] .hero{background:radial-gradient(circle at 88% 18%,rgba(232,174,76,.30),transparent 40%),linear-gradient(160deg,#3A1219,#22090E);color:#F6E6D2;border-color:#3A2428}
+.hero .go{background:var(--gold);color:#2B1B1C}
+.beads i{border-radius:50% 50% 50% 50%/62% 62% 38% 38%;border-color:var(--gold)}
+.beads i.d{background:radial-gradient(circle at 50% 35%,#FFE3A1,var(--gold) 70%);box-shadow:0 0 6px rgba(232,174,76,.7)}
+#nav button svg{stroke-width:1.6}

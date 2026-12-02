@@ -1,0 +1,33 @@
+.py{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding:14px;background:var(--surface);min-height:360px;--lh:1.55em}
+.py-left,.py-right{display:flex;flex-direction:column;gap:8px;min-width:0}
+.py-ed{display:flex;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);overflow:auto;max-height:420px}
+.py-gut{flex:none;padding:10px 6px 10px 10px;text-align:right;color:var(--muted);font:13px/var(--lh) var(--f-mono);user-select:none;border-right:1px solid var(--line)}
+.py-gut span{display:block;padding:0 4px;border-radius:4px}.py-gut span.on{background:var(--accent);color:#fff}
+.py-code{position:relative;flex:1;min-width:0}
+.py-hl,.py-code textarea{margin:0;padding:10px 12px;font:13.5px/var(--lh) var(--f-mono);white-space:pre;tab-size:4;letter-spacing:0;word-spacing:0;border:0;box-sizing:border-box;min-width:100%}
+.py-hl{position:absolute;inset:0;pointer-events:none;color:var(--ink);overflow:hidden}
+.py-code textarea{position:relative;display:block;width:100%;background:transparent;color:transparent;caret-color:var(--ink);resize:none;outline:none;overflow:hidden;min-height:120px}
+.py-code textarea::selection{background:color-mix(in srgb,var(--accent) 28%,transparent);color:transparent}
+.py-code:focus-within{box-shadow:inset 0 0 0 2px var(--accent);border-radius:0 12px 12px 0}
+.py-hl i{font-style:normal}.py-hl .k{color:#9333EA;font-weight:600}.py-hl .s{color:#15803D}.py-hl .n{color:#C2410C}.py-hl .c{color:var(--muted);font-style:italic}.py-hl .b{color:#1D4ED8}.py-hl .f{color:#0E7490}
+:root[data-theme="dark"] .py-hl .k{color:#C4B5FD}:root[data-theme="dark"] .py-hl .s{color:#86EFAC}:root[data-theme="dark"] .py-hl .n{color:#FDBA74}:root[data-theme="dark"] .py-hl .b{color:#93C5FD}:root[data-theme="dark"] .py-hl .f{color:#67E8F9}
+.py-hl .cur{position:absolute;left:0;right:0;height:var(--lh);margin-top:10px;background:color-mix(in srgb,var(--accent) 16%,transparent);border-left:3px solid var(--accent)}
+.py-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.py-msg{font-size:.8rem;color:var(--muted)}.py-msg.warn{color:#B45309}
+.py-in small,.py-out small,.py-frame small{display:block;font:600 .66rem/1.3 var(--f-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.py-in textarea{width:100%;box-sizing:border-box;font:13px/1.5 var(--f-mono);background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.py-out{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#111827;color:#E5E7EB;min-height:110px}
+.py-out small{color:#9CA3AF}.py-out pre{margin:0;font:13px/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto}
+.py-err{margin-top:8px;padding:8px 10px;border-radius:8px;background:#7F1D1D;color:#FEE2E2;font:12.5px/1.45 var(--f-mono)}.py-err p{margin:6px 0 0;font-family:var(--f-body,inherit);color:#FECACA}
+.py-tr{border:1px solid var(--line);border-radius:12px;padding:10px}
+.py-trbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.py-trbar input{flex:1;min-width:100px;accent-color:var(--accent)}.py-trbar span{font:.74rem var(--f-mono);color:var(--muted);width:100%}
+.py-vars{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.py-frame table{border-collapse:collapse;width:100%;font:12.5px var(--f-mono)}.py-frame td{border-top:1px solid var(--line);padding:3px 6px}.py-frame td:first-child{color:var(--accent);font-weight:600;width:35%}
+.py-frame em{color:var(--muted);font-size:.8rem}
+.py-lab{margin-top:8px}.web-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.web-chips .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .8rem var(--f-mono);cursor:pointer}.web-chips .chip:hover,.web-chips .chip.on{border-color:var(--accent);color:var(--accent)}
+.py-labstage .py{min-height:480px}
+.hero-stage .py{grid-template-columns:1fr;min-height:260px;padding:10px}.hero-stage .py-bar,.hero-stage .py-in,.hero-stage .py-tr{display:none}.hero-stage .py-ed{max-height:190px}
+@media (max-width:760px){.py{grid-template-columns:1fr}}
+.py-left .py-ed{flex:1 1 auto}.py-right .py-out{flex:1 1 auto}.py-right .py-tr:not([hidden])~.py-out,.py-right .py-out:has(~.py-tr:not([hidden])){flex:0 0 auto}.hero-stage .py-ed{flex:0 1 auto}
+.py,.py textarea,.py pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.hero-stage .py-right .py-out{flex:0 1 auto}

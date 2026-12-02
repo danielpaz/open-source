@@ -1,0 +1,8 @@
+/* Herbarium — o herbário prensado: verdes de folha, papel de exsicata e etiquetas de botânico. */
+@fonte fraunces "Fraunces" 400;
+@fonte fraunces "Fraunces" 600;
+@fonte fraunces "Fraunces" 400 italic;
+@fonte lora "Lora" 400;
+@fonte lora "Lora" 400 italic;
+body{font-family:"Lora",Georgia,serif}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif}

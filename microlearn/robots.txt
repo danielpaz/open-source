@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /gs/
+Disallow: /install/
+Disallow: /tools/
+Disallow: /marketplace/
+Disallow: /verify/
+Disallow: /prefs.html
+Disallow: /ai2.micro.html
+
+Sitemap: https://app.microlearn.website/sitemap.xml

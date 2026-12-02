@@ -1,0 +1,4 @@
+tools/publicado.json
+.DS_Store
+dist/
+.wrangler/

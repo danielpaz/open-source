@@ -1,0 +1,12 @@
+/* Sifr — papel de caravana, terracota de Bagdá e o verde-azulado dos azulejos; à noite, o céu do deserto. */
+@fonte amiri "Amiri" 400 +ext;
+@fonte amiri "Amiri" 700 +ext;
+@fonte alegreya "Alegreya" 400 +ext;
+@fonte alegreya "Alegreya" 400 italic +ext;
+@fonte alegreya "Alegreya" 700 +ext;
+:root{--serif:"Alegreya","Iowan Old Style",Georgia,serif}
+h2,h3,.brand h1,.hero h2,.person .pn,.card .ct{font-family:"Amiri","Alegreya",Georgia,serif}
+h2{font-weight:700;letter-spacing:.005em}
+.brand h1{font-weight:700;font-size:1.25rem;letter-spacing:.12em}
+.reader p:first-of-type:first-letter{font-family:"Amiri",Georgia,serif;font-weight:700}
+main{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--accent) 5%,transparent),transparent 55%) no-repeat,var(--bg);background-attachment:local}

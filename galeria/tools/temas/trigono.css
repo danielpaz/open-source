@@ -1,0 +1,9 @@
+/* Trígono — o geoplano de madeira: cortiça clara e pinos de latão, elásticos coloridos; à noite, nogueira escura. */
+@fonte fredoka "Fredoka" 400;
+@fonte fredoka "Fredoka" 500;
+@fonte fredoka "Fredoka" 600;
+:root{--mesa:#1A1410;--painel:#261D16;--painel2:#30251C;--relevo:#0E0A07;--ink:#F1E7D6;--muted:#B39E85;--fio:rgba(241,231,214,.11);--fio2:rgba(241,231,214,.18);--pino:#C9A46A;--pinoOn:#F4D99A}
+[data-theme="light"]{--mesa:#E7D8BC;--painel:#F6EDDC;--painel2:#EEE1C7;--relevo:#C9B28C;--ink:#2B2117;--muted:#7A6650;--fio:rgba(43,33,23,.13);--fio2:rgba(43,33,23,.2);--pino:#8C6A3A;--pinoOn:#5E4320}
+body,button{font-family:"Fredoka",system-ui,sans-serif}
+h1,h2{font-family:"Fredoka",system-ui,sans-serif;font-weight:600}
+main{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.6px) 0 0/22px 22px,var(--mesa);background-attachment:local}

@@ -1,0 +1,24 @@
+/* Anjos — céu da aurora: azul de lápis-lazúli claro, branco nacarado, halo dourado; à noite, firmamento estrelado. */
+@fonte marcellus "Marcellus" 400;
+@fonte eb-garamond "EB Garamond" 400;
+@fonte eb-garamond "EB Garamond" 400 italic;
+@fonte eb-garamond "EB Garamond" 600;
+:root{
+  --fundo:#EDF1F9;--papel:#FBFCFF;--rail:#E2E8F5;--tinta:#1C2348;--tinta2:#596185;--fio:#D2DAEC;
+  --ouro:#9C7424;--ouro-suave:#F1E8D2;--azul:#3552A6;
+  --serif:"EB Garamond","Garamond",Georgia,serif;--display:"Marcellus","Trajan Pro",Georgia,serif;
+}
+:root[data-theme="dark"]{
+  --fundo:#090D24;--papel:#10173A;--rail:#0C1230;--tinta:#E9EAF6;--tinta2:#A3A9CC;--fio:#232C5A;
+  --ouro:#E8CB82;--ouro-suave:#2A2850;--azul:#A9BCF5;
+}
+body{font-size:18px}
+h1,h2,h3,.marca b{font-family:var(--display);font-weight:400;letter-spacing:.04em}
+.marca b{letter-spacing:.16em}
+main{background:radial-gradient(ellipse 70% 260px at 50% -40px,color-mix(in srgb,var(--ouro) 16%,transparent),transparent 70%) no-repeat,var(--fundo)}
+:root[data-theme="dark"] main{background:
+  radial-gradient(ellipse 70% 260px at 50% -40px,rgba(232,203,130,.14),transparent 70%) no-repeat,
+  radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.7),transparent 60%) repeat 0 0/240px 240px,
+  radial-gradient(1px 1px at 68% 42%,rgba(255,255,255,.5),transparent 60%) repeat 0 0/300px 300px,
+  radial-gradient(1.4px 1.4px at 40% 80%,rgba(232,203,130,.6),transparent 60%) repeat 0 0/360px 360px,var(--fundo);background-attachment:local}
+.base{margin-top:6px}

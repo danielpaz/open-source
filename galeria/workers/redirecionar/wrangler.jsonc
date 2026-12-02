@@ -1,0 +1,14 @@
+// Redirecionamentos de domínios próprios para o galer.ia.br (ver index.js). Publicado pelo workflow "Publicar".
+{
+  "name": "galeria-redirecionar",
+  "main": "index.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "galer.ia.br", "custom_domain": true },
+    { "pattern": "astrologiafelina.com.br", "custom_domain": true },
+    { "pattern": "www.astrologiafelina.com.br", "custom_domain": true },
+    { "pattern": "catastrology.net", "custom_domain": true },
+    { "pattern": "www.catastrology.net", "custom_domain": true }
+  ]
+}

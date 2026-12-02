@@ -1,0 +1,1756 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Regio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Quebra-cabeças de xadrez 3×3 inspirado em The Royal Study. Grátis no navegador: desafio do dia, 60 estudos, contra o computador e contra o tempo.">
+<meta name="keywords" content="Regio, The Royal Study online, Royal Study, quebra-cabeça de xadrez, xadrez 3x3, chess puzzle 3x3, 3x3 chess, ajedrez 3x3, jogo de lógica, desafio do dia">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.regio.website/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.regio.website/?lang=pt">
+<link rel="alternate" hreflang="en" href="https://www.regio.website/?lang=en">
+<link rel="alternate" hreflang="es" href="https://www.regio.website/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://www.regio.website/">
+<meta name="theme-color" content="#101D17">
+<meta name="application-name" content="Regio">
+<meta name="apple-mobile-web-app-title" content="Regio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101D17'/%3E%3Cpath d='M6 21.5h20l1.5-11-6.3 4.6L16 7l-5.2 8.1-6.3-4.6z' fill='none' stroke='%23D6A958' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M7 25.2h18' stroke='%23D6A958' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Regio%22%2C%22short_name%22%3A%22Regio%22%2C%22description%22%3A%223%C3%973%20chess%20puzzles%20inspired%20by%20The%20Royal%20Study.%20Free%20in%20your%20browser%3A%20daily%20challenge%2C%2060%20studies%2C%20play%20the%20computer%2C%20a%20friend%20or%20the%20clock.%22%2C%22start_url%22%3A%22https%3A//www.regio.website/%22%2C%22scope%22%3A%22https%3A//www.regio.website/%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B110E%22%2C%22theme_color%22%3A%22%23101D17%22%2C%22lang%22%3A%22pt-BR%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A//www.regio.website/icon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/png%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22https%3A//www.regio.website/apple-touch-icon.png%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image/png%22%7D%5D%7D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Regio">
+<meta property="og:url" content="https://www.regio.website/">
+<meta property="og:title" content="Nove casas. Cinco peças. Quantos lances? — Regio">
+<meta property="og:description" content="Quebra-cabeças de xadrez 3×3 inspirado em The Royal Study. Grátis no navegador: desafio do dia, 60 estudos, contra o computador e contra o tempo.">
+<meta property="og:image" content="https://www.regio.website/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regio: tabuleiro de xadrez 3×3 de madeira com rei, dama, torre, bispo e cavalo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regio — quebra-cabeças de xadrez 3×3">
+<meta name="twitter:description" content="3×3 chess puzzles inspired by The Royal Study. Free in your browser: daily challenge, 60 studies, play the computer, a friend or the clock.">
+<meta name="twitter:image" content="https://www.regio.website/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.regio.website/#site", "url": "https://www.regio.website/", "name": "Regio", "alternateName": ["Regio Chess Puzzles", "Estudo Régio"], "inLanguage": ["pt-BR", "en", "es"]}, {"@type": ["VideoGame", "WebApplication"], "@id": "https://www.regio.website/#game", "name": "Regio", "url": "https://www.regio.website/", "description": "Quebra-cabeças de xadrez 3×3 inspirado em The Royal Study. Grátis no navegador: desafio do dia, 60 estudos, contra o computador e contra o tempo.", "image": "https://www.regio.website/og.png", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "gamePlatform": "Web browser", "genre": ["Puzzle", "Chess", "Logic"], "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2}, "inLanguage": ["pt-BR", "en", "es"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "availability": "https://schema.org/InStock"}, "isBasedOn": {"@type": "Game", "name": "The Royal Study", "author": {"@type": "Person", "name": "Stan van Rooijen"}}, "isPartOf": {"@id": "https://www.regio.website/#site"}}, {"@type": "FAQPage", "@id": "https://www.regio.website/#faq", "mainEntity": [{"@type": "Question", "name": "O Regio é grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Joga-se direto no navegador, sem cadastro, sem anúncios e sem compras dentro do jogo."}}, {"@type": "Question", "name": "Preciso saber jogar xadrez?", "acceptedAnswer": {"@type": "Answer", "text": "Basta saber como as cinco peças andam, e o jogo ensina isso em cinco cartões guiados. Não há xeque, captura nem abertura para decorar."}}, {"@type": "Question", "name": "Funciona no celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Regio foi feito primeiro para o celular e também pode ser adicionado à tela de início."}}, {"@type": "Question", "name": "Quantas pessoas podem jogar?", "acceptedAnswer": {"@type": "Answer", "text": "Uma ou duas. Sozinho você tem o desafio do dia, a campanha, o modo contra o tempo e três adversários de computador. A dois, o leilão de lances acontece no mesmo aparelho."}}, {"@type": "Question", "name": "É o jogo oficial The Royal Study?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O Regio é uma adaptação digital independente, inspirada no jogo de tabuleiro The Royal Study, de Stan van Rooijen, sem vínculo com o autor ou a editora."}}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&display=swap&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E">
+<style>
+/* Layout: trilho escuro + mesa de estudo — tabuleiro de nogueira em moldura, cartão-alvo em tinta escura, controles em superfícies claras */
+:root{
+  --bg:#ECEEE9; --bg-2:#E2E6DF; --surface:#FFFFFF; --surface-2:#F4F5F1; --ink:#16201B; --muted:#5B6860; --line:#DCE1D9;
+  --rail:#101D17; --rail-2:#1C2E25; --rail-ink:#EEF1EA; --rail-mute:#93A699;
+  --felt:#1E4A38; --felt-2:#245841; --felt-ink:#F4F1E6; --felt-mute:#B3C3B7;
+  --brass:#A3741F; --brass-soft:#F1E4C8;
+  --sq-l:#ECD8B6; --sq-l2:#E1C79E; --sq-d:#BB8B5E; --sq-d2:#A87A4E; --frame:#5A3C26; --frame-2:#3B2717;
+  --piece:#1B140E; --piece-hi:#5A4632;
+  --ok:#2D6E45; --bad:#B0392D; --sel:#E8B04A;
+  --shadow:0 1px 2px rgba(22,32,27,.06),0 12px 32px -20px rgba(22,32,27,.45);
+  --shadow-lg:0 2px 4px rgba(22,32,27,.08),0 28px 56px -28px rgba(22,32,27,.55);
+  --f-disp:"Instrument Serif","Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+  --f-body:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --f-glyph:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols","DejaVu Sans",serif;
+  --r:14px; --r-sm:10px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B110E; --bg-2:#111B16; --surface:#141E19; --surface-2:#19251F; --ink:#E9EBE3; --muted:#93A196; --line:#26342C;
+  --rail:#070D0A; --rail-2:#14221B; --rail-ink:#E9EBE3; --rail-mute:#7E9184;
+  --felt:#2E6B51; --felt-2:#357A5D; --felt-ink:#F4F1E6; --felt-mute:#9FB4A6;
+  --brass:#D8AC58; --brass-soft:#3A2F1A;
+  --sq-l:#D2B58E; --sq-l2:#C3A47B; --sq-d:#8F6744; --sq-d2:#7D5937; --frame:#2D1E13; --frame-2:#1A110A;
+  --piece:#140E09; --piece-hi:#4C3B2A;
+  --ok:#7FCB92; --bad:#EE8A7A; --sel:#F2C463;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px -20px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 30px 60px -28px rgba(0,0,0,.9); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B110E; --bg-2:#111B16; --surface:#141E19; --surface-2:#19251F; --ink:#E9EBE3; --muted:#93A196; --line:#26342C;
+  --rail:#070D0A; --rail-2:#14221B; --rail-ink:#E9EBE3; --rail-mute:#7E9184;
+  --felt:#2E6B51; --felt-2:#357A5D; --felt-ink:#F4F1E6; --felt-mute:#9FB4A6;
+  --brass:#D8AC58; --brass-soft:#3A2F1A;
+  --sq-l:#D2B58E; --sq-l2:#C3A47B; --sq-d:#8F6744; --sq-d2:#7D5937; --frame:#2D1E13; --frame-2:#1A110A;
+  --piece:#140E09; --piece-hi:#4C3B2A;
+  --ok:#7FCB92; --bad:#EE8A7A; --sel:#F2C463;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 34px -20px rgba(0,0,0,.85);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 30px 60px -28px rgba(0,0,0,.9); color-scheme:dark}
+
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* ---- shell ---- */
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+header{flex-shrink:0;display:flex;align-items:center;gap:12px;background:var(--rail);color:var(--rail-ink);
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px))}
+.menu-btn{width:40px;height:40px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--rail-ink);transition:background .2s}
+.menu-btn:hover{background:var(--rail-2)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{width:26px;height:26px;color:var(--brass);flex-shrink:0}
+.brand b{font-family:var(--f-disp);font-style:italic;font-weight:400;font-size:26px;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.brand small{font-size:13px;color:var(--rail-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:10px;border-left:1px solid var(--rail-2)}
+.row{flex:1;min-height:0;display:flex}
+nav{flex-shrink:0;width:84px;overscroll-behavior:contain;background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;gap:2px;overflow-y:auto;scrollbar-width:none;
+  padding:6px 8px calc(12px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
+nav::-webkit-scrollbar{display:none}
+body.nav-off nav{display:none}
+nav button{position:relative;border:0;background:transparent;border-radius:12px;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:11px;font-weight:500;letter-spacing:.01em;color:var(--rail-mute);transition:background .2s,color .2s}
+nav button span{text-align:center;line-height:1.2}
+nav button svg{width:22px;height:22px;transition:transform .2s var(--ease)}
+nav button:hover{background:var(--rail-2);color:var(--rail-ink)}
+nav button:active svg{transform:scale(.92)}
+nav button[aria-current="page"]{background:var(--rail-2);color:var(--rail-ink)}
+nav button[aria-current="page"] svg{color:var(--brass)}
+nav button[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--brass)}
+.nav-tools{margin-top:6px;padding-top:8px;border-top:1px solid var(--rail-2);display:flex;flex-direction:column;gap:2px}
+.nav-tools button{font-family:var(--f-num);font-size:10.5px;letter-spacing:.06em}
+main{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,var(--bg-2),var(--bg) 220px);
+  padding:22px max(18px,env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) 18px}
+.screen{max-width:860px;margin:0 auto}
+.screen:not([hidden]){animation:rise .32s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1,h2{font-family:var(--f-disp);font-weight:400;letter-spacing:-.005em;text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:36px}
+h2{font-size:23px}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700}
+
+/* ---- placar ---- */
+.scores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pl{flex:1 1 150px;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);transition:border-color .25s,box-shadow .25s}
+.pl.low{border-color:var(--brass);box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 18%,transparent),var(--shadow)}
+.pl .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pips{display:flex;gap:4px;margin-left:auto;flex-shrink:0}
+.pips i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s var(--ease)}
+.pips i.on{background:var(--brass);transform:scale(1.15)}
+.bidchip{font-family:var(--f-num);font-size:12.5px;font-weight:600;background:var(--ink);color:var(--surface);border-radius:999px;padding:2px 10px;flex-shrink:0}
+.solo-count{font-family:var(--f-num);font-size:13px;color:var(--muted);margin-left:auto}
+
+/* ---- mesa ---- */
+.table{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;align-items:start}
+.boardwrap{min-width:0}
+.bgrid{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:6px;row-gap:6px;width:min(100%,470px);margin:0 auto}
+.ranks{display:flex;flex-direction:column;justify-content:space-around;font-family:var(--f-num);font-size:11px;color:var(--muted);padding:14px 0;text-align:right}
+.board{box-sizing:border-box;container-type:inline-size;width:100%;aspect-ratio:1;max-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
+  padding:12px;border-radius:18px;background:linear-gradient(145deg,var(--frame),var(--frame-2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.25),var(--shadow-lg)}
+.sq{position:relative;border:0;padding:0;min-width:0;min-height:0;background:linear-gradient(140deg,var(--sq-l),var(--sq-l2));display:grid;place-items:center;
+  font-family:var(--f-glyph);font-size:clamp(46px,21cqw,108px);line-height:1;color:var(--piece);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:filter .15s}
+.sq.grab{touch-action:none;cursor:grab}
+.sq.d{background:linear-gradient(140deg,var(--sq-d),var(--sq-d2))}
+.sq:nth-child(1){border-top-left-radius:8px}.sq:nth-child(3){border-top-right-radius:8px}.sq:nth-child(7){border-bottom-left-radius:8px}.sq:nth-child(9){border-bottom-right-radius:8px}
+.sq:not(.locked):hover{filter:brightness(1.04)}
+.sq .pc{position:relative;z-index:2;color:var(--piece);background:linear-gradient(170deg,var(--piece-hi) 0%,var(--piece) 55%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.28)) drop-shadow(0 0 1px rgba(255,255,255,.18));transition:transform .18s var(--ease),opacity .12s}
+.sq.sel{box-shadow:inset 0 0 0 4px var(--sel),inset 0 0 22px color-mix(in srgb,var(--sel) 45%,transparent)}
+.sq.sel .pc{transform:translateY(-4px) scale(1.05)}
+.sq.lift .pc{opacity:.2;transform:none}
+.sq.dest::after{content:"";position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--felt) 55%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--felt) 14%,transparent);animation:pop .22s var(--ease)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.sq.last::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--sel) 26%,transparent);border-radius:inherit}
+.sq.hint{box-shadow:inset 0 0 0 4px var(--brass)}
+.sq .gh{position:absolute;opacity:.22;z-index:1}
+.sq.locked{cursor:default}
+.drag{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font-family:var(--f-glyph);color:var(--piece);line-height:1;transform:translate(-50%,-62%) scale(1.08);
+  filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}
+.coords{box-sizing:border-box;display:flex;justify-content:space-around;width:100%;font-family:var(--f-num);font-size:11px;color:var(--muted);padding:0 12px}
+
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cardx{position:relative;background:radial-gradient(120% 90% at 0% 0%,var(--rail-2),var(--rail));color:var(--felt-ink);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 45%,transparent),var(--shadow-lg)}
+.cardx::after{content:"";position:absolute;inset:6px;border-radius:13px;border:1px solid color-mix(in srgb,var(--brass) 22%,transparent);pointer-events:none}
+.cardx .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cardx .no{font-family:var(--f-disp);font-size:20px;line-height:1}
+.diff{display:flex;gap:3px;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--felt-mute)}
+.diff i{width:6px;height:6px;transform:rotate(45deg);border:1.5px solid var(--brass);margin-right:2px}
+.diff i.on{background:var(--brass)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:1;width:100%;max-width:190px;margin:0 auto;padding:4px;box-sizing:border-box;border-radius:10px;background:var(--frame-2)}
+.mini span{min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;background:var(--sq-l);font-family:var(--f-glyph);color:var(--piece);font-size:40px;line-height:1}
+.mini span.d{background:var(--sq-d)}
+.mini span:nth-child(1){border-top-left-radius:6px}.mini span:nth-child(3){border-top-right-radius:6px}.mini span:nth-child(7){border-bottom-left-radius:6px}.mini span:nth-child(9){border-bottom-right-radius:6px}
+.cardx .info{order:-1;display:flex;flex-direction:column;gap:6px}
+.cardx .cap{font-size:10.5px;font-weight:700;text-align:center;color:var(--felt-mute);letter-spacing:.14em;text-transform:uppercase}
+.ctitle{font-family:var(--f-disp);font-size:22px;line-height:1.1;text-wrap:balance}
+.csub{font-size:13px;color:var(--felt-mute);line-height:1.35}
+
+.hg{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+.hg svg{width:34px;height:54px;flex-shrink:0}
+.hg .sec{font-family:var(--f-num);font-weight:600;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}
+.hg .lbl{font-size:12px;color:var(--muted);line-height:1.3}
+.hg.idle{opacity:.55;box-shadow:none}
+.hg.run .sec{color:var(--brass)}
+
+/* ---- controles ---- */
+.ctrl{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.msg{font-size:16px;text-wrap:pretty;margin:0}
+.msg strong{font-weight:800}
+.msg.ok strong{color:var(--ok)} .msg.bad strong,.msg.bad{color:var(--bad)}
+.lesson{border:1px solid color-mix(in srgb,var(--brass) 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--brass-soft) 55%,var(--surface)),var(--surface));border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.lesson p{margin:0;text-wrap:pretty}
+.bids{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.bidrow{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bidrow .who{font-weight:700;flex:1 1 100%;display:flex;justify-content:space-between;gap:8px}
+.bidrow .who span:last-child{font-weight:500;color:var(--muted);font-size:14px}
+.stepper{display:flex;align-items:center;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);padding:3px}
+.stepper button{width:38px;height:38px;border:0;border-radius:9px;background:transparent;font-size:20px;font-weight:600;transition:background .15s}
+.stepper button:hover:not(:disabled){background:var(--surface)}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{min-width:38px;text-align:center;font-family:var(--f-num);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 18px;font-weight:700;font-size:15px;letter-spacing:.005em;
+  box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .12s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 88%,var(--brass))}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#fff;box-shadow:0 6px 16px -8px var(--brass)}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.counter{display:flex;align-items:baseline;gap:8px;font-family:var(--f-num)}
+.counter b{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.counter span{color:var(--muted);font-size:14px}
+.trail{display:flex;flex-wrap:wrap;gap:4px}
+.trail i{width:18px;height:5px;border-radius:3px;background:var(--line);transition:background .3s}
+.trail i.on{background:var(--brass)}
+
+/* ---- do dia ---- */
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:center}
+.daily .big{font-family:var(--f-disp);font-size:84px;line-height:.9;color:var(--brass);grid-row:span 2}
+.daily .dt{color:var(--muted);font-size:15px}
+.result{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.sharetxt{font-family:var(--f-num);font-size:14px;white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;user-select:all;-webkit-user-select:all}
+.cd{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+/* ---- partida / regras / recordes ---- */
+.stack{display:flex;flex-direction:column;gap:24px}
+.field{display:flex;flex-direction:column;gap:10px}
+.field > label,.field > .eyebrow{font-weight:700}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:3px;align-self:flex-start}
+.seg button{border:0;background:transparent;border-radius:10px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.modes button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s,transform .12s var(--ease)}
+.modes button:active{transform:scale(.985)}
+.modes button b{font-family:var(--f-disp);font-weight:400;font-size:21px;line-height:1.15}
+.modes button span{font-size:14px;color:var(--muted)}
+.modes button[aria-pressed="true"]{border-color:var(--brass);box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 18%,transparent),var(--shadow)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.names input,.code{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.names input:focus,.code:focus{outline:0;border-color:var(--brass);box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 20%,transparent)}
+.check{display:flex;gap:12px;align-items:center;font-weight:500}
+.check input{width:20px;height:20px;accent-color:var(--felt);flex-shrink:0}
+.prose{max-width:66ch}
+.prose p,.prose li{text-wrap:pretty}
+.prose h2{margin-top:30px;margin-bottom:10px}
+.prose ul,.prose ol{padding-left:22px}
+.prose li{margin:6px 0}
+.ptable{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:14px 0}
+.ptable div{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 14px}
+.ptable .g{font-family:var(--f-glyph);font-size:34px;line-height:1;width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(140deg,var(--sq-l),var(--sq-l2));border-radius:10px;color:var(--piece);flex-shrink:0}
+.ptable p{margin:0;font-size:14.5px}
+.ptable b{display:block}
+.credit{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font-family:var(--f-disp);font-weight:400;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat span{font-size:13.5px;color:var(--muted)}
+table.lv{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table.lv th,table.lv td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+table.lv tr:last-child th,table.lv tr:last-child td{border-bottom:0}
+table.lv td{font-family:var(--f-num)}
+table.lv thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);background:var(--surface-2)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--shadow-lg);animation:rise .25s var(--ease)}
+
+/* ---- estudos livres, contra o tempo, ateliê ---- */
+.ptop{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.ptop .msg{margin-top:6px;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--f-num);font-size:13px;font-weight:600;transition:border-color .2s,transform .12s var(--ease)}
+.chip:hover{border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.chip:active{transform:scale(.95)}
+.chip[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.stars{display:inline-flex;gap:1px;color:var(--line)}
+.stars i{font-style:normal}
+.stars i.on{color:var(--brass)}
+.chip .stars{font-size:9px;line-height:1}
+.chip[aria-current="true"] .stars{color:color-mix(in srgb,var(--surface) 30%,transparent)}
+.chip[aria-current="true"] .stars i.on{color:var(--brass)}
+.stat-line{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;font-variant-numeric:tabular-nums;color:var(--muted)}
+.stat-line b{font-family:var(--f-num);font-size:20px;color:var(--ink);margin-left:4px}
+.flash{color:var(--ok);font-weight:700;animation:rise .3s var(--ease)}
+.hist{font-family:var(--f-num);font-size:14px;color:var(--muted);overflow-wrap:anywhere;margin:0}
+.hintbox{border:1px dashed var(--brass);border-radius:var(--r-sm);padding:10px 14px;background:color-mix(in srgb,var(--brass-soft) 35%,transparent)}
+.clock{font-family:var(--f-num);font-size:48px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;color:var(--brass)}
+.clockbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.clockbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--sel));transition:width .12s linear}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal button{width:50px;height:50px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,var(--sq-l),var(--sq-l2));color:var(--piece);font-family:var(--f-glyph);font-size:32px;line-height:1;display:grid;place-items:center;padding:0;transition:transform .12s var(--ease),box-shadow .2s}
+.pal button:active{transform:scale(.94)}
+.pal button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brass)}
+.pal button.er{font-family:var(--f-body);font-size:14px;font-weight:700;background:var(--surface);color:var(--ink);width:auto;padding:0 16px}
+.code{font-family:var(--f-num);font-size:15px;letter-spacing:.06em}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;width:100%;height:100%}
+
+@media (max-width:720px){
+  main{padding-top:16px}
+  h1{font-size:30px}
+  .table{grid-template-columns:minmax(0,1fr);gap:16px}
+  .side{flex-direction:row;align-items:stretch}
+  .cardx{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;padding:12px}
+  .cardx::after{inset:4px;border-radius:14px}
+  .cardx .mini{width:96px;flex-shrink:0;margin:0}
+  .cardx .mini span{font-size:24px}
+  .cardx .info{order:0;gap:4px;min-width:0;flex:1}
+  .cardx .top{flex-direction:column;align-items:flex-start;gap:5px}
+  .cardx .no{white-space:nowrap}
+  .diff{flex-wrap:wrap}
+  .cardx .cap{text-align:left}
+  .hg{flex-direction:column;justify-content:center;gap:4px;padding:8px;text-align:center;flex:0 0 74px}
+  .hg .lbl{display:none}
+  .hg .sec{font-size:18px}
+  .daily .big{font-size:60px}
+  .board{padding:9px;border-radius:15px}
+}
+@media (max-width:480px){ .cardx .cap{display:none} .ctitle{font-size:18px} .cardx{gap:10px;padding:10px} .cardx .mini{width:80px} .cardx .mini span{font-size:20px} .brand small{display:none} .clock{font-size:40px} }
+@media (max-width:380px){ nav{width:70px} nav button{font-size:10px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- Início (página de apresentação, sempre em tema escuro) ---- */
+#s-inicio{max-width:none;margin:-22px calc(-1 * max(18px,env(safe-area-inset-right,0px))) calc(-36px - env(safe-area-inset-bottom,0px)) -18px}
+.lp{--n:#0B1510;--n2:#101C16;--pn:#15231C;--pn2:#1B2C24;--ln:#26372E;--ik:#EEF0E8;--mu:#9DAC9F;--dm:#6E8075;--au:#D6A958;--au2:#B98A37;--aui:#1A1206;
+  --l1:#ECD8B6;--l2:#E1C79E;--d1:#BB8B5E;--d2:#A87A4E;--fr:#5A3C26;--fr2:#2E1E12;--pk:#1B140E;--ph:#5A4632;--gd:#86CF98;--bd:#F09282;--sl:#F2C463;
+  container-type:inline-size;background:var(--n);color:var(--ik);font-size:17px;line-height:1.55;color-scheme:dark}
+.lp-w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.lp-eye{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--au)}
+.lp h1,.lp h2,.lp h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1.02;text-wrap:balance;letter-spacing:-.01em;color:var(--ik)}
+.lp h2{font-size:clamp(38px,7cqw,66px)}
+.lp h3{font-size:27px;line-height:1.1}
+.lp p{margin:0}
+.lp-lead{font-size:clamp(17px,2.2cqw,20px);color:var(--mu);max-width:52ch;text-wrap:pretty}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid var(--ln);background:var(--pn);color:var(--ik);transition:transform .15s var(--ease),border-color .2s,box-shadow .2s}
+.lp-btn:hover{border-color:var(--dm)}
+.lp-btn:active{transform:scale(.97)}
+.lp-btn.gold{background:linear-gradient(180deg,var(--au),var(--au2));border-color:var(--au);color:var(--aui);box-shadow:0 10px 30px -12px var(--au)}
+.lp-btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:11px}
+.lp-btn svg{width:18px;height:18px}
+.lp-hero{position:relative;padding-block:52px 68px;overflow:hidden}
+.lp-hero::before{content:"";position:absolute;right:-12%;top:-140px;width:720px;height:720px;max-width:100%;background:radial-gradient(closest-side,color-mix(in srgb,var(--au) 22%,transparent),transparent);pointer-events:none}
+.lp-hero .lp-w{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.lp-hero h1{font-size:clamp(54px,12cqw,118px);line-height:.92;letter-spacing:-.02em}
+.lp-hero h1 em{font-style:italic;color:var(--au)}
+.lp-hero .lp-lead{margin-top:24px}
+.lp-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.lp-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:14px;color:var(--mu)}
+.lp-facts span{display:flex;align-items:center;gap:8px}
+.lp-facts span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--au)}
+.lp-play{position:relative;width:100%;max-width:500px;justify-self:center;box-sizing:border-box;background:linear-gradient(160deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:26px;padding:18px;box-shadow:0 40px 90px -40px #000}
+.lp-ph{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.lp-mini{flex-shrink:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:78px;aspect-ratio:1;padding:3px;box-sizing:border-box;border-radius:9px;background:var(--fr2);box-shadow:0 0 0 1px color-mix(in srgb,var(--au) 40%,transparent)}
+.lp-mini span{display:grid;place-items:center;background:var(--l1);font-family:var(--f-glyph);color:var(--pk);font-size:19px;line-height:1;min-width:0;min-height:0}
+.lp-mini span.d{background:var(--d1)}
+.lp-mini span:nth-child(1){border-top-left-radius:6px}.lp-mini span:nth-child(3){border-top-right-radius:6px}.lp-mini span:nth-child(7){border-bottom-left-radius:6px}.lp-mini span:nth-child(9){border-bottom-right-radius:6px}
+.lp-ph .t{min-width:0}
+.lp-ph small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--au)}
+.lp-ph b{display:block;font-family:var(--f-disp);font-weight:400;font-size:25px;line-height:1.1}
+.lp-ph .t span{font-size:14px;color:var(--mu)}
+.lp-board{box-sizing:border-box;container-type:inline-size;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:11px;border-radius:18px;background:linear-gradient(145deg,var(--fr),var(--fr2));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 40px -24px #000}
+.lp-sq{position:relative;border:0;padding:0;min-width:0;min-height:0;background:linear-gradient(140deg,var(--l1),var(--l2));display:grid;place-items:center;font-family:var(--f-glyph);font-size:clamp(44px,22cqw,104px);line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lp-sq.d{background:linear-gradient(140deg,var(--d1),var(--d2))}
+.lp-sq:nth-child(1){border-top-left-radius:8px}.lp-sq:nth-child(3){border-top-right-radius:8px}.lp-sq:nth-child(7){border-bottom-left-radius:8px}.lp-sq:nth-child(9){border-bottom-right-radius:8px}
+.lp-pc{position:relative;z-index:2;color:var(--pk);background:linear-gradient(170deg,var(--ph),var(--pk) 55%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3));transition:transform .18s var(--ease)}
+.lp-deal .lp-pc{animation:lpdeal .6s var(--ease) both;animation-delay:var(--d)}
+@keyframes lpdeal{from{opacity:0;transform:translateY(-28px) scale(.9)}to{opacity:1;transform:none}}
+.lp-sq.sel{box-shadow:inset 0 0 0 4px var(--sl),inset 0 0 22px color-mix(in srgb,var(--sl) 45%,transparent)}
+.lp-sq.sel .lp-pc{transform:translateY(-4px) scale(1.05)}
+.lp-sq.dest::after{content:"";position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:rgba(30,74,56,.55);box-shadow:0 0 0 6px rgba(30,74,56,.16)}
+.lp-sq.last::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--sl) 26%,transparent);border-radius:inherit}
+.lp-pf{margin-top:16px;display:flex;flex-direction:column;gap:12px;min-height:126px}
+.lp-ask{font-weight:600}
+.lp-bids{display:flex;flex-wrap:wrap;gap:6px}
+.lp-bids button{width:48px;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--n2);color:var(--ik);font-family:var(--f-num);font-size:19px;font-weight:600;transition:transform .12s var(--ease),border-color .2s}
+.lp-bids button:hover{border-color:var(--au)}
+.lp-bids button:active{transform:scale(.94)}
+.lp-meter{display:flex;align-items:center;gap:14px}
+.lp-meter b{font-family:var(--f-num);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.lp-meter span,.lp-note{color:var(--mu);font-size:14px}
+.lp-trail{display:flex;gap:4px;flex-wrap:wrap}
+.lp-trail i{width:20px;height:5px;border-radius:3px;background:var(--ln)}
+.lp-trail i.on{background:var(--au)}
+.lp-res strong{font-weight:800}
+.lp-res.ok strong{color:var(--gd)} .lp-res.bad strong{color:var(--bd)}
+.lp-share{font-family:var(--f-num);font-size:13.5px;white-space:pre-wrap;background:var(--n2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;color:var(--mu);user-select:all;-webkit-user-select:all}
+.lp-row{display:flex;flex-wrap:wrap;gap:8px}
+.lp-band{border-block:1px solid var(--ln);background:var(--n2)}
+.lp-band .lp-w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px;padding-block:28px}
+.lp-band div{display:flex;flex-direction:column}
+.lp-band b{font-family:var(--f-disp);font-weight:400;font-size:clamp(40px,6cqw,58px);line-height:1}
+.lp-band span{font-size:14px;color:var(--mu)}
+.lp-s{padding-block:72px}
+.lp-s+.lp-s{padding-top:0}
+.lp-sh{display:flex;flex-direction:column;gap:16px;margin-bottom:40px;max-width:760px}
+.lp-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.lp-step{border-top:1px solid var(--ln);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.lp-step .n{font-family:var(--f-disp);font-style:italic;font-size:70px;line-height:.8;color:var(--au)}
+.lp-step p{color:var(--mu);text-wrap:pretty}
+.lp-modes{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.lp-mode{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--ln);border-radius:22px;background:linear-gradient(160deg,var(--pn),var(--n2));color:var(--ik);text-align:left;transition:border-color .25s,transform .25s var(--ease)}
+.lp-mode:hover{border-color:color-mix(in srgb,var(--au) 60%,var(--ln));transform:translateY(-3px)}
+.lp-mode svg.ic{width:30px;height:30px;color:var(--au)}
+.lp-mode p{color:var(--mu);font-size:15.5px;text-wrap:pretty}
+.lp-mode .go{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px;color:var(--au);display:flex;align-items:center;gap:6px}
+.lp-mode .go svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.lp-mode:hover .go svg{transform:translateX(4px)}
+.lp-mode.feat{background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--au) 20%,transparent),transparent),linear-gradient(160deg,var(--pn2),var(--n2))}
+.lp-mode.feat h3{font-size:38px}
+.lp-mode .big{font-family:var(--f-disp);font-size:110px;line-height:.85;color:var(--au)}
+.lp-pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lp-piece{display:flex;flex-direction:column;gap:10px}
+.lp-piece .g{aspect-ratio:1;border-radius:18px;background:linear-gradient(140deg,var(--l1),var(--l2));display:grid;place-items:center;font-family:var(--f-glyph);font-size:clamp(46px,8cqw,82px);line-height:1}
+.lp-piece:nth-child(even) .g{background:linear-gradient(140deg,var(--d1),var(--d2))}
+.lp-piece b{font-family:var(--f-disp);font-weight:400;font-size:25px;line-height:1}
+.lp-piece>span{font-size:14.5px;color:var(--mu);text-wrap:pretty}
+.lp-piece .g{container-type:inline-size}
+.lp-piece .g .lp-pc{font-size:56cqw}
+.sq .pc,.lp-pc{display:inline-block;padding:.24em .12em;margin:-.24em -.12em;line-height:1}
+
+.lp-viral{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.lp-phone{justify-self:center;width:min(100%,340px);box-sizing:border-box;border-radius:34px;padding:16px;background:var(--n2);border:1px solid var(--ln);box-shadow:0 40px 80px -40px #000;display:flex;flex-direction:column;gap:10px}
+.lp-phone .ex{align-self:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dm)}
+.lp-bub{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4}
+.lp-bub.me{align-self:flex-end;background:var(--au);color:var(--aui);border-bottom-right-radius:6px}
+.lp-bub.me.mono{font-family:var(--f-num);font-size:13.5px;white-space:pre-wrap}
+.lp-bub.them{align-self:flex-start;background:var(--pn2);border-bottom-left-radius:6px}
+.lp-faq{display:flex;flex-direction:column;max-width:820px}
+.lp-faq details{border-top:1px solid var(--ln)}
+.lp-faq details:last-child{border-bottom:1px solid var(--ln)}
+.lp-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;font-weight:600;font-size:18px}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"+";font-family:var(--f-num);font-size:22px;color:var(--au);transition:transform .25s var(--ease)}
+.lp-faq details[open] summary::after{transform:rotate(45deg)}
+.lp-faq details p{padding-bottom:22px;color:var(--mu);max-width:66ch;text-wrap:pretty}
+.lp-final{padding-block:96px;background:radial-gradient(60% 120% at 80% 100%,color-mix(in srgb,var(--au) 18%,transparent),transparent),var(--n2);border-top:1px solid var(--ln)}
+.lp-final .lp-w{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.lp-final h2{font-size:clamp(48px,10cqw,100px);max-width:12ch}
+.lp-final h2 em{color:var(--au)}
+.lp-foot{border-top:1px solid var(--ln);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));color:var(--dm);font-size:14px}
+@container (min-width:640px){
+  .lp-band .lp-w{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lp-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lp-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-mode.feat{grid-column:span 2}
+  .lp-pieces{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lp-s{padding-block:92px}
+}
+@container (min-width:900px){
+  .lp-hero .lp-w{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px}
+  .lp-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lp-mode.feat{grid-column:auto;grid-row:span 2}
+  .lp-viral{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:720px){ #s-inicio{margin-top:-16px} .lp-hero{padding-block:32px 52px} .lp-play{padding:14px;border-radius:22px} }
+.brand{text-decoration:none;color:inherit;border-radius:10px}
+.brand:hover b{color:var(--brass)}
+</style>
+
+<div id="app">
+  <header>
+    <button class="menu-btn" id="menuBtn" aria-expanded="true" aria-controls="rail">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" id="brandLink" href="#inicio"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5h16l1.2-9-5 3.6L12 4.5l-4.2 6.6-5-3.6z"/><path d="M4.5 19.5h15"/></svg><b data-t="app">Regio</b><small id="sub"></small></a>
+  </header>
+  <div class="row">
+    <nav id="rail" aria-label="Menu">
+      <button data-tela="mesa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg><span data-t="n_mesa">Mesa</span></button>
+      <button data-tela="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 12.5l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z" stroke-linejoin="round"/></svg><span data-t="n_diario">Do dia</span></button>
+      <button data-tela="campanha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 20.5h15M6.5 20.5V10h11v10.5M6.5 10V4.5h2.5v2h2v-2h2v2h2v-2h2.5V10M10.5 20.5v-3.5a1.5 1.5 0 0 1 3 0v3.5"/></svg><span data-t="n_camp">Campanha</span></button>
+      <button data-tela="tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4M12 13.5V9.5M12 13.5l3 2"/></svg><span data-t="n_tempo">Tempo</span></button>
+      <button data-tela="atelie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8z"/><path d="M13.5 7.5l3 3"/></svg><span data-t="n_atelie">Ateliê</span></button>
+      <button data-tela="partida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 4h10M7 20h10M8 4c0 5 8 5 8 8s-8 3-8 8M16 4c0 5-8 5-8 8"/></svg><span data-t="n_partida">Partida</span></button>
+      <button data-tela="regras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5c3-1.5 5.5-1.5 8 .5 2.5-2 5-2 8-.5V19c-3-1.5-5.5-1.5-8 .5-2.5-2-5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span data-t="n_regras">Regras</span></button>
+      <button data-tela="recordes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18h14l1-10-4.5 3.5L12 5l-3.5 6.5L4 8z"/><path d="M5 21h14"/></svg><span data-t="n_recordes">Recordes</span></button>
+      <div class="nav-tools">
+        <button id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><span id="langCode">PT</span></button>
+        <button id="themeBtn"><span id="themeIco"></span><span id="themeLbl"></span></button>
+      </div>
+    </nav>
+    <main id="main">
+      <section class="screen" id="s-inicio" hidden></section>
+      <section class="screen" id="s-mesa"></section>
+      <section class="screen" id="s-diario" hidden></section>
+      <section class="screen" id="s-campanha" hidden></section>
+      <section class="screen" id="s-tempo" hidden></section>
+      <section class="screen" id="s-atelie" hidden></section>
+      <section class="screen" id="s-partida" hidden></section>
+      <section class="screen" id="s-regras" hidden></section>
+      <section class="screen" id="s-recordes" hidden></section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<canvas id="confetti" hidden aria-hidden="true"></canvas>
+<noscript><div style="max-width:640px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.5">
+<h1>Regio — quebra-cabeças de xadrez 3×3</h1>
+<p>Quebra-cabeças de xadrez 3×3 inspirado em The Royal Study. Grátis no navegador: desafio do dia, 60 estudos, contra o computador e contra o tempo. Leve cinco peças de xadrez (rei, dama, torre, bispo e cavalo) até a posição do cartão com o menor número de lances e vença o leilão de apostas com a ampulheta.</p>
+<h2>Regio — 3×3 chess puzzles</h2><p>3×3 chess puzzles inspired by The Royal Study. Free in your browser: daily challenge, 60 studies, play the computer, a friend or the clock.</p>
+<h2>Regio — rompecabezas de ajedrez 3×3</h2><p>Rompecabezas de ajedrez 3×3 inspirado en The Royal Study. Gratis en el navegador: desafío diario, 60 estudios, contra la computadora o el reloj.</p>
+<p>Ative o JavaScript para jogar. · Enable JavaScript to play. · Activa JavaScript para jugar.</p></div></noscript>
+
+<script>
+(()=>{
+"use strict";
+/* ---------- armazenamento ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem('estudoregio.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem('estudoregio.'+k,JSON.stringify(v))}catch(e){}},
+          del(k){try{localStorage.removeItem('estudoregio.'+k)}catch(e){}}};
+
+/* ---------- textos ---------- */
+const T={
+pt:{app:'Regio',sub:'xadrez em 3×3',n_mesa:'Mesa',n_diario:'Do dia',n_partida:'Partida',n_regras:'Regras',n_recordes:'Recordes',
+ light:'Claro',dark:'Escuro',menu:'Mostrar ou ocultar o menu',
+ card:'Cartão {n}',target:'Posição-alvo',easy:'Fácil',med:'Médio',hard:'Difícil',mix:'Misto',
+ you:'Você',cpu:'Computador',p1:'Jogador 1',p2:'Jogador 2',
+ think_solo:'Estude o cartão. Em quantos lances você leva as peças do tabuleiro até a posição-alvo?',
+ think_multi:'Estudem o cartão. Quem enxergar uma solução aposta o número de lances e vira a ampulheta.',
+ bid_open:'{n} apostou {b}. Até a areia acabar, quem quiser pode cobrir com um número menor.',
+ tap_preview:'Toque numa peça para ver para onde ela pode ir.',
+ bid:'Apostar',pass:'Não cubro',skip:'Trocar cartão',giveup:'Desistir',lances:'lances',lance:'lance',
+ lower:'menor que {b}',cpu_wait:'estudando…',cpu_bid:'apostou {b}',
+ prove_you:'Mostre a solução: arraste uma peça até o destino, ou toque nela e depois na casa.',
+ prove_other:'{n} mostra a solução.',prove_cpu:'O computador está movendo as peças.',
+ r_ok:'<strong>{n} chegou à posição-alvo em {m} {l}.</strong> Ponto para {n}.',
+ r_bad:'<strong>{n} não chegou em {b} {l}.</strong> Ponto para {o}.',
+ r_ok_solo:'<strong>Resolvido em {m} {l}.</strong> Mais um ponto.',
+ r_bad_solo:'<strong>Não deu em {b} {l}.</strong> Sem ponto neste cartão.',
+ r_ok_d:'<strong>Resolvido em {m} {l}.</strong>',r_bad_d:'<strong>Não deu em {b} {l}.</strong> Amanhã tem outro.',
+ perfect:'Aposta exata no mínimo possível.',opt:'Mínimo possível: {k} {l}.',
+ cpu_pass:'O computador não cobriu sua aposta.',time_up:'A areia acabou.',
+ sol:'Ver solução',next:'Próximo cartão',again:'Nova partida',replay:'Solução ótima: {k} {l}.',
+ over:'{n} venceu a partida por {a} a {b}.',over_solo:'Você fez {p} pontos em {c} cartões.',
+ sub_solo:'Solo',sub_duo:'2 jogadores',sub_cpu:'Contra o computador · {l}',sub_daily:'Desafio do dia #{n}',sub_learn:'Lição {n} de {t}',
+ lesson:'Lição {n}',retry:'Tentar de novo',next_lesson:'Próxima lição',play_now:'Começar a jogar',
+ learn_done:'Você concluiu as lições. Agora é com você.',
+ daily_h:'Desafio do dia',daily_d:'Um cartão por dia, o mesmo para todo mundo. Uma tentativa só: aposte e prove.',
+ daily_play:'Jogar o desafio de hoje',daily_cont:'Continuar o desafio',daily_view:'Ver na mesa',daily_next:'Próximo desafio em',
+ share:'Compartilhar resultado',copied:'Resultado copiado',copy_fail:'Selecione o texto e copie',
+ share_ok:'Regio #{n} ♛\nResolvido em {m} de {b} lances (mínimo {k}){x}',share_x:' · aposta exata',
+ share_bad:'Regio #{n} ♛\nNão deu em {b} lances (mínimo {k})',
+ streak:'sequência atual',best:'melhor sequência',days:'dias jogados',dperf:'apostas exatas',play_match:'Jogar uma partida',
+ setup:'Nova partida',mode:'Modo',
+ m_solo:'Solo',m_solo_d:'Aposte contra você mesmo e prove.',m_duo:'2 jogadores',m_duo_d:'Leilão de lances no mesmo aparelho.',
+ m_cpu:'Contra o computador',m_cpu_d:'Ele sabe o mínimo; seja mais rápido.',m_learn:'Aprender',m_learn_d:'5 cartões guiados para começar.',
+ level:'Nível do computador',diffl:'Dificuldade dos cartões',hgl:'Ampulheta',secs:'{s} s',pts:'Pontos para vencer',
+ names:'Nomes',ghost:'Mostrar a posição-alvo em transparência no tabuleiro',start:'Começar partida',
+ ghost_d:'Ajuda para aprender. O jogo original não tem.',fx:'Som e vibração',sound:'Som',haptic:'Vibração (em aparelhos compatíveis)',
+ learn_btn:'Aprender com 5 cartões guiados',
+ rec:'Recordes',solo_ok:'cartões resolvidos',solo_perf:'apostas exatas',solo_fail:'cartões perdidos',solo_games:'partidas solo completas',
+ duo_games:'partidas a dois',vs:'Contra o computador',wins:'Vitórias',losses:'Derrotas',reset:'Zerar recordes',reset_q:'Toque de novo para confirmar'},
+en:{app:'Regio',sub:'chess on 3×3',n_mesa:'Table',n_diario:'Daily',n_partida:'Match',n_regras:'Rules',n_recordes:'Records',
+ light:'Light',dark:'Dark',menu:'Show or hide the menu',
+ card:'Card {n}',target:'Target position',easy:'Easy',med:'Medium',hard:'Hard',mix:'Mixed',
+ you:'You',cpu:'Computer',p1:'Player 1',p2:'Player 2',
+ think_solo:'Study the card. In how many moves can you bring the pieces on the board to the target position?',
+ think_multi:'Study the card. Whoever sees a solution bids the number of moves and turns the hourglass.',
+ bid_open:'{n} bid {b}. Until the sand runs out, anyone may undercut with a lower number.',
+ tap_preview:'Tap a piece to see where it can go.',
+ bid:'Bid',pass:'No undercut',skip:'Change card',giveup:'Give up',lances:'moves',lance:'move',
+ lower:'below {b}',cpu_wait:'studying…',cpu_bid:'bid {b}',
+ prove_you:'Show the solution: drag a piece to its destination, or tap it and then the square.',
+ prove_other:'{n} shows the solution.',prove_cpu:'The computer is moving the pieces.',
+ r_ok:'<strong>{n} reached the target in {m} {l}.</strong> Point to {n}.',
+ r_bad:'<strong>{n} did not make it in {b} {l}.</strong> Point to {o}.',
+ r_ok_solo:'<strong>Solved in {m} {l}.</strong> One more point.',
+ r_bad_solo:'<strong>Not done in {b} {l}.</strong> No point for this card.',
+ r_ok_d:'<strong>Solved in {m} {l}.</strong>',r_bad_d:'<strong>Not done in {b} {l}.</strong> There is another one tomorrow.',
+ perfect:'Your bid was exactly the minimum.',opt:'Minimum possible: {k} {l}.',
+ cpu_pass:'The computer did not undercut your bid.',time_up:'The sand has run out.',
+ sol:'Show solution',next:'Next card',again:'New match',replay:'Optimal solution: {k} {l}.',
+ over:'{n} won the match {a} to {b}.',over_solo:'You scored {p} points with {c} cards.',
+ sub_solo:'Solo',sub_duo:'2 players',sub_cpu:'Against the computer · {l}',sub_daily:'Daily challenge #{n}',sub_learn:'Lesson {n} of {t}',
+ lesson:'Lesson {n}',retry:'Try again',next_lesson:'Next lesson',play_now:'Start playing',
+ learn_done:'You have finished the lessons. Over to you.',
+ daily_h:'Daily challenge',daily_d:'One card a day, the same for everyone. One attempt only: bid and prove it.',
+ daily_play:'Play today’s challenge',daily_cont:'Continue the challenge',daily_view:'See it on the table',daily_next:'Next challenge in',
+ share:'Share result',copied:'Result copied',copy_fail:'Select the text and copy it',
+ share_ok:'Regio #{n} ♛\nSolved in {m} of {b} moves (minimum {k}){x}',share_x:' · exact bid',
+ share_bad:'Regio #{n} ♛\nNot done in {b} moves (minimum {k})',
+ streak:'current streak',best:'best streak',days:'days played',dperf:'exact bids',play_match:'Play a match',
+ setup:'New match',mode:'Mode',
+ m_solo:'Solo',m_solo_d:'Bid against yourself, then prove it.',m_duo:'2 players',m_duo_d:'Move auction on one device.',
+ m_cpu:'Against the computer',m_cpu_d:'It knows the minimum; be quicker.',m_learn:'Learn',m_learn_d:'5 guided cards to get started.',
+ level:'Computer level',diffl:'Card difficulty',hgl:'Hourglass',secs:'{s} s',pts:'Points to win',
+ names:'Names',ghost:'Show the target position faintly on the board',start:'Start match',
+ ghost_d:'A learning aid. The original game has none.',fx:'Sound and vibration',sound:'Sound',haptic:'Vibration (on supported devices)',
+ learn_btn:'Learn with 5 guided cards',
+ rec:'Records',solo_ok:'cards solved',solo_perf:'exact bids',solo_fail:'cards lost',solo_games:'solo matches finished',
+ duo_games:'two-player matches',vs:'Against the computer',wins:'Wins',losses:'Losses',reset:'Reset records',reset_q:'Tap again to confirm'},
+es:{app:'Regio',sub:'ajedrez en 3×3',n_mesa:'Mesa',n_diario:'Del día',n_partida:'Partida',n_regras:'Reglas',n_recordes:'Récords',
+ light:'Claro',dark:'Oscuro',menu:'Mostrar u ocultar el menú',
+ card:'Carta {n}',target:'Posición objetivo',easy:'Fácil',med:'Media',hard:'Difícil',mix:'Mixta',
+ you:'Tú',cpu:'Computadora',p1:'Jugador 1',p2:'Jugador 2',
+ think_solo:'Estudia la carta. ¿En cuántas jugadas llevas las piezas del tablero a la posición objetivo?',
+ think_multi:'Estudien la carta. Quien vea una solución apuesta el número de jugadas y gira el reloj de arena.',
+ bid_open:'{n} apostó {b}. Hasta que se acabe la arena, cualquiera puede mejorar con un número menor.',
+ tap_preview:'Toca una pieza para ver adónde puede ir.',
+ bid:'Apostar',pass:'No mejoro',skip:'Cambiar carta',giveup:'Rendirse',lances:'jugadas',lance:'jugada',
+ lower:'menor que {b}',cpu_wait:'estudiando…',cpu_bid:'apostó {b}',
+ prove_you:'Muestra la solución: arrastra una pieza hasta su destino, o tócala y luego la casilla.',
+ prove_other:'{n} muestra la solución.',prove_cpu:'La computadora está moviendo las piezas.',
+ r_ok:'<strong>{n} llegó a la posición objetivo en {m} {l}.</strong> Punto para {n}.',
+ r_bad:'<strong>{n} no lo logró en {b} {l}.</strong> Punto para {o}.',
+ r_ok_solo:'<strong>Resuelto en {m} {l}.</strong> Un punto más.',
+ r_bad_solo:'<strong>No salió en {b} {l}.</strong> Sin punto en esta carta.',
+ r_ok_d:'<strong>Resuelto en {m} {l}.</strong>',r_bad_d:'<strong>No salió en {b} {l}.</strong> Mañana hay otro.',
+ perfect:'Apuesta exacta en el mínimo posible.',opt:'Mínimo posible: {k} {l}.',
+ cpu_pass:'La computadora no mejoró tu apuesta.',time_up:'Se acabó la arena.',
+ sol:'Ver solución',next:'Siguiente carta',again:'Nueva partida',replay:'Solución óptima: {k} {l}.',
+ over:'{n} ganó la partida {a} a {b}.',over_solo:'Hiciste {p} puntos en {c} cartas.',
+ sub_solo:'Solo',sub_duo:'2 jugadores',sub_cpu:'Contra la computadora · {l}',sub_daily:'Desafío del día #{n}',sub_learn:'Lección {n} de {t}',
+ lesson:'Lección {n}',retry:'Intentar de nuevo',next_lesson:'Siguiente lección',play_now:'Empezar a jugar',
+ learn_done:'Terminaste las lecciones. Ahora te toca a ti.',
+ daily_h:'Desafío del día',daily_d:'Una carta por día, la misma para todos. Un solo intento: apuesta y demuéstralo.',
+ daily_play:'Jugar el desafío de hoy',daily_cont:'Continuar el desafío',daily_view:'Ver en la mesa',daily_next:'Próximo desafío en',
+ share:'Compartir resultado',copied:'Resultado copiado',copy_fail:'Selecciona el texto y cópialo',
+ share_ok:'Regio #{n} ♛\nResuelto en {m} de {b} jugadas (mínimo {k}){x}',share_x:' · apuesta exacta',
+ share_bad:'Regio #{n} ♛\nNo salió en {b} jugadas (mínimo {k})',
+ streak:'racha actual',best:'mejor racha',days:'días jugados',dperf:'apuestas exactas',play_match:'Jugar una partida',
+ setup:'Nueva partida',mode:'Modo',
+ m_solo:'Solo',m_solo_d:'Apuesta contra ti mismo y demuéstralo.',m_duo:'2 jugadores',m_duo_d:'Subasta de jugadas en el mismo aparato.',
+ m_cpu:'Contra la computadora',m_cpu_d:'Conoce el mínimo; sé más rápido.',m_learn:'Aprender',m_learn_d:'5 cartas guiadas para empezar.',
+ level:'Nivel de la computadora',diffl:'Dificultad de las cartas',hgl:'Reloj de arena',secs:'{s} s',pts:'Puntos para ganar',
+ names:'Nombres',ghost:'Mostrar la posición objetivo en transparencia en el tablero',start:'Empezar partida',
+ ghost_d:'Ayuda para aprender. El juego original no la tiene.',fx:'Sonido y vibración',sound:'Sonido',haptic:'Vibración (en aparatos compatibles)',
+ learn_btn:'Aprender con 5 cartas guiadas',
+ rec:'Récords',solo_ok:'cartas resueltas',solo_perf:'apuestas exactas',solo_fail:'cartas perdidas',solo_games:'partidas solo completas',
+ duo_games:'partidas a dos',vs:'Contra la computadora',wins:'Victorias',losses:'Derrotas',reset:'Borrar récords',reset_q:'Toca otra vez para confirmar'}
+};
+const PIECE_TXT={
+ pt:{K:['Rei','Uma casa em qualquer direção.'],Q:['Dama','Quantas casas quiser, em linha reta ou na diagonal.'],R:['Torre','Quantas casas quiser, em linha reta.'],B:['Bispo','Quantas casas quiser, na diagonal. Nunca muda a cor da casa.'],N:['Cavalo','Em L: duas casas numa direção e uma para o lado. É a única peça que salta.']},
+ en:{K:['King','One square in any direction.'],Q:['Queen','Any number of squares, straight or diagonal.'],R:['Rook','Any number of squares, straight.'],B:['Bishop','Any number of squares, diagonal. Never changes square colour.'],N:['Knight','In an L: two squares one way and one to the side. The only piece that jumps.']},
+ es:{K:['Rey','Una casilla en cualquier dirección.'],Q:['Dama','Las casillas que quiera, en línea recta o en diagonal.'],R:['Torre','Las casillas que quiera, en línea recta.'],B:['Alfil','Las casillas que quiera, en diagonal. Nunca cambia el color de la casilla.'],N:['Caballo','En L: dos casillas en una dirección y una al costado. Es la única pieza que salta.']}
+};
+/* lições: casas 0–8 de cima para baixo, da esquerda para a direita */
+const LESSONS=[
+ {s:{4:'K',6:'N'},t:{4:'K',8:'N'},
+  pt:['O cavalo salta','O cavalo anda em L e é a única peça que passa por cima das outras. Leve-o ao canto oposto com o rei parado no centro.'],
+  en:['The knight jumps','The knight moves in an L and is the only piece that passes over others. Take it to the opposite corner while the king stays in the centre.'],
+  es:['El caballo salta','El caballo se mueve en L y es la única pieza que pasa por encima de las otras. Llévalo a la esquina opuesta con el rey quieto en el centro.']},
+ {s:{3:'B',4:'R',8:'K'},t:{5:'B',4:'R',8:'K'},
+  pt:['O bispo e a cor da casa','O bispo só anda na diagonal, por isso nunca muda a cor da casa. Para atravessar o tabuleiro, ele faz um desvio.'],
+  en:['The bishop and square colour','The bishop only moves diagonally, so it never changes square colour. To cross the board it has to take a detour.'],
+  es:['El alfil y el color de la casilla','El alfil solo se mueve en diagonal, así que nunca cambia el color de la casilla. Para cruzar el tablero tiene que dar un rodeo.']},
+ {s:{6:'B',4:'Q',0:'N'},t:{2:'B',4:'Q',0:'N'},
+  pt:['Abrir caminho','Dama, torre e bispo não atravessam outras peças. Às vezes é preciso tirar uma peça do caminho e devolvê-la depois, e cada movimento conta.'],
+  en:['Clearing the way','Queen, rook and bishop cannot pass through other pieces. Sometimes you must move a piece aside and put it back later, and every move counts.'],
+  es:['Abrir camino','Dama, torre y alfil no atraviesan otras piezas. A veces hay que apartar una pieza y devolverla después, y cada movimiento cuenta.']},
+ {s:{0:'R',2:'K'},t:{0:'K',2:'R'},
+  pt:['Trocar de lugar','Para duas peças trocarem de lugar, uma delas precisa de uma casa de apoio. Procure a casa que encurta o caminho das duas.'],
+  en:['Swapping places','For two pieces to swap places, one of them needs a waiting square. Look for the square that shortens the path for both.'],
+  es:['Cambiar de lugar','Para que dos piezas cambien de lugar, una necesita una casilla de apoyo. Busca la casilla que acorte el camino de las dos.']},
+ {s:{0:'K',2:'R',6:'B',8:'N'},t:{6:'K',5:'R',2:'B',8:'N'},
+  pt:['Apostar','Nas partidas, ganhar o leilão só vale se você conseguir cumprir. Aposte um número que você saiba mostrar. Aqui, tente acertar o mínimo exato.'],
+  en:['Bidding','In a match, winning the auction only pays if you can deliver. Bid a number you know you can show. Here, try to hit the exact minimum.'],
+  es:['Apostar','En las partidas, ganar la subasta solo vale si puedes cumplir. Apuesta un número que sepas mostrar. Aquí, intenta acertar el mínimo exacto.']}
+];
+const RULES={
+pt:`<h1>Como jogar</h1>
+<p>Um tabuleiro de 3×3, cinco peças de xadrez e um maço de cartões. Cada cartão mostra uma <b>posição-alvo</b>. As peças começam onde estão no tabuleiro, e o desafio é levá-las até a posição do cartão com o <b>menor número de lances</b>.</p>
+{L}
+<h2>A rodada</h2>
+<ol><li>Todos estudam o cartão ao mesmo tempo, sem tocar nas peças.</li>
+<li>Quem enxerga uma solução anuncia em quantos lances consegue e vira a ampulheta.</li>
+<li>Até a areia acabar, o adversário pode cobrir com um número menor. Cada nova aposta precisa ser menor que a anterior.</li>
+<li>Quando a areia acaba (ou o adversário diz que não cobre), quem fez a menor aposta mostra a solução no tabuleiro.</li>
+<li>Se chegar à posição-alvo sem passar do número apostado, ganha o ponto. Se não chegar, o ponto vai para o adversário.</li></ol>
+<p>Quem fizer <b>6 pontos</b> primeiro vence. Na prova, cada movimento é definitivo: não há como desfazer.</p>
+<h2>Como as peças andam</h2>
+<p>Como no xadrez, mas sem capturas: uma peça só vai para casa vazia, e as que deslizam (dama, torre e bispo) não atravessam outras peças.</p>
+<div class="ptable">{P}</div>
+<h2>Nesta versão digital</h2>
+<ul><li><b>Solo</b>: você aposta, prova e soma pontos quando cumpre a aposta. Acertar o mínimo exato conta como aposta exata nos recordes.</li>
+<li><b>2 jogadores</b>: leilão no mesmo aparelho, cada um com seu painel de aposta.</li>
+<li><b>Contra o computador</b>: ele calcula o mínimo, mas demora para apostar conforme o nível. No fácil aposta com folga; no difícil vai direto ao mínimo.</li>
+<li><b>Desafio do dia</b>: um cartão por dia, o mesmo para todos, com uma tentativa só. O resultado pode ser compartilhado.</li>
+<li><b>Aprender</b>: cinco cartões guiados que apresentam as ideias do jogo, um de cada vez.</li>
+<li><b>Campanha</b>: 60 estudos em três escalões (Aprendiz, Acadêmico e Grão-Mestre). Sem aposta: você resolve no seu ritmo, com desfazer, dica e solução. Três estrelas no par, duas com um lance a mais ou com dica, uma acima disso.</li>
+<li><b>Contra o tempo</b>: dois minutos para resolver o máximo de cartões; resolver no par devolve 15 segundos.</li>
+<li><b>Ateliê</b>: monte qualquer início e alvo, veja o mínimo exato e compartilhe o estudo por um código.</li>
+<li>Cada cartão é gerado na hora e o app calcula o número mínimo exato de lances. Depois de cada rodada dá para ver a solução ótima.</li>
+<li>As peças podem ser arrastadas ou movidas com dois toques. A partida em andamento fica salva neste aparelho.</li></ul>`,
+en:`<h1>How to play</h1>
+<p>A 3×3 board, five chess pieces and a deck of cards. Each card shows a <b>target position</b>. The pieces start where they stand on the board, and the challenge is to bring them to the card's position in the <b>fewest moves</b>.</p>
+{L}
+<h2>The round</h2>
+<ol><li>Everyone studies the card at the same time, without touching the pieces.</li>
+<li>Whoever sees a solution announces how many moves it takes and turns the hourglass.</li>
+<li>Until the sand runs out, the opponent may undercut with a lower number. Each new bid must be lower than the last.</li>
+<li>When the sand runs out (or the opponent declines to undercut), the lowest bidder shows the solution on the board.</li>
+<li>Reach the target without going over your bid and you score. Miss it and the point goes to your opponent.</li></ol>
+<p>First to <b>6 points</b> wins. During the proof every move is final: there is no undo.</p>
+<h2>How the pieces move</h2>
+<p>As in chess, with no captures: a piece only moves to an empty square, and sliding pieces (queen, rook, bishop) cannot pass through others.</p>
+<div class="ptable">{P}</div>
+<h2>In this digital version</h2>
+<ul><li><b>Solo</b>: you bid, prove it, and score when you meet your bid. Hitting the exact minimum counts as an exact bid in your records.</li>
+<li><b>2 players</b>: an auction on one device, each player with their own bid panel.</li>
+<li><b>Against the computer</b>: it knows the minimum but takes time to bid depending on the level. On easy it bids with slack; on hard it goes straight for the minimum.</li>
+<li><b>Daily challenge</b>: one card a day, the same for everyone, with a single attempt. You can share the result.</li>
+<li><b>Learn</b>: five guided cards that introduce the ideas of the game one at a time.</li>
+<li><b>Campaign</b>: 60 studies in three tiers (Apprentice, Scholar and Grandmaster). No bidding: solve at your own pace, with undo, hints and the solution. Three stars at par, two with one extra move or a hint, one beyond that.</li>
+<li><b>Time trial</b>: two minutes to solve as many cards as you can; solving at par gives 15 seconds back.</li>
+<li><b>Workshop</b>: build any start and target, see the exact minimum and share the study as a code.</li>
+<li>Every card is generated on the spot and the app computes the exact minimum. After each round you can watch the optimal solution.</li>
+<li>Pieces can be dragged or moved with two taps. A match in progress is saved on this device.</li></ul>`,
+es:`<h1>Cómo jugar</h1>
+<p>Un tablero de 3×3, cinco piezas de ajedrez y un mazo de cartas. Cada carta muestra una <b>posición objetivo</b>. Las piezas empiezan donde están en el tablero, y el reto es llevarlas a la posición de la carta con el <b>menor número de jugadas</b>.</p>
+{L}
+<h2>La ronda</h2>
+<ol><li>Todos estudian la carta al mismo tiempo, sin tocar las piezas.</li>
+<li>Quien ve una solución anuncia en cuántas jugadas lo logra y gira el reloj de arena.</li>
+<li>Hasta que se acabe la arena, el rival puede mejorar con un número menor. Cada nueva apuesta debe ser menor que la anterior.</li>
+<li>Cuando se acaba la arena (o el rival dice que no mejora), quien hizo la apuesta menor muestra la solución en el tablero.</li>
+<li>Si llega a la posición objetivo sin pasarse del número apostado, gana el punto. Si no, el punto es para el rival.</li></ol>
+<p>Gana quien llegue primero a <b>6 puntos</b>. En la prueba cada movimiento es definitivo: no se puede deshacer.</p>
+<h2>Cómo se mueven las piezas</h2>
+<p>Como en el ajedrez, pero sin capturas: una pieza solo va a una casilla vacía, y las que se deslizan (dama, torre y alfil) no atraviesan otras piezas.</p>
+<div class="ptable">{P}</div>
+<h2>En esta versión digital</h2>
+<ul><li><b>Solo</b>: apuestas, demuestras y sumas puntos al cumplir la apuesta. Acertar el mínimo exacto cuenta como apuesta exacta en tus récords.</li>
+<li><b>2 jugadores</b>: subasta en el mismo aparato, cada uno con su panel de apuesta.</li>
+<li><b>Contra la computadora</b>: calcula el mínimo, pero tarda en apostar según el nivel. En fácil apuesta con holgura; en difícil va directo al mínimo.</li>
+<li><b>Desafío del día</b>: una carta por día, la misma para todos, con un solo intento. Puedes compartir el resultado.</li>
+<li><b>Aprender</b>: cinco cartas guiadas que presentan las ideas del juego una a una.</li>
+<li><b>Campaña</b>: 60 estudios en tres niveles (Aprendiz, Académico y Gran Maestro). Sin apuestas: resuelves a tu ritmo, con deshacer, pista y solución. Tres estrellas en el par, dos con una jugada de más o con pista, una por encima de eso.</li>
+<li><b>Contrarreloj</b>: dos minutos para resolver todas las cartas que puedas; resolver en el par devuelve 15 segundos.</li>
+<li><b>Taller</b>: arma cualquier inicio y objetivo, ve el mínimo exacto y comparte el estudio con un código.</li>
+<li>Cada carta se genera al momento y la app calcula el mínimo exacto. Después de cada ronda puedes ver la solución óptima.</li>
+<li>Las piezas se pueden arrastrar o mover con dos toques. La partida en curso queda guardada en este aparato.</li></ul>`
+};
+const CREDIT={pt:'Adaptação digital inspirada no jogo de tabuleiro The Royal Study, de Stan van Rooijen.',en:'Digital adaptation inspired by the board game The Royal Study by Stan van Rooijen.',es:'Adaptación digital inspirada en el juego de mesa The Royal Study, de Stan van Rooijen.'};
+
+Object.assign(T.pt,{n_camp:'Campanha',n_tempo:'Tempo',n_atelie:'Ateliê',sub_cpu:'Contra {l}',sub_camp:'Campanha · {t}',sub_tempo:'Contra o tempo',sub_atelie:'Ateliê',
+ cpu_easy:'Lorde Bertrand',cpu_easy_t:'Pajem real. Pensa devagar e aposta com folga.',cpu_med:'Lady Eleanor',cpu_med_t:'Estrategista da corte. Difícil de cobrir.',cpu_hard:'Arquivista Orsini',cpu_hard_t:'Grão-arquivista. Calcula o mínimo exato e aposta rápido.',
+ music:'Música ambiente (alaúde e harpa)',hist:'Lances',
+ camp_h:'Campanha',camp_prog:'{s} de 180 estrelas · {c} de 60 estudos',tier1:'Aprendiz',tier2:'Acadêmico',tier3:'Grão-Mestre',study:'Estudo {n}',
+ par:'Par',moves_lbl:'Lances',free_prompt:'Arraste uma peça, ou toque nela e depois no destino. Aqui dá para desfazer e recomeçar.',
+ undo:'Desfazer',restart:'Recomeçar',hint:'Dica',solve:'Solução',hint_txt:'Dica: {p} de {f} para {t}.',
+ solved_h:'Estudo resolvido em {m} {l}.',stars_got:'{n} de 3 estrelas.',helped:'Com dica, o máximo são 2 estrelas.',autosolved:'Esta foi a solução ótima. Recomece para tentar as estrelas.',next_study:'Próximo estudo',
+ tt_h:'Contra o tempo',tt_d:'Dois minutos para resolver o máximo de cartões. Resolver no par devolve 15 segundos à ampulheta.',tt_rule:'Cada cartão vale 10 pontos por lance do par, em dobro se você resolver no par. Pular custa 10 s; a dica, 5 s.',tt_start:'Começar',tt_again:'Jogar de novo',tt_skip:'Pular (−10 s)',tt_hint:'Dica (−5 s)',tt_score:'Pontos',tt_solved:'Cartões',tt_streak:'No par seguidos',tt_over:'O tempo acabou.',tt_final:'{p} pontos em {c} cartões.',tt_newbest:'Nova melhor marca.',
+ at_h:'Ateliê',at_d:'Monte a posição inicial e a posição-alvo com as cinco peças. O app calcula na hora o mínimo exato de lances.',at_tab_start:'Início',at_tab_target:'Alvo',at_tab_play:'Jogar',at_pal:'Escolha uma peça e toque na casa. Cada peça existe uma só vez; com "Apagar", o toque tira a peça.',at_erase:'Apagar',at_clear:'Limpar tabuleiro',at_reach:'Alcançável em {k} {l}.',at_same:'O início já é igual ao alvo. Mude uma das posições.',at_unreach:'Inalcançável: as peças se bloqueiam ou o bispo teria de mudar a cor da casa.',at_pieces:'O início e o alvo precisam ter as mesmas peças.',at_play:'Jogar este estudo',at_code:'Código do estudo',at_copy:'Copiar código',at_load:'Carregar código',at_copied:'Código copiado',at_bad:'Código inválido. Use o formato K.Q.R.BN./.KQ.R.BN.',at_start_lbl:'Início',
+ rec_stars:'estrelas',rec_studies:'estudos resolvidos',rec_tt_best:'melhor pontuação',rec_tt_cards:'mais cartões numa rodada'});
+Object.assign(T.en,{n_camp:'Campaign',n_tempo:'Time trial',n_atelie:'Workshop',sub_cpu:'Against {l}',sub_camp:'Campaign · {t}',sub_tempo:'Time trial',sub_atelie:'Workshop',
+ cpu_easy:'Lord Bertrand',cpu_easy_t:'Royal page. Thinks slowly and bids with slack.',cpu_med:'Lady Eleanor',cpu_med_t:'Court strategist. Hard to undercut.',cpu_hard:'Archivist Orsini',cpu_hard_t:'Grand archivist. Knows the exact minimum and bids fast.',
+ music:'Ambient music (lute and harp)',hist:'Moves',
+ camp_h:'Campaign',camp_prog:'{s} of 180 stars · {c} of 60 studies',tier1:'Apprentice',tier2:'Scholar',tier3:'Grandmaster',study:'Study {n}',
+ par:'Par',moves_lbl:'Moves',free_prompt:'Drag a piece, or tap it and then the destination. Here you can undo and start over.',
+ undo:'Undo',restart:'Start over',hint:'Hint',solve:'Solution',hint_txt:'Hint: {p} from {f} to {t}.',
+ solved_h:'Study solved in {m} {l}.',stars_got:'{n} of 3 stars.',helped:'With a hint, 2 stars is the maximum.',autosolved:'That was the optimal solution. Start over to earn the stars.',next_study:'Next study',
+ tt_h:'Time trial',tt_d:'Two minutes to solve as many cards as you can. Solving at par gives 15 seconds back to the hourglass.',tt_rule:'Each card is worth 10 points per par move, doubled if you solve it at par. Skipping costs 10 s; a hint costs 5 s.',tt_start:'Start',tt_again:'Play again',tt_skip:'Skip (−10 s)',tt_hint:'Hint (−5 s)',tt_score:'Points',tt_solved:'Cards',tt_streak:'At par in a row',tt_over:'Time is up.',tt_final:'{p} points from {c} cards.',tt_newbest:'New best score.',
+ at_h:'Workshop',at_d:'Set up the starting position and the target with the five pieces. The app works out the exact minimum number of moves as you go.',at_tab_start:'Start',at_tab_target:'Target',at_tab_play:'Play',at_pal:'Pick a piece and tap a square. Each piece exists only once; with "Erase", a tap removes the piece.',at_erase:'Erase',at_clear:'Clear board',at_reach:'Reachable in {k} {l}.',at_same:'The start already matches the target. Change one of them.',at_unreach:'Unreachable: the pieces block each other or the bishop would have to change square colour.',at_pieces:'The start and the target must use the same pieces.',at_play:'Play this study',at_code:'Study code',at_copy:'Copy code',at_load:'Load code',at_copied:'Code copied',at_bad:'Invalid code. Use the format K.Q.R.BN./.KQ.R.BN.',at_start_lbl:'Start',
+ rec_stars:'stars',rec_studies:'studies solved',rec_tt_best:'best score',rec_tt_cards:'most cards in one run'});
+Object.assign(T.es,{n_camp:'Campaña',n_tempo:'Reloj',n_atelie:'Taller',sub_cpu:'Contra {l}',sub_camp:'Campaña · {t}',sub_tempo:'Contrarreloj',sub_atelie:'Taller',
+ cpu_easy:'Lord Bertrand',cpu_easy_t:'Paje real. Piensa despacio y apuesta con holgura.',cpu_med:'Lady Eleanor',cpu_med_t:'Estratega de la corte. Difícil de mejorar.',cpu_hard:'Archivista Orsini',cpu_hard_t:'Gran archivista. Calcula el mínimo exacto y apuesta rápido.',
+ music:'Música ambiental (laúd y arpa)',hist:'Jugadas',
+ camp_h:'Campaña',camp_prog:'{s} de 180 estrellas · {c} de 60 estudios',tier1:'Aprendiz',tier2:'Académico',tier3:'Gran Maestro',study:'Estudio {n}',
+ par:'Par',moves_lbl:'Jugadas',free_prompt:'Arrastra una pieza, o tócala y luego el destino. Aquí puedes deshacer y empezar de nuevo.',
+ undo:'Deshacer',restart:'Empezar de nuevo',hint:'Pista',solve:'Solución',hint_txt:'Pista: {p} de {f} a {t}.',
+ solved_h:'Estudio resuelto en {m} {l}.',stars_got:'{n} de 3 estrellas.',helped:'Con pista, el máximo son 2 estrellas.',autosolved:'Esa fue la solución óptima. Empieza de nuevo para ganar las estrellas.',next_study:'Siguiente estudio',
+ tt_h:'Contrarreloj',tt_d:'Dos minutos para resolver todas las cartas que puedas. Resolver en el par devuelve 15 segundos al reloj de arena.',tt_rule:'Cada carta vale 10 puntos por jugada del par, el doble si la resuelves en el par. Saltar cuesta 10 s; la pista, 5 s.',tt_start:'Empezar',tt_again:'Jugar de nuevo',tt_skip:'Saltar (−10 s)',tt_hint:'Pista (−5 s)',tt_score:'Puntos',tt_solved:'Cartas',tt_streak:'En el par seguidas',tt_over:'Se acabó el tiempo.',tt_final:'{p} puntos en {c} cartas.',tt_newbest:'Nueva mejor marca.',
+ at_h:'Taller',at_d:'Arma la posición inicial y la posición objetivo con las cinco piezas. La app calcula al instante el mínimo exacto de jugadas.',at_tab_start:'Inicio',at_tab_target:'Objetivo',at_tab_play:'Jugar',at_pal:'Elige una pieza y toca la casilla. Cada pieza existe una sola vez; con "Borrar", el toque quita la pieza.',at_erase:'Borrar',at_clear:'Vaciar tablero',at_reach:'Alcanzable en {k} {l}.',at_same:'El inicio ya es igual al objetivo. Cambia una de las posiciones.',at_unreach:'Inalcanzable: las piezas se bloquean o el alfil tendría que cambiar el color de la casilla.',at_pieces:'El inicio y el objetivo deben tener las mismas piezas.',at_play:'Jugar este estudio',at_code:'Código del estudio',at_copy:'Copiar código',at_load:'Cargar código',at_copied:'Código copiado',at_bad:'Código no válido. Usa el formato K.Q.R.BN./.KQ.R.BN.',at_start_lbl:'Inicio',
+ rec_stars:'estrellas',rec_studies:'estudios resueltos',rec_tt_best:'mejor puntuación',rec_tt_cards:'más cartas en una ronda'});
+
+/* campanha: [início, alvo, par, [título PT,EN,ES], [subtítulo PT,EN,ES]] */
+const CAMP=[["K.Q.R.BN.", ".KQ.R.BN.", 1, ["O Passo do Rei", "The King’s Step", "El Paso del Rey"], ["Mova o monarca para sua cadeira.", "Slide the monarch to his seat.", "Desplaza al monarca a su asiento."]], ["R.K.Q.BN.", ".RK.Q.BN.", 1, ["A Marcha da Torre", "The Rook’s March", "La Marcha de la Torre"], ["A torre desliza pelo corredor real.", "The rook glides down the open corridor.", "La torre se desliza por el pasillo real."]], ["K.Q.RNB..", "KQ..RNB..", 1, ["O Triângulo Simples", "Simple Triangle", "El Triángulo Simple"], ["Três peças reorganizam a corte.", "Three pieces reorganize the court.", "Tres piezas reorganizan la corte."]], ["K.Q.R..BN", "KQ..R..BN", 1, ["A Coluna Aberta", "The Open File", "La Columna Abierta"], ["A torre domina a terceira coluna.", "The rook dominates the third file.", "La torre domina la tercera columna."]], [".K.Q.RBN.", "..KQ.RBN.", 1, ["Salto Cruzado", "Cross Leap", "Salto Cruzado"], ["O cavalo contorna a rainha.", "The knight bypasses the queen.", "El caballo rodea a la dama."]], ["KQ...R.BN", "KQ..R..BN", 1, ["Cantos em Ordem", "Corners in Order", "Esquinas en Orden"], ["Um ajuste rápido no canto.", "A quick fix in the corner.", "Un ajuste rápido en la esquina."]], ["B.KQ.R.N.", "..KQ.R.NB", 1, ["O Bispo Encantado", "The Enchanted Bishop", "El Alfil Encantado"], ["Navegação milimétrica nas diagonais.", "Millimetric navigation on the diagonals.", "Navegación milimétrica en diagonales."]], ["KQ.R..B.N", ".QKR..B.N", 2, ["Troca de Postos", "Post Exchange", "Intercambio de Puestos"], ["Dois nobres ajustam suas posições.", "Two nobles adjust their standing.", "Dos nobles ajustan su posición."]], ["K..Q.R.BN", "K.Q..R.BN", 2, ["A Guarda Real", "The Royal Guard", "La Guardia Real"], ["A torre protege o flanco do rei.", "The rook covers the king’s royal flank.", "La torre cubre el flanco del rey."]], ["KQR...B.N", "KQ.R..B.N", 2, ["Manobra de Abertura", "Opening Maneuver", "Maniobra de Apertura"], ["O cavalo encontra um novo posto.", "The knight finds a strategic outpost.", "El caballo encuentra una nueva posición."]], [".KQ.R.B.N", "KQ..R.B.N", 2, ["Desvio da Torre", "Rook Detour", "Desvío de la Torre"], ["Liberando espaço para a rainha passar.", "Freeing space for the queen to pass.", "Liberando espacio para que pase la dama."]], ["KQ.R.BN..", ".KQR.BN..", 2, ["Ajuste Imperial", "Imperial Adjustment", "Ajuste Imperial"], ["Duas jogadas sutis nos cantos.", "Two subtle moves in the corner files.", "Dos movimientos sutiles en las esquinas."]], ["Q.K.R.BN.", ".K.QR.BN.", 2, ["O Desvio da Rainha", "Queen’s Promenade", "El Paseo de la Dama"], ["A rainha precisa de duas etapas.", "The queen requires two legs to reach home.", "La dama necesita dos pasos para llegar."]], ["KQ.R..BN.", ".KQR..BN.", 2, ["A Chave de Ouro", "The Golden Key", "La Llave de Oro"], ["Encontre o atalho que ninguém viu.", "Find the shortcut unseen by others.", "Encuentra el atajo que nadie vio."]], ["Q.K.R.BN.", "K..QR.BN.", 3, ["O Alcance da Rainha", "The Queen’s Reach", "El Alcance de la Dama"], ["A majestade atravessa a sala.", "Her majesty crosses the royal study.", "Su majestad cruza el estudio real."]], ["QK.R..BN.", "KQ.R..BN.", 3, ["Afastamento Tático", "Tactical Retreat", "Retirada Táctica"], ["A rainha recua para dar passagem à torre.", "The queen yields for the rook.", "La dama cede el paso a la torre."]], ["KQ.R.B..N", "QK.R.B..N", 3, ["A Dança dos Monarcas", "Dance of Monarchs", "La Danza de los Monarcas"], ["Rei e Rainha trocam de flanco.", "King and Queen switch royal flanks.", "Rey y Dama intercambian flancos."]], ["KQ..R..BN", "QK..R..BN", 3, ["A Coroa Dupla", "The Double Crown", "La Doble Corona"], ["Inverta rei e dama em pouquíssimos lances.", "Invert King and Queen in minimal moves.", "Invierte rey y dama en pocos movimientos."]], ["R.KQ...BN", "..KQ.R.BN", 3, ["A Torre Inexpugnável", "Impregnable Rook", "La Torre Inexpugnable"], ["A torre atravessa o salão.", "The rook crosses the hall.", "La torre cruza el salón."]], [".KQ.R..BN", "KQ..R..BN", 2, ["O Exame do Aprendiz", "The Apprentice Exam", "El Examen del Aprendiz"], ["O exame que fecha o primeiro escalão.", "The exam that closes the first tier.", "El examen que cierra el primer nivel."]], ["N.KQ.R.B.", "..KQ.RNB.", 4, ["Voo sobre o Rei", "Vault Over the King", "Salto sobre el Rey"], ["O cavalo salta o monarca sem hesitar.", "The knight jumps over the king without delay.", "El caballo salta sobre el rey sin dudar."]], ["B.KQ.R.N.", ".KQ..R.NB", 4, ["Inversão do Bispo", "Bishop’s Inversion", "Inversión del Alfil"], ["Abrir caminho para o bispo diagonal.", "Clearing path for the diagonal bishop.", "Despejar camino para el alfil diagonal."]], [".KQR..B.N", "K..QR.B.N", 4, ["O Cerco Amigável", "Friendly Siege", "El Asedio Amistoso"], ["Abra passagem antes que o tempo esgote.", "Open passage before sand runs out.", "Abre paso antes de que acabe el tiempo."]], ["KQ.R..B.N", "KQ..R.BN.", 4, ["O Galope Noturno", "Night Gallop", "El Galope Nocturno"], ["O cavalo salta três vezes para abrir rota.", "The knight leaps thrice to unlock route.", "El caballo salta tres veces para abrir ruta."]], ["K.Q.R.BN.", ".QK.R.BN.", 4, ["O Tratado de Paz", "The Peace Treaty", "El Tratado de Paz"], ["Todas as peças chegam a um acordo.", "All pieces reach harmonious agreement.", "Todas las piezas logran armonía."]], ["KQR...BN.", "..KQR.BN.", 5, ["O Engarrafamento Real", "The Royal Gridlock", "El Embotellamiento Real"], ["Espaço apertado exige paciência.", "Tight space demands careful planning.", "El espacio reducido exige paciencia."]], ["K.Q.R..BN", "..KQ.R.BN", 5, ["O Pêndulo da Ampulheta", "Hourglass Pendulum", "El Péndulo del Reloj"], ["Cinco lances de cálculo refinado.", "Five moves of refined calculation.", "Cinco movimientos de cálculo refinado."]], ["KQR..B.N.", "RQK..B.N.", 5, ["Troca de Livros", "Exchanging Tomes", "Intercambio de Tomos"], ["Inverta a ordem na fileira superior.", "Reverse order in the top file.", "Invierte el orden en la fila superior."]], ["B.K.Q.RN.", ".KB.Q.RN.", 5, ["Manobra dos Flancos", "Flank Maneuver", "Maniobra de Flancos"], ["Torre e bispo dividem o caminho.", "Rook and bishop share the road.", "Torre y alfil comparten el camino."]], ["KQR.B..N.", ".KQR..BN.", 5, ["O Enigma do Grão-Arquivista", "Archivist’s Conundrum", "El Enigma del Gran Archivista"], ["Pouco espaço, cálculo exato.", "Little space, exact calculation.", "Poco espacio, cálculo exacto."]], ["K.Q.R.BN.", "R.K.Q.BN.", 5, ["O Arquivo Secreto", "The Secret Archives", "El Archivo Secreto"], ["Um quebra-cabeça guardado a sete chaves.", "A puzzle kept under lock and key.", "Un enigma guardado bajo llave."]], ["K.Q.RN.B.", "..KQR.NB.", 5, ["O Testamento Real", "The Royal Will", "El Testamento Real"], ["Cada lance conta no testamento.", "Every move counts in the will.", "Cada jugada cuenta en el testamento."]], [".BQ..NR..", "N..R..QB.", 5, ["O Corredor Estreito", "The Narrow Corridor", "El Pasillo Estrecho"], ["Ninguém passa sem pedir licença.", "No one passes without leave.", "Nadie pasa sin permiso."]], ["Q..B.KN..", "...BK..QN", 5, ["O Conselho Reunido", "The Council Assembles", "El Consejo Reunido"], ["Cada conselheiro busca sua cadeira.", "Each counsellor seeks a chair.", "Cada consejero busca su silla."]], ["....QN.RB", "..B..N.QR", 5, ["A Galeria dos Retratos", "The Portrait Gallery", "La Galería de Retratos"], ["Cada nobre volta à sua moldura.", "Each noble returns to their frame.", "Cada noble vuelve a su marco."]], ["KQ..R.BN.", "..KQR.B.N", 6, ["A Biblioteca Antiga", "The Ancient Library", "La Antigua Biblioteca"], ["Desvie as peças pelos corredores.", "Detour the pieces through corridors.", "Desvía las piezas por los corredores."]], ["K.R.BQ..N", "Q..RB.K.N", 6, ["A Escada de Serviço", "The Service Stairs", "La Escalera de Servicio"], ["Um desvio pelos fundos do palácio.", "A detour through the palace back rooms.", "Un rodeo por el fondo del palacio."]], ["..KB..RQN", ".B...RQKN", 6, ["Xadrez de Bolso", "Pocket Chess", "Ajedrez de Bolsillo"], ["Pouco espaço, muitas ideias.", "Little room, many ideas.", "Poco espacio, muchas ideas."]], ["NK.....RB", "...N..RKB", 6, ["A Vela Acesa", "The Lit Candle", "La Vela Encendida"], ["Estude antes que a cera acabe.", "Study before the wax runs out.", "Estudia antes de que se acabe la cera."]], ["..Q.N.BRK", "KQ..NRB..", 6, ["O Mapa Dobrado", "The Folded Map", "El Mapa Doblado"], ["Os cantos trocam de dono.", "The corners change hands.", "Las esquinas cambian de dueño."]], ["KQ.R.B.N.", "KQ.R.BN..", 7, ["O Salto do Cavalo", "The Knight’s Leap", "El Salto del Caballo"], ["O corcel salta sobre as sentinelas.", "The steed leaps directly over sentries.", "El corcel salta directamente sobre las centinelas."]], ["KQ..R.BN.", "..KQR..NB", 7, ["A Espiral Dourada", "The Golden Spiral", "La Espiral Dorada"], ["Uma espiral de manobras precisas.", "A spiral of precise maneuvers.", "Una espiral de maniobras precisas."]], ["KQ.R..B.N", ".KQ..RN.B", 7, ["O Labirinto do Arquivista", "The Archivist’s Labyrinth", "El Laberinto del Archivista"], ["Corredores que voltam ao começo.", "Corridors that lead back to the start.", "Pasillos que vuelven al comienzo."]], ["KQR...BN.", "..BN..RQK", 8, ["A Coroação Final", "The Final Coronation", "La Coronación Final"], ["O ápice do estudo.", "The summit of the study.", "La cima del estudio."]], ["R.B.KNQ..", "KNR....QB", 8, ["O Cofre do Tesoureiro", "The Treasurer’s Vault", "La Caja del Tesorero"], ["Só abre na ordem certa.", "It opens only in the right order.", "Solo se abre en el orden justo."]], ["R...BKQN.", "..BKRN.Q.", 8, ["A Longa Vigília", "The Long Vigil", "La Larga Vigilia"], ["Paciência é uma peça a mais.", "Patience is an extra piece.", "La paciencia es una pieza más."]], [".KQ..NRB.", "KR.B.Q..N", 8, ["O Baile de Máscaras", "The Masked Ball", "El Baile de Máscaras"], ["Ninguém está onde parece.", "No one is where they seem.", "Nadie está donde parece."]], ["BR...KNQ.", "N.B..RKQ.", 8, ["A Rota do Mensageiro", "The Messenger’s Route", "La Ruta del Mensajero"], ["O caminho mais curto dá voltas.", "The shortest road winds.", "El camino más corto da vueltas."]], [".R.KNBQ..", "KQ..N.RB.", 8, ["O Xeque Silencioso", "The Silent Check", "El Jaque Silencioso"], ["Nenhuma peça cai, todas se movem.", "No piece falls, all of them move.", "Ninguna pieza cae, todas se mueven."]], ["RQ..NB..K", "..K.NB.QR", 8, ["A Sala Trancada", "The Locked Room", "La Sala Cerrada"], ["Abrir espaço é o primeiro lance.", "Making room is the first move.", "Abrir espacio es la primera jugada."]], [".B.RNKQ..", "K..QNB.R.", 8, ["O Inverno na Corte", "Winter at Court", "Invierno en la Corte"], ["Todos se juntam perto do fogo.", "Everyone gathers by the fire.", "Todos se juntan cerca del fuego."]], ["K.B.Q.R.N", ".R.KBNQ..", 8, ["A Procissão", "The Procession", "La Procesión"], ["Cada um no seu passo.", "Each at their own pace.", "Cada uno a su paso."]], ["KQ..R.B.N", "..KQ.R.NB", 9, ["A Prova do Acadêmico", "The Scholar’s Trial", "La Prueba del Académico"], ["Um teste digno de grão-mestre.", "A test worthy of a grandmaster.", "Una prueba digna de gran maestro."]], ["KQR.B.N..", "..KQR.BN.", 9, ["O Desfile dos Cinco", "Parade of the Five", "El Desfile de los Cinco"], ["Reorganize todas as 5 peças.", "Completely redistribute all 5 pieces.", "Reorganiza completamente las 5 piezas."]], ["B....RKQN", "R.B..NKQ.", 9, ["O Último Candelabro", "The Last Candelabrum", "El Último Candelabro"], ["Luz para um lance de cada vez.", "Light for one move at a time.", "Luz para una jugada a la vez."]], ["B...N.RQK", "BRK.N..Q.", 9, ["O Grande Rodízio", "The Great Rotation", "La Gran Rotación"], ["Ninguém fica no lugar.", "No one stays put.", "Nadie se queda en su sitio."]], ["R.K.B.N.Q", "Q.NKB.R..", 9, ["O Cálculo do Astrônomo", "The Astronomer’s Reckoning", "El Cálculo del Astrónomo"], ["Conte duas vezes, mova uma.", "Count twice, move once.", "Cuenta dos veces, mueve una."]], ["K.B.R.N.Q", "B.NK..Q.R", 10, ["A Sucessão", "The Succession", "La Sucesión"], ["A coroa muda de canto.", "The crown changes corner.", "La corona cambia de esquina."]], ["KQR.B.N..", "..N.B.RQK", 11, ["O Relógio de Sol", "The Sundial", "El Reloj de Sol"], ["Gire as posições em 180 graus.", "Rotate the configuration 180 degrees.", "Gira las posiciones 180 grados."]], ["KB....QNR", "RN...QKB.", 12, ["O Estudo Final", "The Final Study", "El Estudio Final"], ["A prova de quem chegou até aqui.", "The test for those who made it this far.", "La prueba de quien llegó hasta aquí."]]];
+let lang=LS.get('lang',null);
+if(!T[lang]){const n=(navigator.language||'pt').slice(0,2);lang=T[n]?n:'pt'}
+const SITE='https://www.regio.website/';
+let urlLang=null;try{const q=new URLSearchParams(location.search).get('lang');if(q&&T[q]){lang=urlLang=q}}catch(e){}
+const SEO={pt:{t:'Regio — quebra-cabeças de xadrez 3×3 inspirado em The Royal Study',d:"Quebra-cabeças de xadrez 3×3 inspirado em The Royal Study. Grátis no navegador: desafio do dia, 60 estudos, contra o computador e contra o tempo."},
+ en:{t:'Regio — 3×3 chess puzzles inspired by The Royal Study',d:"3×3 chess puzzles inspired by The Royal Study. Free in your browser: daily challenge, 60 studies, play the computer, a friend or the clock."},
+ es:{t:'Regio — rompecabezas de ajedrez 3×3 inspirado en The Royal Study',d:"Rompecabezas de ajedrez 3×3 inspirado en The Royal Study. Gratis en el navegador: desafío diario, 60 estudios, contra la computadora o el reloj."}};
+function applySeo(){
+  const s=SEO[lang];const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',s.d);
+  if(/(^|\.)regio\.website$|(^|\.)royalstudy\.online$|^localhost$|^127\./.test(location.hostname))document.title=s.t;
+  const cn=document.querySelector('link[rel="canonical"]');if(cn)cn.setAttribute('href',urlLang?SITE+'?lang='+urlLang:SITE);
+}
+function t(k,o){let s=T[lang][k]??T.pt[k]??k;if(o)s=s.replace(/\{(\w+)\}/g,(_,x)=>o[x]??'');return s}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- motor ---------- */
+const GLYPH={K:'♚︎',Q:'♛︎',R:'♜︎',B:'♝︎',N:'♞︎'};
+const ORTH=[[1,0],[-1,0],[0,1],[0,-1]],DIAG=[[1,1],[1,-1],[-1,1],[-1,-1]],KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];
+function legal(cells,i){
+  const p=cells[i];if(!p)return[];const r=Math.floor(i/3),c=i%3,out=[];
+  const ok=(a,b)=>a>=0&&a<3&&b>=0&&b<3;
+  const step=ds=>{for(const[dr,dc]of ds){const a=r+dr,b=c+dc;if(ok(a,b)&&!cells[a*3+b])out.push(a*3+b)}};
+  const slide=ds=>{for(const[dr,dc]of ds){let a=r+dr,b=c+dc;while(ok(a,b)&&!cells[a*3+b]){out.push(a*3+b);a+=dr;b+=dc}}};
+  if(p==='K')step(ORTH.concat(DIAG));else if(p==='Q')slide(ORTH.concat(DIAG));else if(p==='R')slide(ORTH);else if(p==='B')slide(DIAG);else if(p==='N')step(KN);
+  return out;
+}
+const key=c=>c.map(x=>x||'.').join('');
+function bfs(start){
+  const k0=key(start),dist=new Map([[k0,0]]),par=new Map(),q=[start];
+  for(let h=0;h<q.length;h++){
+    const cur=q[h],kc=key(cur),d=dist.get(kc);
+    for(let i=0;i<9;i++){if(!cur[i])continue;
+      for(const j of legal(cur,i)){const nx=cur.slice();nx[j]=nx[i];nx[i]='';const kn=key(nx);
+        if(!dist.has(kn)){dist.set(kn,d+1);par.set(kn,[kc,i,j]);q.push(nx)}}}
+  }
+  return{dist,par};
+}
+let RNG=Math.random;
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=n=>Math.floor(RNG()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const BANDS={easy:[2,4],med:[5,7],hard:[8,99]};
+const COUNTS={easy:[3,4],med:[4,5],hard:[5,5]};
+function genPuzzle(diff){
+  let best=null;
+  for(let tries=0;tries<40;tries++){
+    const [lo,hi]=COUNTS[diff],n=lo+rnd(hi-lo+1);
+    const set=shuffle(['K','Q','R','B','N']).slice(0,n);
+    const start=Array(9).fill('');shuffle([0,1,2,3,4,5,6,7,8]).slice(0,n).forEach((sq,ix)=>start[sq]=set[ix]);
+    const {dist,par}=bfs(start),[a,b]=BANDS[diff],pool=[];let mx=0,mxk=null;
+    for(const [k,d] of dist){if(d>=a&&d<=b)pool.push(k);if(d>mx){mx=d;mxk=k}}
+    if(pool.length){return build(start,pool[rnd(pool.length)],dist,par,diff)}
+    if(!best||mx>best.mx)best={start,mxk,dist,par,mx};
+  }
+  return build(best.start,best.mxk,best.dist,best.par,diff);
+}
+function build(start,tk,dist,par,diff){
+  const path=[];let k=tk;while(par.has(k)){const[pk,i,j]=par.get(k);path.unshift([i,j]);k=pk}
+  return{start,target:tk.split('').map(x=>x==='.'?'':x),tkey:tk,opt:dist.get(tk),path,diff};
+}
+const cellsOf=m=>{const c=Array(9).fill('');for(const k in m)c[+k]=m[k];return c};
+function lessonCard(i){const L=LESSONS[i],s=cellsOf(L.s),{dist,par}=bfs(s);return build(s,key(cellsOf(L.t)),dist,par,'easy')}
+
+/* ---------- datas do desafio ---------- */
+function today(){const d=new Date();return{y:d.getFullYear(),m:d.getMonth(),d:d.getDate()}}
+const dkey=o=>o.y+'-'+String(o.m+1).padStart(2,'0')+'-'+String(o.d).padStart(2,'0');
+const BASE=Date.UTC(2026,9,17);
+const dayNo=o=>Math.round((Date.UTC(o.y,o.m,o.d)-BASE)/864e5)+1;
+function dailyCard(o){
+  const n=dayNo(o),dow=new Date(o.y,o.m,o.d).getDay();
+  const diff=(dow===0||dow===6)?'hard':(dow===1||dow===2)?'easy':'med';
+  RNG=mulberry((Math.imul(n+7919,2654435761))>>>0);
+  try{return genPuzzle(diff)}finally{RNG=Math.random}
+}
+let DL=LS.get('daily',{});
+function prevDay(o){const d=new Date(o.y,o.m,o.d-1);return{y:d.getFullYear(),m:d.getMonth(),d:d.getDate()}}
+function streak(){let o=today();if(!DL[dkey(o)])o=prevDay(o);let n=0;while(DL[dkey(o)]&&DL[dkey(o)].ok){n++;o=prevDay(o)}return n}
+
+/* ---------- estado ---------- */
+const DEF={mode:'solo',level:'med',diff:'mix',hg:60,pts:6,ghost:false,names:['',''],sound:true,haptic:true,music:false};
+let S=Object.assign({},DEF,LS.get('settings',{}));
+const freshST=()=>({solo:{ok:0,perf:0,fail:0,games:0},duo:{games:0},cpu:{easy:[0,0],med:[0,0],hard:[0,0]},dbest:0,tt:{best:0,cards:0}});
+let ST=Object.assign(freshST(),LS.get('stats',{}));
+const saveS=()=>LS.set('settings',S),saveST=()=>LS.set('stats',ST);
+let G=null,anim=null,cpuT=[],resetArm=false,drag=null;
+
+function pname(i){const p=G.players[i];return p.cpu?t('cpu_'+G.level):(p.custom||t(p.key))}
+function newGame(){
+  if(S.mode==='learn'){startLearn(Math.min(LS.get('learned',0),LESSONS.length-1));return}
+  const m=S.mode;
+  const players=m==='solo'?[{key:'you'}]:m==='duo'?[{key:'p1',custom:S.names[0].trim()},{key:'p2',custom:S.names[1].trim()}]:[{key:'you'},{key:'cpu',cpu:true}];
+  players.forEach(p=>p.score=0);
+  G={mode:m,level:S.level,pts:S.pts,hg:S.hg,players,cardNo:0,over:-1};
+  newCard();
+}
+function startLearn(i){
+  clearCpu();stopAnim();
+  G={mode:'learn',lesson:i,players:[{key:'you',score:0}],pts:1,hg:S.hg,level:S.level,cardNo:i+1,over:-1};
+  setupCard(lessonCard(i));
+}
+function startDaily(){
+  const o=today(),k=dkey(o);
+  if(DL[k])return false;
+  if(G&&G.mode==='daily'&&G.dkey===k&&G.over<0)return true;
+  clearCpu();stopAnim();
+  G={mode:'daily',dkey:k,players:[{key:'you',score:0}],pts:1,hg:S.hg,level:S.level,cardNo:dayNo(o),over:-1};
+  setupCard(dailyCard(o));return true;
+}
+function pickDiff(){if(S.diff!=='mix')return S.diff;const r=Math.random();return r<.35?'easy':r<.75?'med':'hard'}
+function clearCpu(){cpuT.forEach(clearTimeout);cpuT=[]}
+function stopAnim(){if(anim){clearInterval(anim);anim=null}}
+function newCard(){G.cardNo++;setupCard(genPuzzle(pickDiff()))}
+function setupCard(card){
+  clearCpu();stopAnim();sand(false);
+  G.card=card;G.cells=card.start.slice();
+  G.phase='think';G.bids=G.players.map(()=>null);G.low=-1;G.step=G.players.map(()=>4);
+  G.moves=0;G.sel=-1;G.last=null;G.result=null;G.hist=[];G.note='';G.timerEnd=0;G.replay=false;G.cpuFloor=null;
+  if(G.mode==='cpu')cpuOpen();
+  render();
+}
+/* ---------- computador ---------- */
+const LV={easy:{d:[16,26],slack:[1,2],resp:[2.5,4]},med:{d:[10,17],slack:[0,1],resp:[1.8,3.2]},hard:{d:[6,11],slack:[0,0],resp:[1.2,2.2]}};
+const rr=(a,b)=>a+Math.random()*(b-a);
+function cpuFloor(){if(G.cpuFloor==null){const s=LV[G.level].slack;G.cpuFloor=G.card.opt+s[0]+Math.floor(Math.random()*(s[1]-s[0]+1))}return G.cpuFloor}
+function cpuOpen(){
+  const f=cpuFloor(),d=LV[G.level].d;
+  cpuT.push(setTimeout(()=>{if(G.phase==='think'){const b=f+(G.level==='easy'?1:0);placeBid(1,b)}},rr(d[0],d[1])*1000));
+}
+function cpuRespond(b){
+  clearCpu();const f=cpuFloor(),r=LV[G.level].resp;
+  if(b>f){const nb=G.level==='hard'?f:Math.max(f,b-1);
+    cpuT.push(setTimeout(()=>{if(G.phase==='bid'&&G.low===0)placeBid(1,nb)},rr(r[0],r[1])*1000));}
+  else cpuT.push(setTimeout(()=>{if(G.phase==='bid'&&G.low===0){G.note=t('cpu_pass');startProve()}},1400));
+}
+/* ---------- fluxo ---------- */
+const single=()=>G.mode==='solo'||G.mode==='daily'||G.mode==='learn';
+function placeBid(i,b){
+  if(G.phase!=='think'&&G.phase!=='bid')return;
+  const cur=G.low>=0?G.bids[G.low]:Infinity;
+  if(!(b>=1&&b<cur))return;
+  G.bids[i]=b;G.low=i;G.sel=-1;knock(.6);buzz(15);
+  G.players.forEach((p,j)=>{if(j!==i)G.step[j]=Math.max(1,Math.min(G.step[j],b-1))});
+  if(single()){startProve();return}
+  if(G.phase==='think'){G.phase='bid';G.timerEnd=Date.now()+G.hg*1000}
+  if(G.mode==='cpu'&&i===0)cpuRespond(b);
+  render();
+}
+function startProve(){
+  clearCpu();sand(false);G.phase='prove';G.prover=G.low;G.bid=G.bids[G.low];G.cells=G.card.start.slice();G.moves=0;G.sel=-1;G.last=null;G.hist=[];
+  render();
+  if(G.players[G.prover].cpu){
+    const path=G.card.path.slice();let n=0;
+    anim=setInterval(()=>{if(n>=path.length){stopAnim();return}const[i,j]=path[n++];doMove(i,j)},800);
+  }
+}
+function doMove(i,j){
+  pendingMove=[i,j];G.cells[j]=G.cells[i];G.cells[i]='';G.moves++;G.last=[i,j];G.sel=-1;knock(1);buzz(10);(G.hist=G.hist||[]).push([i,j,G.cells[j]]);
+  if(key(G.cells)===G.card.tkey)finish(true);
+  else if(G.moves>=G.bid)finish(false);
+  else render();
+}
+function finish(ok){
+  stopAnim();clearCpu();G.phase='result';const p=G.prover;
+  setTimeout(()=>{chime(ok);buzz(ok?[20,50,30]:[120])},180);
+  if(ok&&!G.players[p].cpu)confetti();
+  const exact=ok&&G.bid===G.card.opt;
+  if(G.mode==='solo'){
+    if(ok){G.players[0].score++;ST.solo.ok++;if(exact)ST.solo.perf++}else ST.solo.fail++;
+    G.result={ok,p,m:G.moves,b:G.bid,perfect:exact};
+    if(G.players[0].score>=G.pts){G.over=0;ST.solo.games++}
+  }else if(G.mode==='daily'){
+    G.result={ok,p,m:G.moves,b:G.bid,perfect:exact};G.over=0;
+    DL[G.dkey]={ok,m:G.moves,b:G.bid,k:G.card.opt,n:G.cardNo};LS.set('daily',DL);
+    ST.dbest=Math.max(ST.dbest||0,streak());
+  }else if(G.mode==='learn'){
+    G.result={ok,p,m:G.moves,b:G.bid,perfect:exact};
+    if(ok)LS.set('learned',Math.max(LS.get('learned',0),G.lesson+1));
+  }else{
+    const w=ok?p:1-p;G.players[w].score++;G.result={ok,p,w,m:G.moves,b:G.bid};
+    if(G.players[w].score>=G.pts){G.over=w;
+      if(G.mode==='duo')ST.duo.games++;else ST.cpu[G.level][w===0?0:1]++;}
+  }
+  saveST();render();
+}
+function showSolution(){
+  stopAnim();G.replay=true;G.cells=G.card.start.slice();G.last=null;G.sel=-1;render();
+  const path=G.card.path.slice();let n=0;
+  anim=setInterval(()=>{if(n>=path.length){stopAnim();G.replay=false;render();return}
+    const[i,j]=path[n++];pendingMove=[i,j];G.cells[j]=G.cells[i];G.cells[i]='';G.last=[i,j];knock(.8);render()},750);
+}
+function humanProving(){return!!G&&G.phase==='prove'&&!G.players[G.prover].cpu}
+function canTouch(){return!!G&&(G.phase==='think'||G.phase==='bid'||humanProving())&&!anim}
+function tapSq(i){
+  if(tela==='atelie'&&AT.mode!=='play'){atEdit(i);return}
+  const c=ctl();if(!c||!c.touch)return;
+  if(c.mv&&c.sel()>=0&&legal(c.cells,c.sel()).includes(i)){c.move(c.sel(),i);return}
+  c.setSel(c.cells[i]&&c.sel()!==i?i:-1);render();
+}
+
+/* ---------- som e vibração ---------- */
+let AC=null,sandNode=null;
+function ac(){if(!S.sound)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function noiseBuf(a,sec){const b=a.createBuffer(1,Math.floor(a.sampleRate*sec),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function knock(v){const a=ac();if(!a)return;try{const t0=a.currentTime;
+  const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(480,t0);o.frequency.exponentialRampToValueAtTime(170,t0+.07);
+  g.gain.setValueAtTime(.32*v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.11);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+.12);
+  const s=a.createBufferSource();s.buffer=noiseBuf(a,.025);const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2100;f.Q.value=1.2;
+  const g2=a.createGain();g2.gain.setValueAtTime(.5*v,t0);g2.gain.exponentialRampToValueAtTime(.001,t0+.025);s.connect(f).connect(g2).connect(a.destination);s.start(t0)}catch(e){}}
+function chime(ok){const a=ac();if(!a)return;try{const t0=a.currentTime;(ok?[523.25,659.25,783.99,1046.5]:[311.13,233.08]).forEach((fq,k)=>{
+  const o=a.createOscillator(),g=a.createGain(),st=t0+k*(ok?.09:.16);o.type=ok?'sine':'triangle';o.frequency.value=fq;
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.18,st+.01);g.gain.exponentialRampToValueAtTime(.001,st+(ok?.5:.4));
+  o.connect(g).connect(a.destination);o.start(st);o.stop(st+.55)})}catch(e){}}
+function sand(on){
+  if(!on||!S.sound){if(sandNode){try{sandNode.s.stop()}catch(e){}sandNode=null}return}
+  if(sandNode)return;const a=ac();if(!a)return;
+  try{const s=a.createBufferSource();s.buffer=noiseBuf(a,2);s.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=5200;f.Q.value=.8;
+  const g=a.createGain();g.gain.value=.035;s.connect(f).connect(g).connect(a.destination);s.start();sandNode={s}}catch(e){}
+}
+function buzz(p){if(!S.haptic||!navigator.vibrate)return;try{navigator.vibrate(p)}catch(e){}}
+
+/* ---------- ampulheta e relógio ---------- */
+function hgSVG(){return `<svg viewBox="0 0 40 64" aria-hidden="true">
+<defs><clipPath id="ct"><rect id="hgTop" x="0" y="6" width="40" height="24"/></clipPath><clipPath id="cb"><rect id="hgBot" x="0" y="58" width="40" height="0"/></clipPath></defs>
+<path d="M9 7 L31 7 C31 20 22 26 21 32 C22 38 31 44 31 57 L9 57 C9 44 18 38 19 32 C18 26 9 20 9 7Z" fill="none" stroke="var(--muted)" stroke-width="1.6"/>
+<path d="M10.5 8 L29.5 8 C29 19 21.5 25 20 31 C18.5 25 11 19 10.5 8Z" fill="var(--brass)" clip-path="url(#ct)"/>
+<path d="M20 34 C21 39 29 44 29.5 56 L10.5 56 C11 44 19 39 20 34Z" fill="var(--brass)" clip-path="url(#cb)"/>
+<rect x="5" y="3" width="30" height="4" rx="1.5" fill="var(--sq-d)"/><rect x="5" y="57" width="30" height="4" rx="1.5" fill="var(--sq-d)"/></svg>`}
+function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);let s=Math.max(0,Math.floor((m-n)/1000));
+  const h=Math.floor(s/3600);s%=3600;return h+':'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+let lastDay=dkey(today());
+function tick(){
+  if(TT.state==='run'){const now=Date.now();if(tela==='tempo'){TT.left-=now-TT.last;const ck=document.getElementById('ttClock'),bar=document.getElementById('ttBar');
+    if(ck)ck.textContent=fmtS(TT.left);if(bar)bar.style.width=Math.max(0,Math.min(100,TT.left/1200))+'%';if(TT.left<=0){TT.left=0;TT.last=now;ttEnd();return}}TT.last=now}
+  const cd=document.getElementById('cd');if(cd)cd.textContent=untilMidnight();
+  const dk=dkey(today());if(dk!==lastDay){lastDay=dk;if(tela==='diario')render()}
+  if(!G||G.phase!=='bid'){sand(false);return}
+  const left=Math.max(0,G.timerEnd-Date.now()),f=left/(G.hg*1000);
+  const top=document.getElementById('hgTop'),bot=document.getElementById('hgBot'),sec=document.getElementById('hgSec');
+  if(top){top.setAttribute('y',String(31-24*f));top.setAttribute('height',String(24*f))}
+  if(bot){const h=22*(1-f);bot.setAttribute('y',String(57-h));bot.setAttribute('height',String(h))}
+  if(sec)sec.textContent=Math.ceil(left/1000)+'s';
+  sand(left>0&&left<=10000);
+  if(left<=0){G.note=t('time_up');startProve()}
+}
+setInterval(tick,120);
+
+/* ---------- compartilhar ---------- */
+function shareText(r){
+  if(!r)return'';const bar=Array.from({length:r.b},(_,k)=>k<r.m?(r.ok?'■':'▣'):'□').join('');
+  return (r.ok?t('share_ok',{n:r.n,m:r.m,b:r.b,k:r.k,x:r.b===r.k?t('share_x'):''}):t('share_bad',{n:r.n,b:r.b,k:r.k}))+'\n'+bar+'\nwww.regio.website';
+}
+let toastT=0;
+function toast(s){const e=$('toast');e.textContent=s;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
+function doShare(){
+  const r=DL[dkey(today())];if(!r)return;const txt=shareText(r);
+  if(navigator.share){navigator.share({text:txt}).catch(err=>{if(!err||err.name!=='AbortError')copy(txt)});return}
+  copy(txt);
+}
+function copy(txt){
+  try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>selectShare())}catch(e){selectShare()}
+}
+function selectShare(){const el=document.querySelector('.sharetxt');if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast(t('copy_fail'))}
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+const L=n=>t(n===1?'lance':'lances');
+function subLabel(){
+  if(tela==='inicio')return t('sub');
+  if(tela==='campanha')return t('sub_camp',{t:t('tier'+tierOf(CS.idx))});
+  if(tela==='tempo')return t('sub_tempo');
+  if(tela==='atelie')return t('sub_atelie');
+  if(!G)return t('sub');
+  if(G.mode==='cpu')return t('sub_cpu',{l:t('cpu_'+G.level)});
+  if(G.mode==='daily')return t('sub_daily',{n:G.cardNo});
+  if(G.mode==='learn')return t('sub_learn',{n:G.lesson+1,t:LESSONS.length});
+  return t('sub_'+G.mode);
+}
+function renderMesa(){
+  const g=G,c=g.card,s=$('s-mesa');
+  const multi=!single();
+  let sc='<div class="scores">';
+  if(g.mode==='daily'||g.mode==='learn'){
+    const pips=g.mode==='learn'?`<span class="pips">${LESSONS.map((_,k)=>`<i class="${k<LS.get('learned',0)?'on':''}"></i>`).join('')}</span>`:'';
+    sc+=`<div class="pl"><span class="nm">${esc(subLabel())}</span>${pips}</div>`;
+  }else{
+    g.players.forEach((p,i)=>{
+      const pips=Array.from({length:g.pts},(_,k)=>`<i class="${k<p.score?'on':''}"></i>`).join('');
+      const bid=g.bids[i]!=null&&(g.phase==='bid'||g.phase==='think')?`<span class="bidchip">${g.bids[i]}</span>`:'';
+      sc+=`<div class="pl ${multi&&g.low===i&&g.phase==='bid'?'low':''}"><span class="nm">${esc(pname(i))}</span>${bid}<span class="pips" aria-label="${p.score}/${g.pts}">${pips}</span></div>`;
+    });
+    if(!multi)sc+=`<div class="pl" style="flex:0 1 auto"><span class="solo-count">${esc(t('card',{n:g.cardNo}))}</span></div>`;
+  }
+  sc+='</div>';
+  const ghostOn=S.ghost||g.mode==='learn';
+  const bd=boardHTML(g.cells,c.target,{sel:g.sel,last:g.last,touch:canTouch(),grab:humanProving()&&!anim,ghost:ghostOn&&!(g.phase==='result'&&!g.replay)});
+  const cardLbl=g.mode==='daily'?'#'+g.cardNo:g.mode==='learn'?t('lesson',{n:g.lesson+1}):t('card',{n:g.cardNo});
+  const card=cardHTML(c.target,cardLbl,{easy:1,med:2,hard:3}[c.diff],t(c.diff));
+  const hg=multi?`<div class="hg ${g.phase==='bid'?'run':'idle'}">${hgSVG()}<div><div class="sec" id="hgSec">${g.hg}s</div><div class="lbl">${esc(t('hgl'))}</div></div></div>`:'';
+  let ct='';
+  if(g.mode==='learn'&&(g.phase==='think'||g.phase==='prove')){
+    const LL=LESSONS[g.lesson][lang];
+    ct+=`<div class="lesson"><span class="eyebrow">${esc(t('lesson',{n:g.lesson+1}))}</span><h2>${esc(LL[0])}</h2><p>${esc(LL[1])}</p></div>`;
+  }
+  if(g.phase==='think'||g.phase==='bid'){
+    if(g.phase==='think')ct+=`<p class="msg">${esc(t(multi?'think_multi':'think_solo'))} <span style="color:var(--muted)">${esc(t('tap_preview'))}</span></p>`;
+    else ct+=`<p class="msg">${esc(t('bid_open',{n:pname(g.low),b:g.bids[g.low]}))}</p>`;
+    const cur=g.low>=0?g.bids[g.low]:Infinity;
+    ct+='<div class="bids">';
+    g.players.forEach((p,i)=>{
+      if(p.cpu){const st=g.bids[i]!=null?t('cpu_bid',{b:g.bids[i]}):t('cpu_wait');
+        ct+=`<div class="bidrow"><div class="who"><span>${esc(pname(i))}</span><span>${esc(st)}</span></div></div>`;return}
+      const v=g.step[i],max=cur===Infinity?20:cur-1,isLow=g.low===i;
+      const info=!isLow&&cur<Infinity?t('lower',{b:cur}):'';
+      ct+=`<div class="bidrow"><div class="who"><span>${esc(pname(i))}</span><span>${esc(info)}</span></div>`;
+      if(!isLow&&max>=1){
+        ct+=`<div class="stepper"><button data-act="dec" data-p="${i}" ${v<=1?'disabled':''} aria-label="−">−</button><output>${Math.min(v,max)}</output><button data-act="inc" data-p="${i}" ${v>=max?'disabled':''} aria-label="+">+</button></div>
+        <button class="btn brass" data-act="bid" data-p="${i}">${esc(t('bid'))}</button>`;
+        if(g.phase==='bid')ct+=`<button class="btn" data-act="pass">${esc(t('pass'))}</button>`;
+      }else if(isLow){ct+=`<span class="bidchip">${g.bids[i]} ${esc(L(g.bids[i]))}</span>`}
+      ct+='</div>';
+    });
+    ct+='</div>';
+    if(g.phase==='think'&&(g.mode==='solo'||g.mode==='duo'||g.mode==='cpu'))ct+=`<div class="btns"><button class="btn" data-act="skip">${esc(t('skip'))}</button></div>`;
+  }else if(g.phase==='prove'){
+    const who=pname(g.prover),cpu=g.players[g.prover].cpu;
+    if(g.note)ct+=`<p class="msg" style="color:var(--muted)">${esc(g.note)}</p>`;
+    ct+=`<p class="msg">${esc(cpu?t('prove_cpu'):(single()?t('prove_you'):t('prove_other',{n:who})+' '+t('prove_you')))}</p>`;
+    ct+=`<div class="counter"><b>${g.moves}</b><span>/ ${g.bid} ${esc(L(g.bid))}</span></div><div class="trail">${Array.from({length:g.bid},(_,k)=>`<i class="${k<g.moves?'on':''}"></i>`).join('')}</div>`;
+    ct+=histHTML(g.hist);
+    if(!cpu)ct+=`<div class="btns"><button class="btn" data-act="giveup">${esc(t('giveup'))}</button></div>`;
+  }else if(g.phase==='result'){
+    const r=g.result;
+    if(g.replay)ct+=`<p class="msg">${esc(t('replay',{k:c.opt,l:L(c.opt)}))}</p>`;
+    else{
+      let m;
+      if(g.mode==='solo')m=r.ok?t('r_ok_solo',{m:r.m,l:L(r.m)}):t('r_bad_solo',{b:r.b,l:L(r.b)});
+      else if(g.mode==='daily'||g.mode==='learn')m=r.ok?t('r_ok_d',{m:r.m,l:L(r.m)}):t('r_bad_d',{b:r.b,l:L(r.b)}).replace(/<\/strong>.*$/,'</strong>');
+      else m=r.ok?t('r_ok',{n:esc(pname(r.p)),m:r.m,l:L(r.m)}):t('r_bad',{n:esc(pname(r.p)),b:r.b,l:L(r.b),o:esc(pname(1-r.p))});
+      if(g.mode==='daily'&&!r.ok)m=t('r_bad_d',{b:r.b,l:L(r.b)});
+      ct+=`<p class="msg ${r.ok?'ok':'bad'}">${m}</p><p class="msg" style="color:var(--muted)">${esc(t('opt',{k:c.opt,l:L(c.opt)}))}${r.perfect?' '+esc(t('perfect')):''}</p>`;
+      if(g.over>=0&&(g.mode==='solo'||g.mode==='duo'||g.mode==='cpu')){
+        const om=g.mode==='solo'?t('over_solo',{p:g.players[0].score,c:g.cardNo}):t('over',{n:pname(g.over),a:g.players[g.over].score,b:g.players[1-g.over].score});
+        ct+=`<p class="msg ok"><strong>${esc(om)}</strong></p>`;
+      }
+      if(g.mode==='learn'&&r.ok&&g.lesson===LESSONS.length-1)ct+=`<p class="msg ok"><strong>${esc(t('learn_done'))}</strong></p>`;
+      if(g.mode==='daily')ct+=`<div class="sharetxt">${esc(shareText(DL[g.dkey]))}</div>`;
+    }
+    if(!g.replay)ct+=histHTML(g.hist);
+    ct+=`<div class="btns"><button class="btn" data-act="sol" ${g.replay?'disabled':''}>${esc(t('sol'))}</button>`;
+    if(g.mode==='daily')ct+=`<button class="btn brass" data-act="share">${esc(t('share'))}</button><button class="btn pri" data-act="playmatch">${esc(t('play_match'))}</button>`;
+    else if(g.mode==='learn'){
+      if(!r.ok)ct+=`<button class="btn pri" data-act="retry">${esc(t('retry'))}</button>`;
+      else if(g.lesson<LESSONS.length-1)ct+=`<button class="btn pri" data-act="nextl">${esc(t('next_lesson'))}</button>`;
+      else ct+=`<button class="btn pri" data-act="playnow">${esc(t('play_now'))}</button>`;
+    }
+    else ct+=g.over>=0?`<button class="btn pri" data-act="again">${esc(t('again'))}</button>`:`<button class="btn pri" data-act="next">${esc(t('next'))}</button>`;
+    ct+='</div>';
+  }
+  s.innerHTML=sc+`<div class="table"><div class="boardwrap">${bd}</div><div class="side">${card}${hg}</div></div><div class="ctrl">${ct}</div>`;
+  tick();
+}
+function renderDiario(){
+  const o=today(),k=dkey(o),n=dayNo(o),r=DL[k];
+  const dt=new Date(o.y,o.m,o.d).toLocaleDateString(lang==='pt'?'pt-BR':lang,{weekday:'long',day:'numeric',month:'long'});
+  const inProg=G&&G.mode==='daily'&&G.dkey===k&&G.over<0;
+  const days=Object.keys(DL).length,perf=Object.values(DL).filter(x=>x.ok&&x.b===x.k).length;
+  let h=`<div class="stack"><div class="daily"><span class="big">#${n}</span><h1>${esc(t('daily_h'))}</h1><span class="dt">${esc(dt)}</span></div>`;
+  if(!r){
+    h+=`<p class="msg">${esc(t('daily_d'))}</p><div class="btns"><button class="btn pri" data-act="daily">${esc(t(inProg?'daily_cont':'daily_play'))}</button></div>`;
+  }else{
+    h+=`<div class="result"><p class="msg ${r.ok?'ok':'bad'}">${r.ok?t('r_ok_d',{m:r.m,l:L(r.m)}):t('r_bad_d',{b:r.b,l:L(r.b)})} <span style="color:var(--muted)">${esc(t('opt',{k:r.k,l:L(r.k)}))}</span></p>
+      <div class="sharetxt">${esc(shareText(r))}</div>
+      <div class="btns"><button class="btn brass" data-act="share">${esc(t('share'))}</button>${G&&G.mode==='daily'&&G.dkey===k?`<button class="btn" data-act="dview">${esc(t('daily_view'))}</button>`:''}</div></div>
+      <p class="msg">${esc(t('daily_next'))} <b class="cd" id="cd">${untilMidnight()}</b></p>`;
+  }
+  h+=`<div class="statgrid"><div class="stat"><b>${streak()}</b><span>${esc(t('streak'))}</span></div><div class="stat"><b>${Math.max(ST.dbest||0,streak())}</b><span>${esc(t('best'))}</span></div>
+    <div class="stat"><b>${days}</b><span>${esc(t('days'))}</span></div><div class="stat"><b>${perf}</b><span>${esc(t('dperf'))}</span></div></div></div>`;
+  $('s-diario').innerHTML=h;
+}
+function seg(name,opts,val){return `<div class="seg" role="group">`+opts.map(([v,l])=>`<button data-set="${name}" data-v="${v}" aria-pressed="${String(val)===String(v)}">${esc(l)}</button>`).join('')+'</div>'}
+function renderPartida(){
+  const m=S.mode;
+  $('s-partida').innerHTML=`<div class="stack"><h1>${esc(t('setup'))}</h1>
+  <div class="field"><span class="eyebrow">${esc(t('mode'))}</span><div class="modes">
+   ${['solo','duo','cpu','learn'].map(k=>`<button data-set="mode" data-v="${k}" aria-pressed="${m===k}"><b>${esc(t('m_'+k))}</b><span>${esc(t('m_'+k+'_d'))}</span></button>`).join('')}</div></div>
+  ${m==='cpu'?`<div class="field"><span class="eyebrow">${esc(t('level'))}</span><div class="modes">${['easy','med','hard'].map(k=>`<button data-set="level" data-v="${k}" aria-pressed="${S.level===k}"><b>${esc(t('cpu_'+k))}</b><span>${esc(t(k))} · ${esc(t('cpu_'+k+'_t'))}</span></button>`).join('')}</div></div>`:''}
+  ${m==='duo'?`<div class="field"><span class="eyebrow">${esc(t('names'))}</span><div class="names"><input id="nm0" maxlength="16" placeholder="${esc(t('p1'))}" value="${esc(S.names[0])}"><input id="nm1" maxlength="16" placeholder="${esc(t('p2'))}" value="${esc(S.names[1])}"></div></div>`:''}
+  ${m!=='learn'?`<div class="field"><span class="eyebrow">${esc(t('diffl'))}</span>${seg('diff',[['easy',t('easy')],['med',t('med')],['hard',t('hard')],['mix',t('mix')]],S.diff)}</div>`:''}
+  ${m==='duo'||m==='cpu'?`<div class="field"><span class="eyebrow">${esc(t('hgl'))}</span>${seg('hg',[30,60,90].map(s=>[s,t('secs',{s})]),S.hg)}</div>`:''}
+  ${m!=='learn'?`<div class="field"><span class="eyebrow">${esc(t('pts'))}</span>${seg('pts',[3,6,9].map(n=>[n,String(n)]),S.pts)}</div>
+  <div class="field"><label class="check"><input type="checkbox" id="ghost" ${S.ghost?'checked':''}> ${esc(t('ghost'))}</label><span style="color:var(--muted);font-size:14px;padding-left:30px">${esc(t('ghost_d'))}</span></div>`:''}
+  <div class="field"><span class="eyebrow">${esc(t('fx'))}</span><label class="check"><input type="checkbox" id="sound" ${S.sound?'checked':''}> ${esc(t('sound'))}</label><label class="check"><input type="checkbox" id="haptic" ${S.haptic?'checked':''}> ${esc(t('haptic'))}</label><label class="check"><input type="checkbox" id="music" ${S.music?'checked':''}> ${esc(t('music'))}</label></div>
+  <div class="btns"><button class="btn pri" data-act="start">${esc(t('start'))}</button></div></div>`;
+}
+function renderRegras(){
+  const P=['K','Q','R','B','N'].map(k=>`<div><span class="g">${GLYPH[k]}</span><p><b>${esc(PIECE_TXT[lang][k][0])}</b>${esc(PIECE_TXT[lang][k][1])}</p></div>`).join('');
+  const Lb=`<div class="btns"><button class="btn pri" data-act="learn">${esc(t('learn_btn'))}</button></div>`;
+  $('s-regras').innerHTML=`<div class="prose">${RULES[lang].replace('{P}',P).replace('{L}',Lb)}<p class="credit">${esc(CREDIT[lang])}</p></div>`;
+}
+function renderRecordes(){
+  const s=ST.solo;
+  const ctot=campTotals(),ttb=ST.tt||{best:0,cards:0};
+  $('s-recordes').innerHTML=`<div class="stack"><h1>${esc(t('rec'))}</h1>
+  <div class="field"><span class="eyebrow">${esc(t('camp_h'))}</span><div class="statgrid"><div class="stat"><b>${ctot.s}/180</b><span>${esc(t('rec_stars'))}</span></div><div class="stat"><b>${ctot.c}/60</b><span>${esc(t('rec_studies'))}</span></div></div></div>
+  <div class="field"><span class="eyebrow">${esc(t('tt_h'))}</span><div class="statgrid"><div class="stat"><b>${ttb.best}</b><span>${esc(t('rec_tt_best'))}</span></div><div class="stat"><b>${ttb.cards}</b><span>${esc(t('rec_tt_cards'))}</span></div></div></div>
+  <div class="field"><span class="eyebrow">${esc(t('daily_h'))}</span><div class="statgrid">
+   <div class="stat"><b>${streak()}</b><span>${esc(t('streak'))}</span></div><div class="stat"><b>${Math.max(ST.dbest||0,streak())}</b><span>${esc(t('best'))}</span></div>
+   <div class="stat"><b>${Object.keys(DL).length}</b><span>${esc(t('days'))}</span></div></div></div>
+  <div class="field"><span class="eyebrow">${esc(t('m_solo'))}</span><div class="statgrid">
+   <div class="stat"><b>${s.ok}</b><span>${esc(t('solo_ok'))}</span></div><div class="stat"><b>${s.perf}</b><span>${esc(t('solo_perf'))}</span></div>
+   <div class="stat"><b>${s.fail}</b><span>${esc(t('solo_fail'))}</span></div><div class="stat"><b>${s.games}</b><span>${esc(t('solo_games'))}</span></div></div></div>
+  <div class="field"><span class="eyebrow">${esc(t('m_duo'))}</span><div class="statgrid"><div class="stat"><b>${ST.duo.games}</b><span>${esc(t('duo_games'))}</span></div></div></div>
+  <div class="field"><span class="eyebrow">${esc(t('vs'))}</span><div style="overflow-x:auto"><table class="lv"><thead><tr><th>${esc(t('level'))}</th><th>${esc(t('wins'))}</th><th>${esc(t('losses'))}</th></tr></thead><tbody>
+   ${['easy','med','hard'].map(l=>`<tr><th>${esc(t(l))}</th><td>${ST.cpu[l][0]}</td><td>${ST.cpu[l][1]}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="btns"><button class="btn" data-act="reset">${esc(resetArm?t('reset_q'):t('reset'))}</button></div></div>`;
+}
+/* ---------- tabuleiro e cartão compartilhados ---------- */
+const NOT={pt:{K:'R',Q:'D',R:'T',B:'B',N:'C'},en:{K:'K',Q:'Q',R:'R',B:'B',N:'N'},es:{K:'R',Q:'D',R:'T',B:'A',N:'C'}};
+const sqName=i=>'abc'[i%3]+(3-Math.floor(i/3));
+const nota=(p,j)=>NOT[lang][p]+sqName(j);
+const toCells=s=>s.split('').map(x=>x==='.'?'':x);
+const LI=()=>lang==='pt'?0:lang==='en'?1:2;
+const fmtS=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function histHTML(h){return h&&h.length?`<p class="hist">${esc(t('hist'))}: ${h.map(x=>esc(nota(x[2],x[1]))).join(' · ')}</p>`:''}
+function boardHTML(cells,target,o){
+  const dests=o.sel>=0?legal(cells,o.sel):[];
+  let bd=`<div class="bgrid"><div class="ranks" aria-hidden="true"><span>3</span><span>2</span><span>1</span></div><div class="board" role="grid" aria-label="${esc(t('n_mesa'))}">`;
+  for(let i=0;i<9;i++){
+    const r=Math.floor(i/3),col=i%3,dark=(r+col)%2===1;
+    const cls=['sq',dark?'d':'',o.sel===i?'sel':'',dests.includes(i)?'dest':'',o.last&&o.last.includes(i)?'last':'',o.hint&&o.hint.includes(i)?'hint':'',o.touch?'':'locked',o.grab&&cells[i]?'grab':'',drag&&drag.moved&&drag.i===i?'lift':''].join(' ');
+    const p=cells[i],tp=target&&target[i];
+    const gh=o.ghost&&tp&&p!==tp?`<span class="gh">${GLYPH[tp]}</span>`:'';
+    bd+=`<button class="${cls}" data-sq="${i}" aria-label="${sqName(i)}${p?' '+esc(PIECE_TXT[lang][p][0]):''}">${gh}${p?`<span class="pc">${GLYPH[p]}</span>`:''}</button>`;
+  }
+  return bd+'</div><span></span><div class="coords" aria-hidden="true"><span>a</span><span>b</span><span>c</span></div></div>';
+}
+function cardHTML(target,label,lvl,lvlTxt,title,sub,cap){
+  const mini=target.map((p,i)=>`<span class="${(Math.floor(i/3)+i%3)%2?'d':''}">${p?GLYPH[p]:''}</span>`).join('');
+  const c=cap||t('target');
+  return `<div class="cardx"><div class="mini" aria-label="${esc(c)}">${mini}</div><div class="info">
+    <div class="top"><span class="no">${esc(label)}</span>${lvl?`<span class="diff">${[1,2,3].map(k=>`<i class="${k<=lvl?'on':''}"></i>`).join('')}${esc(lvlTxt)}</span>`:''}</div>
+    ${title?`<div class="ctitle">${esc(title)}</div>`:''}${sub?`<div class="csub">${esc(sub)}</div>`:''}<div class="cap">${esc(c)}</div></div></div>`;
+}
+function starsHTML(n){return `<span class="stars" aria-label="${n}/3">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}">★</i>`).join('')}</span>`}
+
+/* ---------- estudos livres (campanha, contra o tempo, ateliê) ---------- */
+function mkPuz(sk,tk,par,kind){const s=toCells(sk);return{kind,start:s,cells:s.slice(),tkey:tk,target:toCells(tk),par,hist:[],sel:-1,last:null,done:false,hinted:false,auto:false,hint:null,stars:0}}
+function curPuz(){if(tela==='campanha')return CS.P;if(tela==='tempo')return TT.state==='run'?TT.P:null;if(tela==='atelie')return AT.mode==='play'?AT.P:null;return null}
+function ctl(){
+  if(tela==='mesa'&&G)return{cells:G.cells,touch:canTouch(),mv:humanProving(),sel:()=>G.sel,setSel:v=>{G.sel=v},move:doMove};
+  const P=curPuz();
+  if(P)return{cells:P.cells,touch:!P.done&&!anim,mv:!P.done&&!anim,sel:()=>P.sel,setSel:v=>{P.sel=v},move:(i,j)=>puzMove(P,i,j)};
+  return null;
+}
+function puzMove(P,i,j){
+  if(P.done)return;pendingMove=[i,j];P.cells[j]=P.cells[i];P.cells[i]='';P.hist.push([i,j,P.cells[j]]);P.last=[i,j];P.sel=-1;P.hint=null;knock(1);buzz(10);
+  if(key(P.cells)===P.tkey)puzSolved(P);render();
+}
+function puzUndo(P){if(!P||P.done||!P.hist.length||anim)return;const[i,j,p]=P.hist.pop();P.cells[i]=p;P.cells[j]='';P.last=null;P.sel=-1;P.hint=null;knock(.5);render()}
+function puzReset(P){if(!P||anim||(P.kind==='tt'&&P.done))return;P.cells=P.start.slice();P.hist=[];P.last=null;P.sel=-1;P.hint=null;P.done=false;P.hinted=false;P.auto=false;P.stars=0;render()}
+function puzHint(P){if(!P||P.done||anim)return;const{dist,par}=bfs(P.cells);const c=build(P.cells,P.tkey,dist,par,'');if(!c.path.length)return;P.hint=c.path[0];P.sel=-1;P.hinted=true;render()}
+function puzSolve(P){
+  if(!P||anim)return;P.cells=P.start.slice();P.hist=[];P.last=null;P.sel=-1;P.hint=null;P.done=false;P.auto=true;
+  const{dist,par}=bfs(P.start);const path=build(P.start,P.tkey,dist,par,'').path;let n=0;render();
+  anim=setInterval(()=>{
+    if(n>=path.length){stopAnim();render();return}
+    const[i,j]=path[n++];pendingMove=[i,j];P.cells[j]=P.cells[i];P.cells[i]='';P.hist.push([i,j,P.cells[j]]);P.last=[i,j];knock(.8);
+    if(n>=path.length){stopAnim();puzSolved(P)}
+    render();
+  },650);
+}
+function puzSolved(P){
+  P.done=true;const m=P.hist.length;
+  if(P.kind==='camp'){let s=P.auto?0:m<=P.par?3:m<=P.par+1?2:1;if(P.hinted)s=Math.min(s,2);P.stars=s;
+    if(s>(STARS[CS.idx]||0)){STARS[CS.idx]=s;LS.set('stars',STARS)}}
+  else if(P.kind==='tt')ttSolved(P);
+  setTimeout(()=>{chime(true);buzz([20,50,30])},150);
+  if(!P.auto&&P.kind!=='tt')confetti();
+}
+function puzTools(P,o){
+  o=o||{};let ct='';
+  if(P.hist.length)ct+=histHTML(P.hist);else if(!P.done)ct+=`<p class="msg" style="color:var(--muted)">${esc(t('free_prompt'))}</p>`;
+  if(P.hint&&!P.done){const[i,j]=P.hint;ct+=`<p class="msg hintbox">${esc(t('hint_txt',{p:PIECE_TXT[lang][P.cells[i]][0],f:sqName(i),t:sqName(j)}))}</p>`}
+  if(!P.done){const dis=!P.hist.length||anim?'disabled':'';
+    ct+=`<div class="btns"><button class="btn" data-act="undo" ${dis}>${esc(t('undo'))}</button><button class="btn" data-act="restart" ${dis}>${esc(t('restart'))}</button><button class="btn" data-act="hint" ${anim?'disabled':''}>${esc(o.hintLbl||t('hint'))}</button>${o.noSolve?'':`<button class="btn" data-act="solve" ${anim?'disabled':''}>${esc(t('solve'))}</button>`}${o.extra||''}</div>`}
+  return ct;
+}
+function puzBoard(P,side){
+  return `<div class="table"><div class="boardwrap">${boardHTML(P.cells,P.target,{sel:P.sel,last:P.last,hint:P.hint,touch:!P.done&&!anim,grab:!P.done&&!anim,ghost:S.ghost})}</div><div class="side">${side}</div></div>`;
+}
+
+/* ---------- campanha ---------- */
+let STARS=LS.get('stars',{});
+const CS={idx:Math.min(59,Math.max(0,parseInt(LS.get('cidx',0),10)||0)),P:null};
+const tierOf=i=>Math.floor(i/20)+1;
+function campLoad(i){stopAnim();CS.idx=i;LS.set('cidx',i);const c=CAMP[i];CS.P=mkPuz(c[0],c[1],c[2],'camp')}
+function campTotals(){const v=Object.values(STARS);return{s:v.reduce((a,b)=>a+b,0),c:v.filter(x=>x>0).length}}
+function renderCamp(){
+  if(!CS.P)campLoad(CS.idx);
+  const P=CS.P,c=CAMP[CS.idx],tr=tierOf(CS.idx),li=LI(),tot=campTotals();
+  let h=`<div class="ptop"><div><h1>${esc(t('camp_h'))}</h1><p class="msg" style="color:var(--muted)">${esc(t('camp_prog',{s:tot.s,c:tot.c}))}</p></div>
+   <div class="seg" role="group">${[1,2,3].map(k=>`<button data-act="ctier" data-v="${k}" aria-pressed="${tr===k}">${esc(t('tier'+k))}</button>`).join('')}</div></div>`;
+  h+='<div class="chips">';
+  for(let k=(tr-1)*20;k<tr*20;k++)h+=`<button class="chip" data-act="cgo" data-v="${k}" aria-current="${k===CS.idx}" aria-label="${esc(t('study',{n:k+1}))}">${k+1}${starsHTML(STARS[k]||0)}</button>`;
+  h+='</div>';
+  h+=puzBoard(P,cardHTML(P.target,'#'+(CS.idx+1),tr,t('tier'+tr),c[3][li],c[4][li]));
+  let ct=`<div class="stat-line"><span>${esc(t('moves_lbl'))} <b>${P.hist.length}</b></span><span>${esc(t('par'))} <b>${P.par}</b></span>${starsHTML(STARS[CS.idx]||0)}</div>`;
+  ct+=puzTools(P);
+  if(P.done&&!anim){
+    if(P.auto)ct+=`<p class="msg">${esc(t('autosolved'))}</p>`;
+    else ct+=`<p class="msg ok"><strong>${esc(t('solved_h',{m:P.hist.length,l:L(P.hist.length)}))}</strong> ${esc(t('stars_got',{n:P.stars}))}${P.hinted?' '+esc(t('helped')):''}</p>`;
+    ct+=`<div class="btns"><button class="btn" data-act="restart">${esc(t('restart'))}</button>${CS.idx<59?`<button class="btn pri" data-act="cnext">${esc(t('next_study'))}</button>`:''}</div>`;
+  }
+  $('s-campanha').innerHTML=h+`<div class="ctrl">${ct}</div>`;
+}
+
+/* ---------- contra o tempo ---------- */
+let TT={state:'idle',left:120000,score:0,solved:0,streak:0,P:null,last:0,flash:'',newBest:false};
+function ttStart(){stopAnim();TT={state:'run',left:120000,score:0,solved:0,streak:0,P:null,last:Date.now(),flash:'',newBest:false};ttNext()}
+function ttNext(){if(TT.state!=='run')return;const d=TT.solved<3?'easy':TT.solved<7?'med':'hard';const c=genPuzzle(d);TT.P=mkPuz(key(c.start),c.tkey,c.opt,'tt');TT.P.diff=d;render()}
+function ttSolved(P){
+  const m=P.hist.length,atPar=m<=P.par,pts=P.par*10*(atPar?2:1);TT.score+=pts;TT.solved++;
+  if(atPar){TT.left+=15000;TT.streak++;TT.flash='+'+pts+' · +15 s'}else{TT.streak=0;TT.flash='+'+pts}
+  setTimeout(ttNext,700);
+}
+function ttEnd(){
+  stopAnim();TT.state='over';ST.tt=ST.tt||{best:0,cards:0};TT.newBest=TT.score>ST.tt.best&&TT.score>0;
+  ST.tt.best=Math.max(ST.tt.best,TT.score);ST.tt.cards=Math.max(ST.tt.cards,TT.solved);saveST();chime(TT.score>0);render();
+}
+function renderTempo(){
+  const tb=ST.tt||{best:0,cards:0};
+  if(TT.state!=='run'){
+    let h=`<div class="stack"><h1>${esc(t('tt_h'))}</h1><p class="msg">${esc(t('tt_d'))}</p><p class="msg" style="color:var(--muted)">${esc(t('tt_rule'))}</p>`;
+    if(TT.state==='over')h+=`<div class="result"><p class="msg ok"><strong>${esc(t('tt_over'))}</strong> ${esc(t('tt_final',{p:TT.score,c:TT.solved}))}</p>${TT.newBest?`<p class="msg">${esc(t('tt_newbest'))}</p>`:''}</div>`;
+    h+=`<div class="statgrid"><div class="stat"><b>${tb.best}</b><span>${esc(t('rec_tt_best'))}</span></div><div class="stat"><b>${tb.cards}</b><span>${esc(t('rec_tt_cards'))}</span></div></div>
+      <div class="btns"><button class="btn pri" data-act="ttstart">${esc(t(TT.state==='over'?'tt_again':'tt_start'))}</button></div></div>`;
+    $('s-tempo').innerHTML=h;return;
+  }
+  const P=TT.P;
+  let h=`<div class="ptop"><div class="clock" id="ttClock">${fmtS(TT.left)}</div><div class="stat-line"><span>${esc(t('tt_score'))} <b>${TT.score}</b></span><span>${esc(t('tt_solved'))} <b>${TT.solved}</b></span><span>${esc(t('tt_streak'))} <b>${TT.streak}</b></span>${TT.flash?`<span class="flash">${esc(TT.flash)}</span>`:''}</div></div>
+    <div class="clockbar"><i id="ttBar" style="width:${Math.min(100,TT.left/1200)}%"></i></div><div style="height:14px"></div>`;
+  h+=puzBoard(P,cardHTML(P.target,t('par')+' '+P.par,{easy:1,med:2,hard:3}[P.diff],t(P.diff)));
+  let ct=`<div class="stat-line"><span>${esc(t('moves_lbl'))} <b>${P.hist.length}</b></span><span>${esc(t('par'))} <b>${P.par}</b></span></div>`;
+  ct+=puzTools(P,{noSolve:true,hintLbl:t('tt_hint'),extra:`<button class="btn" data-act="ttskip">${esc(t('tt_skip'))}</button>`});
+  $('s-tempo').innerHTML=h+`<div class="ctrl">${ct}</div>`;
+}
+
+/* ---------- ateliê ---------- */
+const AT={mode:'start',start:toCells(CAMP[27][0]),target:toCells(CAMP[27][1]),pal:'K',P:null,msg:''};
+function atRes(){
+  const a=AT.start.filter(Boolean).sort().join(''),b=AT.target.filter(Boolean).sort().join('');
+  if(!a||a!==b)return{ok:false,why:'pieces'};
+  const tk=key(AT.target);if(key(AT.start)===tk)return{ok:false,why:'same'};
+  const d=bfs(AT.start).dist.get(tk);return d==null?{ok:false,why:'unreach'}:{ok:true,k:d};
+}
+function atEdit(i){
+  const B=AT.mode==='target'?AT.target:AT.start;
+  if(AT.pal==='x')B[i]='';else{const at=B.indexOf(AT.pal);if(at>=0)B[at]='';B[i]=AT.pal}
+  AT.msg='';knock(.5);render();
+}
+function renderAtelie(){
+  const m=AT.mode;
+  let h=`<div class="ptop"><div><h1>${esc(t('at_h'))}</h1><p class="msg" style="color:var(--muted)">${esc(t('at_d'))}</p></div>
+    <div class="seg" role="group">${['start','target','play'].map(k=>`<button data-act="atmode" data-v="${k}" aria-pressed="${m===k}">${esc(t('at_tab_'+k))}</button>`).join('')}</div></div>`;
+  if(m==='play'&&AT.P){
+    const P=AT.P;h+=puzBoard(P,cardHTML(P.target,t('par')+' '+P.par,0));
+    let ct=`<div class="stat-line"><span>${esc(t('moves_lbl'))} <b>${P.hist.length}</b></span><span>${esc(t('par'))} <b>${P.par}</b></span></div>`+puzTools(P);
+    if(P.done&&!anim)ct+=`<p class="msg ok"><strong>${esc(t('solved_h',{m:P.hist.length,l:L(P.hist.length)}))}</strong> ${esc(t('opt',{k:P.par,l:L(P.par)}))}</p>
+      <div class="btns"><button class="btn" data-act="restart">${esc(t('restart'))}</button><button class="btn pri" data-act="atmode" data-v="start">${esc(t('at_tab_start'))}</button></div>`;
+    h+=`<div class="ctrl">${ct}</div>`;
+  }else{
+    const isT=m==='target',B=isT?AT.target:AT.start,O=isT?AT.start:AT.target,cap=isT?t('at_start_lbl'):t('target');
+    h+=`<div class="table"><div class="boardwrap">${boardHTML(B,null,{sel:-1,touch:true})}</div><div class="side">${cardHTML(O,cap,0,'','','',cap)}</div></div>`;
+    let ct=`<p class="msg">${esc(t('at_pal'))}</p><div class="pal" role="group">${['K','Q','R','B','N'].map(p=>`<button data-act="atpal" data-v="${p}" aria-pressed="${AT.pal===p}" aria-label="${esc(PIECE_TXT[lang][p][0])}">${GLYPH[p]}</button>`).join('')}<button class="er" data-act="atpal" data-v="x" aria-pressed="${AT.pal==='x'}">${esc(t('at_erase'))}</button></div>`;
+    const r=atRes();
+    ct+=`<p class="msg ${r.ok?'ok':'bad'}">${r.ok?`<strong>${esc(t('at_reach',{k:r.k,l:L(r.k)}))}</strong>`:esc(t('at_'+r.why))}</p>`;
+    ct+=`<div class="btns"><button class="btn pri" data-act="atmode" data-v="play" ${r.ok?'':'disabled'}>${esc(t('at_play'))}</button><button class="btn" data-act="atclear">${esc(t('at_clear'))}</button></div>`;
+    ct+=`<div class="field"><label class="eyebrow" for="atcode">${esc(t('at_code'))}</label><input class="code" id="atcode" value="${esc(key(AT.start)+'/'+key(AT.target))}" spellcheck="false" autocomplete="off" autocapitalize="characters">
+      <div class="btns"><button class="btn" data-act="atcopy">${esc(t('at_copy'))}</button><button class="btn" data-act="atload">${esc(t('at_load'))}</button></div>${AT.msg?`<p class="msg bad">${esc(AT.msg)}</p>`:''}</div>`;
+    h+=`<div class="ctrl">${ct}</div>`;
+  }
+  $('s-atelie').innerHTML=h;
+}
+function atLoad(){
+  const el=$('atcode');const v=(el?el.value:'').trim().toUpperCase().replace(/\s+/g,'');
+  const m=v.match(/^([KQRBN.]{9})\/([KQRBN.]{9})$/);
+  const uniq=s=>{const p=s.replace(/\./g,'');return new Set(p).size===p.length};
+  if(!m||!uniq(m[1])||!uniq(m[2])){AT.msg=t('at_bad');render();return}
+  AT.start=toCells(m[1]);AT.target=toCells(m[2]);AT.msg='';AT.mode='start';AT.P=null;render();
+}
+function atCopy(){
+  const txt=key(AT.start)+'/'+key(AT.target);
+  const sel=()=>{const el=$('atcode');if(el){el.focus();el.select()}toast(t('copy_fail'))};
+  try{navigator.clipboard.writeText(txt).then(()=>toast(t('at_copied')),sel)}catch(e){sel()}
+}
+
+/* ---------- música ambiente ---------- */
+const PROG=[[146.83,220,261.63,329.63,440],[130.81,196,261.63,329.63,392],[110,164.81,220,261.63,329.63],[174.61,220,261.63,349.23,440],[196,246.94,293.66,392,440],[146.83,220,293.66,370,440]];
+let musicOn=false,musicT=0,mIdx=0;
+function pluck(a,f,t0,v){try{const o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t0);
+  fl.type='lowpass';fl.frequency.setValueAtTime(f*4.5,t0);fl.frequency.exponentialRampToValueAtTime(f*1.2,t0+1.2);
+  g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(1e-4,t0+2.4);o.connect(fl).connect(g).connect(a.destination);o.start(t0);o.stop(t0+2.5)}catch(e){}}
+function musicStep(){if(!musicOn)return;const a=ac();if(!a){musicT=setTimeout(musicStep,1500);return}
+  const ch=PROG[mIdx++%PROG.length],t0=a.currentTime+.05;ch.forEach((f,k)=>pluck(a,f,t0+k*.22+Math.random()*.05,.045));
+  musicT=setTimeout(musicStep,3500+Math.random()*1500)}
+function setMusic(on){const want=!!(on&&S.sound);clearTimeout(musicT);musicOn=want;if(want)musicStep()}
+
+/* ---------- confete ---------- */
+function confetti(){
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const cv=$('confetti');if(!cv||!cv.getContext)return;const ctx=cv.getContext('2d');const W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const cs=getComputedStyle(document.documentElement),cols=['--brass','--felt','--sel','--sq-d','--ok'].map(v=>cs.getPropertyValue(v).trim()||'#946419');
+  const ps=Array.from({length:70},()=>({x:W/2+(Math.random()-.5)*W*.25,y:H*.55,vx:(Math.random()-.5)*10,vy:-Math.random()*12-5,r:Math.random()*7+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;cv.hidden=false;
+  (function fr(){ctx.clearRect(0,0,W,H);for(const p of ps){p.vy+=.38;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);ctx.restore()}
+    if(++f<85)requestAnimationFrame(fr);else{ctx.clearRect(0,0,W,H);cv.hidden=true}})();
+}
+
+/* ---------- peça deslizando até o destino ---------- */
+let pendingMove=null,noFlip=false;
+function flip(){
+  const m=pendingMove;pendingMove=null;if(!m||noFlip)return;
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const sec=$('s-'+tela);if(!sec)return;
+  const a=sec.querySelector(`[data-sq="${m[0]}"]`),b=sec.querySelector(`[data-sq="${m[1]}"]`),pc=b&&b.querySelector('.pc');if(!a||!pc)return;
+  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  pc.style.transition='none';pc.style.zIndex='5';pc.style.transform=`translate(${ra.left-rb.left}px,${ra.top-rb.top}px)`;pc.getBoundingClientRect();
+  requestAnimationFrame(()=>{pc.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';pc.style.transform='';setTimeout(()=>{pc.style.zIndex=''},300)});
+}
+/* aquecimento e textos da apresentação */
+const LPW=[[15,'Q.K.R.BN.','K..QR.BN.',['O Alcance da Rainha','The Queen’s Reach','El Alcance de la Dama']],[16,'QK.R..BN.','KQ.R..BN.',['Afastamento Tático','Tactical Withdrawal','Retirada Táctica']],
+ [17,'KQ.R.B..N','QK.R.B..N',['A Dança dos Monarcas','The Monarchs’ Dance','La Danza de los Monarcas']],[18,'KQ..R..BN','QK..R..BN',['A Coroa Dupla','The Double Crown','La Corona Doble']],
+ [19,'R.KQ...BN','..KQ.R.BN',['A Torre Inexpugnável','The Impregnable Tower','La Torre Inexpugnable']],[21,'N.KQ.R.B.','..KQ.RNB.',['Voo sobre o Rei','Vault Over the King','Salto sobre el Rey']],
+ [22,'B.KQ.R.N.','.KQ..R.NB',['Inversão do Bispo','Bishop Inversion','Inversión del Alfil']],[23,'.KQR..B.N','K..QR.B.N',['O Cerco Amigável','The Friendly Siege','El Cerco Amistoso']],
+ [24,'KQ.R..B.N','KQ..R.BN.',['O Galope Noturno','The Night Gallop','El Galope Nocturno']],[25,'K.Q.R.BN.','.QK.R.BN.',['O Tratado de Paz','The Peace Treaty','El Tratado de Paz']]];
+
+const LPI={
+pt:{nav_how:'Como se joga',nav_modes:'Modos',nav_faq:'Perguntas',cta_play_s:'Jogar',cta_play:'Jogar agora',cta_daily:'Desafio do dia',cta_camp:'Abrir a campanha',
+ hero_eye:'Quebra-cabeças de xadrez 3×3',hero_h:'Nove casas.<br>Cinco peças.<br><em>Quantos lances?</em>',
+ hero_p:'Estude a posição, aposte em quantos lances você chega lá e prove no tabuleiro. Uma partida dura um minuto e não sai mais da cabeça.',
+ f1:'Grátis no navegador',f2:'Sem cadastro',f3:'Português, inglês e espanhol',
+ w_eye:'Aquecimento de hoje',w_study:'Estudo {n} da campanha',w_target:'Leve as peças a esta posição',
+ w_ask:'Antes de mover, aposte: em quantos lances você resolve?',w_hint:'Toque numa peça para ver para onde ela anda.',
+ w_go:'Toque numa peça e depois na casa de destino.',w_meter:'de {b} lances',
+ w_ok:'<strong>Resolvido em {m} {l}.</strong> Você apostou {b}.',w_bad:'<strong>Não deu em {b} {l}.</strong>',
+ w_min:'O mínimo possível é {k}.',w_exact:'Aposta exata no mínimo.',w_lower:'Dá para fazer em menos. Tenta?',
+ w_share:'Desafiar alguém',w_again:'Tentar de novo',w_more:'Jogar mais',lance:'lance',lances:'lances',
+ sh_ok:'Regio · Estudo {n}\nApostei {b}, resolvi em {m} (mínimo {k})\n{bar}\nVocê faz em menos? www.regio.website',
+ sh_bad:'Regio · Estudo {n}\nApostei {b} e não deu (mínimo {k})\n{bar}\nVocê consegue? www.regio.website',
+ copied:'Desafio copiado. Cole onde quiser.',copy_fail:'Selecione o texto e copie.',
+ b1:'casas',b2:'peças de xadrez',b3:'estudos na campanha',b4:'idiomas',b5:'cadastros',
+ how_eye:'Como se joga',how_h:'Ver, apostar, provar.',how_p:'As peças andam como no xadrez, mas ninguém é capturado. O desafio é chegar à posição do cartão gastando o mínimo de lances.',
+ st1_h:'Estude o cartão',st1_p:'Cada cartão mostra onde as peças precisam terminar. Todos olham ao mesmo tempo, sem tocar no tabuleiro.',
+ st2_h:'Aposte o número',st2_p:'Quem enxerga uma solução diz em quantos lances faz e vira a ampulheta. Até a areia acabar, o adversário pode cobrir com um número menor.',
+ st3_h:'Prove no tabuleiro',st3_p:'Quem apostou menos mostra a solução. Chegou dentro do número, ganha o ponto. Passou, o ponto vai para o outro. Seis pontos vencem.',
+ modes_eye:'Modos de jogo',modes_h:'Um tabuleiro, seis maneiras de jogar.',
+ m_daily:'Desafio do dia',m_daily_p:'Um cartão por dia, o mesmo para todo mundo. Uma tentativa, uma sequência para manter e um resultado para compartilhar.',
+ m_camp:'Campanha',m_camp_p:'60 estudos de Aprendiz a Grão-Mestre, com desfazer, dica e três estrelas por estudo.',
+ m_duel:'Duelo a dois',m_duel_p:'O leilão de lances com ampulheta, no mesmo aparelho.',
+ m_cpu:'Contra o computador',m_cpu_p:'Lorde Bertrand, Lady Eleanor ou o Arquivista Orsini, que sempre sabe o mínimo exato.',
+ m_time:'Contra o tempo',m_time_p:'Dois minutos. Resolver no par devolve quinze segundos.',
+ m_work:'Ateliê',m_work_p:'Monte qualquer posição, veja o mínimo na hora e mande o estudo por um código.',go:'Jogar',
+ pc_eye:'As peças',pc_h:'Você já sabe as regras.',pc_p:'Rei, dama, torre, bispo e cavalo andam como no xadrez. A diferença é que nenhuma peça é capturada e o tabuleiro tem só nove casas.',
+ K:['Rei','Uma casa em qualquer direção.'],Q:['Dama','Em linha reta ou na diagonal, quantas casas quiser.'],R:['Torre','Em linha reta, quantas casas quiser.'],B:['Bispo','Na diagonal. Nunca troca a cor da casa.'],N:['Cavalo','Em L. A única peça que salta.'],
+ vr_eye:'Para mandar no grupo',vr_h:'O resultado cabe numa linha.',vr_p:'Depois do desafio do dia, o Regio monta um resumo com quadradinhos. Mostra como você foi sem entregar a solução, então dá para mandar para quem ainda vai jogar.',
+ vr_ex:'Exemplo',vr_b1:'Regio #2 ♛\nResolvido em 5 de 5 lances (mínimo 5) · aposta exata\n■■■■■',vr_b2:'5? Eu vi um caminho em 6. Vou tentar de novo.',vr_b3:'Hoje é sábado, o cartão é difícil.',
+ faq_eye:'Perguntas',faq_h:'Antes do primeiro lance.',
+ faq:[['O Regio é grátis?','Sim. Joga-se direto no navegador, sem cadastro, sem anúncios e sem compras dentro do jogo.'],
+  ['Preciso saber jogar xadrez?','Basta saber como as cinco peças andam, e o jogo ensina isso em cinco cartões guiados. Não há xeque, captura nem abertura para decorar.'],
+  ['Funciona no celular?','Sim. O Regio foi feito primeiro para o celular e também pode ser adicionado à tela de início.'],
+  ['Quantas pessoas podem jogar?','Uma ou duas. Sozinho você tem o desafio do dia, a campanha, o modo contra o tempo e três adversários de computador. A dois, o leilão de lances acontece no mesmo aparelho.'],
+  ['É o jogo oficial The Royal Study?','Não. O Regio é uma adaptação digital independente, inspirada no jogo de tabuleiro The Royal Study, de Stan van Rooijen, sem vínculo com o autor ou a editora.']],
+ fin_h:'O primeiro lance <em>é seu.</em>',fin_p:'O cartão de hoje já está na mesa. Você leva um minuto para resolver e o resto do dia pensando se dava para fazer em menos.',
+ foot:'Regio é uma adaptação digital independente, inspirada no jogo de tabuleiro The Royal Study, de Stan van Rooijen. www.regio.website'},
+en:{nav_how:'How to play',nav_modes:'Modes',nav_faq:'FAQ',cta_play_s:'Play',cta_play:'Play now',cta_daily:'Daily challenge',cta_camp:'Open the campaign',
+ hero_eye:'3×3 chess puzzles',hero_h:'Nine squares.<br>Five pieces.<br><em>How many moves?</em>',
+ hero_p:'Study the position, bid how many moves it will take, then prove it on the board. A round lasts a minute and stays with you all day.',
+ f1:'Free in your browser',f2:'No sign-up',f3:'English, Portuguese and Spanish',
+ w_eye:'Today’s warm-up',w_study:'Campaign study {n}',w_target:'Bring the pieces to this position',
+ w_ask:'Before you move, bid: how many moves will it take you?',w_hint:'Tap a piece to see where it can go.',
+ w_go:'Tap a piece, then the destination square.',w_meter:'of {b} moves',
+ w_ok:'<strong>Solved in {m} {l}.</strong> You bid {b}.',w_bad:'<strong>Not done in {b} {l}.</strong>',
+ w_min:'The minimum is {k}.',w_exact:'Your bid was exactly the minimum.',w_lower:'It can be done in fewer. Try again?',
+ w_share:'Challenge someone',w_again:'Try again',w_more:'Play more',lance:'move',lances:'moves',
+ sh_ok:'Regio · Study {n}\nI bid {b}, solved it in {m} (minimum {k})\n{bar}\nCan you do it in fewer? www.regio.website',
+ sh_bad:'Regio · Study {n}\nI bid {b} and missed (minimum {k})\n{bar}\nCan you do it? www.regio.website',
+ copied:'Challenge copied. Paste it anywhere.',copy_fail:'Select the text and copy it.',
+ b1:'squares',b2:'chess pieces',b3:'campaign studies',b4:'languages',b5:'sign-ups',
+ how_eye:'How to play',how_h:'Look, bid, prove.',how_p:'Pieces move as in chess, but nothing is ever captured. The challenge is to reach the card’s position in the fewest moves.',
+ st1_h:'Study the card',st1_p:'Each card shows where the pieces must end up. Everyone looks at the same time, hands off the board.',
+ st2_h:'Bid a number',st2_p:'Whoever sees a solution says how many moves it takes and turns the hourglass. Until the sand runs out, the opponent can undercut.',
+ st3_h:'Prove it',st3_p:'The lowest bidder shows the solution. Make it within the number and score. Go over and the point goes to the other player. Six points win.',
+ modes_eye:'Game modes',modes_h:'One board, six ways to play.',
+ m_daily:'Daily challenge',m_daily_p:'One card a day, the same for everyone. One attempt, a streak to keep and a result to share.',
+ m_camp:'Campaign',m_camp_p:'60 studies from Apprentice to Grandmaster, with undo, hints and three stars per study.',
+ m_duel:'Two-player duel',m_duel_p:'The hourglass auction, on one device.',
+ m_cpu:'Against the computer',m_cpu_p:'Lord Bertrand, Lady Eleanor or Archivist Orsini, who always knows the exact minimum.',
+ m_time:'Time trial',m_time_p:'Two minutes. Solving at par gives fifteen seconds back.',
+ m_work:'Workshop',m_work_p:'Build any position, see the minimum instantly and send the study as a code.',go:'Play',
+ pc_eye:'The pieces',pc_h:'You already know the rules.',pc_p:'King, queen, rook, bishop and knight move as in chess. The difference is that no piece is ever captured and the board has only nine squares.',
+ K:['King','One square in any direction.'],Q:['Queen','Straight or diagonal, any distance.'],R:['Rook','Straight, any distance.'],B:['Bishop','Diagonal. Never changes square colour.'],N:['Knight','In an L. The only piece that jumps.'],
+ vr_eye:'For the group chat',vr_h:'Your result fits on one line.',vr_p:'After the daily challenge, Regio builds a summary out of little squares. It shows how you did without giving away the solution, so you can send it to friends who haven’t played yet.',
+ vr_ex:'Example',vr_b1:'Regio #2 ♛\nSolved in 5 of 5 moves (minimum 5) · exact bid\n■■■■■',vr_b2:'5? I saw a path in 6. Going again.',vr_b3:'Saturday card, it’s a hard one.',
+ faq_eye:'FAQ',faq_h:'Before your first move.',
+ faq:[['Is Regio free?','Yes. It runs in your browser with no sign-up, no ads and no in-game purchases.'],
+  ['Do I need to know chess?','You only need to know how the five pieces move, and the game teaches that in five guided cards. There is no check, no capture and no opening theory.'],
+  ['Does it work on my phone?','Yes. Regio was designed for phones first and can be added to your home screen.'],
+  ['How many people can play?','One or two. Alone you get the daily challenge, the campaign, the time trial and three computer opponents. Two players run the move auction on one device.'],
+  ['Is this the official The Royal Study game?','No. Regio is an independent digital adaptation inspired by the board game The Royal Study by Stan van Rooijen, with no connection to the designer or publisher.']],
+ fin_h:'The first move <em>is yours.</em>',fin_p:'Today’s card is already on the table. It takes a minute to solve and the rest of the day to wonder whether it could be done in fewer.',
+ foot:'Regio is an independent digital adaptation inspired by the board game The Royal Study by Stan van Rooijen. www.regio.website'},
+es:{nav_how:'Cómo se juega',nav_modes:'Modos',nav_faq:'Preguntas',cta_play_s:'Jugar',cta_play:'Jugar ahora',cta_daily:'Desafío del día',cta_camp:'Abrir la campaña',
+ hero_eye:'Rompecabezas de ajedrez 3×3',hero_h:'Nueve casillas.<br>Cinco piezas.<br><em>¿Cuántas jugadas?</em>',
+ hero_p:'Estudia la posición, apuesta en cuántas jugadas llegas y demuéstralo en el tablero. Una ronda dura un minuto y no se te va de la cabeza.',
+ f1:'Gratis en el navegador',f2:'Sin registro',f3:'Español, portugués e inglés',
+ w_eye:'Calentamiento de hoy',w_study:'Estudio {n} de la campaña',w_target:'Lleva las piezas a esta posición',
+ w_ask:'Antes de mover, apuesta: ¿en cuántas jugadas lo resuelves?',w_hint:'Toca una pieza para ver adónde puede ir.',
+ w_go:'Toca una pieza y luego la casilla de destino.',w_meter:'de {b} jugadas',
+ w_ok:'<strong>Resuelto en {m} {l}.</strong> Apostaste {b}.',w_bad:'<strong>No salió en {b} {l}.</strong>',
+ w_min:'El mínimo posible es {k}.',w_exact:'Apuesta exacta en el mínimo.',w_lower:'Se puede en menos. ¿Lo intentas?',
+ w_share:'Desafiar a alguien',w_again:'Intentar de nuevo',w_more:'Jugar más',lance:'jugada',lances:'jugadas',
+ sh_ok:'Regio · Estudio {n}\nAposté {b}, lo resolví en {m} (mínimo {k})\n{bar}\n¿Lo haces en menos? www.regio.website',
+ sh_bad:'Regio · Estudio {n}\nAposté {b} y no salió (mínimo {k})\n{bar}\n¿Puedes tú? www.regio.website',
+ copied:'Desafío copiado. Pégalo donde quieras.',copy_fail:'Selecciona el texto y cópialo.',
+ b1:'casillas',b2:'piezas de ajedrez',b3:'estudios en la campaña',b4:'idiomas',b5:'registros',
+ how_eye:'Cómo se juega',how_h:'Mirar, apostar, demostrar.',how_p:'Las piezas se mueven como en el ajedrez, pero nadie es capturado. El reto es llegar a la posición de la carta con el mínimo de jugadas.',
+ st1_h:'Estudia la carta',st1_p:'Cada carta muestra dónde deben terminar las piezas. Todos miran a la vez, sin tocar el tablero.',
+ st2_h:'Apuesta un número',st2_p:'Quien ve una solución dice en cuántas jugadas lo hace y gira el reloj de arena. Hasta que se acabe la arena, el rival puede mejorar con un número menor.',
+ st3_h:'Demuéstralo',st3_p:'Quien apostó menos muestra la solución. Si llega dentro del número, gana el punto. Si se pasa, el punto es para el otro. Gana quien hace seis.',
+ modes_eye:'Modos de juego',modes_h:'Un tablero, seis maneras de jugar.',
+ m_daily:'Desafío del día',m_daily_p:'Una carta por día, la misma para todos. Un intento, una racha que mantener y un resultado para compartir.',
+ m_camp:'Campaña',m_camp_p:'60 estudios de Aprendiz a Gran Maestro, con deshacer, pista y tres estrellas por estudio.',
+ m_duel:'Duelo a dos',m_duel_p:'La subasta de jugadas con reloj de arena, en el mismo aparato.',
+ m_cpu:'Contra la computadora',m_cpu_p:'Lord Bertrand, Lady Eleanor o el Archivista Orsini, que siempre sabe el mínimo exacto.',
+ m_time:'Contrarreloj',m_time_p:'Dos minutos. Resolver en el par devuelve quince segundos.',
+ m_work:'Taller',m_work_p:'Arma cualquier posición, ve el mínimo al instante y envía el estudio con un código.',go:'Jugar',
+ pc_eye:'Las piezas',pc_h:'Ya conoces las reglas.',pc_p:'Rey, dama, torre, alfil y caballo se mueven como en el ajedrez. La diferencia es que ninguna pieza se captura y el tablero tiene solo nueve casillas.',
+ K:['Rey','Una casilla en cualquier dirección.'],Q:['Dama','En línea recta o en diagonal, las casillas que quiera.'],R:['Torre','En línea recta, las casillas que quiera.'],B:['Alfil','En diagonal. Nunca cambia el color de la casilla.'],N:['Caballo','En L. La única pieza que salta.'],
+ vr_eye:'Para el grupo',vr_h:'El resultado cabe en una línea.',vr_p:'Después del desafío del día, Regio arma un resumen con cuadraditos. Muestra cómo te fue sin revelar la solución, así que puedes enviarlo a quien todavía va a jugar.',
+ vr_ex:'Ejemplo',vr_b1:'Regio #2 ♛\nResuelto en 5 de 5 jugadas (mínimo 5) · apuesta exacta\n■■■■■',vr_b2:'¿5? Yo vi un camino en 6. Voy otra vez.',vr_b3:'Es sábado, la carta es difícil.',
+ faq_eye:'Preguntas',faq_h:'Antes de la primera jugada.',
+ faq:[['¿Regio es gratis?','Sí. Se juega directo en el navegador, sin registro, sin anuncios y sin compras dentro del juego.'],
+  ['¿Necesito saber ajedrez?','Solo hace falta saber cómo se mueven las cinco piezas, y el juego lo enseña en cinco cartas guiadas. No hay jaque, captura ni aperturas que memorizar.'],
+  ['¿Funciona en el celular?','Sí. Regio se diseñó primero para el celular y se puede añadir a la pantalla de inicio.'],
+  ['¿Cuántas personas pueden jugar?','Una o dos. Solo tienes el desafío del día, la campaña, la contrarreloj y tres rivales de computadora. A dos, la subasta de jugadas ocurre en el mismo aparato.'],
+  ['¿Es el juego oficial The Royal Study?','No. Regio es una adaptación digital independiente, inspirada en el juego de mesa The Royal Study, de Stan van Rooijen, sin vínculo con el autor ni la editorial.']],
+ fin_h:'La primera jugada <em>es tuya.</em>',fin_p:'La carta de hoy ya está en la mesa. Tardas un minuto en resolverla y el resto del día pensando si se podía en menos.',
+ foot:'Regio es una adaptación digital independiente, inspirada en el juego de mesa The Royal Study, de Stan van Rooijen. www.regio.website'}
+};
+/* ---------- Início (apresentação) ---------- */
+const lt=(k,o)=>{let s=LPI[lang][k]??LPI.pt[k]??k;if(o&&typeof s==='string')s=s.replace(/\{(\w+)\}/g,(_,x)=>o[x]??'');return s};
+const LL=n=>lt(n===1?'lance':'lances');
+const LP_ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const LP_IC={
+ daily:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+ camp:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4.5 20.5h15M6.5 20.5V10h11v10.5M6.5 10V4.5h2.5v2h2v-2h2v2h2v-2h2.5V10M10.5 20.5v-3.5a1.5 1.5 0 0 1 3 0v3.5"/></svg>',
+ duel:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 4h10M7 20h10M8 4c0 5 8 5 8 8s-8 3-8 8M16 4c0 5-8 5-8 8"/></svg>',
+ cpu:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 16.5h16l1.2-9-5 3.6L12 4.5l-4.2 6.6-5-3.6z"/><path d="M4.5 19.5h15"/></svg>',
+ time:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4M12 13.5V9.5M12 13.5l3 2"/></svg>',
+ work:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l1.2-4.2L15.5 5.5l3 3L8.2 18.8z"/><path d="M13.5 7.5l3 3"/></svg>'};
+const lpDay=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const LW=LPW[((lpDay%LPW.length)+LPW.length)%LPW.length];
+const LS0=toCells(LW[1]);
+const LP={start:LS0,tk:LW[2],target:toCells(LW[2]),k:bfs(LS0).dist.get(LW[2]),cells:LS0.slice(),bid:0,moves:0,sel:-1,last:null,done:false,ok:false,deal:true,pend:null};
+function lpBar(){return Array.from({length:LP.bid},(_,k)=>k<LP.moves?(LP.ok?'■':'▣'):'□').join('')}
+function lpShareText(){return lt(LP.ok?'sh_ok':'sh_bad',{n:LW[0],b:LP.bid,m:LP.moves,k:LP.k,bar:lpBar()})}
+function lpPlayHTML(){
+  const li=LI(),dests=LP.sel>=0?legal(LP.cells,LP.sel):[];
+  const mini=LP.target.map((p,i)=>`<span class="${(Math.floor(i/3)+i%3)%2?'d':''}">${p?GLYPH[p]:''}</span>`).join('');
+  let bd=`<div class="lp-board${LP.deal?' lp-deal':''}" role="grid">`;
+  for(let i=0;i<9;i++){const d=(Math.floor(i/3)+i%3)%2,p=LP.cells[i];
+    bd+=`<button class="lp-sq${d?' d':''}${LP.sel===i?' sel':''}${dests.includes(i)?' dest':''}${LP.last&&LP.last.includes(i)?' last':''}" data-lsq="${i}" aria-label="${sqName(i)}${p?' '+esc(PIECE_TXT[lang][p][0]):''}">${p?`<span class="lp-pc" style="--d:${120+i*70}ms">${GLYPH[p]}</span>`:''}</button>`}
+  bd+='</div>';
+  let f='';
+  if(!LP.bid)f=`<p class="lp-ask">${esc(lt('w_ask'))}</p><div class="lp-bids">${[2,3,4,5,6,7].map(n=>`<button data-lbid="${n}">${n}</button>`).join('')}</div><p class="lp-note">${esc(lt('w_hint'))}</p>`;
+  else if(!LP.done)f=`<div class="lp-meter"><b>${LP.moves}</b><span>${esc(lt('w_meter',{b:LP.bid}))}</span></div><div class="lp-trail">${Array.from({length:LP.bid},(_,k)=>`<i class="${k<LP.moves?'on':''}"></i>`).join('')}</div><p class="lp-note">${esc(lt('w_go'))}</p>`;
+  else{const extra=LP.ok&&LP.bid===LP.k?lt('w_exact'):(LP.k<(LP.ok?LP.moves:LP.bid)?lt('w_lower'):'');
+    f=`<p class="lp-res ${LP.ok?'ok':'bad'}">${lt(LP.ok?'w_ok':'w_bad',{m:LP.moves,b:LP.bid,l:LL(LP.ok?LP.moves:LP.bid)})} ${esc(lt('w_min',{k:LP.k}))} ${esc(extra)}</p>
+      <div class="lp-share" id="lpShare">${esc(lpShareText())}</div>
+      <div class="lp-row"><button class="lp-btn gold sm" data-act="lpshare">${esc(lt('w_share'))}</button><button class="lp-btn sm" data-act="lpagain">${esc(lt('w_again'))}</button><button class="lp-btn sm" data-act="lpgo" data-v="campanha">${esc(lt('w_more'))}</button></div>`}
+  return `<div class="lp-ph"><div class="lp-mini" aria-label="${esc(lt('w_target'))}">${mini}</div><div class="t"><small>${esc(lt('w_eye'))}</small><b>${esc(LW[3][li])}</b><span>${esc(lt('w_study',{n:LW[0]}))} · ${esc(lt('w_target'))}</span></div></div>${bd}<div class="lp-pf">${f}</div>`;
+}
+function lpRefreshPlay(){const el=$('lpPlay');if(el){el.innerHTML=lpPlayHTML();LP.deal=false;lpFlip()}}
+function lpFlip(){const m=LP.pend;LP.pend=null;if(!m)return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const a=document.querySelector(`#lpPlay [data-lsq="${m[0]}"]`),b=document.querySelector(`#lpPlay [data-lsq="${m[1]}"]`),pc=b&&b.querySelector('.lp-pc');if(!a||!pc)return;
+  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();pc.style.transition='none';pc.style.transform=`translate(${ra.left-rb.left}px,${ra.top-rb.top}px)`;pc.getBoundingClientRect();
+  requestAnimationFrame(()=>{pc.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';pc.style.transform=''})}
+function lpTap(i){
+  if(LP.done)return;
+  if(LP.bid&&LP.sel>=0&&legal(LP.cells,LP.sel).includes(i)){
+    const f=LP.sel;LP.pend=[f,i];LP.cells[i]=LP.cells[f];LP.cells[f]='';LP.moves++;LP.last=[f,i];LP.sel=-1;knock(1);buzz(10);
+    if(key(LP.cells)===LP.tk){LP.done=true;LP.ok=true;setTimeout(()=>{chime(true);buzz([20,50,30]);confetti()},160)}
+    else if(LP.moves>=LP.bid){LP.done=true;LP.ok=false;setTimeout(()=>{chime(false);buzz([120])},160)}
+    lpRefreshPlay();return;
+  }
+  LP.sel=LP.cells[i]&&LP.sel!==i?i:-1;lpRefreshPlay();
+}
+function lpShare(){const txt=lpShareText();
+  const sel=()=>{const el=$('lpShare');if(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast(lt('copy_fail'))};
+  const cp=()=>{try{navigator.clipboard.writeText(txt).then(()=>toast(lt('copied')),sel)}catch(e){sel()}};
+  if(navigator.share&&/regio\.website$|royalstudy\.online$/.test(location.hostname)){navigator.share({text:txt}).catch(err=>{if(!err||err.name!=='AbortError')cp()});return}cp();
+}
+function renderInicio(){
+  const go=(v,cls,label)=>`<button class="lp-btn ${cls||''}" data-act="lpgo" data-v="${v}">${label}</button>`;
+  const dn=dayNo(today());
+  const M=[['daily','m_daily','diario',true],['camp','m_camp','campanha'],['duel','m_duel','partida'],['cpu','m_cpu','partida'],['time','m_time','tempo'],['work','m_work','atelie']];
+  $('s-inicio').innerHTML=`<div class="lp">
+  <section class="lp-hero"><div class="lp-w"><div>
+    <p class="lp-eye">${esc(lt('hero_eye'))}</p><h1 style="margin-top:18px">${lt('hero_h')}</h1><p class="lp-lead">${esc(lt('hero_p'))}</p>
+    <div class="lp-ctas">${go('mesa','gold',esc(lt('cta_play'))+LP_ARROW)}${go('diario','',esc(lt('cta_daily')))}</div>
+    <div class="lp-facts"><span>${esc(lt('f1'))}</span><span>${esc(lt('f2'))}</span><span>${esc(lt('f3'))}</span></div></div>
+    <div class="lp-play" id="lpPlay" aria-live="polite">${lpPlayHTML()}</div></div></section>
+  <div class="lp-band"><div class="lp-w"><div><b>9</b><span>${esc(lt('b1'))}</span></div><div><b>5</b><span>${esc(lt('b2'))}</span></div><div><b>60</b><span>${esc(lt('b3'))}</span></div><div><b>3</b><span>${esc(lt('b4'))}</span></div><div><b>0</b><span>${esc(lt('b5'))}</span></div></div></div>
+  <section class="lp-s"><div class="lp-w"><div class="lp-sh"><p class="lp-eye">${esc(lt('how_eye'))}</p><h2>${esc(lt('how_h'))}</h2><p class="lp-lead">${esc(lt('how_p'))}</p></div>
+    <div class="lp-steps">${[1,2,3].map(n=>`<div class="lp-step"><span class="n">${n}</span><h3>${esc(lt('st'+n+'_h'))}</h3><p>${esc(lt('st'+n+'_p'))}</p></div>`).join('')}</div></div></section>
+  <section class="lp-s"><div class="lp-w"><div class="lp-sh"><p class="lp-eye">${esc(lt('modes_eye'))}</p><h2>${esc(lt('modes_h'))}</h2></div>
+    <div class="lp-modes">${M.map(([ic,k,v,feat])=>`<button class="lp-mode${feat?' feat':''}" data-act="lpgo" data-v="${v}">${LP_IC[ic]}<h3>${esc(lt(k))}</h3><p>${esc(lt(k+'_p'))}</p>${feat?`<span class="big">#${dn}</span>`:''}<span class="go">${esc(lt('go'))}${LP_ARROW}</span></button>`).join('')}</div></div></section>
+  <section class="lp-s"><div class="lp-w"><div class="lp-sh"><p class="lp-eye">${esc(lt('pc_eye'))}</p><h2>${esc(lt('pc_h'))}</h2><p class="lp-lead">${esc(lt('pc_p'))}</p></div>
+    <div class="lp-pieces">${['K','Q','R','B','N'].map(p=>`<div class="lp-piece"><div class="g"><span class="lp-pc">${GLYPH[p]}</span></div><b>${esc(lt(p)[0])}</b><span>${esc(lt(p)[1])}</span></div>`).join('')}</div></div></section>
+  <section class="lp-s"><div class="lp-w lp-viral"><div class="lp-sh" style="margin:0"><p class="lp-eye">${esc(lt('vr_eye'))}</p><h2>${esc(lt('vr_h'))}</h2><p class="lp-lead">${esc(lt('vr_p'))}</p>
+      <div class="lp-ctas" style="margin-top:12px">${go('diario','gold',esc(lt('cta_daily')))}</div></div>
+    <div class="lp-phone" aria-hidden="true"><span class="ex">${esc(lt('vr_ex'))}</span><div class="lp-bub me mono">${esc(lt('vr_b1'))}</div><div class="lp-bub them">${esc(lt('vr_b2'))}</div><div class="lp-bub me">${esc(lt('vr_b3'))}</div></div></div></section>
+  <section class="lp-s"><div class="lp-w"><div class="lp-sh"><p class="lp-eye">${esc(lt('faq_eye'))}</p><h2>${esc(lt('faq_h'))}</h2></div>
+    <div class="lp-faq">${lt('faq').map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+  <section class="lp-final"><div class="lp-w"><h2>${lt('fin_h')}</h2><p class="lp-lead">${esc(lt('fin_p'))}</p>
+    <div class="lp-ctas" style="margin:0">${go('mesa','gold',esc(lt('cta_play'))+LP_ARROW)}${go('campanha','',esc(lt('cta_camp')))}</div></div></section>
+  <footer class="lp-foot"><div class="lp-w"><p>${esc(lt('foot'))}</p></div></footer></div>`;
+  LP.deal=false;
+}
+
+let lpLang=null;
+const TELAS=['inicio','mesa','diario','campanha','tempo','atelie','partida','regras','recordes'];
+let tela=LS.get('tela',null);if(!TELAS.includes(tela))tela='inicio';
+try{const h=location.hash.slice(1);if(TELAS.includes(h))tela=h}catch(e){}
+function go(k){tela=k;LS.set('tela',k);resetArm=false;render();$('main').scrollTop=0}
+function render(){
+  if(!drag)killGhost();
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+  applySeo();
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('sub').textContent=subLabel();$('langCode').textContent=lang.toUpperCase();
+  $('menuBtn').setAttribute('aria-label',t('menu'));
+  document.querySelectorAll('nav button[data-tela]').forEach(b=>{if(b.dataset.tela===tela)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  TELAS.forEach(k=>{const el=$('s-'+k);el.hidden=k!==tela;if(k!==tela&&el.innerHTML)el.innerHTML=''});
+  themeUI();
+  if(tela==='inicio'){if(!$('s-inicio').innerHTML||lpLang!==lang){renderInicio();lpLang=lang}}else if(G&&tela==='mesa')renderMesa();else if(tela==='diario')renderDiario();else if(tela==='campanha')renderCamp();else if(tela==='tempo')renderTempo();else if(tela==='atelie')renderAtelie();else if(tela==='partida')renderPartida();else if(tela==='regras')renderRegras();else if(tela==='recordes')renderRecordes();
+  if(G)LS.set('game',G);
+  flip();
+}
+
+/* ---------- tema ---------- */
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>';
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>';
+function isDark(){const a=document.documentElement.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function themeUI(){const d=isDark();$('themeIco').innerHTML=d?SUN:MOON;$('themeLbl').textContent=t(d?'light':'dark')}
+const th=LS.get('theme',null);if(th==='dark'||th==='light')document.documentElement.setAttribute('data-theme',th);
+
+/* ---------- eventos ---------- */
+document.querySelectorAll('nav button[data-tela]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tela)));
+$('langBtn').addEventListener('click',()=>{lang={pt:'en',en:'es',es:'pt'}[lang];LS.set('lang',lang);if(urlLang){urlLang=lang;try{history.replaceState(null,'','?lang='+lang)}catch(e){}}render()});
+$('themeBtn').addEventListener('click',()=>{const n=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',n);LS.set('theme',n);themeUI()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeUI)}catch(e){}
+function setNav(on){document.body.classList.toggle('nav-off',!on);$('menuBtn').setAttribute('aria-expanded',String(on));LS.set('nav',on);fitVh()}
+$('brandLink').addEventListener('click',e=>{e.preventDefault();go('inicio')});
+$('menuBtn').addEventListener('click',()=>setNav(document.body.classList.contains('nav-off')));
+
+/* tabuleiro: toque = click (nunca dispara durante a rolagem); arrastar só em casas .grab */
+let dragJustEnded=false;
+$('main').addEventListener('pointerdown',e=>{
+  ac();if(S.music&&!musicOn)setMusic(true);
+  const sq=e.target.closest('[data-sq].grab');if(!sq)return;
+  const c=ctl();if(!c||!c.mv)return;
+  const i=+sq.dataset.sq;if(!c.cells[i])return;
+  killGhost();
+  drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,size:sq.getBoundingClientRect().width};
+  try{$('main').setPointerCapture(e.pointerId)}catch(_){}
+});
+window.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.moved){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    const c=ctl();if(!c||!c.mv){drag=null;return}
+    drag.moved=true;c.setSel(drag.i);render();
+    const el=document.createElement('div');el.className='drag';el.textContent=GLYPH[c.cells[drag.i]];el.style.fontSize=Math.round(drag.size*.8)+'px';
+    document.body.appendChild(el);drag.el=el;
+  }
+  drag.el.style.left=e.clientX+'px';drag.el.style.top=e.clientY+'px';
+},{passive:true});
+function killGhost(){document.querySelectorAll('body > .drag').forEach(el=>el.remove())}
+function endDrag(e,cancel){
+  if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;killGhost();
+  try{$('main').releasePointerCapture(d.id)}catch(_){}
+  if(!d.moved)return;
+  dragJustEnded=true;setTimeout(()=>{dragJustEnded=false},350);
+  if(cancel){render();return}
+  const tg=document.elementFromPoint(e.clientX,e.clientY),sq=tg&&tg.closest&&tg.closest('[data-sq]'),c=ctl();
+  if(sq&&c&&c.mv){const j=+sq.dataset.sq;if(legal(c.cells,d.i).includes(j)){noFlip=true;c.move(d.i,j);noFlip=false;return}}
+  render();
+}
+window.addEventListener('pointerup',e=>endDrag(e,false));
+window.addEventListener('pointercancel',e=>endDrag(e,true));
+$('main').addEventListener('lostpointercapture',e=>endDrag(e,true));
+function abortDrag(){if(drag)endDrag({pointerId:drag.id},true);else killGhost()}
+window.addEventListener('blur',abortDrag);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)abortDrag()});
+
+$('main').addEventListener('click',e=>{
+  const lsq=e.target.closest('[data-lsq]');if(lsq){lpTap(+lsq.dataset.lsq);return}
+  const lb=e.target.closest('[data-lbid]');if(lb){LP.bid=+lb.dataset.lbid;LP.sel=-1;knock(.6);lpRefreshPlay();return}
+  const sq=e.target.closest('[data-sq]');
+  if(sq){if(!dragJustEnded)tapSq(+sq.dataset.sq);return}
+  const b=e.target.closest('[data-act],[data-set]');if(!b)return;
+  if(b.dataset.set){
+    const k=b.dataset.set;let v=b.dataset.v;if(k==='hg'||k==='pts')v=+v;
+    S[k]=v;saveS();renderPartida();return;
+  }
+  const a=b.dataset.act,p=+b.dataset.p;
+  if(a==='dec'){G.step[p]=Math.max(1,G.step[p]-1);render()}
+  else if(a==='inc'){const cur=G.low>=0?G.bids[G.low]:21;G.step[p]=Math.min(cur-1,G.step[p]+1);render()}
+  else if(a==='bid'){const cur=G.low>=0?G.bids[G.low]:21;placeBid(p,Math.min(G.step[p],cur-1))}
+  else if(a==='pass'){startProve()}
+  else if(a==='skip'){G.cardNo--;newCard()}
+  else if(a==='giveup'){finish(false)}
+  else if(a==='sol'){showSolution()}
+  else if(a==='next'){newCard()}
+  else if(a==='again'||a==='start'){newGame();go('mesa')}
+  else if(a==='learn'){startLearn(0);go('mesa')}
+  else if(a==='retry'){startLearn(G.lesson)}
+  else if(a==='nextl'){startLearn(G.lesson+1)}
+  else if(a==='playnow'||a==='playmatch'){if(S.mode==='learn'){S.mode='solo';saveS()}newGame();go('mesa')}
+  else if(a==='daily'){if(startDaily())go('mesa');else render()}
+  else if(a==='dview'){go('mesa')}
+  else if(a==='share'){doShare()}
+  else if(a==='lpgo'){go(b.dataset.v)}
+  else if(a==='lpshare'){lpShare()}
+  else if(a==='lpagain'){Object.assign(LP,{cells:LP.start.slice(),bid:0,moves:0,sel:-1,last:null,done:false,ok:false});lpRefreshPlay()}
+  else if(a==='ctier'){const k=+b.dataset.v;let i=(k-1)*20;while(i<k*20-1&&(STARS[i]||0)>0)i++;campLoad(i);render()}
+  else if(a==='cgo'){campLoad(+b.dataset.v);render()}
+  else if(a==='cnext'){campLoad(Math.min(59,CS.idx+1));render();$('main').scrollTop=0}
+  else if(a==='undo'){puzUndo(curPuz())}
+  else if(a==='restart'){puzReset(curPuz())}
+  else if(a==='hint'){if(tela==='tempo'&&TT.state==='run')TT.left-=5000;puzHint(curPuz())}
+  else if(a==='solve'){puzSolve(curPuz())}
+  else if(a==='ttstart'){ttStart()}
+  else if(a==='ttskip'){if(TT.state==='run'){TT.left-=10000;TT.streak=0;ttNext()}}
+  else if(a==='atmode'){const v=b.dataset.v;if(v==='play'){const r=atRes();if(!r.ok)return;stopAnim();AT.P=mkPuz(key(AT.start),key(AT.target),r.k,'at')}AT.mode=v;render()}
+  else if(a==='atpal'){AT.pal=b.dataset.v;render()}
+  else if(a==='atclear'){(AT.mode==='target'?AT.target:AT.start).fill('');AT.msg='';render()}
+  else if(a==='atcopy'){atCopy()}
+  else if(a==='atload'){atLoad()}
+  else if(a==='reset'){if(!resetArm){resetArm=true;renderRecordes();return}
+    resetArm=false;ST=freshST();DL={};LS.set('daily',DL);LS.del('learned');STARS={};LS.del('stars');saveST();renderRecordes()}
+});
+$('main').addEventListener('keydown',e=>{if(e.target.id==='atcode'&&e.key==='Enter'){e.preventDefault();atLoad()}});
+$('main').addEventListener('input',e=>{
+  if(e.target.id==='nm0'||e.target.id==='nm1'){S.names[+e.target.id.slice(2)]=e.target.value;saveS()}
+});
+$('main').addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='ghost'||id==='sound'||id==='haptic'||id==='music'){S[id]=e.target.checked;saveS();if(id==='sound'){if(S.sound)knock(1);else{sand(false);setMusic(false)}}if(id==='haptic'&&S.haptic)buzz(30);if(id==='music'||id==='sound')setMusic(S.music)}
+});
+
+/* ---------- altura visível ---------- */
+function fitVh(){const a=$('app'),vv=window.visualViewport;
+  const h=vv?vv.height:window.innerHeight,top=vv?vv.offsetTop:0;
+  a.style.top=top+'px';a.style.height=h+'px';a.style.bottom='auto'}
+window.addEventListener('load',fitVh);window.addEventListener('resize',fitVh);window.addEventListener('orientationchange',fitVh);
+if(window.visualViewport){visualViewport.addEventListener('resize',fitVh);visualViewport.addEventListener('scroll',fitVh)}
+{const st=Date.now(),iv=setInterval(()=>{fitVh();if(Date.now()-st>5000)clearInterval(iv)},500)}
+setNav(LS.get('nav',true)!==false);
+
+/* ---------- início: retoma a partida salva ---------- */
+function resume(saved){
+  G=saved;G.replay=false;G.sel=-1;
+  if(G.mode==='daily'&&(DL[G.dkey]||G.dkey!==dkey(today()))){G=null;return false}
+  if(G.phase==='think'&&G.mode==='cpu')cpuOpen();
+  else if(G.phase==='bid'&&G.mode==='cpu'&&G.low===0)cpuRespond(G.bids[0]);
+  else if(G.phase==='prove'&&G.players[G.prover].cpu){startProve();return true}
+  return true;
+}
+const saved=LS.get('game',null);
+let resumed=false;
+if(saved&&saved.card&&saved.players&&saved.over<0){try{resumed=resume(saved)}catch(e){resumed=false;G=null}}
+if(!resumed){if(!LS.get('learned',0)&&!saved)startLearn(0);else newGame()}
+render();
+})();
+</script>
+
+</body></html>

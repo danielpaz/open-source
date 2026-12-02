@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Microgames — 6 free arcade games, no download</title>
+<meta name="description" content="Play Pong, Breakout, Juggle, Flappy, Dino Run and Jetpack free in your browser. No download, no account, no ads — steer with touch, keyboard, webcam or microphone. Works offline.">
+<meta name="keywords" content="free arcade games, browser games no download, mini games online, play pong online, breakout game, flappy game, dino run game, jetpack game, webcam controlled game, microphone game, offline browser game, juegos gratis, jogos grátis, giochi gratis, jeux gratuits">
+<meta name="author" content="Microgames">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#60a5fa">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Microgames">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Microgames%22%2C%22short_name%22%3A%22Microgames%22%2C%22description%22%3A%22Six%20tiny%20arcade%20games%20in%20one%20page.%20Free%2C%20offline%2C%20no%20account.%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22fullscreen%22%2C%22orientation%22%3A%22any%22%2C%22background_color%22%3A%22%23050a05%22%2C%22theme_color%22%3A%22%23050a05%22%2C%22categories%22%3A%5B%22games%22%2C%22entertainment%22%5D%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%252360a5fa%27%2F%3E%3Crect%20x%3D%2718%27%20y%3D%2730%27%20width%3D%2714%27%20height%3D%2740%27%20rx%3D%274%27%20fill%3D%27%2523fff%27%2F%3E%3Crect%20x%3D%2768%27%20y%3D%2730%27%20width%3D%2714%27%20height%3D%2740%27%20rx%3D%274%27%20fill%3D%27%2523fff%27%2F%3E%3Crect%20x%3D%2744%27%20y%3D%2744%27%20width%3D%2713%27%20height%3D%2713%27%20rx%3D%273%27%20fill%3D%27%2523fde047%27%2F%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2360a5fa'/><rect x='18' y='30' width='14' height='40' rx='4' fill='%23fff'/><rect x='68' y='30' width='14' height='40' rx='4' fill='%23fff'/><rect x='44' y='44' width='13' height='13' rx='3' fill='%23fde047'/></svg>">
+<link rel="canonical" href="https://microgames.space/">
+<link rel="alternate" hreflang="x-default" href="https://microgames.space/">
+<link rel="alternate" hreflang="en" href="https://microgames.space/?lang=en">
+<link rel="alternate" hreflang="es" href="https://microgames.space/?lang=es">
+<link rel="alternate" hreflang="pt-BR" href="https://microgames.space/?lang=pt">
+<link rel="alternate" hreflang="it" href="https://microgames.space/?lang=it">
+<link rel="alternate" hreflang="fr" href="https://microgames.space/?lang=fr">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Microgames">
+<meta property="og:url" content="https://microgames.space/">
+<meta property="og:title" content="Microgames — 6 free arcade games, no download">
+<meta property="og:description" content="Pong, Breakout, Juggle, Flappy, Dino Run and Jetpack. Steer with touch, keyboard, webcam or microphone. Free, offline, no account.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="fr_FR">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Microgames — 6 free arcade games, no download">
+<meta name="twitter:description" content="Pong, Breakout, Juggle, Flappy, Dino Run and Jetpack. Steer with touch, keyboard, webcam or microphone. Free, offline, no account.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2360a5fa'/><rect x='18' y='30' width='14' height='40' rx='4' fill='%23fff'/><rect x='68' y='30' width='14' height='40' rx='4' fill='%23fff'/><rect x='44' y='44' width='13' height='13' rx='3' fill='%23fde047'/></svg>">
+<style>
+/* ---------------------------------------------------------------
+   Microgames — voxel arcade UI.
+   No external stylesheets, no webfonts. Every colour comes from the
+   active theme, injected as custom properties at render time.
+   --------------------------------------------------------------- */
+
+:root{
+  --font-display:"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:14px; --r-lg:24px; --lip:6px;
+  /* overwritten per theme from JS */
+  --app-bg:#050a05; --surface:#0b120b; --surface-alt:#131f13;
+  --ink:#dcffe4; --muted:#78a682;
+  --accent:#00ff41; --accent-ink:#00250b; --accent-lip:#00a62b;
+  --border:rgba(0,255,65,.16); --lip-color:rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--font-ui);background:var(--app-bg);color:var(--ink);
+  overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;
+  transition:background-color .4s ease,color .4s ease;
+}
+
+#backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#app{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;overflow-y:auto;
+  padding:20px 16px max(20px,env(safe-area-inset-bottom));
+  padding-top:max(14px,env(safe-area-inset-top))}
+
+/* Scenery for the Meadow theme ---------------------------------------- */
+.cloud{position:absolute;background:#fff;border-radius:14px;border-bottom:8px solid #e5e7eb}
+.ground{position:absolute;bottom:0;width:100%;height:25%;background:#4ade80;border-top:12px solid #16a34a}
+.tree{position:absolute;bottom:0;width:64px;height:96px}
+.tree i{position:absolute;display:block;border-radius:8px;background:#22c55e;border-bottom:4px solid #15803d}
+.tree i:nth-child(1){width:32px;height:32px;top:0;left:16px}
+.tree i:nth-child(2){width:48px;height:32px;top:24px;left:8px}
+.tree i:nth-child(3){width:64px;height:32px;top:48px;left:0}
+.tree i:nth-child(4){width:16px;height:32px;top:64px;left:24px;background:#b45309;border-bottom-color:#78350f;border-radius:0 0 8px 8px}
+
+/* Entrance: one orchestrated moment, nothing scattered ---------------- */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:rise .34s cubic-bezier(.2,.7,.3,1) both}
+.rise:nth-child(2){animation-delay:.05s}
+.rise:nth-child(3){animation-delay:.1s}
+.rise:nth-child(4){animation-delay:.15s}
+
+/* Utility row ---------------------------------------------------------- */
+.utility{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  width:100%;max-width:560px}
+.utility .spacer{flex:1;min-width:0}
+.seg{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--surface-alt);
+  border:1px solid var(--border)}
+.seg button{font:900 .68rem/1 var(--font-ui);letter-spacing:.08em;color:var(--muted);
+  background:none;border:0;padding:7px 8px;border-radius:8px;cursor:pointer;transition:color .15s,background-color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.dots{display:flex;gap:7px;align-items:center}
+.dot{width:24px;height:24px;padding:0;border-radius:50%;cursor:pointer;
+  border:2px solid var(--border);transition:transform .15s,box-shadow .15s}
+.dot:hover{transform:scale(1.12)}
+.dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--app-bg),0 0 0 4px var(--accent)}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;font-size:1rem;cursor:pointer;
+  border-radius:11px;background:var(--surface-alt);border:1px solid var(--border);color:var(--ink);
+  transition:transform .15s,background-color .15s}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn[aria-pressed="false"]{opacity:.5}
+
+:where(button,input,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Wordmark ------------------------------------------------------------- */
+.wordmark{text-align:center}
+.wordmark h1{
+  font-family:var(--font-display);font-size:clamp(2rem,9vw,3.6rem);line-height:.92;margin:0;
+  font-style:italic;letter-spacing:-.045em;font-weight:900;color:var(--accent);
+  text-shadow:0 5px 0 var(--accent-lip);
+}
+.tagline{display:block;margin-top:10px;color:var(--muted);font-size:.76rem;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase}
+
+/* Card ----------------------------------------------------------------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  border-bottom:8px solid var(--lip-color);padding:20px;width:100%;max-width:560px;
+  display:flex;flex-direction:column;gap:18px}
+.card--wide{max-width:720px}
+
+.eyebrow{font-size:.64rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px}
+.section+.section{padding-top:18px;border-top:1px solid var(--border)}
+
+/* Buttons: three variants, not seven colours --------------------------- */
+.btn{font:900 .95rem/1.15 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;
+  padding:13px 20px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+  background:var(--surface-alt);color:var(--ink);border-bottom:var(--lip) solid var(--lip-color);
+  transition:transform .12s,background-color .15s,color .15s,border-color .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(var(--lip));border-bottom-width:0}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn--block{width:100%}
+.btn--primary{background:var(--accent);color:var(--accent-ink);border-bottom-color:var(--accent-lip)}
+.btn--quiet{background:transparent;border:1px solid var(--border);border-bottom:var(--lip) solid var(--border);color:var(--muted)}
+.btn--quiet:hover{color:var(--ink)}
+.btn--sm{font-size:.78rem;padding:10px 12px;min-height:42px}
+.btn--cta{font-size:1.25rem;min-height:62px;letter-spacing:.1em}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-bottom-color:var(--accent-lip)}
+
+/* Icons and game previews --------------------------------------------- */
+.ico{width:1.15em;height:1.15em;flex:none;display:block}
+.btn--cta .ico{width:1.05em;height:1.05em}
+.icon-btn .ico,.hud .ico{width:18px;height:18px}
+.preview{width:100%;max-width:74px;height:34px;display:block}
+.pv-prop{fill:currentColor;opacity:.34}
+.pv-player{fill:currentColor}
+.pv-spark{fill:currentColor;opacity:.55}
+.tile[aria-pressed="true"] .pv-prop{opacity:.5}
+
+/* Selectable tiles ------------------------------------------------------ */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:12px 8px;min-height:92px;border-radius:var(--r);cursor:pointer;
+  background:var(--surface-alt);border:1px solid var(--border);
+  border-bottom:var(--lip) solid var(--lip-color);color:var(--muted);
+  font:900 .62rem/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;
+  transition:transform .12s,background-color .15s,color .15s}
+.tile:hover{transform:translateY(-2px);color:var(--ink)}
+.tile[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
+  border-bottom-color:var(--accent-lip)}
+
+.blurb{margin:12px 0 0;font-size:.84rem;line-height:1.5;color:var(--muted);text-align:center;
+  min-height:2.5em;display:flex;align-items:center;justify-content:center;gap:6px}
+.blurb b{color:var(--ink);font-weight:900}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:420px){.quad{grid-template-columns:repeat(2,1fr)}}
+
+/* Sliders --------------------------------------------------------------- */
+.field{display:flex;flex-direction:column;gap:10px}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.readout{font-variant-numeric:tabular-nums;font-weight:900;font-size:.8rem;color:var(--accent)}
+input[type=range]{width:100%;height:10px;border-radius:6px;appearance:none;cursor:pointer;
+  background:var(--surface-alt);border:1px solid var(--border)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:8px;
+  background:var(--accent);border:0;box-shadow:0 3px 0 var(--accent-lip)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:8px;
+  background:var(--accent);box-shadow:0 3px 0 var(--accent-lip)}
+.scale{display:flex;justify-content:space-between;font-size:.62rem;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+/* Leaderboard ------------------------------------------------------------ */
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;font:900 .64rem/1 var(--font-ui);letter-spacing:.09em;
+  text-transform:uppercase;padding:9px 12px;border-radius:9px;cursor:pointer;
+  background:var(--surface-alt);border:1px solid var(--border);color:var(--muted);
+  transition:background-color .15s,color .15s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+
+.board{max-width:560px;height:min(70dvh,620px)}
+.board-scroll{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.board-scroll::-webkit-scrollbar{width:8px}
+.board-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+.entry{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;
+  padding:11px 0;border-bottom:1px solid var(--border)}
+.place{font:900 .82rem/34px var(--font-ui);text-align:center;border-radius:9px;
+  background:var(--surface-alt);color:var(--muted);font-variant-numeric:tabular-nums}
+.entry:nth-child(-n+3) .place{background:var(--accent);color:var(--accent-ink)}
+.who{font-weight:900;letter-spacing:.04em}
+.who small{display:block;font-weight:700;font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-top:2px}
+.pts{font:900 1.15rem var(--font-ui);color:var(--accent);font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);font-weight:800;margin-top:60px;font-size:.9rem}
+
+/* Name entry -------------------------------------------------------------- */
+.name-input{width:100%;text-align:center;font:900 1.4rem var(--font-ui);letter-spacing:.14em;
+  text-transform:uppercase;background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px;color:var(--ink);min-height:52px}
+.name-input::placeholder{color:var(--muted);letter-spacing:.1em}
+.name-input:focus{outline:0;border-color:var(--accent)}
+
+.big-score{text-align:center}
+.big-score small{display:block;font-size:.64rem;font-weight:900;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted)}
+.big-score strong{display:block;font:900 3.4rem/1.1 var(--font-display);color:var(--accent);
+  font-variant-numeric:tabular-nums;margin-top:4px}
+
+/* Game shell ------------------------------------------------------------- */
+.cabinet{position:relative;background:var(--surface);padding:10px;border-radius:var(--r-lg);
+  border:1px solid var(--border);border-bottom:8px solid var(--lip-color);max-width:100%}
+.screen{position:relative;overflow:hidden;border-radius:14px;line-height:0;background:#000}
+canvas#stage{display:block;width:100%;max-width:800px;height:auto;touch-action:none;cursor:none}
+
+/* Commentary lives inside the screen so it can never clip off-canvas */
+.commentary{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;
+  pointer-events:none;max-width:88%}
+.commentary span{display:inline-block;background:var(--surface);color:var(--ink);
+  border:1px solid var(--border);border-radius:11px;padding:8px 14px;font-weight:800;
+  font-size:.78rem;letter-spacing:.03em;opacity:0;transition:opacity .3s}
+.commentary.show span{opacity:.95}
+.commentary.pop span{animation:pop .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:.95}}
+
+.hud{position:absolute;top:10px;right:10px;z-index:6}
+.hud button{width:40px;height:40px;border-radius:11px;font-size:.9rem;cursor:pointer;
+  background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);color:#fff;
+  display:grid;place-items:center}
+
+.overlay{position:absolute;inset:0;display:grid;place-items:center;z-index:20;padding:18px;
+  background:rgba(0,0,0,.66);backdrop-filter:blur(6px);line-height:normal}
+.overlay .card{max-width:300px;gap:12px}
+.overlay h3{font:900 1.3rem var(--font-ui);letter-spacing:.1em;text-transform:uppercase;
+  margin:0;text-align:center}
+.overlay p{margin:0;font-size:.85rem;line-height:1.5;color:var(--muted);text-align:center}
+
+.stagewrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:820px}
+.hint{margin:0;text-align:center;font-size:.76rem;font-weight:700;line-height:1.5;
+  color:var(--muted);max-width:520px}
+
+/* Calibrator --------------------------------------------------------------- */
+.cal-steps{margin:0;padding-left:18px;font-size:.82rem;line-height:1.6;color:var(--muted)}
+.cal-frame{position:relative;border-radius:var(--r);overflow:hidden;background:#000;
+  border:1px solid var(--border);line-height:0}
+.cal-frame canvas{width:100%;display:block;cursor:crosshair;touch-action:none}
+.swatch-chip{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:9px;
+  border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+
+/* Crawlable intro (also the no-JS view) ------------------------------------ */
+.seo-intro{max-width:640px;color:var(--ink);font-size:.92rem;line-height:1.65}
+.seo-intro h1{font-family:var(--font-display);font-size:clamp(2rem,9vw,3.4rem);font-style:italic;
+  letter-spacing:-.045em;margin:0 0 8px;color:var(--accent)}
+.seo-intro h2{font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;margin:26px 0 8px;
+  color:var(--muted)}
+.seo-intro .lede{font-size:1.02rem;font-weight:700;margin:0}
+.seo-intro ul{list-style:none;padding:0;margin:0}
+.seo-intro li{padding:8px 0;border-bottom:1px solid var(--border)}
+.seo-intro b{font-weight:900}
+.seo-intro .boot{margin-top:22px;color:var(--muted);font-size:.78rem}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://microgames.space/#website",
+      "url": "https://microgames.space/",
+      "name": "Microgames",
+      "description": "Six free arcade games playable in the browser with touch, keyboard, webcam or microphone.",
+      "inLanguage": [
+        "en",
+        "es",
+        "pt-BR",
+        "it",
+        "fr"
+      ]
+    },
+    {
+      "@type": [
+        "VideoGame",
+        "WebApplication"
+      ],
+      "@id": "https://microgames.space/#app",
+      "name": "Microgames",
+      "url": "https://microgames.space/",
+      "description": "A collection of six arcade games — Pong, Breakout, Juggle, Flappy, Dino Run and Jetpack — that run in a single web page with no download. Controls include touch, keyboard, webcam colour tracking and microphone volume.",
+      "applicationCategory": "GameApplication",
+      "genre": [
+        "Arcade",
+        "Casual"
+      ],
+      "gamePlatform": "Web browser",
+      "playMode": [
+        "SinglePlayer",
+        "MultiPlayer"
+      ],
+      "operatingSystem": "Any (modern web browser)",
+      "browserRequirements": "Requires JavaScript. Webcam and microphone controls are optional.",
+      "inLanguage": [
+        "en",
+        "es",
+        "pt-BR",
+        "it",
+        "fr"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://microgames.space/#games",
+      "name": "Games included",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Pong",
+            "url": "https://microgames.space/?game=pong",
+            "description": "The two-paddle classic, against the computer or a friend on the same keyboard.",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://microgames.space/#app"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Breakout",
+            "url": "https://microgames.space/?game=breakout",
+            "description": "Clear a wall of bricks with one ball and one paddle.",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://microgames.space/#app"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Juggle",
+            "url": "https://microgames.space/?game=juggle",
+            "description": "Keep an increasing number of falling balls in the air.",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://microgames.space/#app"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Flappy",
+            "url": "https://microgames.space/?game=flappy",
+            "description": "Tap your way through the gaps without touching a pipe.",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://microgames.space/#app"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Dino Run",
+            "url": "https://microgames.space/?game=dino",
+            "description": "Jump the obstacles for as long as you can hold out.",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://microgames.space/#app"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "VideoGame",
+            "name": "Jetpack",
+            "url": "https://microgames.space/?game=jetpack",
+            "description": "Hold to climb, release to fall, thread the gaps.",
+            "gamePlatform": "Web browser",
+            "applicationCategory": "GameApplication",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@id": "https://microgames.space/#app"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://microgames.space/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to download or install anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Microgames is a single web page. Open it and play. Once loaded it also works offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and there are no accounts and no ads. Scores are stored locally in your own browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do the webcam and microphone controls work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The webcam mode tracks a colour you pick during calibration and follows that object. The microphone mode maps how loud you are to the paddle position. Both are optional and run entirely on your device — nothing is uploaded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "English, Spanish, Brazilian Portuguese, Italian and French, switchable from the home screen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="backdrop"></div>
+<main id="app">
+<article class="seo-intro">
+<h1>Microgames</h1>
+<p class="lede">Six tiny arcade games that run in a browser tab. Free, no download, no account, no ads — and playable offline once the page has loaded.</p>
+<h2>The six games</h2>
+<ul>
+<li id="pong"><a href="?game=pong"><b>Pong</b></a> — the two-paddle classic, against the computer or a friend on the same keyboard.</li>
+<li id="breakout"><a href="?game=breakout"><b>Breakout</b></a> — clear a wall of bricks with one ball and one paddle.</li>
+<li id="juggle"><a href="?game=juggle"><b>Juggle</b></a> — keep an increasing number of falling balls in the air.</li>
+<li id="flappy"><a href="?game=flappy"><b>Flappy</b></a> — tap your way through the gaps without touching a pipe.</li>
+<li id="dino"><a href="?game=dino"><b>Dino Run</b></a> — jump the obstacles for as long as you can hold out.</li>
+<li id="jetpack"><a href="?game=jetpack"><b>Jetpack</b></a> — hold to climb, release to fall, thread the gaps.</li>
+</ul>
+<h2>Four ways to play</h2>
+<ul>
+<li><b>Touch or mouse</b> — move to steer, tap to act.</li>
+<li><b>Keyboard</b> — W/S or A/D to steer, Space to act.</li>
+<li><b>Webcam</b> — hold up a coloured object and the game follows it.</li>
+<li><b>Microphone</b> — make noise to steer; louder means higher.</li>
+</ul>
+<h2>Languages</h2>
+<p>English, Spanish, Portuguese (Brazil), Italian and French. Four visual themes, three difficulty levels and a local high-score table.</p>
+<p class="boot">The playable arcade loads right here, and needs JavaScript to run.</p>
+</article>
+</main>
+<script>
+"use strict";
+/* ============================================================
+   MICROGAMES — microgames.space
+   Single-file mini arcade.
+   Everything (markup, styles, logic, audio) lives in this file.
+   No frameworks, no CDNs, no network calls. Works offline.
+   ============================================================ */
+(function () {
+
+/* ------------------------------------------------------------
+   1. Constants
+   ------------------------------------------------------------ */
+var GAME_WIDTH = 800, GAME_HEIGHT = 600;
+
+var PADDLE_WIDTH = 15, PADDLE_HEIGHT = 100;
+var H_PADDLE_WIDTH = 120, H_PADDLE_HEIGHT = 15;
+var BRICK_WIDTH = 70, BRICK_HEIGHT = 25, BRICK_GAP = 10;
+var BALL_SIZE = 10, WINNING_SCORE = 5;
+
+var INITIAL_SPEED = 6, SPEED_INCREASE = 0.5, MAX_SPEED = 15, AI_SPEED = 5, GRAVITY = 0.2;
+var FLAPPY_GRAVITY = 0.5, FLAPPY_JUMP = 8, FLAPPY_GAP = 180, OBSTACLE_SPEED = 5;
+var DINO_GRAVITY = 0.8, DINO_JUMP = 15, DINO_GROUND_Y = GAME_HEIGHT - 60;
+var JETPACK_GRAVITY = 0.25, JETPACK_THRUST = 0.5;
+
+var VIDEO_WIDTH = 320, VIDEO_HEIGHT = 240;
+
+/** Simulation runs at a fixed 60 Hz regardless of display refresh rate. */
+var STEP_MS = 1000 / 60;
+
+var VARIANTS = [
+  { id: 'CLASSIC',  key: 'v_classic',  slug: 'pong' },
+  { id: 'BREAKOUT', key: 'v_breakout', slug: 'breakout' },
+  { id: 'JUGGLE',   key: 'v_juggle',   slug: 'juggle' },
+  { id: 'FLAPPY',   key: 'v_flappy',   slug: 'flappy' },
+  { id: 'DINO',     key: 'v_dino',     slug: 'dino' },
+  { id: 'JETPACK',  key: 'v_jetpack',  slug: 'jetpack' }
+];
+
+var CONTROLS = [
+  { id: 'POINTER',    key: 'c_pointer',  icon: 'cursor' },
+  { id: 'KEYBOARD',   key: 'c_keyboard', icon: 'keyboard' },
+  { id: 'WEBCAM',     key: 'c_webcam',   icon: 'camera' },
+  { id: 'MICROPHONE', key: 'c_mic',      icon: 'mic' }
+];
+
+var THEMES = {
+  RETRO_GREEN: {
+    // interface skin — the theme dresses the whole UI, not just the board
+    uiAppBg: '#050a05', uiSurface: '#0b120b', uiSurfaceAlt: '#131f13', uiInk: '#dcffe4', uiMuted: '#78a682', uiAccent: '#00ff41', uiAccentInk: '#00250b', uiAccentLip: '#00a62b', uiBorder: 'rgba(0,255,65,.16)', uiLip: 'rgba(0,0,0,.6)',
+    labelKey: 't_retro', bgPrimary: '#000000', bgSecondary: '#051a05',
+    paddle1: '#00ff41', paddle1Depth: '#008f11', paddle2: '#00ff41', paddle2Depth: '#008f11',
+    ball: '#00ff41', ballDepth: '#008f11', text: '#00ff41', textStroke: '#003300',
+    centerLine: 'rgba(0,255,65,.3)', brickNormal: '#00cc00', brickSpeed: '#ccffcc',
+    brickHard: '#006600'
+  },
+  AMBER: {
+    // interface skin — the theme dresses the whole UI, not just the board
+    uiAppBg: '#7dd3fc', uiSurface: '#ffffff', uiSurfaceAlt: '#eef7ef', uiInk: '#14321f', uiMuted: '#6f8d79', uiAccent: '#16a34a', uiAccentInk: '#ffffff', uiAccentLip: '#15803d', uiBorder: 'rgba(20,50,31,.1)', uiLip: 'rgba(20,50,31,.16)',
+    labelKey: 't_meadow', bgPrimary: '#4ade80', bgSecondary: '#22c55e',
+    paddle1: '#3b82f6', paddle1Depth: '#1d4ed8', paddle2: '#ef4444', paddle2Depth: '#b91c1c',
+    ball: '#facc15', ballDepth: '#ca8a04', text: '#ffffff', textStroke: '#065f46',
+    centerLine: 'rgba(255,255,255,.3)', brickNormal: '#facc15', brickSpeed: '#f87171',
+    brickHard: '#60a5fa'
+  },
+  CYBERPUNK: {
+    // interface skin — the theme dresses the whole UI, not just the board
+    uiAppBg: '#0d0820', uiSurface: '#191036', uiSurfaceAlt: '#221847', uiInk: '#f5e9ff', uiMuted: '#a58ccc', uiAccent: '#e879f9', uiAccentInk: '#2b0b3d', uiAccentLip: '#a21caf', uiBorder: 'rgba(232,121,249,.18)', uiLip: 'rgba(0,0,0,.5)',
+    labelKey: 't_neon', bgPrimary: '#2e1065', bgSecondary: '#1e1b4b',
+    paddle1: '#06b6d4', paddle1Depth: '#0e7490', paddle2: '#f472b6', paddle2Depth: '#be185d',
+    ball: '#fde047', ballDepth: '#a16207', text: '#e879f9', textStroke: '#4c1d95',
+    centerLine: 'rgba(232,121,249,.2)', brickNormal: '#c084fc', brickSpeed: '#f472b6',
+    brickHard: '#22d3ee'
+  },
+  BW: {
+    // interface skin — the theme dresses the whole UI, not just the board
+    uiAppBg: '#e7e5e4', uiSurface: '#ffffff', uiSurfaceAlt: '#f5f5f4', uiInk: '#1c1917', uiMuted: '#78716c', uiAccent: '#1c1917', uiAccentInk: '#ffffff', uiAccentLip: '#000000', uiBorder: 'rgba(0,0,0,.16)', uiLip: 'rgba(0,0,0,.22)',
+    labelKey: 't_paper', bgPrimary: '#ffffff', bgSecondary: '#e5e5e5',
+    paddle1: '#171717', paddle1Depth: '#404040', paddle2: '#171717', paddle2Depth: '#404040',
+    ball: '#000000', ballDepth: '#404040', text: '#000000', textStroke: '#ffffff',
+    centerLine: 'rgba(0,0,0,.1)', brickNormal: '#737373', brickSpeed: '#a3a3a3',
+    brickHard: '#171717'
+  }
+};
+
+var DIFFICULTY = {
+  EASY:   { speedMult: 0.8, paddleSizeMult: 1.5 },
+  MEDIUM: { speedMult: 1.0, paddleSizeMult: 1.0 },
+  HARD:   { speedMult: 1.3, paddleSizeMult: 0.8 }
+};
+
+/* ------------------------------------------------------------
+   2. Persisted state
+   ------------------------------------------------------------ */
+var I18N_IDS = ['en', 'es', 'pt', 'it', 'fr'];
+
+var STORE_SETTINGS = 'microgames_settings';
+var STORE_BOARD = 'microgames_leaderboard';
+var STORE_NAME = 'microgames_name';
+
+var DEFAULT_SETTINGS = {
+  lang: 'en', difficulty: 'MEDIUM', theme: 'RETRO_GREEN', speedMultiplier: 1,
+  micSensitivity: 50, soundOn: true, musicOn: true, commentary: true
+};
+
+/** localStorage can throw (private mode, disabled storage) — never let that break the game. */
+function readStore(key, fallback) {
+  try {
+    var raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function writeStore(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+}
+
+var settings = Object.assign({}, DEFAULT_SETTINGS, readStore(STORE_SETTINGS, {}));
+
+/* An explicit ?lang= in the URL wins over the stored preference, so the localized
+   URLs advertised via hreflang land on the right language for crawlers and shares. */
+(function applyLangFromUrl() {
+  var match = /[?&]lang=([a-z-]{2,5})/i.exec(window.location.search);
+  if (!match) return;
+  var wanted = match[1].toLowerCase().slice(0, 2);
+  if (I18N_IDS.indexOf(wanted) !== -1) settings.lang = wanted;
+})();
+var leaderboard = readStore(STORE_BOARD, []);
+if (!Array.isArray(leaderboard)) leaderboard = [];
+
+var session = {
+  variant: 'CLASSIC',
+  control: 'POINTER',
+  playerMode: 'VS_CPU',
+  tracker: null,      // { targetColor:{r,g,b}, tolerance }
+  finalScore: 0,
+  pageGame: null,
+  boardFilter: null,
+  playerName: readStore(STORE_NAME, '') || ''
+};
+
+/* A ?game= URL fixes the identity of this page: title, description and
+   canonical describe that one game, and the menu opens on it. Choosing a
+   different game afterwards does not rewrite the page identity. */
+(function applyGameFromUrl() {
+  var match = /[?&]game=([a-z]+)/i.exec(window.location.search);
+  if (!match) return;
+  var found = VARIANTS.filter(function (v) { return v.slug === match[1].toLowerCase(); })[0];
+  if (!found) return;
+  session.pageGame = found.id;
+  session.variant = found.id;
+})();
+
+function saveSettings() { writeStore(STORE_SETTINGS, settings); }
+function theme() { return THEMES[settings.theme] || THEMES.RETRO_GREEN; }
+function diff() { return DIFFICULTY[settings.difficulty] || DIFFICULTY.MEDIUM; }
+
+
+/* ------------------------------------------------------------
+   3. Audio — synthesised sound effects and theme music
+   ------------------------------------------------------------ */
+var audioCtx = null;
+
+function ctx() {
+  if (!audioCtx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      audioCtx = new AC();
+    } catch (e) {
+      return null;
+    }
+  }
+  return audioCtx;
+}
+/** getUserMedia is absent in insecure or sandboxed contexts, not merely denied. */
+function requestCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return Promise.reject(new Error('camera unavailable'));
+  }
+  return navigator.mediaDevices.getUserMedia({ video: { width: VIDEO_WIDTH, height: VIDEO_HEIGHT } });
+}
+
+function resumeAudio() {
+  var c = ctx();
+  if (c && c.state === 'suspended') c.resume();
+}
+
+function tone(freq, type, duration, volume, attack) {
+  var c = ctx();
+  if (!c || c.state !== 'running') return;
+  var osc = c.createOscillator(), gain = c.createGain(), t = c.currentTime;
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(volume, t + (attack || 0.01));
+  gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+  osc.connect(gain); gain.connect(c.destination);
+  osc.start(t); osc.stop(t + duration);
+}
+
+function playSound(kind) {
+  var c = ctx();
+  if (!c || c.state !== 'running') return;
+  var osc, gain, t = c.currentTime;
+
+  function envelope() {
+    osc = c.createOscillator(); gain = c.createGain();
+    osc.connect(gain); gain.connect(c.destination);
+  }
+
+  if (kind === 'bounce') {
+    envelope(); osc.type = 'sine';
+    osc.frequency.setValueAtTime(800, t);
+    osc.frequency.exponentialRampToValueAtTime(200, t + 0.1);
+    gain.gain.setValueAtTime(0.1, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.1);
+    osc.start(t); osc.stop(t + 0.1);
+  } else if (kind === 'paddle') {
+    envelope(); osc.type = 'triangle';
+    osc.frequency.setValueAtTime(300, t);
+    osc.frequency.exponentialRampToValueAtTime(100, t + 0.1);
+    gain.gain.setValueAtTime(0.2, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.1);
+    osc.start(t); osc.stop(t + 0.1);
+  } else if (kind === 'brick') {
+    envelope(); osc.type = 'square';
+    osc.frequency.setValueAtTime(600, t);
+    osc.frequency.exponentialRampToValueAtTime(800, t + 0.05);
+    gain.gain.setValueAtTime(0.05, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+    osc.start(t); osc.stop(t + 0.05);
+  } else if (kind === 'score') {
+    envelope(); osc.type = 'sine';
+    osc.frequency.setValueAtTime(1046.5, t);
+    osc.frequency.setValueAtTime(1318.51, t + 0.1);
+    gain.gain.setValueAtTime(0.1, t);
+    gain.gain.linearRampToValueAtTime(0, t + 0.4);
+    osc.start(t); osc.stop(t + 0.4);
+  } else if (kind === 'lose') {
+    envelope(); osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.linearRampToValueAtTime(50, t + 0.4);
+    gain.gain.setValueAtTime(0.2, t);
+    gain.gain.linearRampToValueAtTime(0, t + 0.4);
+    osc.start(t); osc.stop(t + 0.4);
+  } else if (kind === 'win') {
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (freq, i) {
+      var o = c.createOscillator(), g = c.createGain(), start = t + i * 0.1;
+      o.connect(g); g.connect(c.destination);
+      o.type = 'square'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, start);
+      g.gain.linearRampToValueAtTime(0.1, start + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.01, start + 0.4);
+      o.start(start); o.stop(start + 0.4);
+    });
+  }
+}
+
+function sfx(kind) { if (settings.soundOn) playSound(kind); }
+
+/** The home screen exposes one switch for all audio; Settings keeps the two channels separate. */
+function anyAudioOn() { return settings.soundOn || settings.musicOn; }
+function toggleAllAudio() {
+  var next = !anyAudioOn();
+  settings.soundOn = next;
+  settings.musicOn = next;
+  saveSettings();
+  syncMusic();
+}
+
+/* --- Theme music ---------------------------------------------------- */
+var NOTE = {
+  C2: 65.41, G2: 98.0, A2: 110.0, C3: 130.81, E3: 164.81, G3: 196.0,
+  C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.0, A4: 440.0, E5: 659.25
+};
+
+var musicTimer = null, musicTheme = null, musicStep = 0;
+
+function stopMusic() {
+  if (musicTimer !== null) { clearInterval(musicTimer); musicTimer = null; }
+  musicTheme = null; musicStep = 0;
+}
+
+function startMusic(themeId) {
+  if (musicTimer !== null && musicTheme === themeId) return;
+  stopMusic();
+  resumeAudio();
+  var c = ctx();
+  if (!c) return;
+  musicTheme = themeId;
+  musicStep = 0;
+
+  var running = function () { return c.state === 'running'; };
+  var interval, tick;
+
+  if (themeId === 'RETRO_GREEN') {
+    var arp = [NOTE.C3, NOTE.E3, NOTE.G3, NOTE.E3, NOTE.C3, NOTE.G2, NOTE.C3, NOTE.E3];
+    interval = (60 / 120) * 1000 / 2;
+    tick = function () {
+      if (!running()) return;
+      tone(arp[musicStep % arp.length], 'square', 0.1, 0.03);
+      if (musicStep % 4 === 0) tone(NOTE.C2, 'triangle', 0.2, 0.05);
+      musicStep++;
+    };
+  } else if (themeId === 'AMBER') {
+    var pad = [NOTE.C4, NOTE.D4, NOTE.E4, NOTE.G4, NOTE.E4, NOTE.D4];
+    interval = 1000;
+    tick = function () {
+      if (!running()) return;
+      if (Math.random() > 0.3) tone(pad[musicStep % pad.length], 'sine', 1.5, 0.05, 0.5);
+      if (Math.random() > 0.8) setTimeout(function () { tone(NOTE.E5, 'sine', 0.5, 0.02, 0.1); }, 500);
+      musicStep++;
+    };
+  } else if (themeId === 'CYBERPUNK') {
+    var bass = [NOTE.A2, NOTE.A2, NOTE.C3, NOTE.A2];
+    interval = (60 / 110) * 1000 / 4;
+    tick = function () {
+      if (!running()) return;
+      if (musicStep % 2 === 0) tone(bass[Math.floor(musicStep / 2) % bass.length], 'sawtooth', 0.1, 0.04);
+      if (musicStep % 8 === 0) tone(NOTE.A4, 'square', 0.1, 0.01);
+      if (musicStep % 8 === 6) tone(NOTE.G4, 'square', 0.1, 0.01);
+      musicStep++;
+    };
+  } else {
+    interval = (60 / 90) * 1000;
+    tick = function () {
+      if (!running()) return;
+      tone(800, 'sine', 0.05, 0.01, 0.001);
+      if (musicStep % 4 === 2) tone(200, 'triangle', 0.05, 0.02);
+      musicStep++;
+    };
+  }
+
+  musicTimer = setInterval(tick, interval);
+}
+
+function syncMusic() {
+  if (settings.musicOn) startMusic(settings.theme); else stopMusic();
+}
+
+/* ------------------------------------------------------------
+   5. Colour tracking (webcam)
+   ------------------------------------------------------------ */
+function colorMatches(r, g, b, target, tolerance) {
+  return Math.abs(r - target.r) <= tolerance &&
+         Math.abs(g - target.g) <= tolerance &&
+         Math.abs(b - target.b) <= tolerance;
+}
+
+/** Average position of every pixel matching the calibrated colour. Samples every 4th pixel. */
+function findCentroid(pixels, width, tracker) {
+  var totalX = 0, totalY = 0, count = 0;
+  for (var i = 0; i < pixels.length; i += 16) {
+    if (colorMatches(pixels[i], pixels[i + 1], pixels[i + 2], tracker.targetColor, tracker.tolerance)) {
+      var index = i / 4;
+      totalX += index % width;
+      totalY += Math.floor(index / width);
+      count++;
+    }
+  }
+  if (count === 0) return null;
+  return { x: totalX / count, y: totalY / count };
+}
+
+/* ------------------------------------------------------------
+   6. Microphone level meter
+   ------------------------------------------------------------ */
+function Microphone() {
+  this.stream = null; this.analyser = null; this.data = null; this.source = null;
+}
+Microphone.prototype.start = function () {
+  var self = this;
+  var c = ctx();
+  if (!c || !navigator.mediaDevices) return Promise.resolve(false);
+  return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    self.stream = stream;
+    self.analyser = c.createAnalyser();
+    self.analyser.fftSize = 64;
+    self.analyser.smoothingTimeConstant = 0.3;
+    self.source = c.createMediaStreamSource(stream);
+    self.source.connect(self.analyser);          // deliberately not connected to destination (no feedback)
+    self.data = new Uint8Array(self.analyser.frequencyBinCount);
+    return true;
+  }).catch(function () { return false; });
+};
+Microphone.prototype.level = function () {
+  if (!this.analyser || !this.data) return 0;
+  this.analyser.getByteFrequencyData(this.data);
+  var sum = 0;
+  for (var i = 0; i < this.data.length; i++) sum += this.data[i];
+  return Math.min(100, (sum / this.data.length / 255) * 150);
+};
+Microphone.prototype.stop = function () {
+  if (this.stream) this.stream.getTracks().forEach(function (track) { track.stop(); });
+  if (this.source) this.source.disconnect();
+  this.stream = null; this.analyser = null; this.data = null; this.source = null;
+};
+/* ------------------------------------------------------------
+   4b. Languages
+   English is the default; anything missing falls back to it.
+   ------------------------------------------------------------ */
+var LANGS = [
+  { id: 'en', code: 'EN', name: 'English',    tag: 'en',    ogLocale: 'en_US' },
+  { id: 'es', code: 'ES', name: 'Español',    tag: 'es',    ogLocale: 'es_ES' },
+  { id: 'pt', code: 'PT', name: 'Português',  tag: 'pt-BR', ogLocale: 'pt_BR' },
+  { id: 'it', code: 'IT', name: 'Italiano',   tag: 'it',    ogLocale: 'it_IT' },
+  { id: 'fr', code: 'FR', name: 'Français',   tag: 'fr',    ogLocale: 'fr_FR' }
+];
+
+var SITE_URL = 'https://microgames.space/';
+
+var I18N = {
+  en: {
+    seoGameTitle: 'Play {g} free online — Microgames',
+    seoGameDesc: '{g}: {d} Free in your browser, no download and no account. Five more arcade games included.',
+    scoresShort: 'Scores',
+    d_classic: 'Two paddles, one ball. First to five points.',
+    d_breakout: 'Clear the wall. One ball, no mercy.',
+    d_juggle: 'Keep every falling ball in the air.',
+    d_flappy: 'Tap through the gaps. Miss once, start over.',
+    d_dino: 'Jump the obstacles. Run as far as you can.',
+    d_jetpack: 'Hold to climb, release to drop. Thread the gaps.',
+    appearance: 'Appearance',
+    sound: 'Sound',
+    gameplay: 'Gameplay',
+    start: 'Start',
+    seoTitle: 'Microgames — 6 free arcade games, no download', seoDesc: 'Play Pong, Breakout, Juggle, Flappy, Dino Run and Jetpack free in your browser. No download, no account, no ads — steer with touch, keyboard, webcam or microphone.',
+    tagline: 'Mini arcade',
+    chooseGame: 'Choose a game', opponent: 'Opponent', vsCpu: 'vs CPU', twoPlayers: '2 players',
+    controller: 'Controller', settings: 'Settings', play: 'Play', highScores: 'High scores',
+    language: 'Language', audioOn: 'Sound on', audioOff: 'Sound off',
+
+    v_classic: 'Pong', v_breakout: 'Breakout', v_juggle: 'Juggle',
+    v_flappy: 'Flappy', v_dino: 'Dino Run', v_jetpack: 'Jetpack',
+
+    c_pointer: 'Touch', c_keyboard: 'Keys', c_webcam: 'Camera', c_mic: 'Mic',
+    hint_pointer: 'Move to steer. Tap or click to act. Works with touch and mouse.',
+    hint_keyboard: 'W/S or A/D to steer, Space to act, Esc to pause. Player 2 uses the arrow keys.',
+    hint_webcam: 'Hold a brightly coloured object and calibrate the camera on the next screen.',
+    hint_mic: 'Make noise to steer. Louder means higher — tune the sensitivity in Settings.',
+
+    t_retro: 'Retro', t_meadow: 'Meadow', t_neon: 'Neon', t_paper: 'Paper',
+
+    difficulty: 'Difficulty', easy: 'Easy', medium: 'Medium', hard: 'Hard',
+    theme: 'Theme', announcer: 'Announcer', commentary: 'Commentary', on: 'on', off: 'off',
+    gameSpeed: 'Game speed', slow: 'Slow', fast: 'Fast',
+    micSensitivity: 'Mic sensitivity', quietRoom: 'Quiet room', loudRoom: 'Loud room',
+    effects: 'Effects', music: 'Music', backToMenu: 'Back to menu',
+
+    rank: 'Rank', player: 'Player', score: 'Score', noScores: 'No scores yet. Go set one.',
+
+    gameOver: 'Game over', finalScore: 'Final score', yourName: 'YOUR NAME',
+    playerName: 'Player name', skip: 'Skip', saveScore: 'Save score', playAgain: 'Play again',
+
+    calibrate: 'Calibrate',
+    calStep1: 'Hold up a brightly coloured object.',
+    calStep2: 'Tap that object in the camera view.',
+    calStep3: 'Raise the tolerance until the object is fully tinted green.',
+    tolerance: 'Tolerance', cancel: 'Cancel', confirmPlay: 'Confirm and play',
+
+    pause: 'Pause', paused: 'Paused', resume: 'Resume', restart: 'Restart', quitMenu: 'Quit to menu',
+    cameraUnavailable: 'Camera unavailable',
+    cameraUnavailableMsg: 'Allow camera access in your browser settings, or choose another controller.',
+    micUnavailable: 'Microphone unavailable',
+    micUnavailableMsg: 'Allow microphone access in your browser settings, or choose another controller.',
+    ready: 'Ready? Go!', scoreLabel: 'SCORE', micShort: 'MIC',
+    p1Scores: 'P1 scores!', p2Scores: 'P2 scores!',
+    active: 'Active', raiseMarker: 'Raise the marker to act',
+
+    SCORED: ['Radical! Right on the money.', 'Boom — that one counted!', 'Clean hit. Keep it rolling.', 'Nailed it, arcade legend.'],
+    MISSED: ['Bummer. Shake it off.', 'Oof — that one got away.', 'The wall says hello.', 'Close, but no extra life.'],
+    BRICK: ['Smashed!', 'Brick dust everywhere.', 'Demolition mode engaged.', 'Crunch!'],
+    WIN: ['Flawless victory. Roll the credits.', 'Champion behaviour right there.', 'High score energy.', 'You beat the machine!'],
+    LOSE: ['Game over, challenger.', 'The machine wins this round.', 'So close. One more run?', 'Insert coin and take revenge.']
+  },
+
+  es: {
+    seoGameTitle: 'Juega a {g} gratis online — Microgames',
+    seoGameDesc: '{g}: {d} Gratis en el navegador, sin descargas ni cuenta. Incluye otros cinco juegos arcade.',
+    scoresShort: 'Récords',
+    d_classic: 'Dos palas, una pelota. El primero en llegar a cinco.',
+    d_breakout: 'Derriba el muro. Una pelota, sin piedad.',
+    d_juggle: 'Mantén en el aire cada pelota que cae.',
+    d_flappy: 'Pasa por los huecos. Un fallo y vuelves a empezar.',
+    d_dino: 'Salta los obstáculos. Corre todo lo que puedas.',
+    d_jetpack: 'Mantén pulsado para subir, suelta para bajar.',
+    appearance: 'Aspecto',
+    sound: 'Sonido',
+    gameplay: 'Juego',
+    start: 'Empezar',
+    seoTitle: 'Microgames — 6 juegos arcade gratis, sin descargas', seoDesc: 'Juega gratis a Pong, Ladrillos, Malabares, Flappy, Dino Run y Jetpack en el navegador. Sin descargas, sin cuenta y sin anuncios: controla con el dedo, el teclado, la cámara o el micrófono.',
+    tagline: 'Mini arcade',
+    chooseGame: 'Elige un juego', opponent: 'Rival', vsCpu: 'vs CPU', twoPlayers: '2 jugadores',
+    controller: 'Control', settings: 'Ajustes', play: 'Jugar', highScores: 'Récords',
+    language: 'Idioma', audioOn: 'Sonido activado', audioOff: 'Sonido desactivado',
+
+    v_classic: 'Pong', v_breakout: 'Ladrillos', v_juggle: 'Malabares',
+    v_flappy: 'Flappy', v_dino: 'Dino Run', v_jetpack: 'Jetpack',
+
+    c_pointer: 'Toque', c_keyboard: 'Teclas', c_webcam: 'Cámara', c_mic: 'Micro',
+    hint_pointer: 'Muévete para dirigir. Toca o haz clic para actuar. Funciona con dedo y ratón.',
+    hint_keyboard: 'W/S o A/D para dirigir, Espacio para actuar, Esc para pausar. El jugador 2 usa las flechas.',
+    hint_webcam: 'Ten a mano un objeto de color vivo y calibra la cámara en la pantalla siguiente.',
+    hint_mic: 'Haz ruido para dirigir. Más fuerte es más alto: ajusta la sensibilidad en Ajustes.',
+
+    t_retro: 'Retro', t_meadow: 'Pradera', t_neon: 'Neón', t_paper: 'Papel',
+
+    difficulty: 'Dificultad', easy: 'Fácil', medium: 'Media', hard: 'Difícil',
+    theme: 'Tema', announcer: 'Locutor', commentary: 'Comentarios', on: 'sí', off: 'no',
+    gameSpeed: 'Velocidad', slow: 'Lenta', fast: 'Rápida',
+    micSensitivity: 'Sensibilidad del micro', quietRoom: 'Sala silenciosa', loudRoom: 'Sala ruidosa',
+    effects: 'Efectos', music: 'Música', backToMenu: 'Volver al menú',
+
+    rank: 'Puesto', player: 'Jugador', score: 'Puntos', noScores: 'Aún no hay récords. Ve a marcar uno.',
+
+    gameOver: 'Fin del juego', finalScore: 'Puntuación final', yourName: 'TU NOMBRE',
+    playerName: 'Nombre del jugador', skip: 'Omitir', saveScore: 'Guardar', playAgain: 'Jugar otra vez',
+
+    calibrate: 'Calibrar',
+    calStep1: 'Sostén un objeto de color vivo.',
+    calStep2: 'Toca ese objeto en la imagen de la cámara.',
+    calStep3: 'Sube la tolerancia hasta que el objeto quede todo teñido de verde.',
+    tolerance: 'Tolerancia', cancel: 'Cancelar', confirmPlay: 'Confirmar y jugar',
+
+    pause: 'Pausa', paused: 'En pausa', resume: 'Continuar', restart: 'Reiniciar', quitMenu: 'Salir al menú',
+    cameraUnavailable: 'Cámara no disponible',
+    cameraUnavailableMsg: 'Permite el acceso a la cámara en tu navegador o elige otro control.',
+    micUnavailable: 'Micrófono no disponible',
+    micUnavailableMsg: 'Permite el acceso al micrófono en tu navegador o elige otro control.',
+    ready: '¿Listo? ¡Vamos!', scoreLabel: 'PUNTOS', micShort: 'MIC',
+    p1Scores: '¡Punto de J1!', p2Scores: '¡Punto de J2!',
+    active: 'Activo', raiseMarker: 'Sube el objeto para actuar',
+
+    SCORED: ['¡Genial! Justo en el blanco.', '¡Bum, ese contó!', 'Golpe limpio. Sigue así.', '¡Clavado, leyenda del arcade!'],
+    MISSED: ['Vaya. Sacúdete y sigue.', 'Uf, ese se escapó.', 'La pared te saluda.', 'Cerca, pero sin vida extra.'],
+    BRICK: ['¡Destrozado!', 'Polvo de ladrillo por todas partes.', 'Modo demolición activado.', '¡Crac!'],
+    WIN: ['Victoria impecable. Pasa los créditos.', 'Eso es actitud de campeón.', 'Energía de récord.', '¡Le ganaste a la máquina!'],
+    LOSE: ['Fin de la partida, retador.', 'La máquina gana esta ronda.', 'Tan cerca. ¿Otra ronda?', 'Mete una moneda y véngate.']
+  },
+
+  pt: {
+    seoGameTitle: 'Jogue {g} grátis online — Microgames',
+    seoGameDesc: '{g}: {d} Grátis no navegador, sem baixar nada e sem cadastro. Inclui outros cinco jogos de arcade.',
+    scoresShort: 'Recordes',
+    d_classic: 'Duas raquetes, uma bola. Cinco pontos vencem.',
+    d_breakout: 'Derrube a parede. Uma bola, sem perdão.',
+    d_juggle: 'Mantenha no ar todas as bolas que caem.',
+    d_flappy: 'Passe pelos vãos. Errou uma vez, recomeça.',
+    d_dino: 'Pule os obstáculos. Corra o quanto aguentar.',
+    d_jetpack: 'Segure para subir, solte para descer.',
+    appearance: 'Aparência',
+    sound: 'Som',
+    gameplay: 'Jogo',
+    start: 'Começar',
+    seoTitle: 'Microgames — 6 jogos de arcade grátis, sem baixar nada', seoDesc: 'Jogue Pong, Tijolos, Malabares, Flappy, Dino Run e Jetpack de graça no navegador. Sem baixar nada, sem cadastro e sem anúncios: controle por toque, teclado, câmera ou microfone.',
+    tagline: 'Mini fliperama',
+    chooseGame: 'Escolha um jogo', opponent: 'Adversário', vsCpu: 'vs CPU', twoPlayers: '2 jogadores',
+    controller: 'Controle', settings: 'Ajustes', play: 'Jogar', highScores: 'Recordes',
+    language: 'Idioma', audioOn: 'Som ligado', audioOff: 'Som desligado',
+
+    v_classic: 'Pong', v_breakout: 'Tijolos', v_juggle: 'Malabares',
+    v_flappy: 'Flappy', v_dino: 'Dino Run', v_jetpack: 'Jetpack',
+
+    c_pointer: 'Toque', c_keyboard: 'Teclas', c_webcam: 'Câmera', c_mic: 'Microfone',
+    hint_pointer: 'Mova para conduzir. Toque ou clique para agir. Funciona com dedo e mouse.',
+    hint_keyboard: 'W/S ou A/D para conduzir, Espaço para agir, Esc para pausar. O jogador 2 usa as setas.',
+    hint_webcam: 'Pegue um objeto de cor viva e calibre a câmera na próxima tela.',
+    hint_mic: 'Faça barulho para conduzir. Mais alto é mais para cima — ajuste a sensibilidade nos Ajustes.',
+
+    t_retro: 'Retrô', t_meadow: 'Campo', t_neon: 'Neon', t_paper: 'Papel',
+
+    difficulty: 'Dificuldade', easy: 'Fácil', medium: 'Média', hard: 'Difícil',
+    theme: 'Tema', announcer: 'Narrador', commentary: 'Narração', on: 'sim', off: 'não',
+    gameSpeed: 'Velocidade', slow: 'Lenta', fast: 'Rápida',
+    micSensitivity: 'Sensibilidade do microfone', quietRoom: 'Ambiente silencioso', loudRoom: 'Ambiente barulhento',
+    effects: 'Efeitos', music: 'Música', backToMenu: 'Voltar ao menu',
+
+    rank: 'Posição', player: 'Jogador', score: 'Pontos', noScores: 'Ainda não há recordes. Vá marcar um.',
+
+    gameOver: 'Fim de jogo', finalScore: 'Pontuação final', yourName: 'SEU NOME',
+    playerName: 'Nome do jogador', skip: 'Pular', saveScore: 'Salvar', playAgain: 'Jogar de novo',
+
+    calibrate: 'Calibrar',
+    calStep1: 'Segure um objeto de cor viva.',
+    calStep2: 'Toque nesse objeto na imagem da câmera.',
+    calStep3: 'Aumente a tolerância até o objeto ficar todo tingido de verde.',
+    tolerance: 'Tolerância', cancel: 'Cancelar', confirmPlay: 'Confirmar e jogar',
+
+    pause: 'Pausar', paused: 'Pausado', resume: 'Continuar', restart: 'Recomeçar', quitMenu: 'Sair para o menu',
+    cameraUnavailable: 'Câmera indisponível',
+    cameraUnavailableMsg: 'Libere o acesso à câmera no navegador ou escolha outro controle.',
+    micUnavailable: 'Microfone indisponível',
+    micUnavailableMsg: 'Libere o acesso ao microfone no navegador ou escolha outro controle.',
+    ready: 'Preparado? Vai!', scoreLabel: 'PONTOS', micShort: 'MIC',
+    p1Scores: 'Ponto do J1!', p2Scores: 'Ponto do J2!',
+    active: 'Ativo', raiseMarker: 'Levante o objeto para agir',
+
+    SCORED: ['Show! Bem no alvo.', 'Bum — esse valeu!', 'Tacada limpa. Continue assim.', 'Mandou bem, lenda do fliperama.'],
+    MISSED: ['Que pena. Sacode a poeira.', 'Ih, esse escapou.', 'A parede mandou um oi.', 'Perto, mas sem vida extra.'],
+    BRICK: ['Destruído!', 'Poeira de tijolo por todo lado.', 'Modo demolição ativado.', 'Crec!'],
+    WIN: ['Vitória impecável. Sobe os créditos.', 'Isso é postura de campeão.', 'Energia de recorde.', 'Você venceu a máquina!'],
+    LOSE: ['Fim de jogo, desafiante.', 'A máquina leva esta rodada.', 'Quase lá. Mais uma?', 'Coloque uma ficha e se vingue.']
+  },
+
+  it: {
+    seoGameTitle: 'Gioca a {g} gratis online — Microgames',
+    seoGameDesc: '{g}: {d} Gratis nel browser, senza scaricare nulla e senza account. Include altri cinque giochi arcade.',
+    scoresShort: 'Record',
+    d_classic: 'Due racchette, una palla. Vince chi arriva a cinque.',
+    d_breakout: 'Abbatti il muro. Una palla, nessuna pietà.',
+    d_juggle: 'Tieni in aria ogni palla che cade.',
+    d_flappy: 'Passa tra i varchi. Un errore e si ricomincia.',
+    d_dino: 'Salta gli ostacoli. Corri più che puoi.',
+    d_jetpack: 'Tieni premuto per salire, lascia per scendere.',
+    appearance: 'Aspetto',
+    sound: 'Suono',
+    gameplay: 'Gioco',
+    start: 'Inizia',
+    seoTitle: 'Microgames — 6 giochi arcade gratis, senza scaricare', seoDesc: 'Gioca gratis a Pong, Mattoni, Giocoliere, Flappy, Dino Run e Jetpack nel browser. Senza scaricare nulla, senza account e senza pubblicità: comanda con dito, tastiera, fotocamera o microfono.',
+    tagline: 'Mini sala giochi',
+    chooseGame: 'Scegli un gioco', opponent: 'Avversario', vsCpu: 'vs CPU', twoPlayers: '2 giocatori',
+    controller: 'Comando', settings: 'Impostazioni', play: 'Gioca', highScores: 'Record',
+    language: 'Lingua', audioOn: 'Audio attivo', audioOff: 'Audio spento',
+
+    v_classic: 'Pong', v_breakout: 'Mattoni', v_juggle: 'Giocoliere',
+    v_flappy: 'Flappy', v_dino: 'Dino Run', v_jetpack: 'Jetpack',
+
+    c_pointer: 'Tocco', c_keyboard: 'Tasti', c_webcam: 'Fotocamera', c_mic: 'Microfono',
+    hint_pointer: 'Muoviti per guidare. Tocca o clicca per agire. Funziona con dito e mouse.',
+    hint_keyboard: 'W/S o A/D per guidare, Spazio per agire, Esc per la pausa. Il giocatore 2 usa le frecce.',
+    hint_webcam: 'Prendi un oggetto di colore acceso e calibra la fotocamera nella schermata seguente.',
+    hint_mic: 'Fai rumore per guidare. Più forte significa più in alto: regola la sensibilità nelle Impostazioni.',
+
+    t_retro: 'Retro', t_meadow: 'Prato', t_neon: 'Neon', t_paper: 'Carta',
+
+    difficulty: 'Difficoltà', easy: 'Facile', medium: 'Media', hard: 'Difficile',
+    theme: 'Tema', announcer: 'Telecronista', commentary: 'Telecronaca', on: 'sì', off: 'no',
+    gameSpeed: 'Velocità', slow: 'Lenta', fast: 'Veloce',
+    micSensitivity: 'Sensibilità del microfono', quietRoom: 'Stanza silenziosa', loudRoom: 'Stanza rumorosa',
+    effects: 'Effetti', music: 'Musica', backToMenu: 'Torna al menu',
+
+    rank: 'Posizione', player: 'Giocatore', score: 'Punti', noScores: 'Ancora nessun record. Vai a segnarne uno.',
+
+    gameOver: 'Partita finita', finalScore: 'Punteggio finale', yourName: 'IL TUO NOME',
+    playerName: 'Nome del giocatore', skip: 'Salta', saveScore: 'Salva', playAgain: 'Gioca ancora',
+
+    calibrate: 'Calibra',
+    calStep1: 'Tieni in mano un oggetto di colore acceso.',
+    calStep2: "Tocca quell'oggetto nell'immagine della fotocamera.",
+    calStep3: "Alza la tolleranza finché l'oggetto non è tutto verde.",
+    tolerance: 'Tolleranza', cancel: 'Annulla', confirmPlay: 'Conferma e gioca',
+
+    pause: 'Pausa', paused: 'In pausa', resume: 'Riprendi', restart: 'Ricomincia', quitMenu: 'Esci al menu',
+    cameraUnavailable: 'Fotocamera non disponibile',
+    cameraUnavailableMsg: "Consenti l'accesso alla fotocamera nel browser oppure scegli un altro comando.",
+    micUnavailable: 'Microfono non disponibile',
+    micUnavailableMsg: "Consenti l'accesso al microfono nel browser oppure scegli un altro comando.",
+    ready: 'Pronto? Via!', scoreLabel: 'PUNTI', micShort: 'MIC',
+    p1Scores: 'Punto di G1!', p2Scores: 'Punto di G2!',
+    active: 'Attivo', raiseMarker: "Alza l'oggetto per agire",
+
+    SCORED: ['Grande! In pieno centro.', 'Boom — questo conta!', 'Colpo pulito. Continua così.', 'Perfetto, leggenda della sala giochi.'],
+    MISSED: ['Peccato. Scrollatelo di dosso.', 'Ops, questo è scappato.', 'Il muro ti saluta.', 'Vicino, ma niente vita extra.'],
+    BRICK: ['Distrutto!', 'Polvere di mattoni ovunque.', 'Modalità demolizione attiva.', 'Crac!'],
+    WIN: ['Vittoria impeccabile. Manda i titoli.', 'Questo è atteggiamento da campione.', 'Energia da record.', 'Hai battuto la macchina!'],
+    LOSE: ['Partita finita, sfidante.', 'La macchina vince questo round.', 'Così vicino. Un altro giro?', 'Inserisci un gettone e vendicati.']
+  },
+
+  fr: {
+    seoGameTitle: "Joue à {g} gratuitement en ligne — Microgames",
+    seoGameDesc: "{g}: {d} Gratuit dans le navigateur, sans téléchargement ni compte. Cinq autres jeux d'arcade inclus.",
+    scoresShort: 'Records',
+    d_classic: 'Deux raquettes, une balle. Cinq points pour gagner.',
+    d_breakout: 'Abats le mur. Une balle, sans pitié.',
+    d_juggle: "Garde en l'air chaque balle qui tombe.",
+    d_flappy: 'Passe les trouées. Une erreur et tu recommences.',
+    d_dino: 'Saute les obstacles. Cours le plus loin possible.',
+    d_jetpack: 'Maintiens pour monter, relâche pour descendre.',
+    appearance: 'Apparence',
+    sound: 'Son',
+    gameplay: 'Jeu',
+    start: 'Démarrer',
+    seoTitle: "Microgames — 6 jeux d'arcade gratuits, sans téléchargement", seoDesc: "Joue gratuitement à Pong, Briques, Jonglage, Flappy, Dino Run et Jetpack dans le navigateur. Sans téléchargement, sans compte et sans publicité : au doigt, au clavier, à la caméra ou au micro.",
+    tagline: "Mini salle d'arcade",
+    chooseGame: 'Choisis un jeu', opponent: 'Adversaire', vsCpu: 'vs CPU', twoPlayers: '2 joueurs',
+    controller: 'Commande', settings: 'Réglages', play: 'Jouer', highScores: 'Records',
+    language: 'Langue', audioOn: 'Son activé', audioOff: 'Son coupé',
+
+    v_classic: 'Pong', v_breakout: 'Briques', v_juggle: 'Jonglage',
+    v_flappy: 'Flappy', v_dino: 'Dino Run', v_jetpack: 'Jetpack',
+
+    c_pointer: 'Tactile', c_keyboard: 'Touches', c_webcam: 'Caméra', c_mic: 'Micro',
+    hint_pointer: 'Bouge pour diriger. Touche ou clique pour agir. Fonctionne au doigt et à la souris.',
+    hint_keyboard: 'W/S ou A/D pour diriger, Espace pour agir, Échap pour la pause. Le joueur 2 utilise les flèches.',
+    hint_webcam: "Prends un objet de couleur vive et calibre la caméra à l'écran suivant.",
+    hint_mic: 'Fais du bruit pour diriger. Plus fort veut dire plus haut — règle la sensibilité dans les Réglages.',
+
+    t_retro: 'Rétro', t_meadow: 'Prairie', t_neon: 'Néon', t_paper: 'Papier',
+
+    difficulty: 'Difficulté', easy: 'Facile', medium: 'Moyenne', hard: 'Difficile',
+    theme: 'Thème', announcer: 'Commentateur', commentary: 'Commentaires', on: 'oui', off: 'non',
+    gameSpeed: 'Vitesse', slow: 'Lente', fast: 'Rapide',
+    micSensitivity: 'Sensibilité du micro', quietRoom: 'Pièce calme', loudRoom: 'Pièce bruyante',
+    effects: 'Effets', music: 'Musique', backToMenu: 'Retour au menu',
+
+    rank: 'Rang', player: 'Joueur', score: 'Points', noScores: "Aucun record. À toi d'en poser un.",
+
+    gameOver: 'Partie terminée', finalScore: 'Score final', yourName: 'TON NOM',
+    playerName: 'Nom du joueur', skip: 'Passer', saveScore: 'Enregistrer', playAgain: 'Rejouer',
+
+    calibrate: 'Calibrer',
+    calStep1: 'Tiens un objet de couleur vive.',
+    calStep2: "Touche cet objet dans l'image de la caméra.",
+    calStep3: "Augmente la tolérance jusqu'à ce que l'objet soit entièrement vert.",
+    tolerance: 'Tolérance', cancel: 'Annuler', confirmPlay: 'Confirmer et jouer',
+
+    pause: 'Pause', paused: 'En pause', resume: 'Reprendre', restart: 'Recommencer', quitMenu: 'Quitter vers le menu',
+    cameraUnavailable: 'Caméra indisponible',
+    cameraUnavailableMsg: "Autorise l'accès à la caméra dans ton navigateur ou choisis une autre commande.",
+    micUnavailable: 'Micro indisponible',
+    micUnavailableMsg: "Autorise l'accès au micro dans ton navigateur ou choisis une autre commande.",
+    ready: 'Prêt ? Go !', scoreLabel: 'POINTS', micShort: 'MIC',
+    p1Scores: 'Point pour J1 !', p2Scores: 'Point pour J2 !',
+    active: 'Actif', raiseMarker: "Lève l'objet pour agir",
+
+    SCORED: ['Excellent ! En plein dans le mille.', 'Boum — celui-là compte !', 'Frappe nette. Continue.', "Parfait, légende de l'arcade."],
+    MISSED: ['Dommage. Secoue-toi.', "Aïe, celui-là s'est échappé.", 'Le mur te dit bonjour.', 'Juste, mais pas de vie en plus.'],
+    BRICK: ['Pulvérisé !', 'De la poussière de brique partout.', 'Mode démolition activé.', 'Crac !'],
+    WIN: ['Victoire impeccable. Lance le générique.', "Ça, c'est un comportement de champion.", 'Énergie de record.', 'Tu as battu la machine !'],
+    LOSE: ['Partie terminée, challenger.', 'La machine gagne ce round.', 'Si près. Encore une ?', 'Mets une pièce et prends ta revanche.']
+  }
+};
+
+/** Fills {g} (game name) and {d} (its one-line description) in a template. */
+function tFill(key, game) {
+  return t(key)
+    .replace('{g}', t(game.key))
+    .replace('{d}', t('d_' + game.id.toLowerCase()));
+}
+
+function t(key) {
+  var pack = I18N[settings.lang] || I18N.en;
+  var value = pack[key];
+  return value === undefined ? (I18N.en[key] === undefined ? key : I18N.en[key]) : value;
+}
+
+var lastLine = '';
+function commentaryFor(event) {
+  var pool = t(event);
+  if (!Array.isArray(pool) || !pool.length) return '';
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && pick === lastLine) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+  lastLine = pick;
+  return pick;
+}
+/* ------------------------------------------------------------
+   6b. Iconography
+   Emoji render differently on every platform and fight the arcade
+   look, so the interface draws its own: one 24-unit grid, square
+   caps, right angles, everything inheriting the theme colour.
+   ------------------------------------------------------------ */
+var SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgNode(tag, attrs) {
+  var node = document.createElementNS(SVG_NS, tag);
+  Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+  return node;
+}
+
+var ICONS = {
+  play:     { fill: ['M8 5 L19 12 L8 19 Z'] },
+  pause:    { fill: ['M8 5 h3 v14 h-3 z', 'M14 5 h3 v14 h-3 z'] },
+  trophy:   { stroke: ['M7 4 h10 v5 l-5 4 l-5 -4 z', 'M12 13 v4', 'M8 19 h8',
+                       'M7 5 H4 v3 h3', 'M17 5 h3 v3 h-3'] },
+  sliders:  { stroke: ['M4 8 h16', 'M4 16 h16'],
+              fill: ['M8 5 h3 v6 h-3 z', 'M14 13 h3 v6 h-3 z'] },
+  speaker:  { stroke: ['M4 9 h3 l4 -4 v14 l-4 -4 H4 z', 'M16 9 v6', 'M19 7 v10'] },
+  mute:     { stroke: ['M4 9 h3 l4 -4 v14 l-4 -4 H4 z', 'M16 9 l5 6', 'M21 9 l-5 6'] },
+  note:     { stroke: ['M10 17 V6 l7 -2 v11'], fill: ['M6 15 h4 v4 h-4 z', 'M13 13 h4 v4 h-4 z'] },
+  speech:   { stroke: ['M4 5 h16 v10 H10 l-4 4 v-4 H4 z'] },
+  cursor:   { fill: ['M6 4 L6 18 L10 14 L13 20 L15.5 19 L12.5 13 L18 13 Z'] },
+  keyboard: { stroke: ['M2 7 h20 v10 H2 z', 'M6 11 h1', 'M10 11 h1', 'M14 11 h1', 'M18 11 h1', 'M8 14 h8'] },
+  camera:   { stroke: ['M3 8 h4 l2 -2 h6 l2 2 h4 v10 H3 z', 'M10 12 h4 v4 h-4 z'] },
+  mic:      { stroke: ['M10 3 h4 v9 h-4 z', 'M7 11 v2 h10 v-2', 'M12 15 v4', 'M9 19 h6'] },
+  back:     { stroke: ['M11 6 L5 12 L11 18', 'M5 12 h14'] },
+  check:    { stroke: ['M5 12 l5 5 l9 -9'] }
+};
+
+function icon(name) {
+  var spec = ICONS[name];
+  var svg = svgNode('svg', {
+    class: 'ico', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false'
+  });
+  (spec.stroke || []).forEach(function (d) {
+    svg.appendChild(svgNode('path', {
+      d: d, fill: 'none', stroke: 'currentColor', 'stroke-width': '2.2',
+      'stroke-linecap': 'square', 'stroke-linejoin': 'miter'
+    }));
+  });
+  (spec.fill || []).forEach(function (d) {
+    svg.appendChild(svgNode('path', { d: d, fill: 'currentColor' }));
+  });
+  return svg;
+}
+
+/* ------------------------------------------------------------
+   6c. Game previews
+   Each tile shows the shape of its own game instead of a generic
+   pictogram, so the board is readable before you press Play.
+   ------------------------------------------------------------ */
+var PREVIEWS = {
+  // [x, y, w, h, isPlayerPiece]
+  CLASSIC:  [[2, 5, 3, 12, 0], [43, 9, 3, 12, 0], [22, 12, 4, 4, 1]],
+  BREAKOUT: [[4, 3, 8, 3, 0], [14, 3, 8, 3, 0], [24, 3, 8, 3, 0], [34, 3, 8, 3, 0],
+             [4, 8, 8, 3, 0], [14, 8, 8, 3, 0], [24, 8, 8, 3, 0], [34, 8, 8, 3, 0],
+             [22, 16, 4, 4, 0], [16, 23, 14, 3, 1]],
+  JUGGLE:   [[8, 3, 5, 5, 0], [22, 11, 5, 5, 0], [34, 5, 5, 5, 0], [14, 23, 18, 3, 1]],
+  FLAPPY:   [[30, 0, 7, 9, 0], [30, 17, 7, 9, 0], [42, 0, 7, 5, 0], [42, 13, 7, 13, 0],
+             [10, 11, 5, 5, 1]],
+  DINO:     [[0, 23, 48, 3, 0], [32, 15, 5, 8, 0], [42, 17, 4, 6, 0], [9, 12, 6, 11, 1]],
+  JETPACK:  [[30, 0, 5, 11, 0], [40, 15, 5, 11, 0], [9, 10, 8, 5, 1], [4, 12, 4, 3, 2]]
+};
+
+function preview(variantId) {
+  var svg = svgNode('svg', {
+    class: 'preview', viewBox: '0 0 48 26', 'aria-hidden': 'true',
+    focusable: 'false', preserveAspectRatio: 'xMidYMid meet'
+  });
+  PREVIEWS[variantId].forEach(function (r) {
+    svg.appendChild(svgNode('rect', {
+      x: r[0], y: r[1], width: r[2], height: r[3], rx: '1',
+      class: r[4] === 1 ? 'pv-player' : r[4] === 2 ? 'pv-spark' : 'pv-prop'
+    }));
+  });
+  return svg;
+}
+/* ------------------------------------------------------------
+   7. DOM helpers
+   ------------------------------------------------------------ */
+var app = document.getElementById('app');
+var backdrop = document.getElementById('backdrop');
+
+function el(tag, props, children) {
+  var node = document.createElement(tag);
+  if (props) {
+    Object.keys(props).forEach(function (key) {
+      var value = props[key];
+      if (value === null || value === undefined || value === false) return;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key === 'style') node.setAttribute('style', value);
+      else if (key.slice(0, 2) === 'on') node.addEventListener(key.slice(2).toLowerCase(), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    });
+  }
+  (children || []).forEach(function (child) {
+    if (child === null || child === undefined || child === false) return;
+    node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+  });
+  return node;
+}
+
+/** Three variants — primary, default, quiet — instead of a palette of button colours. */
+function button(label, variant, onClick, opts) {
+  opts = opts || {};
+  var cls = 'btn';
+  if (variant === 'primary') cls += ' btn--primary';
+  else if (variant === 'quiet') cls += ' btn--quiet';
+  if (opts.block) cls += ' btn--block';
+  if (opts.size) cls += ' btn--' + opts.size;
+
+  var props = { class: cls, type: 'button', onClick: onClick };
+  if (opts.disabled) props.disabled = true;
+  if (opts.pressed !== undefined) props['aria-pressed'] = String(opts.pressed);
+  if (opts.label) props['aria-label'] = opts.label;
+  if (opts.id) props.id = opts.id;
+  return el('button', props, [
+    opts.glyph
+      ? (typeof opts.glyph === 'string'
+          ? el('span', { 'aria-hidden': 'true', text: opts.glyph })
+          : opts.glyph)
+      : null,
+    el('span', { text: label })
+  ]);
+}
+
+function card(className, children) {
+  return el('div', { class: 'card ' + (className || '') }, children);
+}
+
+function section(title, children) {
+  return el('div', { class: 'section' },
+    [title ? el('p', { class: 'eyebrow', text: title }) : null].concat(children));
+}
+
+/* ------------------------------------------------------------
+   8. Theme application — the skin drives the whole interface
+   ------------------------------------------------------------ */
+var CSS_VARS = {
+  uiAppBg: '--app-bg', uiSurface: '--surface', uiSurfaceAlt: '--surface-alt',
+  uiInk: '--ink', uiMuted: '--muted', uiAccent: '--accent',
+  uiAccentInk: '--accent-ink', uiAccentLip: '--accent-lip',
+  uiBorder: '--border', uiLip: '--lip-color'
+};
+
+function applyTheme() {
+  var conf = theme();
+  Object.keys(CSS_VARS).forEach(function (key) {
+    document.documentElement.style.setProperty(CSS_VARS[key], conf[key]);
+  });
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', conf.uiAppBg);
+
+  backdrop.innerHTML = '';
+  if (settings.theme !== 'AMBER') return;
+  backdrop.appendChild(el('div', { class: 'cloud', style: 'top:6%;left:8%;width:96px;height:48px' }));
+  backdrop.appendChild(el('div', { class: 'cloud', style: 'top:14%;right:12%;width:128px;height:56px' }));
+  backdrop.appendChild(el('div', { class: 'ground' }));
+  ['10%', '25%', '78%', '90%'].forEach(function (left) {
+    backdrop.appendChild(el('div', { class: 'tree', style: 'left:' + left },
+      [el('i'), el('i'), el('i'), el('i')]));
+  });
+}
+
+/* ------------------------------------------------------------
+   9. Head metadata, kept in step with the chosen language
+   ------------------------------------------------------------ */
+function pageUrl(langId, gameId) {
+  var params = [];
+  if (gameId) {
+    params.push('game=' + VARIANTS.filter(function (v) { return v.id === gameId; })[0].slug);
+  }
+  if (langId !== 'en') params.push('lang=' + langId);
+  return SITE_URL + (params.length ? '?' + params.join('&') : '');
+}
+
+function applySeo() {
+  var lang = LANGS.filter(function (l) { return l.id === settings.lang; })[0] || LANGS[0];
+  var game = session.pageGame
+    ? VARIANTS.filter(function (v) { return v.id === session.pageGame; })[0]
+    : null;
+  var url = pageUrl(lang.id, session.pageGame);
+  var title = game ? tFill('seoGameTitle', game) : t('seoTitle');
+  var description = game ? tFill('seoGameDesc', game) : t('seoDesc');
+
+  document.documentElement.setAttribute('lang', lang.tag);
+  document.title = title;
+  setMeta('name', 'description', description);
+  setMeta('property', 'og:title', title);
+  setMeta('property', 'og:description', description);
+  setMeta('property', 'og:url', url);
+  setMeta('property', 'og:locale', lang.ogLocale);
+  setMeta('name', 'twitter:title', title);
+  setMeta('name', 'twitter:description', description);
+
+  /* hreflang has to point at this page in each language, not always at the home page. */
+  LANGS.forEach(function (l) {
+    var tag = document.querySelector('link[rel="alternate"][hreflang="' + l.tag + '"]');
+    if (tag) tag.setAttribute('href', pageUrl(l.id, session.pageGame));
+  });
+  var fallback = document.querySelector('link[hreflang="x-default"]');
+  if (fallback) fallback.setAttribute('href', pageUrl('en', session.pageGame));
+
+  var canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.setAttribute('href', url);
+
+  /* Rewriting the URL is a nicety for sharing, never a requirement. Sandboxed
+     frames (about:srcdoc, srcdoc previews, sandbox="" iframes) reject it, and
+     that must not take the interface down with it. */
+  if (window.history && window.history.replaceState && /^https?:$/.test(window.location.protocol)) {
+    try {
+      var query = pageUrl(lang.id, session.pageGame).slice(SITE_URL.length);
+      window.history.replaceState(null, '', window.location.pathname + query + window.location.hash);
+    } catch (e) { /* not permitted in this context */ }
+  }
+}
+
+function setMeta(attr, name, value) {
+  var tag = document.querySelector('meta[' + attr + '="' + name + '"]');
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attr, name);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', value);
+}
+
+/* ------------------------------------------------------------
+   10. Screen router
+   ------------------------------------------------------------ */
+var screens = {};
+var teardown = null;
+var restoreFocus = null;
+
+function go(name) {
+  if (teardown) { teardown(); teardown = null; }
+  app.innerHTML = '';
+  applyTheme();
+  applySeo();
+  screens[name]();
+  if (restoreFocus) {
+    var target = document.querySelector(restoreFocus);
+    restoreFocus = null;
+    if (target) target.focus();
+  }
+}
+
+/* ------------------------------------------------------------
+   11. Utility row — language, theme and sound, always one tap away
+   ------------------------------------------------------------ */
+function utilityRow() {
+  var langs = el('div', { class: 'seg', role: 'group', 'aria-label': t('language') },
+    LANGS.map(function (l) {
+      return el('button', {
+        type: 'button', text: l.code, title: l.name, 'aria-label': l.name,
+        'data-lang': l.id, 'aria-pressed': String(settings.lang === l.id),
+        onClick: function () {
+          if (settings.lang === l.id) return;
+          settings.lang = l.id;
+          saveSettings();
+          restoreFocus = '[data-lang="' + l.id + '"]';
+          go('menu');
+        }
+      });
+    }));
+
+  var themes = el('div', { class: 'dots', role: 'group', 'aria-label': t('theme') },
+    Object.keys(THEMES).map(function (id) {
+      var conf = THEMES[id];
+      return el('button', {
+        class: 'dot', type: 'button', title: t(conf.labelKey), 'aria-label': t(conf.labelKey),
+        'data-theme-id': id, 'aria-pressed': String(settings.theme === id),
+        style: 'background:' + conf.uiAccent,
+        onClick: function () {
+          if (settings.theme === id) return;
+          settings.theme = id;
+          saveSettings();
+          syncMusic();
+          restoreFocus = '[data-theme-id="' + id + '"]';
+          go('menu');
+        }
+      });
+    }));
+
+  var sound = el('button', {
+    class: 'icon-btn', id: 'sound-toggle', type: 'button',
+    title: anyAudioOn() ? t('audioOn') : t('audioOff'),
+    'aria-label': anyAudioOn() ? t('audioOn') : t('audioOff'),
+    'aria-pressed': String(anyAudioOn()),
+    onClick: function () {
+      resumeAudio();
+      toggleAllAudio();
+      restoreFocus = '#sound-toggle';
+      go('menu');
+    }
+  }, [icon(anyAudioOn() ? 'speaker' : 'mute')]);
+
+  return el('div', { class: 'utility rise' }, [langs, el('div', { class: 'spacer' }), themes, sound]);
+}
+
+/* ------------------------------------------------------------
+   12. Main menu — one card, one obvious next step
+   ------------------------------------------------------------ */
+screens.menu = function () {
+  app.appendChild(utilityRow());
+  app.appendChild(el('div', { class: 'wordmark rise' }, [
+    el('h1', { text: 'MICROGAMES' }),
+    el('span', { class: 'tagline', text: t('tagline') })
+  ]));
+
+  var blurb = el('p', { class: 'blurb' });
+  var hint = el('p', { class: 'hint rise' });
+  var versusHost = el('div');
+  var tileButtons = {};
+  var controlButtons = {};
+
+  /* Selecting never rebuilds the screen: state changes in place, focus survives. */
+  function sync() {
+    VARIANTS.forEach(function (v) {
+      tileButtons[v.id].setAttribute('aria-pressed', String(session.variant === v.id));
+    });
+    CONTROLS.forEach(function (c) {
+      controlButtons[c.id].setAttribute('aria-pressed', String(session.control === c.id));
+    });
+    var current = VARIANTS.filter(function (v) { return v.id === session.variant; })[0];
+    blurb.replaceChildren(
+      el('b', { text: t(current.key) }),
+      document.createTextNode(' — ' + t('d_' + current.id.toLowerCase()))
+    );
+    hint.textContent = controlHint(session.control);
+    versusHost.replaceChildren();
+    if (session.variant === 'CLASSIC') versusHost.appendChild(versusPicker());
+  }
+
+  function versusPicker() {
+    function pick(labelKey, mode) {
+      return button(t(labelKey), 'default', function () {
+        session.playerMode = mode;
+        sync();
+      }, { size: 'sm', block: true, pressed: session.playerMode === mode });
+    }
+    return section(t('opponent'), [
+      el('div', { class: 'split' }, [pick('vsCpu', 'VS_CPU'), pick('twoPlayers', 'PVP_LOCAL')])
+    ]);
+  }
+
+  var tiles = el('div', { class: 'tiles' }, VARIANTS.map(function (v) {
+    var tile = el('button', {
+      class: 'tile', type: 'button', 'aria-pressed': 'false',
+      onClick: function () { session.variant = v.id; sync(); }
+    }, [
+      preview(v.id),
+      el('span', { text: t(v.key) })
+    ]);
+    tileButtons[v.id] = tile;
+    return tile;
+  }));
+
+  var controls = el('div', { class: 'quad' }, CONTROLS.map(function (c) {
+    var btn = button(t(c.key), 'default', function () {
+      session.control = c.id;
+      if (c.id !== 'WEBCAM') session.tracker = null;
+      sync();
+    }, { size: 'sm', block: true, glyph: icon(c.icon), pressed: false });
+    controlButtons[c.id] = btn;
+    return btn;
+  }));
+
+  app.appendChild(card('rise', [
+    section(t('chooseGame'), [tiles, blurb]),
+    versusHost,
+    section(t('controller'), [controls])
+  ]));
+
+  app.appendChild(el('div', { class: 'rise', style: 'width:100%;max-width:560px;display:flex;flex-direction:column;gap:10px' }, [
+    button(t('play'), 'primary', startGame, { block: true, size: 'cta', glyph: icon('play'), label: t('play'), id: 'play' }),
+    el('div', { class: 'split' }, [
+      button(t('scoresShort'), 'quiet', function () { session.boardFilter = session.variant; go('leaderboard'); }, { block: true, size: 'sm', glyph: icon('trophy') }),
+      button(t('settings'), 'quiet', function () { go('settings'); }, { block: true, size: 'sm', glyph: icon('sliders') })
+    ])
+  ]));
+
+  app.appendChild(hint);
+  sync();
+};
+
+function controlHint(control) {
+  if (control === 'POINTER') return t('hint_pointer');
+  if (control === 'KEYBOARD') return t('hint_keyboard');
+  if (control === 'WEBCAM') return t('hint_webcam');
+  return t('hint_mic');
+}
+
+/* ------------------------------------------------------------
+   13. Settings — only what is not already on the home screen
+   ------------------------------------------------------------ */
+screens.settings = function () {
+  function update(patch, focus) {
+    Object.assign(settings, patch);
+    saveSettings();
+    syncMusic();
+    restoreFocus = focus || null;
+    go('settings');
+  }
+
+  var difficulty = el('div', { class: 'split', style: 'grid-template-columns:repeat(3,1fr)' },
+    [['EASY', 'easy'], ['MEDIUM', 'medium'], ['HARD', 'hard']].map(function (pair) {
+      return button(t(pair[1]), 'default', function () {
+        update({ difficulty: pair[0] }, '[data-diff="' + pair[0] + '"]');
+      }, { size: 'sm', block: true, pressed: settings.difficulty === pair[0], id: null });
+    }).map(function (btn, i) {
+      btn.setAttribute('data-diff', ['EASY', 'MEDIUM', 'HARD'][i]);
+      return btn;
+    }));
+
+  function slider(id, labelKey, min, max, step, value, readout, lowKey, highKey, onChange) {
+    return el('div', { class: 'field' }, [
+      el('div', { class: 'field-head' }, [
+        el('label', { for: id, class: 'eyebrow', style: 'margin:0', text: t(labelKey) }),
+        el('span', { class: 'readout', text: readout })
+      ]),
+      el('input', {
+        type: 'range', id: id, min: min, max: max, step: step, value: String(value),
+        onInput: function (e) { onChange(e.target.value, '#' + id); }
+      }),
+      el('div', { class: 'scale' }, [el('span', { text: t(lowKey) }), el('span', { text: t(highKey) })])
+    ]);
+  }
+
+  app.appendChild(card('rise', [
+    section(t('gameplay'), [
+      el('p', { class: 'eyebrow', style: 'margin:0 0 8px;opacity:.8', text: t('difficulty') }),
+      difficulty,
+      el('div', { style: 'height:14px' }),
+      slider('speed', 'gameSpeed', '0.5', '2', '0.1', settings.speedMultiplier,
+        settings.speedMultiplier.toFixed(1) + '×', 'slow', 'fast',
+        function (v, focus) { update({ speedMultiplier: parseFloat(v) }, focus); })
+    ]),
+    section(t('sound'), [
+      el('div', { class: 'split' }, [
+        button(t('effects'), 'default', function () {
+          resumeAudio();
+          update({ soundOn: !settings.soundOn }, '#fx');
+        }, { block: true, size: 'sm', glyph: icon(settings.soundOn ? 'speaker' : 'mute'), pressed: settings.soundOn, id: 'fx' }),
+        button(t('music'), 'default', function () {
+          resumeAudio();
+          update({ musicOn: !settings.musicOn }, '#music');
+        }, { block: true, size: 'sm', glyph: icon('note'), pressed: settings.musicOn, id: 'music' })
+      ]),
+      el('div', { style: 'height:10px' }),
+      button(t('commentary'), 'default', function () {
+        update({ commentary: !settings.commentary }, '#narrator');
+      }, { block: true, size: 'sm', glyph: icon('speech'), pressed: settings.commentary, id: 'narrator' })
+    ]),
+    section(t('c_mic'), [
+      slider('mic', 'micSensitivity', '1', '100', '1', settings.micSensitivity,
+        settings.micSensitivity + '%', 'quietRoom', 'loudRoom',
+        function (v, focus) { update({ micSensitivity: Number(v) }, focus); })
+    ]),
+    button(t('backToMenu'), 'quiet', function () { go('menu'); }, { block: true, glyph: icon('back') })
+  ]));
+};
+
+/* ------------------------------------------------------------
+   14. Leaderboard
+   ------------------------------------------------------------ */
+screens.leaderboard = function () {
+  /* Scores are only comparable inside one game — a Dino Run distance of 900
+     is not a better result than winning a Pong match 5–3. So the board is
+     filtered by game rather than pooling everything into one ranking. */
+  if (!session.boardFilter) session.boardFilter = session.variant;
+
+  var list = el('div', { class: 'board-scroll' });
+
+  var filters = el('div', { class: 'filters', role: 'group', 'aria-label': t('chooseGame') },
+    VARIANTS.map(function (v) {
+      return el('button', {
+        type: 'button', text: t(v.key), 'data-filter': v.id,
+        'aria-pressed': String(session.boardFilter === v.id),
+        onClick: function () {
+          session.boardFilter = v.id;
+          filters.querySelectorAll('button').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === v.id));
+          });
+          fill();
+        }
+      });
+    }));
+
+  function fill() {
+    var entries = leaderboard.filter(function (e) { return e.variant === session.boardFilter; });
+    if (!entries.length) {
+      list.replaceChildren(el('p', { class: 'empty', text: t('noScores') }));
+      return;
+    }
+    list.replaceChildren.apply(list, entries.map(function (entry, i) {
+      return el('div', { class: 'entry' }, [
+        el('span', { class: 'place', text: String(i + 1) }),
+        el('span', { class: 'who' }, [
+          document.createTextNode(entry.name),
+          el('small', { text: formatDate(entry.date) })
+        ]),
+        el('span', { class: 'pts', text: String(entry.score) })
+      ]);
+    }));
+  }
+
+  app.appendChild(card('board rise', [
+    el('p', { class: 'eyebrow', style: 'margin:0', text: t('highScores') }),
+    filters,
+    list,
+    button(t('backToMenu'), 'quiet', function () { go('menu'); }, { block: true, glyph: icon('back') })
+  ]));
+
+  fill();
+};
+
+function formatDate(ms) {
+  try {
+    var lang = LANGS.filter(function (l) { return l.id === settings.lang; })[0] || LANGS[0];
+    return new Date(ms).toLocaleDateString(lang.tag, { day: 'numeric', month: 'short' });
+  } catch (e) {
+    return '';
+  }
+}
+
+/* ------------------------------------------------------------
+   15. Game over
+   ------------------------------------------------------------ */
+screens.gameover = function () {
+  var input = el('input', {
+    class: 'name-input', type: 'text', maxlength: '10', placeholder: t('yourName'),
+    value: session.playerName, 'aria-label': t('playerName'),
+    onInput: function (e) {
+      session.playerName = e.target.value;
+      save.disabled = e.target.value.trim().length === 0;
+    },
+    onKeydown: function (e) { if (e.key === 'Enter' && session.playerName.trim()) saveScore(); }
+  });
+
+  var save = button(t('saveScore'), 'primary', saveScore,
+    { block: true, disabled: session.playerName.trim().length === 0 });
+
+  function saveScore() {
+    var name = session.playerName.trim().toUpperCase().slice(0, 10);
+    if (!name) return;
+    writeStore(STORE_NAME, name);
+    session.boardFilter = session.variant;
+    leaderboard = leaderboard.concat([{
+      id: String(Date.now()), name: name, score: session.finalScore,
+      variant: session.variant, date: Date.now()
+    }]).sort(function (a, b) { return b.score - a.score; }).slice(0, 50);
+    writeStore(STORE_BOARD, leaderboard);
+    go('leaderboard');
+  }
+
+  app.appendChild(card('rise', [
+    el('div', { class: 'big-score' }, [
+      el('small', { text: t('gameOver') }),
+      el('strong', { text: String(session.finalScore) })
+    ]),
+    input,
+    save,
+    el('div', { class: 'split' }, [
+      button(t('playAgain'), 'default', startGame, { block: true, size: 'sm', glyph: icon('play') }),
+      button(t('skip'), 'quiet', function () { session.playerName = ''; go('menu'); }, { block: true, size: 'sm' })
+    ])
+  ]));
+
+  app.lastChild.style.maxWidth = '380px';
+  input.focus();
+};
+
+/* ------------------------------------------------------------
+   16. Webcam calibration
+   ------------------------------------------------------------ */
+screens.calibrate = function () {
+  var stream = null, raf = 0, sampled = null, tolerance = 40;
+
+  var canvas = el('canvas', { width: String(VIDEO_WIDTH), height: String(VIDEO_HEIGHT) });
+  var video = el('video', { playsinline: true, muted: true, class: 'sr-only' });
+  var swatch = el('div', { class: 'swatch-chip', style: 'display:none' });
+  var confirm = button(t('confirmPlay'), 'primary', function () {
+    if (!sampled) return;
+    session.tracker = { targetColor: sampled, tolerance: tolerance };
+    startGame();
+  }, { block: true, disabled: true });
+
+  var toleranceOut = el('span', { class: 'readout', text: String(tolerance) });
+  var cctx = canvas.getContext('2d', { willReadFrequently: true });
+
+  function sampleAt(clientX, clientY) {
+    var rect = canvas.getBoundingClientRect();
+    var x = Math.floor((clientX - rect.left) * (canvas.width / rect.width));
+    var y = Math.floor((clientY - rect.top) * (canvas.height / rect.height));
+    if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+    var data = cctx.getImageData(x, y, 1, 1).data;
+    sampled = { r: data[0], g: data[1], b: data[2] };
+    swatch.style.display = 'block';
+    swatch.style.background = 'rgb(' + sampled.r + ',' + sampled.g + ',' + sampled.b + ')';
+    confirm.disabled = false;
+  }
+
+  canvas.addEventListener('click', function (e) { sampleAt(e.clientX, e.clientY); });
+  canvas.addEventListener('touchstart', function (e) {
+    e.preventDefault();
+    sampleAt(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  var panel = card('rise', [
+    el('p', { class: 'eyebrow', style: 'margin:0', text: t('calibrate') }),
+    el('ol', { class: 'cal-steps' }, [
+      el('li', { text: t('calStep1') }),
+      el('li', { text: t('calStep2') }),
+      el('li', { text: t('calStep3') })
+    ]),
+    el('div', { class: 'cal-frame' }, [video, canvas, swatch]),
+    el('div', { class: 'field' }, [
+      el('div', { class: 'field-head' }, [
+        el('label', { for: 'tol', class: 'eyebrow', style: 'margin:0', text: t('tolerance') }),
+        toleranceOut
+      ]),
+      el('input', {
+        type: 'range', id: 'tol', min: '10', max: '150', value: '40',
+        onInput: function (e) { tolerance = Number(e.target.value); toleranceOut.textContent = e.target.value; }
+      })
+    ]),
+    confirm,
+    button(t('cancel'), 'quiet', function () { go('menu'); }, { block: true, size: 'sm' })
+  ]);
+  panel.style.maxWidth = '400px';
+  app.appendChild(panel);
+
+  function draw() {
+    if (video.readyState >= 2) {
+      cctx.save();
+      cctx.scale(-1, 1);
+      cctx.translate(-canvas.width, 0);
+      cctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      cctx.restore();
+
+      if (sampled) {
+        var frame = cctx.getImageData(0, 0, canvas.width, canvas.height);
+        var px = frame.data;
+        for (var i = 0; i < px.length; i += 4) {
+          if (colorMatches(px[i], px[i + 1], px[i + 2], sampled, tolerance)) {
+            px[i] = px[i] / 2;
+            px[i + 1] = (px[i + 1] + 255) / 2;
+            px[i + 2] = px[i + 2] / 2;
+          }
+        }
+        cctx.putImageData(frame, 0, 0);
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+
+  requestCamera()
+    .then(function (s) {
+      stream = s;
+      video.srcObject = s;
+      return video.play();
+    })
+    .then(function () { raf = requestAnimationFrame(draw); })
+    .catch(function () {
+      panel.replaceChildren(
+        el('h3', { style: 'margin:0;font-size:1rem;text-transform:uppercase;letter-spacing:.1em', text: t('cameraUnavailable') }),
+        el('p', { class: 'hint', style: 'margin:0', text: t('cameraUnavailableMsg') }),
+        button(t('backToMenu'), 'quiet', function () { go('menu'); }, { block: true, glyph: icon('back') })
+      );
+    });
+
+  teardown = function () {
+    cancelAnimationFrame(raf);
+    if (stream) stream.getTracks().forEach(function (track) { track.stop(); });
+    video.srcObject = null;
+  };
+};
+
+/* ------------------------------------------------------------
+   17. Entry point for a run
+   ------------------------------------------------------------ */
+function startGame() {
+  resumeAudio();
+  syncMusic();
+  if (session.control === 'WEBCAM' && !session.tracker) go('calibrate');
+  else go('play');
+}
+/* ------------------------------------------------------------
+   17. The game
+   ------------------------------------------------------------ */
+screens.play = function () {
+  var canvas = el('canvas', { id: 'stage', width: String(GAME_WIDTH), height: String(GAME_HEIGHT) });
+  var ctx2d = canvas.getContext('2d');
+  var video = el('video', { playsinline: true, muted: true, class: 'sr-only' });
+  var commentaryBox = el('div', { class: 'commentary show' }, [el('span', { text: t('ready') })]);
+  var overlayHost = el('div');
+  var pauseBtn = el('button', {
+    type: 'button', 'aria-label': t('pause'), title: t('pause'),
+    onClick: function () { togglePause(true); }
+  }, [icon('pause')]);
+
+  var screen = el('div', { class: 'screen' },
+    [canvas, commentaryBox, el('div', { class: 'hud' }, [pauseBtn]), overlayHost]);
+  app.appendChild(el('div', { class: 'stagewrap rise' }, [
+    el('div', { class: 'cabinet' }, [screen]),
+    el('p', { class: 'hint', text: controlHint(session.control) })
+  ]));
+  app.appendChild(video);
+
+  /* --- run state --------------------------------------------------- */
+  var variant = session.variant;
+  var conf = diff();
+  var baseSpeed = INITIAL_SPEED * settings.speedMultiplier * conf.speedMult;
+
+  var G = {
+    balls: [], bricks: [], particles: [],
+    p1: { x: 0, y: 0, width: 0, height: 0, score: 0, vy: 0 },
+    p2: { x: 0, y: 0, width: 0, height: 0, score: 0, vy: 0 },
+    spawnTimer: 0, scoreAcc: 0, goalText: null, goalTimer: 0, over: false
+  };
+
+  var paused = false;
+  var raf = 0, lastTime = 0, accumulator = 0;
+
+  /* --- input ------------------------------------------------------- */
+  var keys = {};
+  var pointerActive = false, pointerX = null, pointerY = null;
+  var prevAction = false;
+  var mic = null, micLevel = 0;
+  var camStream = null, camReady = false, centroid = null;
+  var trackCanvas = document.createElement('canvas');
+  trackCanvas.width = VIDEO_WIDTH; trackCanvas.height = VIDEO_HEIGHT;
+  var trackCtx = trackCanvas.getContext('2d', { willReadFrequently: true });
+
+  var GAME_KEYS = { Space: 1, ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1 };
+
+  function onKeyDown(e) {
+    if (e.code === 'Escape') { togglePause(!paused); return; }
+    if (GAME_KEYS[e.code]) e.preventDefault();
+    keys[e.code] = true;
+  }
+  function onKeyUp(e) { keys[e.code] = false; }
+
+  function canvasPoint(e) {
+    var rect = canvas.getBoundingClientRect();
+    pointerX = (e.clientX - rect.left) * (GAME_WIDTH / rect.width);
+    pointerY = (e.clientY - rect.top) * (GAME_HEIGHT / rect.height);
+  }
+  function onPointerDown(e) { canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); pointerActive = true; canvasPoint(e); }
+  function onPointerMove(e) { canvasPoint(e); }
+  function onPointerUp() { pointerActive = false; }
+
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('pointercancel', onPointerUp);
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); togglePause(true); });
+
+  if (session.control === 'WEBCAM') {
+    requestCamera()
+      .then(function (s) { camStream = s; video.srcObject = s; return video.play(); })
+      .then(function () { camReady = true; })
+      .catch(function () { showCameraError(); });
+  }
+
+  if (session.control === 'MICROPHONE') {
+    resumeAudio();
+    mic = new Microphone();
+    mic.start().then(function (ok) { if (!ok) showMicError(); });
+  }
+
+  /* --- setup ------------------------------------------------------- */
+  function setup() {
+    if (variant === 'CLASSIC') {
+      var ph = PADDLE_HEIGHT * conf.paddleSizeMult;
+      G.p1 = { x: 30, y: GAME_HEIGHT / 2 - ph / 2, width: PADDLE_WIDTH, height: ph, score: 0, vy: 0 };
+      G.p2 = { x: GAME_WIDTH - PADDLE_WIDTH - 30, y: GAME_HEIGHT / 2 - ph / 2, width: PADDLE_WIDTH, height: ph, score: 0, vy: 0 };
+      G.balls = [{ x: GAME_WIDTH / 2, y: GAME_HEIGHT / 2, vx: baseSpeed, vy: (Math.random() - 0.5) * baseSpeed, speed: baseSpeed, active: true }];
+    } else if (variant === 'BREAKOUT' || variant === 'JUGGLE') {
+      var pw = H_PADDLE_WIDTH * conf.paddleSizeMult;
+      G.p1 = { x: GAME_WIDTH / 2 - pw / 2, y: GAME_HEIGHT - H_PADDLE_HEIGHT - 30, width: pw, height: H_PADDLE_HEIGHT, score: 0, vy: 0 };
+      if (variant === 'BREAKOUT') {
+        G.balls = [{ x: GAME_WIDTH / 2, y: GAME_HEIGHT / 2 + 50, vx: baseSpeed * 0.7, vy: baseSpeed * 0.7, speed: baseSpeed, active: true }];
+        var cols = Math.floor((GAME_WIDTH - 60) / (BRICK_WIDTH + BRICK_GAP));
+        var offsetX = (GAME_WIDTH - cols * (BRICK_WIDTH + BRICK_GAP)) / 2;
+        for (var r = 0; r < 5; r++) {
+          for (var c = 0; c < cols; c++) {
+            var roll = Math.random();
+            var type = roll > 0.9 ? 'SPEED' : roll > 0.75 ? 'HARD' : 'NORMAL';
+            G.bricks.push({
+              x: offsetX + c * (BRICK_WIDTH + BRICK_GAP), y: 80 + r * (BRICK_HEIGHT + BRICK_GAP),
+              width: BRICK_WIDTH, height: BRICK_HEIGHT, value: type === 'HARD' ? 20 : 10,
+              type: type, active: true
+            });
+          }
+        }
+      } else {
+        G.balls = [{ x: GAME_WIDTH / 2, y: -20, vx: (Math.random() - 0.5) * 4, vy: 5, speed: 0, active: true }];
+      }
+    } else if (variant === 'FLAPPY') {
+      G.p1 = { x: 100, y: GAME_HEIGHT / 2, width: 40, height: 30, score: 0, vy: 0 };
+    } else if (variant === 'DINO') {
+      G.p1 = { x: 100, y: DINO_GROUND_Y - 50, width: 40, height: 50, score: 0, vy: 0 };
+    } else {
+      G.p1 = { x: 100, y: GAME_HEIGHT / 2, width: 60, height: 30, score: 0, vy: 0 };
+    }
+  }
+  setup();
+
+  /* --- helpers ----------------------------------------------------- */
+  function overlaps(a, b) {
+    return a.x < b.x + b.width && a.x + a.width > b.x &&
+           a.y < b.y + b.height && a.y + a.height > b.y;
+  }
+
+  function say(event) {
+    if (!settings.commentary) return;
+    var span = commentaryBox.firstChild;
+    span.textContent = commentaryFor(event);
+    commentaryBox.classList.remove('show', 'pop');
+    void commentaryBox.offsetWidth;   // restart the toast animation
+    commentaryBox.classList.add('show', 'pop');
+  }
+
+  function flash(text) {
+    G.goalText = text;
+    G.goalTimer = 60;
+  }
+
+  /** Ends the run exactly once, however many collisions land on the same frame. */
+  function finish(event, sound, delay) {
+    if (G.over) return;
+    G.over = true;
+    sfx(sound);
+    say(event);
+    session.finalScore = G.p1.score;
+    setTimeout(function () { go('gameover'); }, delay || 400);
+  }
+
+  /* --- per-frame device sampling ----------------------------------- */
+  function sampleDevices() {
+    centroid = null;
+    if (session.control === 'WEBCAM' && camReady && session.tracker && video.readyState >= 2) {
+      trackCtx.drawImage(video, 0, 0, VIDEO_WIDTH, VIDEO_HEIGHT);
+      centroid = findCentroid(trackCtx.getImageData(0, 0, VIDEO_WIDTH, VIDEO_HEIGHT).data, VIDEO_WIDTH, session.tracker);
+    }
+    micLevel = mic ? mic.level() : 0;
+  }
+
+  function micThreshold() { return Math.max(5, 100 - settings.micSensitivity); }
+  function camActive() { return !!centroid && centroid.y < VIDEO_HEIGHT * 0.4; }
+  function micActive() { return micLevel > micThreshold(); }
+
+  function actionHeld() {
+    return !!keys.Space || !!keys.ArrowUp || pointerActive || camActive() || micActive();
+  }
+
+  /* --- steering ---------------------------------------------------- */
+  function steer() {
+    var p1 = G.p1;
+    var vertical = variant === 'CLASSIC';
+
+    if (session.control === 'KEYBOARD') {
+      var move = 12 * settings.speedMultiplier;
+      if (vertical) {
+        var arrowsForP1 = session.playerMode !== 'PVP_LOCAL';
+        if (keys.KeyW || (arrowsForP1 && keys.ArrowUp)) p1.y -= move;
+        if (keys.KeyS || (arrowsForP1 && keys.ArrowDown)) p1.y += move;
+      } else {
+        if (keys.KeyA || keys.ArrowLeft) p1.x -= move;
+        if (keys.KeyD || keys.ArrowRight) p1.x += move;
+      }
+    } else if (session.control === 'POINTER') {
+      if (vertical && pointerY !== null) p1.y = pointerY - p1.height / 2;
+      else if (!vertical && pointerX !== null) p1.x = pointerX - p1.width / 2;
+    } else if (session.control === 'WEBCAM' && centroid) {
+      var smooth = 0.25;
+      if (vertical) {
+        var targetY = (centroid.y / VIDEO_HEIGHT) * GAME_HEIGHT - p1.height / 2;
+        p1.y += (targetY - p1.y) * smooth;
+      } else {
+        var targetX = ((VIDEO_WIDTH - centroid.x) / VIDEO_WIDTH) * GAME_WIDTH - p1.width / 2;
+        p1.x += (targetX - p1.x) * smooth;
+      }
+    } else if (session.control === 'MICROPHONE') {
+      var gain = 0.5 + settings.micSensitivity / 50;
+      var norm = Math.min(1, (micLevel / 100) * gain);
+      if (vertical) p1.y += (GAME_HEIGHT - norm * GAME_HEIGHT - p1.height / 2 - p1.y) * 0.15;
+      else p1.x += (norm * GAME_WIDTH - p1.width / 2 - p1.x) * 0.15;
+    }
+
+    p1.y = Math.max(0, Math.min(GAME_HEIGHT - p1.height, p1.y));
+    p1.x = Math.max(0, Math.min(GAME_WIDTH - p1.width, p1.x));
+
+    if (variant === 'CLASSIC') {
+      var p2 = G.p2;
+      if (session.playerMode === 'VS_CPU') {
+        var ball = G.balls[0];
+        if (ball && ball.vx > 0) {
+          var speed = AI_SPEED * settings.speedMultiplier * conf.speedMult;
+          var delta = (ball.y - p2.height / 2 - p2.y) * 0.12;
+          p2.y += Math.max(-speed, Math.min(speed, delta));
+        }
+      } else {
+        var m = 12 * settings.speedMultiplier;
+        if (keys.ArrowUp) p2.y -= m;
+        if (keys.ArrowDown) p2.y += m;
+      }
+      p2.y = Math.max(0, Math.min(GAME_HEIGHT - p2.height, p2.y));
+    }
+  }
+
+  /* --- ball games -------------------------------------------------- */
+  function bounceOffPaddle(ball, pad, isP1) {
+    if (!overlaps({ x: ball.x, y: ball.y, width: BALL_SIZE, height: BALL_SIZE }, pad)) return;
+    sfx('paddle');
+
+    if (variant === 'CLASSIC') {
+      if (isP1) { ball.vx = Math.abs(ball.vx); ball.x = pad.x + pad.width + 1; }
+      else { ball.vx = -Math.abs(ball.vx); ball.x = pad.x - BALL_SIZE - 1; }
+      ball.vy = ((ball.y + BALL_SIZE / 2) - (pad.y + pad.height / 2)) * 0.25;
+      if (ball.speed < MAX_SPEED) {
+        ball.speed += SPEED_INCREASE;
+        var mag = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy) || 1;
+        ball.vx *= ball.speed / mag;
+        ball.vy *= ball.speed / mag;
+      }
+      return;
+    }
+
+    ball.y = pad.y - BALL_SIZE - 1;
+    var offset = ((ball.x + BALL_SIZE / 2) - (pad.x + pad.width / 2)) / (pad.width / 2);
+    if (variant === 'JUGGLE') {
+      ball.vy = -Math.max(12 * settings.speedMultiplier, Math.abs(ball.vy) * 0.95);
+      ball.vx = ball.vx * 0.6 + offset * 7;
+      G.p1.score++;
+      sfx('score');
+      if (G.p1.score % 5 === 0) say('SCORED');
+    } else {
+      ball.vy = -Math.abs(ball.vy);
+      ball.vx = offset * 9;
+      if (Math.abs(ball.vy) < 4) ball.vy = -4;
+    }
+  }
+
+  function updateBallGame() {
+    if (variant === 'JUGGLE') {
+      G.spawnTimer++;
+      var rate = Math.max(30, 120 - G.p1.score * 4 * conf.speedMult);
+      if (G.spawnTimer > rate) {
+        G.spawnTimer = 0;
+        G.balls.push({
+          x: Math.random() * (GAME_WIDTH - BALL_SIZE - 40) + 20, y: -30,
+          vx: (Math.random() - 0.5) * 5 * conf.speedMult,
+          vy: (Math.random() * 3 + 3) * conf.speedMult, speed: 0, active: true
+        });
+      }
+    }
+
+    for (var i = 0; i < G.balls.length; i++) {
+      var ball = G.balls[i];
+      if (!ball.active) continue;
+
+      if (variant === 'JUGGLE') ball.vy += GRAVITY * settings.speedMultiplier;
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      // Side walls: Pong has none — passing the edge is how you score.
+      if (variant !== 'CLASSIC') {
+        if (ball.x <= 0) { ball.vx = Math.abs(ball.vx); ball.x = 1; sfx('bounce'); }
+        else if (ball.x + BALL_SIZE >= GAME_WIDTH) { ball.vx = -Math.abs(ball.vx); ball.x = GAME_WIDTH - BALL_SIZE - 1; sfx('bounce'); }
+      }
+      if (ball.y <= 0) { ball.vy = Math.abs(ball.vy); ball.y = 1; sfx('bounce'); }
+      if (variant === 'CLASSIC' && ball.y + BALL_SIZE >= GAME_HEIGHT) {
+        ball.vy = -Math.abs(ball.vy); ball.y = GAME_HEIGHT - BALL_SIZE - 1; sfx('bounce');
+      }
+
+      bounceOffPaddle(ball, G.p1, true);
+      if (variant === 'CLASSIC') bounceOffPaddle(ball, G.p2, false);
+
+      if (variant === 'BREAKOUT') hitBricks(ball);
+
+      if (variant === 'CLASSIC') {
+        if (ball.x < -20) { concede(ball, G.p2, t('p2Scores'), 'MISSED', 'lose', -1); }
+        else if (ball.x > GAME_WIDTH + 20) { concede(ball, G.p1, t('p1Scores'), 'SCORED', 'score', 1); }
+        if (G.p1.score >= WINNING_SCORE) finish('WIN', 'win', 700);
+        else if (G.p2.score >= WINNING_SCORE) finish('LOSE', 'lose', 700);
+      } else if (ball.y > GAME_HEIGHT + 20) {
+        ball.active = false;
+      }
+    }
+
+    G.balls = G.balls.filter(function (b) { return b.active; });
+    G.bricks = G.bricks.filter(function (b) { return b.active; });
+
+    if (variant !== 'CLASSIC' && G.balls.length === 0) finish('LOSE', 'lose');
+  }
+
+  function concede(ball, scorer, text, event, sound, direction) {
+    scorer.score++;
+    ball.x = GAME_WIDTH / 2;
+    ball.y = GAME_HEIGHT / 2;
+    ball.vx = baseSpeed * direction;
+    ball.vy = (Math.random() - 0.5) * baseSpeed;
+    ball.speed = baseSpeed;
+    sfx(sound);
+    say(event);
+    flash(text);
+  }
+
+  function hitBricks(ball) {
+    var rect = { x: ball.x, y: ball.y, width: BALL_SIZE, height: BALL_SIZE };
+    for (var i = 0; i < G.bricks.length; i++) {
+      var brick = G.bricks[i];
+      if (!brick.active || !overlaps(rect, brick)) continue;
+
+      var prevX = ball.x - ball.vx;
+      if (prevX + BALL_SIZE <= brick.x || prevX >= brick.x + brick.width) ball.vx *= -1;
+      else ball.vy *= -1;
+
+      brick.active = false;
+      G.p1.score += brick.value;
+      sfx('brick');
+      if (brick.type === 'SPEED') { ball.vx *= 1.1; ball.vy *= 1.1; }
+      if (Math.random() > 0.85) say('BRICK');
+
+      if (G.bricks.every(function (b) { return !b.active; })) finish('WIN', 'win', 700);
+      return;
+    }
+  }
+
+  /* --- runner games ------------------------------------------------ */
+  function updateRunner(triggered, held) {
+    var p1 = G.p1;
+    var scroll = OBSTACLE_SPEED * settings.speedMultiplier * conf.speedMult;
+    var themeColors = theme();
+
+    if (variant === 'FLAPPY') {
+      p1.vy += FLAPPY_GRAVITY;
+      if (triggered) { p1.vy = -FLAPPY_JUMP; sfx('paddle'); }
+      p1.y += p1.vy;
+      G.spawnTimer++;
+      if (G.spawnTimer > 100 / conf.speedMult) {
+        G.spawnTimer = 0;
+        var gapY = Math.random() * (GAME_HEIGHT - FLAPPY_GAP - 120) + 60;
+        G.bricks.push(
+          { x: GAME_WIDTH, y: 0, width: 60, height: gapY, type: 'OBSTACLE', active: true, value: 0, color: themeColors.brickHard, top: true },
+          { x: GAME_WIDTH, y: gapY + FLAPPY_GAP, width: 60, height: GAME_HEIGHT - gapY - FLAPPY_GAP, type: 'OBSTACLE', active: true, value: 0, color: themeColors.brickHard }
+        );
+      }
+      if (p1.y < -10 || p1.y + p1.height > GAME_HEIGHT + 10) finish('LOSE', 'lose');
+    } else if (variant === 'DINO') {
+      p1.vy += DINO_GRAVITY;
+      p1.y += p1.vy;
+      if (p1.y > DINO_GROUND_Y - p1.height) {
+        p1.y = DINO_GROUND_Y - p1.height;
+        p1.vy = 0;
+        if (triggered) { p1.vy = -DINO_JUMP; sfx('paddle'); }
+      }
+      G.spawnTimer++;
+      if (G.spawnTimer > (Math.random() * 60 + 50) / conf.speedMult) {
+        G.spawnTimer = 0;
+        var tall = Math.random() > 0.5;
+        var h = tall ? 65 : 45;
+        G.bricks.push({ x: GAME_WIDTH, y: DINO_GROUND_Y - h, width: tall ? 35 : 25, height: h, type: 'OBSTACLE', active: true, value: 0, color: themeColors.brickSpeed });
+      }
+      accrueDistance();
+    } else {
+      if (held) {
+        p1.vy -= JETPACK_THRUST;
+        if (Math.random() > 0.4) G.particles.push({ x: p1.x, y: p1.y + p1.height, life: 25 });
+      } else {
+        p1.vy += JETPACK_GRAVITY;
+      }
+      p1.vy = Math.max(-10, Math.min(10, p1.vy));
+      p1.y += p1.vy;
+      if (p1.y < 0) { p1.y = 0; p1.vy = 0; }
+      if (p1.y > GAME_HEIGHT - p1.height) { p1.y = GAME_HEIGHT - p1.height; p1.vy = 0; }
+      G.spawnTimer++;
+      if (G.spawnTimer > 70 / conf.speedMult) {
+        G.spawnTimer = 0;
+        G.bricks.push({ x: GAME_WIDTH, y: Math.random() * (GAME_HEIGHT - 120), width: 35, height: 120, type: 'OBSTACLE', active: true, value: 0, color: themeColors.brickNormal });
+      }
+      accrueDistance();
+    }
+
+    for (var i = 0; i < G.bricks.length; i++) {
+      var b = G.bricks[i];
+      b.x -= scroll;
+      if (b.x + b.width < -50) b.active = false;
+      if (variant === 'FLAPPY' && b.top && !b.passed && b.x + b.width < p1.x) {
+        b.passed = true;
+        p1.score++;
+        sfx('score');
+        if (p1.score % 5 === 0) say('SCORED');
+      }
+      if (overlaps(p1, b)) { finish('LOSE', 'lose'); break; }
+    }
+    G.bricks = G.bricks.filter(function (b) { return b.active; });
+
+    if (variant === 'JETPACK') {
+      G.particles.forEach(function (p) { p.x -= scroll; p.y += 1.5; p.life--; });
+      G.particles = G.particles.filter(function (p) { return p.life > 0; });
+    }
+  }
+
+  function accrueDistance() {
+    G.scoreAcc += 0.12 * settings.speedMultiplier;
+    if (G.scoreAcc >= 1) {
+      G.scoreAcc = 0;
+      G.p1.score++;
+      if (G.p1.score % 100 === 0) { sfx('score'); say('SCORED'); }
+    }
+  }
+
+  /* --- simulation step --------------------------------------------- */
+  function update(triggered, held) {
+    if (G.over) return;
+    if (G.goalTimer > 0 && --G.goalTimer === 0) G.goalText = null;
+
+    if (variant === 'CLASSIC' || variant === 'BREAKOUT' || variant === 'JUGGLE') {
+      steer();
+      updateBallGame();
+    } else {
+      updateRunner(triggered, held);
+    }
+  }
+
+  /* --- rendering ---------------------------------------------------- */
+  function voxelRect(x, y, w, h, main, depth, lip) {
+    lip = lip === undefined ? 8 : lip;
+    ctx2d.fillStyle = depth;
+    ctx2d.fillRect(x, y + h, w, lip);
+    ctx2d.fillStyle = main;
+    ctx2d.fillRect(x, y, w, h);
+    ctx2d.fillStyle = 'rgba(255,255,255,.2)';
+    ctx2d.fillRect(x, y, w, 4);
+  }
+
+  function checkerboard(now) {
+    var size = 50;
+    var scrolls = variant === 'DINO' || variant === 'FLAPPY' || variant === 'JETPACK';
+    var offset = scrolls ? (now / 10) % size : 0;
+    for (var y = 0; y < GAME_HEIGHT; y += size) {
+      for (var x = -size; x < GAME_WIDTH; x += size) {
+        ctx2d.fillStyle = ((Math.floor((x + offset) / size) + y / size) % 2 === 0)
+          ? theme().bgPrimary : theme().bgSecondary;
+        ctx2d.fillRect(x, y, size, size);
+      }
+    }
+  }
+
+  function brickColor(brick) {
+    var t = theme();
+    if (brick.type === 'NORMAL') return t.brickNormal;
+    if (brick.type === 'SPEED') return t.brickSpeed;
+    if (brick.type === 'HARD') return t.brickHard;
+    if (variant === 'FLAPPY') return t.brickHard;
+    if (variant === 'DINO') return t.brickSpeed;
+    return t.brickNormal;
+  }
+
+  function render(now) {
+    var c = theme();
+    checkerboard(now);
+
+    G.bricks.forEach(function (b) {
+      voxelRect(b.x, b.y, b.width, b.height, brickColor(b), 'rgba(0,0,0,.3)');
+    });
+    G.balls.forEach(function (b) {
+      voxelRect(b.x, b.y, BALL_SIZE, BALL_SIZE, c.ball, c.ballDepth, 4);
+    });
+    G.particles.forEach(function (p) {
+      ctx2d.fillStyle = 'rgba(255,200,0,' + (p.life / 25) + ')';
+      ctx2d.fillRect(p.x, p.y, 6, 6);
+    });
+
+    voxelRect(G.p1.x, G.p1.y, G.p1.width, G.p1.height, c.paddle1, c.paddle1Depth);
+    if (variant === 'CLASSIC') voxelRect(G.p2.x, G.p2.y, G.p2.width, G.p2.height, c.paddle2, c.paddle2Depth);
+    if (variant === 'DINO') { ctx2d.fillStyle = c.paddle2; ctx2d.fillRect(0, DINO_GROUND_Y, GAME_WIDTH, 10); }
+
+    if (session.control === 'WEBCAM' && (variant === 'FLAPPY' || variant === 'DINO' || variant === 'JETPACK')) {
+      var on = camActive();
+      var lineY = GAME_HEIGHT * 0.4;
+      ctx2d.strokeStyle = on ? '#22c55e' : 'rgba(255,255,255,.3)';
+      ctx2d.lineWidth = 2;
+      ctx2d.setLineDash([10, 10]);
+      ctx2d.beginPath();
+      ctx2d.moveTo(0, lineY); ctx2d.lineTo(GAME_WIDTH, lineY);
+      ctx2d.stroke();
+      ctx2d.setLineDash([]);
+      ctx2d.textAlign = 'left';
+      ctx2d.fillStyle = on ? '#22c55e' : 'rgba(255,255,255,.5)';
+      ctx2d.font = '700 20px ' + CANVAS_FONT;
+      ctx2d.fillText(on ? t('active') : t('raiseMarker'), 12, lineY - 12);
+    }
+
+    if (session.control === 'MICROPHONE') {
+      var barH = 200, barW = 20, bx = GAME_WIDTH - 40, by = GAME_HEIGHT / 2 - barH / 2;
+      ctx2d.fillStyle = 'rgba(0,0,0,.5)';
+      ctx2d.fillRect(bx, by, barW, barH);
+      var level = (Math.min(100, micLevel) / 100) * barH;
+      ctx2d.fillStyle = micActive() ? '#22c55e' : '#facc15';
+      ctx2d.fillRect(bx, by + barH - level, barW, level);
+      ctx2d.fillStyle = '#ef4444';
+      ctx2d.fillRect(bx - 5, by + barH - (micThreshold() / 100) * barH, barW + 10, 2);
+      ctx2d.textAlign = 'center';
+      ctx2d.fillStyle = '#fff';
+      ctx2d.font = '700 12px ' + CANVAS_FONT;
+      ctx2d.fillText(t('micShort'), bx + barW / 2, by + barH + 16);
+    }
+
+    ctx2d.textAlign = 'center';
+    ctx2d.textBaseline = 'middle';
+    if (variant === 'CLASSIC') {
+      scoreBox(GAME_WIDTH / 2 - 160, String(G.p1.score));
+      scoreBox(GAME_WIDTH / 2 + 60, String(G.p2.score));
+      ctx2d.strokeStyle = c.centerLine;
+      ctx2d.lineWidth = 4;
+      ctx2d.setLineDash([10, 15]);
+      ctx2d.beginPath();
+      ctx2d.moveTo(GAME_WIDTH / 2, 0); ctx2d.lineTo(GAME_WIDTH / 2, GAME_HEIGHT);
+      ctx2d.stroke();
+      ctx2d.setLineDash([]);
+    } else {
+      ctx2d.fillStyle = 'rgba(0,0,0,.5)';
+      ctx2d.fillRect(30, 20, 240, 60);
+      ctx2d.font = '900 36px ' + CANVAS_FONT;
+      ctx2d.lineWidth = 8;
+      ctx2d.strokeStyle = c.textStroke;
+      ctx2d.strokeText(t('scoreLabel') + ' ' + G.p1.score, 150, 50);
+      ctx2d.fillStyle = c.text;
+      ctx2d.fillText(t('scoreLabel') + ' ' + G.p1.score, 150, 50);
+    }
+
+    if (G.goalText) {
+      ctx2d.font = '900 72px ' + CANVAS_FONT;
+      ctx2d.lineWidth = 14;
+      ctx2d.strokeStyle = '#000';
+      ctx2d.strokeText(G.goalText, GAME_WIDTH / 2, GAME_HEIGHT / 2);
+      ctx2d.fillStyle = '#fff';
+      ctx2d.fillText(G.goalText, GAME_WIDTH / 2, GAME_HEIGHT / 2);
+    }
+  }
+
+  function scoreBox(x, value) {
+    var c = theme();
+    ctx2d.fillStyle = 'rgba(0,0,0,.5)';
+    ctx2d.fillRect(x, 20, 100, 80);
+    ctx2d.font = '900 64px ' + CANVAS_FONT;
+    ctx2d.lineWidth = 12;
+    ctx2d.strokeStyle = c.textStroke;
+    ctx2d.strokeText(value, x + 50, 60);
+    ctx2d.fillStyle = c.text;
+    ctx2d.fillText(value, x + 50, 60);
+  }
+
+  /* --- main loop ---------------------------------------------------- */
+  function frame(time) {
+    raf = requestAnimationFrame(frame);
+    if (!lastTime) lastTime = time;
+    var delta = Math.min(250, time - lastTime);
+    lastTime = time;
+
+    if (!paused && !G.over) {
+      sampleDevices();
+      var held = actionHeld();
+      var triggered = held && !prevAction;
+      prevAction = held;
+
+      accumulator += delta;
+      var steps = 0;
+      while (accumulator >= STEP_MS && steps < 5) {
+        update(triggered, held);
+        triggered = false;          // an edge fires once, not once per catch-up step
+        accumulator -= STEP_MS;
+        steps++;
+      }
+      if (steps === 5) accumulator = 0;
+    }
+    render(time);
+  }
+  raf = requestAnimationFrame(frame);
+
+  /* --- pause and overlays ------------------------------------------- */
+  function togglePause(next) {
+    if (G.over) return;
+    paused = next;
+    lastTime = 0;
+    accumulator = 0;
+    overlayHost.innerHTML = '';
+    if (!paused) return;
+    overlayHost.appendChild(el('div', { class: 'overlay' }, [
+      card('', [
+        el('h3', { text: t('paused') }),
+        button(t('resume'), 'primary', function () { togglePause(false); }, { block: true, glyph: icon('play') }),
+        button(t('restart'), 'default', function () { go('play'); }, { block: true, size: 'sm' }),
+        button(t('quitMenu'), 'quiet', function () { go('menu'); }, { block: true, size: 'sm' })
+      ])
+    ]));
+  }
+
+  function showCameraError() { deviceError(t('cameraUnavailable'), t('cameraUnavailableMsg')); }
+  function showMicError() { deviceError(t('micUnavailable'), t('micUnavailableMsg')); }
+
+  function deviceError(title, message) {
+    paused = true;
+    overlayHost.innerHTML = '';
+    overlayHost.appendChild(el('div', { class: 'overlay' }, [
+      card('', [
+        el('h3', { text: title }),
+        el('p', { text: message }),
+        button(t('backToMenu'), 'primary', function () { go('menu'); }, { block: true })
+      ])
+    ]));
+  }
+
+  /* --- cleanup ------------------------------------------------------- */
+  teardown = function () {
+    cancelAnimationFrame(raf);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+    if (camStream) camStream.getTracks().forEach(function (track) { track.stop(); });
+    video.srcObject = null;
+    if (mic) mic.stop();
+  };
+};
+
+var CANVAS_FONT = '"Arial Black","Helvetica Neue",Impact,system-ui,sans-serif';
+
+/* ------------------------------------------------------------
+   18. Boot
+   ------------------------------------------------------------ */
+function unlockAudio() {
+  resumeAudio();
+  syncMusic();
+  window.removeEventListener('pointerdown', unlockAudio);
+  window.removeEventListener('keydown', unlockAudio);
+}
+window.addEventListener('pointerdown', unlockAudio);
+window.addEventListener('keydown', unlockAudio);
+
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) stopMusic(); else if (settings.musicOn) startMusic(settings.theme);
+});
+
+go('menu');
+
+})();
+</script>
+</body>
+</html>

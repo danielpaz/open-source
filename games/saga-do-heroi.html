@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,interactive-widget=resizes-content">
+<meta name="theme-color" content="#05030f">
+<title>A Saga do Herói</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05030f;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#160d33 0%,#05030f 70%)}
+canvas{display:block;touch-action:none;box-shadow:0 0 50px rgba(123,47,247,.35)}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" aria-label="A Saga do Herói / The Hero's Saga / La Saga del Héroe"></canvas></div>
+<script>
+'use strict';
+/* ================= BASE ================= */
+const W=360,H=640;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const wrap=document.getElementById('wrap');
+let SC=1,DPR=1,T=0;
+function fit(){
+  const vv=window.visualViewport;
+  const vw=vv?vv.width:innerWidth,vh=vv?vv.height:innerHeight;
+  if(vv){wrap.style.top=vv.offsetTop+'px';wrap.style.height=vh+'px';wrap.style.bottom='auto';}
+  SC=Math.min(vw/W,vh/H);DPR=Math.min(window.devicePixelRatio||1,3);
+  cv.style.width=Math.floor(W*SC)+'px';cv.style.height=Math.floor(H*SC)+'px';
+  cv.width=Math.round(W*SC*DPR);cv.height=Math.round(H*SC*DPR);
+}
+addEventListener('resize',fit);addEventListener('orientationchange',fit);
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+fit();{let n=0;const iv=setInterval(()=>{fit();if(++n>10)clearInterval(iv);},500);}
+
+const C={bg:'#0b0820',ink:'#f4f0ff',pink:'#ff3ea5',cyan:'#2de2e6',yel:'#ffd319',pur:'#7b2ff7',grn:'#4dff7a',red:'#ff4d5e',org:'#ff9a3c',gray:'#8a8799',dark:'#1a1533'};
+let FAM='"Press Start 2P",monospace',FS=1;
+const font=s=>Math.round(s*FS)+'px '+FAM;
+if(document.fonts&&document.fonts.load){
+  document.fonts.load('10px "Press Start 2P"').then(()=>{
+    if(!document.fonts.check('10px "Press Start 2P"')){FAM='bold "Courier New",monospace';FS=1.35;}
+  }).catch(()=>{FAM='bold "Courier New",monospace';FS=1.35;});
+}
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* ================= INPUT ================= */
+const inp={px:W/2,py:H/2,down:false,tap:false,tapX:0,tapY:0,keys:{},kp:{}};
+function toL(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}
+  const[x,y]=toL(e);inp.px=x;inp.py=y;inp.down=true;inp.tap=true;inp.tapX=x;inp.tapY=y;audioInit();});
+cv.addEventListener('pointermove',e=>{const[x,y]=toL(e);inp.px=x;inp.py=y;});
+addEventListener('pointerup',()=>{inp.down=false;});
+addEventListener('pointercancel',()=>{inp.down=false;});
+function keyName(e){switch(e.key){
+  case'ArrowLeft':case'a':case'A':return'L';case'ArrowRight':case'd':case'D':return'R';
+  case'ArrowUp':case'w':case'W':return'U';case'ArrowDown':case's':case'S':return'D';
+  case' ':case'Enter':return'A';case'Escape':return'E';case'm':case'M':return'M';case'i':case'I':return'I';case'c':case'C':return'C';}return null;}
+addEventListener('keydown',e=>{const k=keyName(e);if(!k)return;e.preventDefault();if(!inp.keys[k])inp.kp[k]=true;inp.keys[k]=true;audioInit();});
+addEventListener('keyup',e=>{const k=keyName(e);if(k)inp.keys[k]=false;});
+addEventListener('blur',()=>{inp.keys={};inp.down=false;});
+const act=()=>inp.tap||inp.kp.A;
+function moveX(o,sp,dt,a,b){
+  if(inp.keys.L)o.x-=sp*dt;else if(inp.keys.R)o.x+=sp*dt;
+  else if(inp.down){const d=inp.px-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt);}
+  o.x=clamp(o.x,a,b);
+}
+
+/* ================= AUDIO ================= */
+let AC=null,muted=false;
+function audioInit(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();}
+function beep(f,d=0.1,type='square',v=0.06,slide=0){
+  if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.02);
+}
+const SFX={
+  good:()=>{beep(660,.08);setTimeout(()=>beep(990,.1),60);},
+  bad:()=>beep(170,.25,'sawtooth',.07,-90),
+  tap:()=>beep(520,.05,'square',.04),
+  jump:()=>beep(300,.12,'square',.05,400),
+  win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15,'square',.06),i*110)),
+  lose:()=>[392,330,262,196].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.07),i*140))
+};
+const MUS=[[0,4,7,12,7,4,9,7],[0,3,7,10,12,10,7,3],[0,4,7,11,12,7,4,2]];
+let musT=0,musI=0;
+function music(dt){
+  if(!AC||muted)return;musT-=dt;if(musT>0)return;musT=0.19;
+  const a=list()[cur].act,base=[220,196,262][a],n=MUS[a][musI%8];
+  beep(base*Math.pow(2,n/12),0.16,'triangle',0.022);
+  if(musI%4===0)beep(base/2,0.32,'square',0.014);musI++;
+}
+function toggleMute(){muted=!muted;}
+
+/* ================= SAVE ================= */
+function loadSave(){let s=null;try{s=JSON.parse(localStorage.getItem('sagaHeroi')||'null');}catch(e){}if(!s||typeof s!=='object')s={};
+  const blank=n=>({unlocked:0,best:Array(n).fill(0),done:false});
+  if(!s.v)s.v=Array.isArray(s.best)&&s.best.length===12?{unlocked:s.unlocked||0,best:s.best,done:!!s.done}:blank(12);
+  if(!s.c||!Array.isArray(s.c.best)||s.c.best.length!==17)s.c=blank(17);
+  delete s.best;delete s.unlocked;delete s.done;if(!s.gifts)s.gifts={};if(s.struct!=='c')s.struct='v';return s;}
+const save=loadSave();
+function persist(){try{localStorage.setItem('sagaHeroi',JSON.stringify(save));}catch(e){}}
+const P=()=>save[save.struct];
+const total=()=>P().best.reduce((a,b)=>a+b,0);
+
+/* ================= I18N ================= */
+const LANGS=['en','es','pt'];
+let LANG='en';try{const l=localStorage.getItem('sagaLang');if(LANGS.includes(l))LANG=l;}catch(e){}
+const I18N={
+ en:{title1:"THE HERO'S",title2:'SAGA',subtitle:"A HERO'S JOURNEY ARCADE",tapStart:'TAP TO START',totalScore:'TOTAL SCORE ',
+  kbd1:'KEYBOARD: ARROWS + SPACE',kbd2:'M = SOUND  I = LANG  ESC = MAP',mapTitle:'JOURNEY MAP',threshold:'THRESHOLD',
+  ow1:'ORDINARY',ow2:'WORLD',sw1:'SPECIAL',sw2:'WORLD',stage:'STAGE',acts:['DEPARTURE','INITIATION','RETURN'],
+  record:'BEST ',newStage:'NEW STAGE',play:'PLAY',locked:'LOCKED - BEAT THE PREVIOUS STAGE',total:'TOTAL ',
+  stageOf:(n,m)=>`STAGE ${n} OF ${m}`,howTo:'HOW TO PLAY',success:'YOU DID IT!',failed:'FAILED...',stageDone:'STAGE CLEAR!',
+  points:'POINTS ',newRecord:'NEW RECORD!',lived:'WHAT YOU LIVED',nextStage:'NEXT STAGE',finale:'JOURNEY FINALE',map:'MAP',
+  notThisTime:'NOT THIS TIME',failMsg:'Every hero fails before winning. Failing is part of the journey too.',tip:'TIP',retry:'TRY AGAIN',
+  journey1:'JOURNEY',journey2:'COMPLETE',cycleMsg:'The journey is a cycle: every return prepares a new call. What is yours?',backMap:'BACK TO MAP',
+  routine:'ROUTINE',whatWasThat:'what was that?',anotherDay:'just another ordinary day...',calls:'CALLS',errors:'MISSES',
+  distraction:'DISTRACTION',missed:'MISSED!',somethingCalls:'Something is calling you...',noise:'but there is noise everywhere',
+  tapGold:'Tap only the golden scrolls',courage:'COURAGE',retreat:'PULLED BACK!',adventure:'ADVENTURE',
+  fears:['FEAR','DOUBT','COMFORT','WHAT IF...?','STAY',"I CAN'T",'TOO RISKY'],lesson:'LESSON',observe:'Watch the runes...',
+  takeAmulet:'Take this AMULET.',wellDone:'Well done!',notReady:'You are not ready yet...',wrongAgain:'Wrong. Watch again.',
+  yourTurn:'Your turn!',kbdArrows:'Keyboard: arrows',gate:'GATE',tries:'TRIES',blocked:'BLOCKED!',specialWorld:'SPECIAL WORLD',
+  ordinaryWorld:'ORDINARY WORLD',noReturn:'NO RETURN',tapGreen:'TAP IN THE GREEN ZONE',allies:'ALLIES',lives:'LIVES',ally:'ALLY!',
+  light:'LIGHT',cave:'CAVE',lightLoss:'-LIGHT',shadow:'SHADOW',life:'HP',amuletPlus:' +AMULET',amulet:'AMULET!',hit:'HIT!',
+  allLost:'All seems lost...',butHero:'...but the hero',risesAgain:'rises again!',grabElixir:'GRAB THE ELIXIR!',gems:'GEMS',
+  elixir:'ELIXIR!',escaped:'IT ESCAPED!',homeIn:'HOME IN',hits:'HITS',shadowNear:'THE SHADOW IS CLOSING IN',tapTap:'TAP! TAP!',
+  healed:'VILLAGERS HEALED',home:'HOME',father:'FATHER',harmony:'HARMONY',stars:'STARS',tempted:'TEMPTED!',hope:'HOPE',grabbed:'GRABBED!',balance:'BALANCE',moments:'MOMENTS',followLight:'follow the light',resist:'resist the pull',
+  fearsReturn:['STAY','PARADISE','REST','WHY GO BACK?','STAY FOREVER',"THEY WON'T GET IT",'IT IS SAFE HERE']},
+ es:{title1:'LA SAGA',title2:'DEL HÉROE',subtitle:'UN ARCADE DEL VIAJE DEL HÉROE',tapStart:'TOCA PARA EMPEZAR',totalScore:'PUNTUACIÓN TOTAL ',
+  kbd1:'TECLADO: FLECHAS + ESPACIO',kbd2:'M = SONIDO  I = IDIOMA  ESC = MAPA',mapTitle:'MAPA DEL VIAJE',threshold:'UMBRAL',
+  ow1:'MUNDO',ow2:'ORDINARIO',sw1:'MUNDO',sw2:'ESPECIAL',stage:'ETAPA',acts:['PARTIDA','INICIACIÓN','REGRESO'],
+  record:'RÉCORD ',newStage:'NUEVA ETAPA',play:'JUGAR',locked:'BLOQUEADA - SUPERA LA ETAPA ANTERIOR',total:'TOTAL ',
+  stageOf:(n,m)=>`ETAPA ${n} DE ${m}`,howTo:'CÓMO JUGAR',success:'¡LO LOGRASTE!',failed:'FALLASTE...',stageDone:'¡ETAPA SUPERADA!',
+  points:'PUNTOS ',newRecord:'¡NUEVO RÉCORD!',lived:'LO QUE VIVISTE',nextStage:'SIGUIENTE ETAPA',finale:'FINAL DEL VIAJE',map:'MAPA',
+  notThisTime:'ESTA VEZ NO',failMsg:'Todo héroe falla antes de vencer. Fallar también es parte del viaje.',tip:'PISTA',retry:'INTÉNTALO DE NUEVO',
+  journey1:'VIAJE',journey2:'COMPLETO',cycleMsg:'El viaje es un ciclo: todo regreso prepara una nueva llamada. ¿Cuál es la tuya?',backMap:'VOLVER AL MAPA',
+  routine:'RUTINA',whatWasThat:'¿qué fue eso?',anotherDay:'otro día común...',calls:'LLAMADAS',errors:'ERRORES',
+  distraction:'DISTRACCIÓN',missed:'¡PERDIDA!',somethingCalls:'Algo te está llamando...',noise:'pero hay ruido por todas partes',
+  tapGold:'Toca solo los pergaminos dorados',courage:'CORAJE',retreat:'¡RETROCEDES!',adventure:'AVENTURA',
+  fears:['MIEDO','DUDA','COMODIDAD','¿Y SI...?','QUÉDATE','NO PUEDO','ES ARRIESGADO'],lesson:'LECCIÓN',observe:'Observa las runas...',
+  takeAmulet:'Toma este AMULETO.',wellDone:'¡Muy bien!',notReady:'Aún no estás listo...',wrongAgain:'Fallaste. Observa otra vez.',
+  yourTurn:'¡Tu turno!',kbdArrows:'Teclado: flechas',gate:'PUERTA',tries:'INTENTOS',blocked:'¡BLOQUEADO!',specialWorld:'MUNDO ESPECIAL',
+  ordinaryWorld:'MUNDO ORDINARIO',noReturn:'SIN VUELTA',tapGreen:'TOCA EN LA ZONA VERDE',allies:'ALIADOS',lives:'VIDAS',ally:'¡ALIADO!',
+  light:'LUZ',cave:'CUEVA',lightLoss:'-LUZ',shadow:'SOMBRA',life:'VIDA',amuletPlus:' +AMULETO',amulet:'¡AMULETO!',hit:'¡ACIERTO!',
+  allLost:'Todo parece perdido...',butHero:'...pero el héroe',risesAgain:'¡se levanta!',grabElixir:'¡TOMA EL ELIXIR!',gems:'JOYAS',
+  elixir:'¡ELIXIR!',escaped:'¡SE ESCAPÓ!',homeIn:'CASA EN',hits:'GOLPES',shadowNear:'LA SOMBRA SE ACERCA',tapTap:'¡TOCA! ¡TOCA!',
+  healed:'ALDEANOS CURADOS',home:'CASA',father:'PADRE',harmony:'ARMONÍA',stars:'ESTRELLAS',tempted:'¡TENTADO!',hope:'ESPERANZA',grabbed:'¡AGARRADO!',balance:'EQUILIBRIO',moments:'MOMENTOS',followLight:'sigue la luz',resist:'resiste la atracción',
+  fearsReturn:['QUÉDATE','PARAÍSO','DESCANSA','¿PARA QUÉ VOLVER?','QUÉDATE SIEMPRE','NADIE LO ENTENDERÁ','AQUÍ ES SEGURO']},
+ pt:{title1:'A SAGA',title2:'DO HERÓI',subtitle:'UM ARCADE DA JORNADA DO HERÓI',tapStart:'TOQUE PARA COMEÇAR',totalScore:'PONTUAÇÃO TOTAL ',
+  kbd1:'TECLADO: SETAS + ESPAÇO',kbd2:'M = SOM  I = IDIOMA  ESC = MAPA',mapTitle:'MAPA DA JORNADA',threshold:'LIMIAR',
+  ow1:'MUNDO',ow2:'COMUM',sw1:'MUNDO',sw2:'ESPECIAL',stage:'ETAPA',acts:['PARTIDA','INICIAÇÃO','RETORNO'],
+  record:'RECORDE ',newStage:'NOVA ETAPA',play:'JOGAR',locked:'BLOQUEADA - VENÇA A ETAPA ANTERIOR',total:'TOTAL ',
+  stageOf:(n,m)=>`ETAPA ${n} DE ${m}`,howTo:'COMO JOGAR',success:'CONSEGUIU!',failed:'FALHOU...',stageDone:'ETAPA CONCLUÍDA!',
+  points:'PONTOS ',newRecord:'NOVO RECORDE!',lived:'O QUE VOCÊ VIVEU',nextStage:'PRÓXIMA ETAPA',finale:'FINAL DA JORNADA',map:'MAPA',
+  notThisTime:'NÃO FOI DESTA VEZ',failMsg:'Todo herói falha antes de vencer. Falhar também faz parte da jornada.',tip:'DICA',retry:'TENTAR DE NOVO',
+  journey1:'JORNADA',journey2:'COMPLETA',cycleMsg:'A jornada é um ciclo: todo retorno prepara um novo chamado. Qual é o seu?',backMap:'VOLTAR AO MAPA',
+  routine:'ROTINA',whatWasThat:'o que foi aquilo?',anotherDay:'mais um dia comum...',calls:'CHAMADOS',errors:'ERROS',
+  distraction:'DISTRAÇÃO',missed:'PERDEU!',somethingCalls:'Algo está te chamando...',noise:'mas há ruído por toda parte',
+  tapGold:'Toque só nos pergaminhos dourados',courage:'CORAGEM',retreat:'RECUOU!',adventure:'AVENTURA',
+  fears:['MEDO','DÚVIDA','CONFORTO','E SE...?','FIQUE','NÃO CONSIGO','É ARRISCADO'],lesson:'LIÇÃO',observe:'Observe as runas...',
+  takeAmulet:'Leve este AMULETO.',wellDone:'Muito bem!',notReady:'Ainda não está pronto...',wrongAgain:'Errou. Observe de novo.',
+  yourTurn:'Sua vez!',kbdArrows:'Teclado: setas',gate:'PORTÃO',tries:'TENTATIVAS',blocked:'BLOQUEADO!',specialWorld:'MUNDO ESPECIAL',
+  ordinaryWorld:'MUNDO COMUM',noReturn:'SEM VOLTA',tapGreen:'TOQUE NA ZONA VERDE',allies:'ALIADOS',lives:'VIDAS',ally:'ALIADO!',
+  light:'LUZ',cave:'CAVERNA',lightLoss:'-LUZ',shadow:'SOMBRA',life:'VIDA',amuletPlus:' +AMULETO',amulet:'AMULETO!',hit:'ACERTOU!',
+  allLost:'Tudo parece perdido...',butHero:'...mas o herói',risesAgain:'se levanta!',grabElixir:'PEGUE O ELIXIR!',gems:'JOIAS',
+  elixir:'ELIXIR!',escaped:'ELE ESCAPOU!',homeIn:'CASA EM',hits:'GOLPES',shadowNear:'A SOMBRA SE APROXIMA',tapTap:'TOQUE! TOQUE!',
+  healed:'ALDEÕES CURADOS',home:'CASA',father:'PAI',harmony:'HARMONIA',stars:'ESTRELAS',tempted:'TENTADO!',hope:'ESPERANÇA',grabbed:'AGARROU!',balance:'EQUILÍBRIO',moments:'MOMENTOS',followLight:'siga a luz',resist:'resista à atração',
+  fearsReturn:['FIQUE','PARAÍSO','DESCANSE','PRA QUE VOLTAR?','FIQUE PRA SEMPRE','NINGUÉM VAI ENTENDER','AQUI É SEGURO']}
+};
+const t=k=>{const v=I18N[LANG][k];return v!==undefined?v:I18N.en[k];};
+const TX={
+ en:[
+  ['Ordinary World','Ordinary World','Before the adventure, the hero lives a routine: safe, familiar... and colorless.','Drag or use the arrows to catch everyday items. Catch 8.',"Repetitive, right? That's the point. The ordinary world shows who the hero is before changing, and what is missing in their life."],
+  ['Call to Adventure','Call','Something breaks the routine: a problem, an invitation, a message. That is the call.','Tap the golden scrolls before they fade. Avoid the gray distractions. Answer 6 calls.',"The call doesn't always shout. Sometimes it blinks among a thousand distractions, and only those paying attention notice it."],
+  ['Refusal of the Call','Refusal','The hero hesitates. Fear, doubt and comfort pull them back home.','Dodge the falling fears. Every fear that hits you pushes you back.','You kept going even with fears falling. The refusal shows the risk is real, which makes the choice to leave more meaningful.'],
+  ['Meeting the Mentor','Mentor','A mentor appears and offers training, advice or a magical gift.','Watch the runes the mentor lights up and repeat them in the same order.','You learned by repeating the master and earned the AMULET. It will protect you in the Ordeal. Every mentor prepares you for what is coming.'],
+  ['Crossing the First Threshold','1st Threshold','The hero leaves the ordinary world and enters the special world. There is no going back.','Tap when the marker is in the green zone to get past the Guardian. Cross 3 gates.','The Guardian tests whether you are ready. Once you crossed, the bridge fell behind you and the colors came back: the commitment is made.'],
+  ['Tests, Allies and Enemies','Tests','In the special world, the hero learns the rules, makes friends and meets rivals.','Catch the green allies and dodge the red enemies. Gather 10 allies.','Knowing whom to trust is the first big lesson of the special world. Notice: your allies now walk with you.'],
+  ['Approach to the Inmost Cave','Cave','The hero nears the most dangerous place. It is time for caution and preparation.','Move forward without touching the walls. Grab torches to keep your light burning.','In the dark, you went carefully and gathered resources. The approach is the tense calm before the great confrontation.'],
+  ['The Ordeal','Ordeal','The hero faces their greatest fear: the Shadow. It is the moment of death and rebirth.','Dodge the attacks. Your shots only hurt the Shadow when its core glows yellow.','For a moment, all seemed lost. In the Ordeal the hero "dies" symbolically and comes back stronger.'],
+  ['Reward','Reward','Victorious, the hero claims the prize: a treasure, a piece of knowledge, the Elixir.','Catch the gems and, above all, the glowing Elixir.','The reward is what the journey yielded. But the Elixir is not meant to be kept: it needs to reach home.'],
+  ['The Road Back','Road Back','Time to go back. But the forces of the Shadow chase the hero.','Tap or press space to jump over obstacles. Make it home.','The road back is not peaceful: consequences follow you. The hero must choose to keep heading home.'],
+  ['Resurrection','Resurrection','In the final test, the hero is purified. The old self dies and a new one is born.','Tap nonstop (or press space) to rise toward the light against the pull of the Shadow.','You rose through your own effort and turned golden. Resurrection proves the transformation is real.'],
+  ['Return with the Elixir','Return','The hero returns to the ordinary world bringing something that transforms everyone.','Drag toward the villagers (or use the arrows) to share the Elixir. Heal all 10.','It is the same village from the start, but now it has color. The world changed because YOU changed.']],
+ es:[
+  ['Mundo Ordinario','Mundo Ordinario','Antes de la aventura, el héroe vive su rutina: segura, conocida... y sin color.','Arrastra o usa las flechas para atrapar los objetos de todos los días. Atrapa 8.','¿Repetitivo, verdad? Es a propósito. El mundo ordinario muestra quién es el héroe antes de cambiar y qué le falta en su vida.'],
+  ['La Llamada a la Aventura','Llamada','Algo rompe la rutina: un problema, una invitación, un mensaje. Es la llamada.','Toca los pergaminos dorados antes de que desaparezcan. Evita las distracciones grises. Atiende 6 llamadas.','La llamada no siempre grita. A veces parpadea entre mil distracciones, y solo quien presta atención la percibe.'],
+  ['Rechazo de la Llamada','Rechazo','El héroe duda. El miedo, la duda y la comodidad lo empujan de vuelta a casa.','Esquiva los miedos que caen. Cada miedo que te golpea te hace retroceder.','Seguiste adelante aunque caían miedos. El rechazo muestra que el riesgo es real, y eso da más valor a la decisión de partir.'],
+  ['Encuentro con el Mentor','Mentor','Aparece un mentor que ofrece entrenamiento, consejo o un regalo mágico.','Observa las runas que enciende el mentor y repítelas en el mismo orden.','Aprendiste repitiendo al maestro y ganaste el AMULETO. Te protegerá en la Prueba Suprema. Todo mentor prepara para lo que viene.'],
+  ['Cruce del Primer Umbral','1er Umbral','El héroe deja el mundo ordinario y entra en el mundo especial. No hay vuelta atrás.','Toca cuando el marcador esté en la zona verde para pasar al Guardián. Cruza 3 puertas.','El Guardián pone a prueba si estás listo. Al cruzar, el puente cayó detrás de ti y volvieron los colores: el compromiso está hecho.'],
+  ['Pruebas, Aliados y Enemigos','Pruebas','En el mundo especial, el héroe aprende las reglas, hace amigos y encuentra rivales.','Atrapa a los aliados verdes y esquiva a los enemigos rojos. Reúne 10 aliados.','Saber en quién confiar es la primera gran lección del mundo especial. Fíjate: tus aliados ahora caminan contigo.'],
+  ['Acercamiento a la Cueva Más Profunda','Cueva','El héroe se acerca al lugar más peligroso. Es hora de cautela y preparación.','Avanza sin tocar las paredes. Toma antorchas para mantener la luz encendida.','En la oscuridad, avanzaste con cuidado y reuniste recursos. El acercamiento es la calma tensa antes del gran enfrentamiento.'],
+  ['La Prueba Suprema','Prueba','El héroe enfrenta su mayor miedo: la Sombra. Es el momento de muerte y renacimiento.','Esquiva los ataques. Tus disparos solo dañan a la Sombra cuando su núcleo brilla en amarillo.','Por un instante, todo pareció perdido. En la Prueba Suprema el héroe "muere" simbólicamente y vuelve más fuerte.'],
+  ['Recompensa','Recompensa','Victorioso, el héroe obtiene el premio: un tesoro, un saber, el Elixir.','Atrapa las joyas y, sobre todo, el Elixir brillante.','La recompensa es lo que dejó el viaje. Pero el Elixir no es para guardarlo: tiene que llegar a casa.'],
+  ['El Camino de Regreso','Camino de Regreso','Hora de volver. Pero las fuerzas de la Sombra persiguen al héroe.','Toca o pulsa espacio para saltar los obstáculos. Llega a casa.','El regreso no es tranquilo: las consecuencias te persiguen. El héroe debe elegir seguir rumbo a casa.'],
+  ['Resurrección','Resurrección','En la prueba final, el héroe se purifica. El viejo yo muere y nace uno nuevo.','Toca sin parar (o pulsa espacio) para subir hacia la luz contra la fuerza de la Sombra.','Subiste con tu propio esfuerzo y te volviste dorado. Resucitar es demostrar que la transformación es real.'],
+  ['Regreso con el Elixir','Regreso','El héroe vuelve al mundo ordinario trayendo algo que transforma a todos.','Arrastra hacia los aldeanos (o usa las flechas) para compartir el Elixir. Cura a los 10.','Es la misma aldea del principio, pero ahora tiene color. El mundo cambió porque TÚ cambiaste.']]
+};
+function applyLang(){try{document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;document.title={en:"The Hero's Saga",es:'La Saga del Héroe',pt:'A Saga do Herói'}[LANG];}catch(e){}}
+function cycleLang(){LANG=LANGS[(LANGS.indexOf(LANG)+1)%LANGS.length];try{localStorage.setItem('sagaLang',LANG);}catch(e){}applyLang();SFX.tap();}
+applyLang();
+
+/* ================= DRAW HELPERS ================= */
+function txt(s,x,y,size=10,col=C.ink,align='center',glow=0){
+  ctx.font=font(size);ctx.textAlign=align;ctx.textBaseline='middle';
+  if(glow){ctx.shadowColor=col;ctx.shadowBlur=glow;}ctx.fillStyle=col;ctx.fillText(s,x,y);ctx.shadowBlur=0;
+}
+function wrapT(s,x,y,maxW,size,col,lh,align='center'){
+  ctx.font=font(size);const words=s.split(' ');let line='';const lines=[];
+  for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;}
+  if(line)lines.push(line);lines.forEach((l,i)=>txt(l,x,y+i*lh,size,col,align));return lines.length*lh;
+}
+function circle(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+function ring(x,y,r,col,lw=2){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();}
+function glowDot(x,y,r,col,a=1){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.globalAlpha=1;}
+function spr(rows,x,y,s,pal,flip){
+  const h=rows.length,w=rows[0].length,ox=Math.round(x-w*s/2),oy=Math.round(y-h*s/2);
+  for(let j=0;j<h;j++){const r=rows[j];for(let i=0;i<w;i++){const ch=r[flip?w-1-i:i];if(ch==='.')continue;ctx.fillStyle=pal[ch];ctx.fillRect(ox+i*s,oy+j*s,s,s);}}
+}
+const HERO=["...33...","..3333..","..1111..","..o1o1..","..1111..",".422224.","4.2222.4","..2222..","..5..5..",".55..55."];
+const PH={1:'#ffcf9e',2:C.cyan,3:C.pink,4:'#ffcf9e',o:C.dark,5:C.pur};
+const PH_GRAY={1:'#b5b2bd',2:'#8a8799',3:'#6d6a7a',4:'#b5b2bd',o:'#2a2833',5:'#5a5766'};
+const PH_GOLD={1:'#ffe0b8',2:C.yel,3:'#fff6c8',4:'#ffe0b8',o:C.dark,5:C.org};
+function hero(x,y,pal=PH,s=3,inv=0){if(inv>0&&((T*20)|0)%2)return;spr(HERO,x,y,s,pal);}
+const MENTOR=["...66...","..6666..",".666666.","..1o1o..","..1111..","..7777..",".667766.",".666766.",".666666.","66666666"];
+const PM={6:C.pur,7:'#f4f0ff',1:'#ffcf9e',o:C.dark};
+const SHADOW=["...dddddd...","..dddddddd..",".dddddddddd.",".ddrrddrrdd.",".ddrrddrrdd.",".dddddddddd.","..dd.dd.dd..",".dddddddddd.","dddddddddddd","dd.dddddd.dd","d..dd..dd..d","...d....d..."];
+const PS={d:'#2a1240',r:C.red};
+const GUARD=["..7777..",".777777.",".7rr7rr7".slice(0,8),".777777.","..7777..",".888888.","88888888","8.8888.8","..8..8..",".88..88."];
+const PG={7:'#4b4370',r:C.red,8:'#2f2a4f'};
+const VIL=[".3333.",".1111.",".o11o.",".1111.","222222",".2222.",".2..2.",".5..5."];
+const ALLY=[".gggg.","gggggg","gogogg","gggggg","go..og",".gggg."];
+const ENEMY=["r.....r","rr.r.rr",".rrrrr.","rryrryr","rrrrrrr",".r.r.r.","r.....r"];
+
+/* ================= FX ================= */
+let parts=[],pops=[],shakeT=0,shakeM=0;
+function burst(x,y,col,n=12,sp=120){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(0.3+Math.random());parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:0.5+Math.random()*0.5,t:0,col});}}
+function pop(x,y,s,col){pops.push({x,y,s,col,t:0});}
+function shake(m){shakeT=0.25;shakeM=m;}
+function updFx(dt){
+  for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;}parts=parts.filter(p=>p.t<p.life);
+  for(const p of pops){p.t+=dt;p.y-=30*dt;}pops=pops.filter(p=>p.t<0.9);
+}
+function drawFx(){
+  for(const p of parts){ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.col;ctx.fillRect(p.x-1.5,p.y-1.5,3,3);}ctx.globalAlpha=1;
+  for(const p of pops){ctx.globalAlpha=1-p.t/0.9;txt(p.s,p.x,p.y,8,p.col);}ctx.globalAlpha=1;
+}
+let vign=null;
+function crt(){
+  ctx.fillStyle='rgba(0,0,0,0.13)';for(let y=0;y<H;y+=3)ctx.fillRect(0,y,W,1);
+  if(!vign){vign=ctx.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.75);vign.addColorStop(0,'rgba(0,0,0,0)');vign.addColorStop(1,'rgba(0,0,0,0.55)');}
+  ctx.fillStyle=vign;ctx.fillRect(0,0,W,H);
+}
+const STARS=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()<0.2?2:1,p:Math.random()*6}));
+function stars(col='#ffffff',a=0.8){for(const s of STARS){ctx.globalAlpha=a*(0.4+0.6*Math.abs(Math.sin(T*1.5+s.p)));ctx.fillStyle=col;ctx.fillRect(s.x,s.y,s.s,s.s);}ctx.globalAlpha=1;}
+function synth(){
+  const g=ctx.createLinearGradient(0,0,0,400);g.addColorStop(0,'#0b0820');g.addColorStop(1,'#3a0f4f');ctx.fillStyle=g;ctx.fillRect(0,0,W,400);
+  stars();
+  const sg=ctx.createLinearGradient(0,290,0,400);sg.addColorStop(0,C.yel);sg.addColorStop(1,C.pink);ctx.fillStyle=sg;
+  ctx.save();ctx.beginPath();ctx.arc(180,400,95,Math.PI,0);ctx.clip();ctx.fillRect(80,300,200,100);
+  ctx.fillStyle='#3a0f4f';for(let i=0;i<6;i++){const y=340+i*11;ctx.fillRect(80,y,200,2+i);}ctx.restore();
+  ctx.fillStyle='#12062a';ctx.fillRect(0,400,W,H-400);
+  ctx.strokeStyle=C.pink;ctx.lineWidth=1;ctx.globalAlpha=0.7;
+  const off=(T*40)%30;
+  for(let i=0;i<14;i++){const z=i*30+off;const y=400+Math.pow(z/420,2)*240;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  for(let i=-8;i<=8;i++){ctx.beginPath();ctx.moveTo(180+i*8,400);ctx.lineTo(180+i*70,H);ctx.stroke();}
+  ctx.globalAlpha=1;
+}
+const VG={sky:'#33313d',sky2:'#57545f',ground:'#47454e',wall:'#6d6a7a',roof:'#55525e',door:'#3a3845',sun:'#77747f',path:'#56535e'};
+const VC={sky:'#2b1a5e',sky2:'#ff7eb6',ground:'#2f7a4a',wall:'#ffd9a8',roof:C.pink,door:C.pur,sun:C.yel,path:'#c9a36a'};
+const HOUSES=[[18,62,62],[96,74,82],[186,56,58],[258,82,72]];
+function villageP(p){
+  const g=ctx.createLinearGradient(0,44,0,232);g.addColorStop(0,p.sky);g.addColorStop(1,p.sky2);ctx.fillStyle=g;ctx.fillRect(0,44,W,190);
+  ctx.fillStyle=p.sun;circle(300,100,24);
+  for(const[x,w,h]of HOUSES){const y=230-h;ctx.fillStyle=p.wall;ctx.fillRect(x,y+18,w,h-18);ctx.fillStyle=p.roof;ctx.beginPath();ctx.moveTo(x-6,y+20);ctx.lineTo(x+w/2,y-8);ctx.lineTo(x+w+6,y+20);ctx.fill();ctx.fillStyle=p.door;ctx.fillRect(x+w/2-8,230-24,16,24);ctx.fillRect(x+8,y+30,12,12);}
+  ctx.fillStyle=p.ground;ctx.fillRect(0,230,W,H-230);
+  ctx.fillStyle=p.path;for(let i=0;i<8;i++)ctx.fillRect(150+Math.sin(i)*10,250+i*48,60,18);
+}
+function village(a){villageP(VG);if(a>0){ctx.globalAlpha=Math.min(1,a);villageP(VC);ctx.globalAlpha=1;}}
+function btn(x,y,w,h,label,col,key){
+  ctx.fillStyle=col+'26';ctx.fillRect(x,y,w,h);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,w-2,h-2);
+  txt(label,x+w/2,y+h/2+1,9,col);
+  const hit=inp.tap&&inp.tapX>=x&&inp.tapX<=x+w&&inp.tapY>=y&&inp.tapY<=y+h;
+  if(hit||(key&&inp.kp[key])){SFX.tap();inp.tap=false;if(key)inp.kp[key]=false;return true;}return false;
+}
+function muteBtn(){
+  const x=330,y=22;ctx.fillStyle=muted?C.gray:C.cyan;ctx.fillRect(x-10,y-4,6,8);ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x+3,y-10);ctx.lineTo(x+3,y+10);ctx.lineTo(x-4,y+4);ctx.fill();
+  if(muted){ctx.strokeStyle=C.red;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+6,y-6);ctx.lineTo(x+14,y+6);ctx.moveTo(x+14,y-6);ctx.lineTo(x+6,y+6);ctx.stroke();}
+  else{ctx.strokeStyle=C.cyan;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x+4,y,8,-0.8,0.8);ctx.stroke();}
+  if(inp.tap&&inp.tapX>306&&inp.tapY<44){toggleMute();inp.tap=false;}
+}
+function langBtn(){
+  const x=22,y=22;ring(x,y,8,C.cyan,2);ctx.strokeStyle=C.cyan;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,y,3.5,8,0,0,Math.PI*2);ctx.moveTo(x-8,y);ctx.lineTo(x+8,y);ctx.stroke();
+  txt(LANG.toUpperCase(),36,y+1,9,C.cyan,'left');
+  if(inp.tap&&inp.tapX<80&&inp.tapY<44){cycleLang();inp.tap=false;}
+}
+
+/* ================= STAGE BASE ================= */
+function base(o){const g=Object.assign({t:0,score:0,fin:false,win:false,endT:0},o);
+  g.finish=w=>{if(g.fin)return;g.fin=true;g.win=w;g.endT=w?1.3:1.1;if(w)SFX.win();else SFX.lose();};return g;}
+
+/* ---------- 1. MUNDO COMUM ---------- */
+function g1(){
+  const g=base({hero:{x:W/2,y:560},items:[],caught:0,need:8,spawn:0.4,star:null});
+  g.hud=()=>`${t('routine')} ${g.caught}/${g.need}`;
+  g.update=dt=>{g.t+=dt;moveX(g.hero,200,dt,24,W-24);
+    if(g.caught<g.need){g.spawn-=dt;if(g.spawn<=0){g.spawn=0.95;g.items.push({x:rnd(30,W-30),y:50,k:Math.random()*3|0});}}
+    for(const it of g.items){it.y+=95*dt;if(Math.abs(it.x-g.hero.x)<28&&Math.abs(it.y-(g.hero.y-32))<16){it.got=1;g.caught++;g.score+=10;beep(330,.06,'triangle',.04);pop(it.x,it.y-10,'+10',C.gray);}}
+    g.items=g.items.filter(i=>!i.got&&i.y<H+20);
+    if(g.caught>=g.need&&!g.star){g.star={x:-20,y:90};g.items=[];beep(1320,.4,'triangle',.05,600);}
+    if(g.star){g.star.x+=200*dt;g.star.y+=30*dt;if(g.star.x>W+40){g.score+=20;g.finish(true);}}
+  };
+  g.draw=()=>{village(0);
+    for(const it of g.items){ctx.fillStyle='#a7a4b0';
+      if(it.k===0){ctx.fillRect(it.x-10,it.y-6,20,12);ctx.fillStyle='#8c8995';ctx.fillRect(it.x-6,it.y-4,2,8);ctx.fillRect(it.x+2,it.y-4,2,8);}
+      else if(it.k===1){ctx.fillRect(it.x-7,it.y-9,14,18);ctx.fillStyle='#7d7a86';ctx.fillRect(it.x-7,it.y-2,14,6);}
+      else{circle(it.x,it.y,9);ctx.fillStyle='#55525e';ctx.fillRect(it.x-1,it.y-6,2,7);ctx.fillRect(it.x,it.y-1,5,2);}}
+    hero(g.hero.x,g.hero.y,PH_GRAY);
+    ctx.fillStyle='#7d7a86';ctx.fillRect(g.hero.x-16,g.hero.y-34,32,8);ctx.fillStyle='#5f5c68';ctx.fillRect(g.hero.x-13,g.hero.y-26,26,4);
+    if(g.star){for(let k=8;k>0;k--){ctx.globalAlpha=0.08*(9-k);ctx.fillStyle=C.yel;circle(g.star.x-k*9,g.star.y-k*1.4,4);}ctx.globalAlpha=1;glowDot(g.star.x,g.star.y,22,C.yel);ctx.fillStyle='#fff';circle(g.star.x,g.star.y,4);}
+    txt(g.star?t('whatWasThat'):t('anotherDay'),180,620,8,g.star?C.yel:'#9a97a6');
+  };
+  return g;
+}
+/* ---------- 2. CHAMADO ---------- */
+function g2(){
+  const cs=96,gap=12,ox=24,oy=200;
+  const cells=Array.from({length:9},()=>({k:0,t:0,max:1}));
+  const g=base({hits:0,miss:0,need:6,maxMiss:5,spawn:0.8,cx:1,cy:1});
+  g.hud=()=>`${t('calls')} ${g.hits}/${g.need}  ${t('errors')} ${g.miss}/${g.maxMiss}`;
+  const xy=i=>[ox+(i%3)*(cs+gap)+cs/2,oy+((i/3)|0)*(cs+gap)+cs/2];
+  function hit(i){const c=cells[i];const[x,y]=xy(i);
+    if(c.k===1){c.k=0;g.hits++;g.score+=50;burst(x,y,C.yel,18);SFX.good();pop(x,y-36,'+50',C.yel);if(g.hits>=g.need)g.finish(true);}
+    else if(c.k===2){c.k=0;g.miss++;SFX.bad();shake(4);pop(x,y-36,t('distraction'),C.gray);if(g.miss>=g.maxMiss)g.finish(false);}}
+  g.update=dt=>{g.t+=dt;
+    if(inp.kp.L)g.cx=(g.cx+2)%3;if(inp.kp.R)g.cx=(g.cx+1)%3;if(inp.kp.U)g.cy=(g.cy+2)%3;if(inp.kp.D)g.cy=(g.cy+1)%3;
+    if(inp.kp.A)hit(g.cy*3+g.cx);
+    if(inp.tap)for(let i=0;i<9;i++){const[x,y]=xy(i);if(Math.abs(inp.tapX-x)<cs/2&&Math.abs(inp.tapY-y)<cs/2){g.cx=i%3;g.cy=(i/3)|0;hit(i);}}
+    g.spawn-=dt;if(g.spawn<=0){g.spawn=rnd(0.5,0.95);const free=[];cells.forEach((c,i)=>{if(!c.k)free.push(i);});
+      if(free.length){const i=free[Math.random()*free.length|0],call=Math.random()<0.5;cells[i].k=call?1:2;cells[i].t=call?Math.max(0.9,1.7-g.hits*0.12):1.5;cells[i].max=cells[i].t;}}
+    for(let i=0;i<9;i++){const c=cells[i];if(!c.k)continue;c.t-=dt;if(c.t<=0){if(c.k===1&&!g.fin){g.miss++;const[x,y]=xy(i);pop(x,y-36,t('missed'),C.red);SFX.bad();if(g.miss>=g.maxMiss)g.finish(false);}c.k=0;}}
+  };
+  g.draw=()=>{ctx.fillStyle='#16131f';ctx.fillRect(0,0,W,H);stars('#c9b8ff',0.25);
+    txt(t('somethingCalls'),180,90,9,C.yel,'center',8);txt(t('noise'),180,112,8,C.gray);
+    for(let i=0;i<9;i++){const c=cells[i],[x,y]=xy(i);ctx.fillStyle='#221e30';ctx.fillRect(x-cs/2,y-cs/2,cs,cs);ctx.strokeStyle='#3a3450';ctx.lineWidth=2;ctx.strokeRect(x-cs/2+1,y-cs/2+1,cs-2,cs-2);
+      if(c.k===1){const a=c.t/c.max;glowDot(x,y,60,'rgba(255,211,25,0.5)');ctx.fillStyle=C.yel;ctx.fillRect(x-20,y-24,40,48);ctx.fillStyle='#fff3b0';ctx.fillRect(x-24,y-28,48,8);ctx.fillRect(x-24,y+20,48,8);ctx.fillStyle='#8a5a00';ctx.fillRect(x-3,y-14,6,18);ctx.fillRect(x-3,y+8,6,6);
+        ctx.fillStyle=C.yel;ctx.fillRect(x-cs/2+6,y+cs/2-10,(cs-12)*a,4);}
+      if(c.k===2){for(let k=0;k<40;k++){ctx.fillStyle=Math.random()<0.5?'#5a5766':'#8a8799';ctx.fillRect(x-30+Math.random()*60|0,y-30+Math.random()*60|0,4,4);}txt('zzz',x,y,8,'#b5b2bd');}
+      if(i===g.cy*3+g.cx&&!inp.down){ctx.strokeStyle=C.cyan;ctx.lineWidth=2;ctx.strokeRect(x-cs/2-3,y-cs/2-3,cs+6,cs+6);}
+    }
+    txt(t('tapGold'),180,560,8,C.ink);
+  };
+  return g;
+}
+/* ---------- 3. RECUSA ---------- */
+function g3(wk='fears',gk='adventure'){
+  const words=t(wk);
+  const g=base({hero:{x:W/2,y:560},fears:[],p:0,spawn:0.6,inv:0,hits:0,road:0});
+  g.hud=()=>`${t('courage')} ${Math.floor(g.p*100)}%`;
+  g.update=dt=>{g.t+=dt;moveX(g.hero,240,dt,22,W-36);g.inv-=dt;g.road+=dt*(70+g.p*130);
+    g.p=Math.min(1,g.p+dt/22);
+    g.spawn-=dt;if(g.spawn<=0){g.spawn=Math.max(0.34,0.72-g.p*0.36);const s=words[Math.random()*words.length|0];ctx.font=font(8);const w=ctx.measureText(s).width+16;
+      g.fears.push({x:w/2+Math.random()*(W-30-w),y:30,w,h:24,s,vy:rnd(150,230)+g.p*90});}
+    for(const f of g.fears){f.y+=f.vy*dt;if(g.inv<=0&&Math.abs(f.x-g.hero.x)<f.w/2+11&&Math.abs(f.y-(g.hero.y-2))<f.h/2+14){f.dead=1;g.inv=1;g.hits++;g.p=Math.max(0,g.p-0.12);shake(6);SFX.bad();pop(g.hero.x,g.hero.y-40,t('retreat'),C.red);}}
+    g.fears=g.fears.filter(f=>!f.dead&&f.y<H+30);
+    if(g.p>=1){g.score=Math.max(60,320-g.hits*40);burst(g.hero.x,g.hero.y,C.cyan,30);g.finish(true);}
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,44,0,H);gr.addColorStop(0,'#2a0f4a');gr.addColorStop(1,'#4a2a1a');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    stars('#fff',0.4*g.p+0.1);
+    ctx.fillStyle='#3a2a40';ctx.fillRect(120,0,100,H);ctx.fillStyle='#ffd31955';for(let y=-40+(g.road%60);y<H;y+=60)ctx.fillRect(166,y,8,30);
+    ctx.globalAlpha=1-g.p;ctx.fillStyle='#ffb56b';ctx.fillRect(140,600,60,40);ctx.fillStyle='#ff7e6b';ctx.beginPath();ctx.moveTo(132,602);ctx.lineTo(170,575);ctx.lineTo(208,602);ctx.fill();ctx.globalAlpha=1;
+    for(const f of g.fears){ctx.fillStyle='#14081f';ctx.fillRect(f.x-f.w/2,f.y-f.h/2,f.w,f.h);ctx.strokeStyle='#9b3df0';ctx.lineWidth=2;ctx.strokeRect(f.x-f.w/2,f.y-f.h/2,f.w,f.h);txt(f.s,f.x,f.y+1,8,'#d9b8ff');}
+    hero(g.hero.x,g.hero.y,PH,3,g.inv);
+    ctx.fillStyle='#14081f';ctx.fillRect(342,60,10,540);const ph=540*g.p;ctx.fillStyle=C.cyan;ctx.fillRect(342,600-ph,10,ph);ctx.strokeStyle=C.cyan;ctx.strokeRect(342,60,10,540);
+    txt(t(gk),347-60,56,7,C.cyan,'left');
+  };
+  return g;
+}
+/* ---------- 4. MENTOR ---------- */
+function g4(){
+  const pads=[{x:180,y:330,c:C.cyan,k:'U'},{x:275,y:425,c:C.pink,k:'R'},{x:180,y:520,c:C.yel,k:'D'},{x:85,y:425,c:C.grn,k:'L'}];
+  const lens=[3,4,5],seq=Array.from({length:5},()=>Math.random()*4|0);
+  const g=base({round:0,phase:'pause',i:0,timer:1.0,lit:-1,litT:0,inputI:0,mist:0,say:t('observe'),giftT:0});
+  g.hud=()=>`${t('lesson')} ${Math.min(g.round+1,3)}/3   ${t('errors')} ${g.mist}/3`;
+  function press(k){if(g.phase!=='input')return;g.lit=k;g.litT=0.25;beep(330+k*110,0.15,'square',0.05);
+    if(k===seq[g.inputI]){g.inputI++;if(g.inputI>=lens[g.round]){g.score+=100;g.round++;SFX.good();
+        if(g.round>=3){g.phase='done';g.say=t('takeAmulet');g.giftT=2.0;save.gifts.amulet=true;persist();}
+        else{g.phase='pause';g.timer=0.9;g.say=t('wellDone');}}}
+    else{g.mist++;SFX.bad();shake(5);g.score=Math.max(0,g.score-20);if(g.mist>=3){g.say=t('notReady');g.phase='x';g.finish(false);}else{g.phase='pause';g.timer=1.1;g.say=t('wrongAgain');}}}
+  g.update=dt=>{g.t+=dt;g.litT-=dt;if(g.litT<=0)g.lit=-1;
+    if(g.phase==='pause'){g.timer-=dt;if(g.timer<=0){g.phase='show';g.i=0;g.timer=0.4;g.say=t('observe');}}
+    else if(g.phase==='show'){g.timer-=dt;if(g.timer<=0){if(g.i<lens[g.round]){const k=seq[g.i];g.lit=k;g.litT=0.42;beep(330+k*110,0.3,'square',0.05);g.i++;g.timer=0.62-g.round*0.06;}else{g.phase='input';g.inputI=0;g.say=t('yourTurn');}}}
+    else if(g.phase==='input'){if(inp.tap)for(let k=0;k<4;k++){const p=pads[k];if(Math.hypot(inp.tapX-p.x,inp.tapY-p.y)<46)press(k);}for(let k=0;k<4;k++)if(inp.kp[pads[k].k])press(k);}
+    else if(g.phase==='done'){g.giftT-=dt;if(g.giftT<=0)g.finish(true);}
+  };
+  function glyph(k,x,y,col){ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();
+    if(k===0){ctx.moveTo(x,y-14);ctx.lineTo(x+14,y+11);ctx.lineTo(x-14,y+11);ctx.closePath();}
+    else if(k===1){ctx.arc(x,y,13,0,Math.PI*2);}
+    else if(k===2){ctx.rect(x-12,y-12,24,24);}
+    else{ctx.moveTo(x-12,y-12);ctx.lineTo(x+12,y+12);ctx.moveTo(x+12,y-12);ctx.lineTo(x-12,y+12);}ctx.stroke();}
+  g.draw=()=>{ctx.fillStyle='#120b26';ctx.fillRect(0,0,W,H);stars('#c9b8ff',0.5);
+    glowDot(180,140,80,'rgba(123,47,247,0.6)');spr(MENTOR,180,140+Math.sin(T*2)*4,5,PM);
+    ctx.fillStyle='#f4f0ff';ctx.fillRect(60,205,240,34);ctx.fillStyle='#f4f0ff';ctx.beginPath();ctx.moveTo(170,205);ctx.lineTo(180,195);ctx.lineTo(190,205);ctx.fill();txt(g.say,180,223,8,C.dark);
+    for(let k=0;k<4;k++){const p=pads[k],on=g.lit===k;if(on)glowDot(p.x,p.y,80,p.c);ctx.fillStyle=on?p.c:'#1d1636';circle(p.x,p.y,40);ring(p.x,p.y,40,p.c,3);glyph(k,p.x,p.y,on?C.dark:p.c);}
+    if(g.phase==='done'){const a=1-Math.max(0,g.giftT-1)/1;const y=200+a*225;glowDot(180,y,50,C.yel);ctx.fillStyle=C.yel;ctx.beginPath();ctx.moveTo(180,y-16);ctx.lineTo(194,y);ctx.lineTo(180,y+16);ctx.lineTo(166,y);ctx.fill();ctx.fillStyle='#fff';circle(180,y,4);}
+    txt(t('kbdArrows'),180,600,7,C.gray);
+  };
+  return g;
+}
+/* ---------- 5. LIMIAR ---------- */
+function g5(rev=false){
+  const zones=[90,66,46],speeds=[2.0,2.7,3.4];
+  const g=base({gate:0,fails:0,maxF:4,zc:0.5,phase:'aim',anim:0,heroY:470,pos:0,block:0});
+  const newZone=()=>{g.zc=rnd(0.2,0.8);};newZone();
+  g.hud=()=>`${t('gate')} ${Math.min(g.gate+1,3)}/3   ${t('tries')} ${g.maxF-g.fails}`;
+  g.update=dt=>{g.t+=dt;g.block-=dt;
+    g.pos=(Math.sin(g.t*speeds[Math.min(g.gate,2)])+1)/2;
+    if(g.phase==='aim'){if(act()){const nx=40+g.pos*280,zx=40+g.zc*280,half=zones[g.gate]/2;
+        if(Math.abs(nx-zx)<=half){g.phase='pass';g.anim=0;SFX.good();g.score+=100+Math.round((half-Math.abs(nx-zx))*2);}
+        else{g.fails++;g.block=0.4;SFX.bad();shake(7);pop(180,420,t('blocked'),C.red);if(g.fails>=g.maxF)g.finish(false);}}}
+    else if(g.phase==='pass'){g.anim+=dt;g.heroY=470-Math.min(1,g.anim/0.8)*270;if(g.anim>1.0){g.gate++;if(g.gate>=3){g.phase='cross';g.anim=0;}else{g.phase='aim';g.heroY=470;newZone();}}}
+    else if(g.phase==='cross'){g.anim+=dt;if(g.anim<1.0&&Math.random()<0.6){burst(rnd(110,250),345,'#8a8799',3,80);if(Math.random()<0.2)shake(3);}if(g.anim>1.8)g.finish(true);}
+  };
+  g.draw=()=>{if(!rev){const gr=ctx.createLinearGradient(0,44,0,330);gr.addColorStop(0,'#2b0f5e');gr.addColorStop(1,'#ff3ea5');ctx.fillStyle=gr;ctx.fillRect(0,0,W,330);stars('#fff',0.6);
+    ctx.fillStyle='#3d3b45';ctx.fillRect(0,330,W,H-330);ctx.fillStyle='#4a4852';for(let i=0;i<6;i++)ctx.fillRect(0,360+i*50,W,2);}
+    else{ctx.fillStyle='#3d3b45';ctx.fillRect(0,0,W,330);ctx.fillStyle='#4a4852';for(let i=0;i<6;i++)ctx.fillRect(0,60+i*50,W,2);const gr=ctx.createLinearGradient(0,330,0,H);gr.addColorStop(0,'#ff3ea5');gr.addColorStop(1,'#2b0f5e');ctx.fillStyle=gr;ctx.fillRect(0,330,W,H-330);}
+    txt(t(rev?'ordinaryWorld':'specialWorld'),180,64,8,rev?'#c9c6d2':'#ffe0f0');txt(t(rev?'specialWorld':'ordinaryWorld'),180,610,8,rev?'#ffe0f0':'#9a97a6');
+    const bridge=g.phase!=='cross'||g.anim<0.9;
+    if(bridge){ctx.globalAlpha=g.phase==='cross'?1-g.anim/0.9:1;ctx.fillStyle='#6b4a2b';ctx.fillRect(110,320,140,40);ctx.fillStyle='#4a321d';for(let x=112;x<250;x+=14)ctx.fillRect(x,320,2,40);ctx.globalAlpha=1;}
+    else{ctx.fillStyle='#05030f';ctx.fillRect(110,320,140,40);txt(t('noReturn'),180,341,8,C.red);}
+    ctx.fillStyle='#2a2440';ctx.fillRect(96,170,24,150);ctx.fillRect(240,170,24,150);ctx.fillRect(90,150,180,26);txt(t('gate')+' '+Math.min(g.gate+1,3),180,164,8,C.yel);
+    const aside=g.phase==='pass'||g.phase==='cross'?60:0;const gx=180+aside,gy=270;
+    spr(GUARD,gx,gy,4,PG);
+    const ang=-1.0+g.pos*2.0;ctx.strokeStyle=g.block>0?C.red:'#d9d2ff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(gx+14,gy);ctx.lineTo(gx+14+Math.cos(ang-Math.PI/2)*70,gy+Math.sin(ang-Math.PI/2)*70);ctx.stroke();
+    hero(180,g.heroY,rev?PH_GOLD:(g.heroY<330?PH:PH_GRAY),3);
+    if(g.phase!=='cross'){ctx.fillStyle='#1d1636';ctx.fillRect(40,540,280,20);const z=zones[Math.min(g.gate,2)];ctx.fillStyle=C.grn;ctx.fillRect(40+g.zc*280-z/2,540,z,20);
+      ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.strokeRect(40,540,280,20);const nx=40+g.pos*280;ctx.fillStyle=C.yel;ctx.fillRect(nx-3,532,6,36);
+      txt(t('tapGreen'),180,585,8,C.ink);}
+  };
+  return g;
+}
+/* ---------- 6. PROVAS, ALIADOS, INIMIGOS ---------- */
+function g6(){
+  const g=base({hero:{x:W/2,y:560},objs:[],allies:0,need:10,lives:3,inv:0,spawn:0.5,hist:[]});
+  g.hud=()=>`${t('allies')} ${g.allies}/${g.need}   ${t('lives')} ${g.lives}`;
+  g.update=dt=>{g.t+=dt;moveX(g.hero,260,dt,20,W-20);g.inv-=dt;g.hist.unshift(g.hero.x);if(g.hist.length>90)g.hist.pop();
+    g.spawn-=dt;if(g.spawn<=0){g.spawn=Math.max(0.36,0.66-g.allies*0.025);g.objs.push({x:rnd(20,W-20),y:30,ally:Math.random()<0.5,vy:rnd(150,240)+g.allies*8,ph:Math.random()*6});}
+    for(const o of g.objs){o.y+=o.vy*dt;o.ph+=dt*4;o.x+=Math.sin(o.ph)*20*dt;
+      if(Math.abs(o.x-g.hero.x)<24&&Math.abs(o.y-(g.hero.y-6))<24){
+        if(o.ally){o.dead=1;g.allies++;g.score+=30;SFX.good();burst(o.x,o.y,C.grn,10);pop(o.x,o.y-20,t('ally'),C.grn);if(g.allies>=g.need)g.finish(true);}
+        else if(g.inv<=0){o.dead=1;g.lives--;g.inv=1;SFX.bad();shake(6);burst(o.x,o.y,C.red,14);if(g.lives<=0)g.finish(false);}}}
+    g.objs=g.objs.filter(o=>!o.dead&&o.y<H+20);
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a0b3a');gr.addColorStop(1,'#3b1260');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);stars('#fff',0.6);
+    ctx.fillStyle='#24104a';ctx.fillRect(0,580,W,60);ctx.fillStyle=C.pur;ctx.fillRect(0,580,W,2);
+    for(const o of g.objs){if(o.ally){glowDot(o.x,o.y,22,'rgba(77,255,122,0.5)');spr(ALLY,o.x,o.y,4,{g:C.grn,o:C.dark});}else spr(ENEMY,o.x,o.y,4,{r:C.red,y:C.yel});}
+    for(let i=g.allies-1;i>=0;i--){const hx=g.hist[Math.min(g.hist.length-1,(i+1)*6)]||g.hero.x;spr(ALLY,hx+((i%2)?-1:1)*(14+(i>>1)*5),g.hero.y+10-(i>>1)*2,2,{g:C.grn,o:C.dark});}
+    hero(g.hero.x,g.hero.y,PH,3,g.inv);
+  };
+  return g;
+}
+/* ---------- 7. CAVERNA OCULTA ---------- */
+function g7(whale=false){
+  const HY=500,GOAL=2400;
+  const cx=d=>W/2+Math.sin(d*0.004)*70+Math.sin(d*0.011+1)*30;
+  const hw=d=>85-Math.min(30,d*0.0125);
+  const torches=[];for(let d=230;d<GOAL-100;d+=rnd(240,360))torches.push({d,off:rnd(-0.6,0.6)});
+  const g=base({hero:{x:cx(0)},d:0,L:1,inv:0});
+  g.hud=()=>`${t('light')} ${Math.max(0,Math.round(g.L*100))}%   ${t('cave')} ${Math.min(100,Math.round(g.d/GOAL*100))}%`;
+  g.update=dt=>{g.t+=dt;g.inv-=dt;g.d+=95*dt;moveX(g.hero,200,dt,10,W-10);g.L-=dt*0.04;
+    const c=cx(g.d),w=hw(g.d);
+    if(Math.abs(g.hero.x-c)>w-10){if(g.inv<=0){g.L-=0.22;g.inv=0.8;SFX.bad();shake(5);pop(g.hero.x,HY-34,t('lightLoss'),C.red);}g.hero.x=clamp(g.hero.x,c-w+10,c+w-10);}
+    for(const t of torches){if(t.got)continue;const tx=cx(t.d)+t.off*hw(t.d),ty=HY-(t.d-g.d);if(Math.abs(tx-g.hero.x)<22&&Math.abs(ty-HY)<22){t.got=1;g.L=Math.min(1,g.L+0.3);g.score+=20;SFX.good();burst(tx,ty,C.org,14);}}
+    if(g.L<=0){g.L=0;g.finish(false);}
+    if(g.d>=GOAL){g.score+=Math.round(200+g.L*300);g.finish(true);}
+  };
+  g.draw=()=>{ctx.fillStyle=whale?'#2a0f1f':'#1b1430';ctx.fillRect(0,0,W,H);
+    for(let y=40;y<H;y+=8){const dd=g.d+(HY-y),c=cx(dd),w=hw(dd);ctx.fillStyle=whale?'#5a1f3d':'#3d2f5c';ctx.fillRect(0,y,c-w,8);ctx.fillRect(c+w,y,W-(c+w),8);ctx.fillStyle=whale?'#b4507a':'#6a55a0';ctx.fillRect(c-w-3,y,3,8);ctx.fillRect(c+w,y,3,8);}
+    const flames=[];for(const t of torches){if(t.got)continue;const ty=HY-(t.d-g.d);if(ty<30||ty>H+10)continue;flames.push([cx(t.d)+t.off*hw(t.d),ty]);}
+    for(const[x,y]of flames){ctx.fillStyle='#6b4a2b';ctx.fillRect(x-2,y,4,12);ctx.fillStyle=C.org;circle(x,y-2+Math.sin(T*12+x)*1.5,5);ctx.fillStyle=C.yel;circle(x,y-2,2.5);}
+    hero(g.hero.x,HY,PH,3,g.inv);
+    const r=50+g.L*150,gr=ctx.createRadialGradient(g.hero.x,HY-10,r*0.35,g.hero.x,HY-10,r);gr.addColorStop(0,'rgba(5,3,15,0)');gr.addColorStop(1,'rgba(5,3,15,0.97)');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    for(const[x,y]of flames)glowDot(x,y,16,'rgba(255,154,60,0.8)',0.7);
+    const rem=GOAL-g.d;if(rem<HY-40)glowDot(cx(GOAL),HY-rem,90,'rgba(255,211,25,0.55)');
+  };
+  return g;
+}
+/* ---------- 8. PROVAÇÃO SUPREMA ---------- */
+function g8(bk='shadow'){
+  const HY=570;
+  const g=base({hero:{x:W/2},b:{x:W/2,y:160,hp:6,vuln:0,next:2.2},bul:[],shots:[],shotT:0,fire:1.6,pat:0,hp:3,shield:!!save.gifts.amulet,inv:0,dark:0,darkDone:false,dying:0});
+  g.hud=()=>`${t(bk)} ${g.b.hp}/6   ${t('life')} ${g.hp}${g.shield?t('amuletPlus'):''}`;
+  g.update=dt=>{g.t+=dt;
+    if(g.dark>0){g.dark-=dt;if(g.dark<=0){g.hp=Math.max(g.hp,3);g.inv=1.5;burst(g.hero.x,HY,C.yel,40,220);SFX.win();}return;}
+    if(g.dying>0){g.dying-=dt;if(Math.random()<0.6)burst(g.b.x+rnd(-35,35),g.b.y+rnd(-35,35),[C.pur,C.red,C.yel][Math.random()*3|0],6,160);if(g.dying<=0){g.score+=500+g.hp*100;g.finish(true);}return;}
+    moveX(g.hero,250,dt,16,W-16);g.inv-=dt;
+    const b=g.b;b.x=W/2+Math.sin(g.t*0.9)*110;b.y=160+Math.sin(g.t*1.7)*12;
+    if(b.vuln>0)b.vuln-=dt;else{b.next-=dt;if(b.next<=0){b.vuln=1.7;b.next=rnd(2.0,3.2);beep(880,.1,'triangle',.04);}}
+    g.shotT-=dt;if(g.shotT<=0){g.shotT=0.3;g.shots.push({x:g.hero.x,y:HY-20});}
+    for(const s of g.shots){s.y-=460*dt;if(Math.abs(s.x-b.x)<34&&Math.abs(s.y-b.y)<34){s.dead=1;
+        if(b.vuln>0){b.hp--;b.vuln=0;b.next=2.0;g.score+=60;SFX.good();shake(6);burst(b.x,b.y+10,C.yel,20);pop(b.x,b.y-50,t('hit'),C.yel);
+          if(b.hp===3&&!g.darkDone){g.darkDone=true;g.dark=3.4;g.bul=[];g.shots=[];SFX.lose();}
+          if(b.hp<=0){g.dying=1.6;g.bul=[];}}
+        else burst(s.x,s.y,'#6b5a8a',3,60);}}
+    g.shots=g.shots.filter(s=>!s.dead&&s.y>40);
+    g.fire-=dt;if(g.fire<=0){g.pat=(g.pat+1)%3;g.fire=1.35-(6-b.hp)*0.08;
+      if(g.pat===0){const a=Math.atan2(HY-b.y,g.hero.x-b.x);for(const da of[-0.18,0,0.18])g.bul.push({x:b.x,y:b.y+30,vx:Math.cos(a+da)*230,vy:Math.sin(a+da)*230});}
+      else if(g.pat===1){for(let i=0;i<7;i++){const a=(35+i*(110/6))*Math.PI/180;g.bul.push({x:b.x,y:b.y+30,vx:Math.cos(a)*170,vy:Math.sin(a)*170});}}
+      else for(let i=0;i<6;i++)g.bul.push({x:rnd(20,W-20),y:rnd(0,60),vx:0,vy:rnd(190,250)});}
+    for(const u of g.bul){u.x+=u.vx*dt;u.y+=u.vy*dt;
+      if(g.inv<=0&&Math.hypot(u.x-g.hero.x,u.y-(HY-4))<14){u.dead=1;g.inv=1.2;shake(7);
+        if(g.shield){g.shield=false;SFX.tap();pop(g.hero.x,HY-40,t('amulet'),C.yel);burst(g.hero.x,HY,C.yel,16);}
+        else{g.hp--;SFX.bad();if(g.hp<=0)g.finish(false);}}}
+    g.bul=g.bul.filter(u=>!u.dead&&u.y<H+10&&u.x>-10&&u.x<W+10);
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a0420');gr.addColorStop(1,'#3a0a1f');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#ff4d5e22';ctx.lineWidth=1;for(let i=0;i<10;i++){ctx.beginPath();ctx.arc(g.b.x,g.b.y,40+i*40+(T*30)%40,0,Math.PI*2);ctx.stroke();}
+    const b=g.b;if(g.dying<=0||(T*20|0)%2){glowDot(b.x,b.y,90,'rgba(123,47,247,0.45)');spr(SHADOW,b.x,b.y,6,PS);
+      ctx.fillStyle=b.vuln>0?C.yel:'#5a1030';if(b.vuln>0)glowDot(b.x,b.y+14,30,'rgba(255,211,25,0.9)');circle(b.x,b.y+14,8);}
+    ctx.fillStyle=C.cyan;for(const s of g.shots)ctx.fillRect(s.x-2,s.y-8,4,12);
+    for(const u of g.bul){ctx.fillStyle=C.red;circle(u.x,u.y,6);ctx.fillStyle='#ffd0d6';circle(u.x,u.y,2.5);}
+    hero(g.hero.x,HY,PH,3,g.inv);if(g.shield)ring(g.hero.x,HY,22,C.yel,2);
+    if(g.dark>0){ctx.fillStyle='rgba(0,0,0,0.93)';ctx.fillRect(0,0,W,H);
+      if(g.dark>1.7)txt(t('allLost'),180,300,10,C.red,'center',10);
+      else{txt(t('butHero'),180,290,11,C.yel,'center',12);txt(t('risesAgain'),180,318,11,C.yel,'center',12);hero(180,400,PH_GOLD,4);}}
+  };
+  return g;
+}
+/* ---------- 9. RECOMPENSA ---------- */
+function g9(){
+  const g=base({hero:{x:W/2,y:580},gems:[],spawn:0,elixir:null,elixT:6,got:0});
+  g.hud=()=>g.elixir?t('grabElixir'):`${t('gems')} ${g.got}`;
+  g.update=dt=>{g.t+=dt;moveX(g.hero,290,dt,20,W-20);
+    g.spawn-=dt;if(g.spawn<=0){g.spawn=0.26;g.gems.push({x:180,y:500,vx:rnd(-150,150),vy:rnd(-480,-330),c:[C.cyan,C.pink,C.yel,C.grn][Math.random()*4|0]});}
+    g.elixT-=dt;if(!g.elixir&&g.elixT<=0){g.elixir={x:180,y:500,vx:(Math.random()<0.5?-1:1)*rnd(60,130),vy:-500};beep(1046,.3,'triangle',.05,500);}
+    for(const o of g.gems){o.vy+=420*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;if(o.x<10||o.x>W-10)o.vx*=-1;
+      if(o.vy>0&&Math.abs(o.x-g.hero.x)<22&&Math.abs(o.y-(g.hero.y-10))<20){o.dead=1;g.got++;g.score+=10;beep(rnd(880,1200),0.05,'square',0.03);}}
+    g.gems=g.gems.filter(o=>!o.dead&&o.y<H+20);
+    const e=g.elixir;if(e){e.vy+=300*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.x<16||e.x>W-16)e.vx*=-1;
+      if(e.vy>0&&Math.abs(e.x-g.hero.x)<28&&Math.abs(e.y-(g.hero.y-10))<28){g.score+=200;burst(e.x,e.y,C.cyan,40,200);g.elixir=null;g.elixT=99;g.gems=[];pop(g.hero.x,g.hero.y-50,t('elixir'),C.cyan);g.finish(true);}
+      else if(e.y>H+20){g.elixir=null;g.elixT=1.0;pop(180,400,t('escaped'),C.pink);}}
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#10183a');gr.addColorStop(1,'#3a1a5e');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);stars('#fff',0.7);
+    glowDot(180,480,160,'rgba(255,211,25,0.35)');
+    ctx.fillStyle='#24104a';ctx.fillRect(0,595,W,45);
+    ctx.fillStyle='#8a4b1d';ctx.fillRect(150,495,60,40);ctx.fillStyle=C.yel;ctx.fillRect(150,510,60,4);ctx.fillRect(176,505,8,14);
+    ctx.save();ctx.translate(150,495);ctx.rotate(-0.6);ctx.fillStyle='#a35a24';ctx.fillRect(0,-16,60,16);ctx.restore();
+    for(const o of g.gems){ctx.fillStyle=o.c;ctx.beginPath();ctx.moveTo(o.x,o.y-7);ctx.lineTo(o.x+6,o.y);ctx.lineTo(o.x,o.y+7);ctx.lineTo(o.x-6,o.y);ctx.fill();}
+    const e=g.elixir;if(e){glowDot(e.x,e.y,40,'rgba(45,226,230,0.9)');ctx.fillStyle='#e8ffff';ctx.fillRect(e.x-4,e.y-18,8,10);ctx.fillStyle=C.cyan;circle(e.x,e.y,11);ctx.fillStyle=C.pink;circle(e.x-3,e.y+2,4);}
+    hero(g.hero.x,g.hero.y,PH,3);
+  };
+  return g;
+}
+/* ---------- 10. CAMINHO DE VOLTA ---------- */
+function g10(){
+  const GY=470;
+  const g=base({hy:GY,vy:0,on:true,obs:[],spawn:1.2,hits:0,purs:-40,inv:0,len:22,sp:230,bg:0});
+  g.hud=()=>`${t('homeIn')} ${Math.max(0,Math.ceil(g.len-g.t))}s   ${t('hits')} ${g.hits}/3`;
+  g.update=dt=>{g.t+=dt;g.inv-=dt;g.sp=230+g.t*4;g.bg+=g.sp*dt;
+    if((inp.tap||inp.kp.A||inp.kp.U)&&g.on){g.vy=-570;g.on=false;SFX.jump();}
+    g.vy+=1600*dt;g.hy+=g.vy*dt;if(g.hy>=GY){g.hy=GY;g.vy=0;g.on=true;}
+    if(g.t<g.len-1.6){g.spawn-=dt;if(g.spawn<=0){g.spawn=rnd(0.85,1.6);const tall=Math.random()<0.35;g.obs.push({x:W+20,w:tall?20:28,h:tall?46:26});}}
+    for(const o of g.obs){o.x-=g.sp*dt;
+      if(!o.hit&&g.inv<=0&&Math.abs(o.x-110)<o.w/2+9&&g.hy>GY-o.h+3){o.hit=1;g.hits++;g.inv=1;g.purs+=40;SFX.bad();shake(7);pop(110,GY-60,t('shadowNear'),C.red);if(g.hits>=3)g.finish(false);}}
+    g.obs=g.obs.filter(o=>o.x>-40);
+    if(g.t>=g.len){g.score=Math.max(80,400-g.hits*100);g.finish(true);}
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,44,0,GY);gr.addColorStop(0,'#2b1a5e');gr.addColorStop(0.6,'#ff6f91');gr.addColorStop(1,'#ffc46b');ctx.fillStyle=gr;ctx.fillRect(0,0,W,GY);
+    ctx.fillStyle=C.yel;circle(260,330,40);
+    ctx.fillStyle='#5a2a6e';ctx.beginPath();ctx.moveTo(0,GY);for(let x=0;x<=W;x+=20)ctx.lineTo(x,380+Math.sin((x+g.bg*0.2)*0.02)*30+Math.sin((x+g.bg*0.2)*0.05)*12);ctx.lineTo(W,GY);ctx.fill();
+    ctx.fillStyle='#3a1650';ctx.beginPath();ctx.moveTo(0,GY);for(let x=0;x<=W;x+=20)ctx.lineTo(x,420+Math.sin((x+g.bg*0.5)*0.03)*20);ctx.lineTo(W,GY);ctx.fill();
+    if(g.t>g.len-5){const k=1-(g.len-g.t)/5,hx=W+40-k*120;ctx.fillStyle='#ffd9a8';ctx.fillRect(hx-25,GY-40,50,40);ctx.fillStyle=C.pink;ctx.beginPath();ctx.moveTo(hx-32,GY-38);ctx.lineTo(hx,GY-64);ctx.lineTo(hx+32,GY-38);ctx.fill();ctx.fillStyle=C.yel;ctx.fillRect(hx-6,GY-18,12,18);}
+    ctx.fillStyle='#1d0f2e';ctx.fillRect(0,GY,W,H-GY);ctx.fillStyle=C.pink;ctx.fillRect(0,GY,W,2);ctx.fillStyle='#ff3ea544';for(let x=-(g.bg%40);x<W;x+=40)ctx.fillRect(x,GY+20,20,3);
+    for(const o of g.obs){ctx.fillStyle=o.h>30?'#2a1240':'#4b3a6e';ctx.fillRect(o.x-o.w/2,GY-o.h,o.w,o.h);ctx.fillStyle=o.h>30?C.red:'#6a55a0';ctx.fillRect(o.x-o.w/2,GY-o.h,o.w,3);}
+    const px=g.purs;glowDot(px,GY-50,90,'rgba(20,0,30,0.95)');for(let i=0;i<6;i++){ctx.fillStyle='#14081f';circle(px+Math.sin(T*3+i)*14-20,GY-30-i*12,22-i*2);}ctx.fillStyle=C.red;ctx.fillRect(px-6,GY-70,6,4);ctx.fillRect(px+8,GY-70,6,4);
+    hero(110,g.hy-15,PH,3,g.inv);
+  };
+  return g;
+}
+/* ---------- 11. RESSURREIÇÃO ---------- */
+function g11(){
+  const g=base({p:0.35,taps:0,win:0});
+  const hy=()=>580-g.p*460;
+  g.hud=()=>`${t('light')} ${Math.round(g.p*100)}%`;
+  g.update=dt=>{g.t+=dt;
+    if(g.win>0){g.win-=dt;if(g.win<=0){g.score=Math.max(150,500-Math.round(g.t*8));g.finish(true);}return;}
+    g.p-=Math.min(0.32,0.13+g.t*0.012)*dt;
+    if(act()){g.p+=0.05;g.taps++;beep(300+g.p*600,0.05,'square',0.03);burst(180,hy()+10,C.org,4,90);}
+    if(g.p>=1){g.p=1;g.win=1.5;SFX.win();burst(180,hy(),C.yel,60,260);}
+    if(g.p<=0){g.p=0;g.finish(false);}
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,44,0,H);gr.addColorStop(0,'#fff3b0');gr.addColorStop(0.35,'#ff9a3c');gr.addColorStop(0.7,'#3a0f4f');gr.addColorStop(1,'#05030f');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=0.25;ctx.fillStyle='#fff';for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(180,40);ctx.lineTo(i*60-20+Math.sin(T+i)*10,H);ctx.lineTo(i*60+10+Math.sin(T+i)*10,H);ctx.fill();}ctx.globalAlpha=1;
+    const y=hy();
+    ctx.fillStyle='#14081f';for(let k=0;k<5;k++){ctx.beginPath();const bx=40+k*70;ctx.moveTo(bx-14,H);for(let s=0;s<=10;s++){const yy=H-s*(H-y-10)/10;ctx.lineTo(bx+Math.sin(T*3+s*0.7+k)*14+(180-bx)*s/10,yy);}for(let s=10;s>=0;s--){const yy=H-s*(H-y-10)/10;ctx.lineTo(bx+8+Math.sin(T*3+s*0.7+k)*14+(180-bx)*s/10,yy);}ctx.fill();}
+    glowDot(180,y,50+g.p*40,'rgba(255,211,25,0.7)');
+    hero(180,y,g.win>0||g.p>0.75?PH_GOLD:PH,4);
+    if(g.win<=0&&((T*4|0)%2))txt(t('tapTap'),180,612,10,C.yel,'center',8);
+  };
+  return g;
+}
+/* ---------- 12. RETORNO COM O ELIXIR ---------- */
+function g12(){
+  const g=base({hero:{x:W/2,y:580},v:[],healed:0,need:10,endA:0});
+  const cols=[C.cyan,C.pink,C.grn,C.org,C.pur];
+  for(let i=0;i<10;i++)g.v.push({x:rnd(30,330),y:rnd(270,540),vx:0,vy:0,tt:0,h:false,c:cols[i%5],ph:Math.random()*6});
+  g.hud=()=>`${t('healed')} ${g.healed}/${g.need}`;
+  g.update=dt=>{g.t+=dt;const sp=220,k=inp.keys;
+    if(k.L||k.R||k.U||k.D){g.hero.x+=((k.R?1:0)-(k.L?1:0))*sp*dt;g.hero.y+=((k.D?1:0)-(k.U?1:0))*sp*dt;}
+    else if(inp.down){const dx=inp.px-g.hero.x,dy=inp.py-g.hero.y,dl=Math.hypot(dx,dy);if(dl>2){const m=Math.min(dl,sp*dt);g.hero.x+=dx/dl*m;g.hero.y+=dy/dl*m;}}
+    g.hero.x=clamp(g.hero.x,16,W-16);g.hero.y=clamp(g.hero.y,250,615);
+    for(const v of g.v){v.tt-=dt;v.ph+=dt*8;if(v.tt<=0){v.tt=rnd(1,3);const a=Math.random()*6.28,s=v.h?0:28;v.vx=Math.cos(a)*s;v.vy=Math.sin(a)*s;}
+      v.x=clamp(v.x+v.vx*dt,20,W-20);v.y=clamp(v.y+v.vy*dt,262,610);
+      if(!v.h&&Math.hypot(v.x-g.hero.x,v.y-g.hero.y)<28){v.h=true;g.healed++;g.score+=50;SFX.good();burst(v.x,v.y,v.c,18);pop(v.x,v.y-30,'+50',v.c);}}
+    if(g.healed>=g.need){g.endA+=dt;if(Math.random()<0.3)burst(rnd(20,340),rnd(80,300),cols[Math.random()*5|0],8,100);if(g.endA>1.6)g.finish(true);}
+  };
+  g.draw=()=>{village(g.healed/g.need);
+    const list=g.v.slice().sort((a,b)=>a.y-b.y);
+    for(const v of list){const by=v.h?Math.abs(Math.sin(v.ph))*-6:0;spr(VIL,v.x,v.y+by,3,v.h?{1:'#ffcf9e',2:v.c,3:'#6b3a1d',o:C.dark,5:'#3a2a40'}:{1:'#b5b2bd',2:'#8a8799',3:'#6d6a7a',o:'#2a2833',5:'#5a5766'});}
+    glowDot(g.hero.x,g.hero.y,40,'rgba(255,211,25,0.5)');hero(g.hero.x,g.hero.y,PH_GOLD,3);
+  };
+  return g;
+}
+
+/* ---------- helpers for Campbell games ---------- */
+function move2D(o,sp,dt,x0,x1,y0,y1){const k=inp.keys;
+  if(k.L||k.R||k.U||k.D){o.x+=((k.R?1:0)-(k.L?1:0))*sp*dt;o.y+=((k.D?1:0)-(k.U?1:0))*sp*dt;}
+  else if(inp.down){const dx=inp.px-o.x,dy=inp.py-o.y,dl=Math.hypot(dx,dy);if(dl>2){const m=Math.min(dl,sp*dt);o.x+=dx/dl*m;o.y+=dy/dl*m;}}
+  o.x=clamp(o.x,x0,x1);o.y=clamp(o.y,y0,y1);}
+/* ---------- C7. ENCONTRO COM A DEUSA ---------- */
+function g13(){
+  const g=base({hero:{x:W/2,y:560},h:0,o:{x:W/2,y:330},inside:false});
+  g.hud=()=>`${t('harmony')} ${Math.round(g.h*100)}%`;
+  g.update=dt=>{g.t+=dt;move2D(g.hero,230,dt,16,W-16,70,620);
+    const k=0.55+Math.min(0.5,g.t*0.02);g.o.x=W/2+Math.sin(g.t*k*1.3)*120;g.o.y=340+Math.sin(g.t*k*0.9+1)*170;
+    g.inside=Math.hypot(g.hero.x-g.o.x,g.hero.y-g.o.y)<52;
+    if(g.inside){g.h+=dt/9;if(Math.random()<0.3)burst(g.hero.x,g.hero.y,C.pink,2,60);if(Math.random()<0.05)beep(rnd(600,900),0.12,'triangle',0.02);}
+    else g.h=Math.max(0,g.h-dt/30);
+    if(g.h>=1){g.h=1;g.score=Math.max(150,500-Math.round(g.t*8));burst(g.o.x,g.o.y,C.pink,50,220);g.finish(true);}
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1a0a2e');gr.addColorStop(1,'#4a1a4a');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);stars('#ffd6ec',0.6);
+    glowDot(g.o.x,g.o.y,120,'rgba(255,62,165,0.45)');glowDot(g.o.x,g.o.y,40,'rgba(255,255,255,0.8)');
+    ring(g.o.x,g.o.y,52,g.inside?C.yel:'#ffb3d9',2);
+    for(let i=0;i<6;i++){const a=T*1.5+i*1.047;ctx.fillStyle='#ffb3d9';circle(g.o.x+Math.cos(a)*64,g.o.y+Math.sin(a)*64,3);}
+    hero(g.hero.x,g.hero.y,PH,3);
+    ctx.fillStyle='#14081f';ctx.fillRect(40,600,280,10);ctx.fillStyle=C.pink;ctx.fillRect(40,600,280*g.h,10);
+    txt(t('followLight'),180,624,8,'#ffd6ec');
+  };
+  return g;
+}
+/* ---------- C8. TENTAÇÃO ---------- */
+function g14(){
+  const g=base({hero:{x:W/2,y:560},objs:[],stars:0,need:10,lives:3,inv:0,spawn:0.5});
+  g.hud=()=>`${t('stars')} ${g.stars}/${g.need}   ${t('lives')} ${g.lives}`;
+  g.update=dt=>{g.t+=dt;moveX(g.hero,250,dt,20,W-20);g.inv-=dt;
+    g.spawn-=dt;if(g.spawn<=0){g.spawn=0.62;g.objs.push({x:rnd(24,W-24),y:30,tm:Math.random()<0.55,vy:rnd(130,200),k:Math.random()*3|0});}
+    for(const o of g.objs){o.y+=o.vy*dt;o.pull=false;
+      if(o.tm){const dx=o.x-g.hero.x,dy=g.hero.y-o.y;if(dy>0&&dy<260&&Math.abs(dx)<150){g.hero.x+=Math.sign(dx)*95*dt*(1-Math.abs(dx)/150);o.pull=true;}}
+      if(Math.abs(o.x-g.hero.x)<22&&Math.abs(o.y-(g.hero.y-6))<22){
+        if(!o.tm){o.dead=1;g.stars++;g.score+=40;SFX.good();burst(o.x,o.y,C.cyan,12);if(g.stars>=g.need)g.finish(true);}
+        else if(g.inv<=0){o.dead=1;g.lives--;g.inv=1;SFX.bad();shake(5);pop(g.hero.x,g.hero.y-40,t('tempted'),C.yel);if(g.lives<=0)g.finish(false);}}}
+    g.hero.x=clamp(g.hero.x,20,W-20);
+    g.objs=g.objs.filter(o=>!o.dead&&o.y<H+20);
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a0f3a');gr.addColorStop(1,'#5a2a10');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);stars('#ffe9a8',0.4);
+    ctx.fillStyle='#24104a';ctx.fillRect(0,580,W,60);
+    for(const o of g.objs){if(!o.tm||!o.pull)continue;ctx.strokeStyle='rgba(255,211,25,0.35)';ctx.lineWidth=2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(g.hero.x,g.hero.y-10);ctx.stroke();ctx.setLineDash([]);}
+    for(const o of g.objs){
+      if(o.tm){glowDot(o.x,o.y,26,'rgba(255,211,25,0.6)');ctx.fillStyle=C.yel;
+        if(o.k===0){circle(o.x,o.y,10);ctx.fillStyle='#b8860b';circle(o.x,o.y,5);}
+        else if(o.k===1){ctx.fillRect(o.x-11,o.y-2,22,10);ctx.beginPath();ctx.moveTo(o.x-11,o.y-2);ctx.lineTo(o.x-11,o.y-12);ctx.lineTo(o.x-4,o.y-5);ctx.lineTo(o.x,o.y-13);ctx.lineTo(o.x+4,o.y-5);ctx.lineTo(o.x+11,o.y-12);ctx.lineTo(o.x+11,o.y-2);ctx.fill();}
+        else{ctx.fillStyle='#ff9ac8';ctx.fillRect(o.x-11,o.y-4,22,12);ctx.fillStyle='#fff';ctx.fillRect(o.x-11,o.y-7,22,4);ctx.fillStyle=C.red;circle(o.x,o.y-10,3);}}
+      else{glowDot(o.x,o.y,22,'rgba(45,226,230,0.7)');ctx.fillStyle=C.cyan;ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?4:10;ctx.lineTo(o.x+Math.cos(a)*r,o.y+Math.sin(a)*r);}ctx.fill();}}
+    hero(g.hero.x,g.hero.y,PH,3,g.inv);
+    txt(t('resist'),180,624,8,'#ffe9a8');
+  };
+  return g;
+}
+/* ---------- C14. RESGATE ---------- */
+function g16(){
+  const HX=180;
+  const g=base({p:0.5,rope:null,next:0.8,grabs:0});
+  const heroY=()=>500+(1-g.p)*50;
+  g.hud=()=>`${t('hope')} ${Math.round(g.p*100)}%`;
+  function newRope(){const ax=rnd(60,300),hy=heroY()-12;g.rope={ax,ay:92,L:hy-92,ext:0,t:0,ph:Math.random()*6,tt:Math.asin(clamp((HX-ax)/(hy-92),-0.9,0.9))};}
+  function ropeEnd(r){const th=r.tt+0.38*Math.sin(r.t*2.3+r.ph),l=r.L*r.ext;return[r.ax+Math.sin(th)*l,r.ay+Math.cos(th)*l];}
+  g.update=dt=>{g.t+=dt;g.p-=dt*0.035;
+    if(!g.rope){g.next-=dt;if(g.next<=0)newRope();}
+    else{const r=g.rope;r.t+=dt;r.ext=Math.min(1,r.ext+dt*2);if(r.t>4.5){g.rope=null;g.next=0.5;}}
+    if(act()){
+      if(g.rope&&g.rope.ext>=1){const[ex,ey]=ropeEnd(g.rope);
+        if(Math.abs(ex-HX)<22&&Math.abs(ey-(heroY()-12))<32){g.p+=0.2;g.grabs++;g.score+=80;SFX.good();burst(HX,heroY()-12,C.grn,16);pop(HX,heroY()-50,t('grabbed'),C.grn);g.rope=null;g.next=0.6;}
+        else{g.p-=0.04;beep(200,.08,'square',.04);}}
+      else{g.p-=0.04;beep(200,.08,'square',.04);}}
+    if(g.p>=1){g.p=1;g.score+=150;g.finish(true);}
+    if(g.p<=0){g.p=0;g.finish(false);}
+  };
+  g.draw=()=>{const gr=ctx.createLinearGradient(0,44,0,H);gr.addColorStop(0,'#3a2a6e');gr.addColorStop(1,'#120a20');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);stars('#fff',0.4);
+    ctx.fillStyle='#2f7a4a';ctx.fillRect(0,92,W,10);
+    ctx.fillStyle='#24183a';ctx.fillRect(0,102,46,H);ctx.fillRect(W-46,102,46,H);
+    for(let i=0;i<5;i++)spr(ALLY,50+i*65,78,3,{g:C.grn,o:C.dark});
+    const hy=heroY();hero(HX,hy,PH,3);
+    ctx.fillStyle='#6b4a2b';ctx.fillRect(46,530,W-92,H-530);ctx.fillStyle='#8a6038';for(let i=0;i<8;i++)circle(70+i*32,540+Math.sin(T*2+i)*3,4);
+    if(g.rope){const r=g.rope,[ex,ey]=ropeEnd(r);ctx.strokeStyle='#c9a36a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(r.ax,r.ay);ctx.lineTo(ex,ey);ctx.stroke();
+      const near=Math.abs(ex-HX)<22&&Math.abs(ey-(hy-12))<32;ctx.fillStyle=near?C.grn:'#e0c08a';circle(ex,ey,6);if(near)ring(ex,ey,12,C.grn,2);}
+    ctx.fillStyle='#14081f';ctx.fillRect(60,600,240,10);ctx.fillStyle=C.grn;ctx.fillRect(60,600,240*g.p,10);
+  };
+  return g;
+}
+/* ---------- C16. SENHOR DOS DOIS MUNDOS ---------- */
+function g17(){
+  const g=base({u:0.5,objs:[],got:0,need:14,miss:0,maxMiss:5,spawn:0.6,side:0});
+  const lx=()=>22+g.u*136,rx=()=>W-22-g.u*136;
+  g.hud=()=>`${t('balance')} ${g.got}/${g.need}  ${t('errors')} ${g.miss}/${g.maxMiss}`;
+  g.update=dt=>{g.t+=dt;
+    if(inp.keys.L)g.u-=dt*1.6;else if(inp.keys.R)g.u+=dt*1.6;
+    else if(inp.down){const tg=inp.px<W/2?(inp.px-22)/136:(W-22-inp.px)/136,d=tg-g.u;g.u+=Math.sign(d)*Math.min(Math.abs(d),dt*1.9);}
+    g.u=clamp(g.u,0,1);
+    g.spawn-=dt;if(g.spawn<=0){g.spawn=Math.max(0.5,0.85-g.got*0.02);g.side=1-g.side;const s=Math.random()<0.7?g.side:1-g.side;g.objs.push({x:s===0?rnd(22,158):rnd(202,338),y:50,s,vy:rnd(120,170)});}
+    for(const o of g.objs){o.y+=o.vy*dt;const hx=o.s===0?lx():rx();
+      if(Math.abs(o.x-hx)<22&&Math.abs(o.y-548)<18){o.dead=1;g.got++;g.score+=30;beep(o.s?880:440,.06,'square',.04);burst(o.x,o.y,o.s?C.pink:'#b5b2bd',10);if(g.got>=g.need)g.finish(true);}
+      else if(o.y>600){o.dead=1;g.miss++;SFX.bad();pop(o.x,580,t('missed'),C.red);if(g.miss>=g.maxMiss)g.finish(false);}}
+    g.objs=g.objs.filter(o=>!o.dead);
+  };
+  g.draw=()=>{const a=ctx.createLinearGradient(0,0,0,H);a.addColorStop(0,'#33313d');a.addColorStop(1,'#57545f');ctx.fillStyle=a;ctx.fillRect(0,0,W/2,H);
+    const b=ctx.createLinearGradient(0,0,0,H);b.addColorStop(0,'#2b0f5e');b.addColorStop(1,'#ff3ea5');ctx.fillStyle=b;ctx.fillRect(W/2,0,W/2,H);
+    ctx.fillStyle='#47454e';ctx.fillRect(0,575,W/2,65);ctx.fillStyle='#24104a';ctx.fillRect(W/2,575,W/2,65);
+    glowDot(W/2,H/2,40,'rgba(255,211,25,0.5)');ctx.fillStyle=C.yel;ctx.fillRect(W/2-1,44,2,H-44);
+    txt(t('ordinaryWorld'),90,70,7,'#c9c6d2');txt(t('specialWorld'),270,70,7,'#ffe0f0');
+    for(const o of g.objs){if(o.s===0){ctx.fillStyle='#b5b2bd';ctx.fillRect(o.x-9,o.y-6,18,12);ctx.fillStyle='#8c8995';ctx.fillRect(o.x-5,o.y-4,2,8);}
+      else{ctx.fillStyle=C.cyan;ctx.beginPath();ctx.moveTo(o.x,o.y-8);ctx.lineTo(o.x+7,o.y);ctx.lineTo(o.x,o.y+8);ctx.lineTo(o.x-7,o.y);ctx.fill();}}
+    hero(lx(),560,PH_GOLD,3);hero(rx(),560,PH_GOLD,3);
+  };
+  return g;
+}
+/* ---------- C17. LIBERDADE PARA VIVER ---------- */
+function g18(){
+  const g=base({hero:{x:W/2,y:560},f:[],got:0,need:12,endA:0});
+  for(let i=0;i<16;i++)g.f.push({x:rnd(20,340),y:rnd(250,600),ph:Math.random()*6,sp:rnd(0.5,1.2)});
+  const notes=[523,587,659,784,880];
+  g.hud=()=>`${t('moments')} ${g.got}/${g.need}`;
+  g.update=dt=>{g.t+=dt;move2D(g.hero,180,dt,16,W-16,250,615);
+    for(const f of g.f){f.ph+=dt*f.sp;f.x=clamp(f.x+Math.sin(f.ph*1.7)*30*dt,14,W-14);f.y=clamp(f.y+Math.cos(f.ph)*24*dt,240,615);
+      if(!f.dead&&Math.hypot(f.x-g.hero.x,f.y-g.hero.y)<22){f.dead=1;g.got++;g.score+=25;beep(notes[g.got%5],0.25,'triangle',0.04);burst(f.x,f.y,'#d9ff7a',10,70);}}
+    g.f=g.f.filter(f=>!f.dead);
+    if(g.got>=g.need){g.endA+=dt;if(g.endA>1.5)g.finish(true);}
+  };
+  g.draw=()=>{village(1);ctx.fillStyle='rgba(10,5,40,0.55)';ctx.fillRect(0,44,W,H);stars('#fff',0.7);
+    for(const f of g.f){glowDot(f.x,f.y,16,'rgba(217,255,122,0.8)',0.6+0.4*Math.sin(T*4+f.ph));ctx.fillStyle='#f4ffd0';ctx.fillRect(f.x-1,f.y-1,3,3);}
+    glowDot(g.hero.x,g.hero.y,40,'rgba(255,211,25,0.4)');hero(g.hero.x,g.hero.y,PH_GOLD,3);
+  };
+  return g;
+}
+
+/* ================= STAGES ================= */
+const ACTC=[C.cyan,C.pink,C.yel];
+const STAGES=[
+ {act:0,name:'Mundo Comum',short:'Mundo Comum',make:g1,
+  concept:'Antes da aventura, o herói vive sua rotina: segura, conhecida... e sem cor.',
+  howto:'Arraste ou use as setas para pegar os itens do dia a dia. Pegue 8.',
+  lesson:'Repetitivo, né? É de propósito. O mundo comum mostra quem o herói é antes de mudar e o que falta na vida dele.'},
+ {act:0,name:'Chamado à Aventura',short:'Chamado',make:g2,
+  concept:'Algo rompe a rotina: um problema, um convite, uma mensagem. É o chamado.',
+  howto:'Toque nos pergaminhos dourados antes que sumam. Evite as distrações cinzas. Atenda 6 chamados.',
+  lesson:'O chamado nem sempre grita. Às vezes ele pisca no meio de mil distrações, e só quem presta atenção percebe.'},
+ {act:0,name:'Recusa do Chamado',short:'Recusa',make:g3,
+  concept:'O herói hesita. Medo, dúvida e conforto puxam ele de volta para casa.',
+  howto:'Desvie dos medos que caem. Cada medo que te atinge te faz recuar.',
+  lesson:'Você seguiu mesmo com os medos caindo. A recusa mostra que o risco é real, e isso torna a decisão de partir mais valiosa.'},
+ {act:0,name:'Encontro com o Mentor',short:'Mentor',make:g4,
+  concept:'Um mentor aparece e oferece treino, conselho ou um presente mágico.',
+  howto:'Observe as runas que o mentor acende e repita na mesma ordem.',
+  lesson:'Você aprendeu repetindo o mestre e ganhou o AMULETO. Ele vai te proteger na Provação Suprema. Todo mentor prepara para o que vem.'},
+ {act:1,name:'Travessia do Primeiro Limiar',short:'1º Limiar',make:g5,
+  concept:'O herói deixa o mundo comum e entra no mundo especial. Não há volta.',
+  howto:'Toque quando o marcador estiver na zona verde para passar pelo Guardião. Atravesse 3 portões.',
+  lesson:'O Guardião testa se você está pronto. Ao cruzar, a ponte caiu atrás de você e as cores voltaram: o compromisso está feito.'},
+ {act:1,name:'Provas, Aliados e Inimigos',short:'Provas',make:g6,
+  concept:'No mundo especial, o herói aprende as regras, faz amigos e encontra rivais.',
+  howto:'Pegue os aliados verdes e desvie dos inimigos vermelhos. Junte 10 aliados.',
+  lesson:'Saber em quem confiar é a primeira grande lição do mundo especial. Repare: seus aliados agora andam com você.'},
+ {act:1,name:'Aproximação da Caverna Oculta',short:'Caverna',make:g7,
+  concept:'O herói se aproxima do lugar mais perigoso. É hora de cautela e preparo.',
+  howto:'Avance sem tocar nas paredes. Pegue tochas para manter a luz acesa.',
+  lesson:'No escuro, você foi com cuidado e juntou recursos. A aproximação é a calma tensa antes do grande confronto.'},
+ {act:1,name:'Provação Suprema',short:'Provação',make:g8,
+  concept:'O herói enfrenta seu maior medo: a Sombra. É o momento de morte e renascimento.',
+  howto:'Desvie dos ataques. Seus tiros só ferem a Sombra quando o núcleo brilhar em amarelo.',
+  lesson:'Por um instante, tudo pareceu perdido. Na Provação o herói "morre" simbolicamente e volta mais forte.'},
+ {act:1,name:'Recompensa',short:'Recompensa',make:g9,
+  concept:'Vitorioso, o herói conquista o prêmio: um tesouro, um saber, o Elixir.',
+  howto:'Pegue as joias e, principalmente, o Elixir brilhante.',
+  lesson:'A recompensa é o que a jornada rendeu. Mas o Elixir não é para guardar: ele precisa chegar em casa.'},
+ {act:2,name:'Caminho de Volta',short:'Volta',make:g10,
+  concept:'Hora de voltar. Mas as forças da Sombra perseguem o herói.',
+  howto:'Toque ou aperte espaço para pular os obstáculos. Chegue em casa.',
+  lesson:'A volta não é tranquila: as consequências vêm atrás. O herói precisa escolher seguir para casa.'},
+ {act:2,name:'Ressurreição',short:'Ressurreição',make:g11,
+  concept:'Na prova final, o herói é purificado. O velho eu morre e o novo nasce.',
+  howto:'Toque sem parar (ou aperte espaço) para subir até a luz contra a força da Sombra.',
+  lesson:'Você subiu com seu próprio esforço e ficou dourado. Ressurgir é provar que a transformação é real.'},
+ {act:2,name:'Retorno com o Elixir',short:'Retorno',make:g12,
+  concept:'O herói volta ao mundo comum trazendo algo que transforma a todos.',
+  howto:'Arraste até os aldeões (ou use as setas) para compartilhar o Elixir. Cure os 10.',
+  lesson:'É a mesma aldeia do início, mas agora ela tem cor. O mundo mudou porque VOCÊ mudou.'}
+];
+function st(i){const b=list()[i];let x;if(save.struct==='c')x=CTX[LANG][i];else if(LANG!=='pt'&&TX[LANG])x=TX[LANG][i];else return b;return{act:b.act,make:b.make,name:x[0],short:x[1],concept:x[2],howto:x[3],lesson:x[4]};}
+const ANG=[-100,-70,-40,-15,0,35,70,110,145,180,-155,-125];
+const CAMPBELL=[
+ {act:0,make:g2},{act:0,make:()=>g3('fears','adventure')},{act:0,make:g4},{act:0,make:()=>g5(false)},{act:0,make:()=>g7(true)},
+ {act:1,make:g6},{act:1,make:g13},{act:1,make:g14},{act:1,make:()=>g8('father')},{act:1,make:g11},{act:1,make:g9},
+ {act:2,make:()=>g3('fearsReturn','home')},{act:2,make:g10},{act:2,make:g16},{act:2,make:()=>g5(true)},{act:2,make:g17},{act:2,make:g18}
+];
+const ANG_C=(()=>{const a=[-90,-60,-30,0];for(let k=1;k<=10;k++)a.push(k*180/11);a.push(180,-150,-120);return a;})();
+const list=()=>save.struct==='c'?CAMPBELL:STAGES;
+const CTX={
+ pt:[
+  ['O Chamado à Aventura','Chamado','Um sinal, um acaso ou um mensageiro convida o herói a sair do mundo conhecido.','Toque nos pergaminhos dourados antes que sumam. Evite as distrações cinzas. Atenda 6 chamados.','Para Campbell, o chamado pode nascer de um acaso ou de um "erro". Ele aparece entre as distrações, e só quem presta atenção percebe.'],
+  ['A Recusa do Chamado','Recusa','O herói recusa o chamado por medo, dever ou conforto, e corre o risco de ficar preso à vida antiga.','Desvie dos medos que caem. Cada medo que te atinge te faz recuar.','Recusar o chamado faz a vida murchar. Ao seguir apesar dos medos, você não ficou preso à rotina.'],
+  ['O Auxílio Sobrenatural','Auxílio','Quem aceita o chamado recebe ajuda de uma figura protetora, muitas vezes com um amuleto mágico.','Observe as runas que a figura protetora acende e repita na mesma ordem.','Você aprendeu com a figura protetora e ganhou o AMULETO. Ele vai te proteger na Sintonia com o Pai. Quem aceita o chamado não segue sozinho.'],
+  ['A Passagem pelo Primeiro Limiar','1º Limiar','O herói passa pelo guardião do limiar e entra no desconhecido, onde as regras são outras.','Toque quando o marcador estiver na zona verde para passar pelo Guardião. Atravesse 3 portões.','O guardião marca a fronteira entre o conhecido e o desconhecido. Ao cruzar, a ponte caiu atrás de você: não há volta.'],
+  ['O Ventre da Baleia','Baleia','Em vez de conquistar o limiar, o herói é engolido pelo desconhecido. Parece morrer para o mundo antigo.','Atravesse o ventre escuro sem tocar nas paredes. Pegue tochas para manter a luz acesa.','Engolido e no escuro, você seguiu adiante. O ventre da baleia é a separação final do mundo antigo, uma morte simbólica antes de renascer.'],
+  ['O Caminho de Provas','Provas','Uma série de provas testa o herói. Ele falha em algumas, mas encontra ajuda pelo caminho.','Pegue os aliados verdes e desvie dos inimigos vermelhos. Junte 10 aliados.','As provas mostram do que o herói é feito. E repare: ninguém atravessa o caminho de provas sozinho.'],
+  ['O Encontro com a Deusa','Deusa','O herói vive um encontro de amor incondicional, uma ligação profunda que o faz se sentir inteiro.','Mova o herói e fique dentro da luz enquanto ela dança. Encha a harmonia até 100%.','Você precisou acompanhar a luz, não dominá-la. O encontro com a deusa é sobre conexão, não sobre conquista.'],
+  ['A Mulher como Tentação','Tentação','Prazeres e confortos tentam desviar o herói da sua missão.','Pegue as estrelas azuis. As tentações douradas te puxam: resista e desvie delas. Junte 10 estrelas.','As tentações te puxavam sozinhas, e você teve que resistir. A tentação não é uma pessoa vilã: é tudo o que faz o herói esquecer a missão.'],
+  ['A Sintonia com o Pai','Pai','O herói enfrenta a figura que tem poder sobre sua vida e precisa se reconciliar com ela.','Desvie dos ataques. Seus tiros só atingem a figura quando o núcleo brilhar em amarelo.','Você precisou entender o ritmo dessa força para vencê-la. Na sintonia com o pai, o herói deixa de temer o poder e passa a compreendê-lo.'],
+  ['A Apoteose','Apoteose','O herói vai além dos seus limites e alcança um estado de compreensão maior, quase divino.','Toque sem parar (ou aperte espaço) para subir até a luz contra a força das trevas.','Você subiu até a luz e ficou dourado. A apoteose é quando o herói se torna maior do que era.'],
+  ['A Bênção Última','Bênção','O objetivo da busca é alcançado: o herói conquista o elixir, a bênção que procurava.','Pegue as joias e, principalmente, o Elixir brilhante.','A bênção é o que a jornada inteira preparou. Agora vem a pergunta: levar isso de volta ou ficar?'],
+  ['A Recusa do Retorno','Recusa do Retorno','Depois da bênção, o herói não quer voltar. Por que deixar um mundo tão maravilhoso?','Desvie das razões para ficar e siga para casa. Cada uma que te atinge te faz recuar.','Foi a mesma luta da Recusa do Chamado, mas ao contrário. Agora o conforto estava no mundo especial, e voltar exigiu coragem.'],
+  ['A Fuga Mágica','Fuga','Às vezes o herói precisa fugir com a bênção, perseguido por quem quer impedi-lo.','Toque ou aperte espaço para pular os obstáculos. Chegue em casa.','A volta pode ser uma fuga perigosa. O herói precisa proteger o que conquistou até chegar em casa.'],
+  ['O Resgate com Auxílio Externo','Resgate','Ferido ou perdido, o herói precisa de ajuda de fora para conseguir voltar.','Você não pode se mexer. Toque quando a corda de um aliado passar pelas suas mãos.','Você não podia se salvar sozinho. O resgate mostra que até os maiores heróis precisam de ajuda.'],
+  ['A Passagem pelo Limiar do Retorno','Limiar do Retorno','O herói cruza de volta e precisa manter no mundo comum a sabedoria que conquistou.','Toque quando o marcador estiver na zona verde. Atravesse 3 portões de volta para casa.','Desta vez você cruzou em direção ao mundo comum, ainda dourado. O desafio é trazer a sabedoria sem perdê-la no caminho.'],
+  ['Senhor dos Dois Mundos','Dois Mundos','O herói aprende a transitar entre o mundo comum e o especial, em equilíbrio.','Um só movimento controla os dois heróis, em espelho. Pegue os itens dos dois lados. Junte 14.','Cuidar dos dois lados ao mesmo tempo foi difícil, não foi? Ser senhor dos dois mundos é viver os dois sem perder o equilíbrio.'],
+  ['Liberdade para Viver','Liberdade','Livre do medo, o herói vive o presente, sem se prender ao passado nem ao futuro.','Não há tempo nem inimigos. Caminhe pela aldeia e pegue os vaga-lumes quando quiser. Pegue 12.','Sem pressa, sem perigo. A liberdade para viver é o fim da jornada: viver o momento sem medo.']],
+ en:[
+  ['The Call to Adventure','Call','A sign, a chance event or a messenger invites the hero to leave the known world.','Tap the golden scrolls before they fade. Avoid the gray distractions. Answer 6 calls.','For Campbell, the call can come from chance or a "blunder". It shows up among distractions, and only those paying attention notice it.'],
+  ['Refusal of the Call','Refusal','The hero refuses the call out of fear, duty or comfort, and risks getting stuck in the old life.','Dodge the falling fears. Every fear that hits you pushes you back.','Refusing the call makes life wither. By going on despite your fears, you did not stay stuck in routine.'],
+  ['Supernatural Aid','Aid','Whoever accepts the call receives help from a protective figure, often with a magic amulet.','Watch the runes the protective figure lights up and repeat them in the same order.','You learned from the protective figure and earned the AMULET. It will protect you in the Atonement with the Father. Those who answer the call do not go alone.'],
+  ['The Crossing of the First Threshold','1st Threshold','The hero gets past the threshold guardian and enters the unknown, where the rules are different.','Tap when the marker is in the green zone to get past the Guardian. Cross 3 gates.','The guardian marks the border between the known and the unknown. Once you crossed, the bridge fell behind you: there is no going back.'],
+  ['Belly of the Whale','Whale','Instead of conquering the threshold, the hero is swallowed by the unknown and seems to die to the old world.','Cross the dark belly without touching the walls. Grab torches to keep your light burning.','Swallowed and in the dark, you kept going. The belly of the whale is the final separation from the old world, a symbolic death before rebirth.'],
+  ['The Road of Trials','Trials','A series of trials tests the hero. They fail some, but find help along the way.','Catch the green allies and dodge the red enemies. Gather 10 allies.','Trials show what the hero is made of. And notice: no one walks the road of trials alone.'],
+  ['The Meeting with the Goddess','Goddess','The hero experiences unconditional love, a deep bond that makes them feel whole.','Move the hero and stay inside the light as it dances. Fill harmony to 100%.','You had to follow the light, not control it. Meeting the goddess is about connection, not conquest.'],
+  ['Woman as the Temptress','Temptation','Pleasures and comforts try to pull the hero away from the mission.','Catch the blue stars. The golden temptations pull you in: resist and dodge them. Gather 10 stars.','The temptations pulled you on their own, and you had to resist. Temptation is not a villainous person: it is anything that makes the hero forget the mission.'],
+  ['Atonement with the Father','Father','The hero confronts the figure that holds power over their life and must come to terms with it.','Dodge the attacks. Your shots only hit the figure when its core glows yellow.','You had to understand the rhythm of that power to overcome it. In atonement, the hero stops fearing power and starts to understand it.'],
+  ['Apotheosis','Apotheosis','The hero goes beyond their limits and reaches a higher, almost divine state of understanding.','Tap nonstop (or press space) to rise toward the light against the pull of darkness.','You rose to the light and turned golden. Apotheosis is when the hero becomes greater than they were.'],
+  ['The Ultimate Boon','Boon','The goal of the quest is achieved: the hero wins the elixir, the boon they were seeking.','Catch the gems and, above all, the glowing Elixir.','The boon is what the whole journey prepared. Now comes the question: bring it back, or stay?'],
+  ['Refusal of the Return','Refusal of Return','After the boon, the hero does not want to go back. Why leave such a wonderful world?','Dodge the reasons to stay and head home. Each one that hits you pushes you back.','It was the same struggle as the Refusal of the Call, but reversed. Now comfort was in the special world, and going back took courage.'],
+  ['The Magic Flight','Flight','Sometimes the hero must flee with the boon, chased by those who want to stop them.','Tap or press space to jump over obstacles. Make it home.','The way back can be a dangerous escape. The hero must protect what they won until they reach home.'],
+  ['Rescue from Without','Rescue','Wounded or lost, the hero needs help from outside to make it back.','You cannot move. Tap when an ally\'s rope swings past your hands.','You could not save yourself alone. The rescue shows that even the greatest heroes need help.'],
+  ['The Crossing of the Return Threshold','Return Threshold','The hero crosses back and must keep the wisdom they gained alive in the ordinary world.','Tap when the marker is in the green zone. Cross 3 gates back home.','This time you crossed toward the ordinary world, still golden. The challenge is to bring the wisdom back without losing it on the way.'],
+  ['Master of the Two Worlds','Two Worlds','The hero learns to move between the ordinary and the special world, in balance.','A single movement controls both heroes, mirrored. Catch the items on both sides. Gather 14.','Taking care of both sides at once was hard, right? Mastering two worlds means living in both without losing balance.'],
+  ['Freedom to Live','Freedom','Free from fear, the hero lives in the present, not clinging to the past or the future.','No timer, no enemies. Walk around the village and catch fireflies whenever you like. Catch 12.','No rush, no danger. Freedom to live is the end of the journey: living the moment without fear.']],
+ es:[
+  ['La Llamada de la Aventura','Llamada','Una señal, un azar o un mensajero invita al héroe a dejar el mundo conocido.','Toca los pergaminos dorados antes de que desaparezcan. Evita las distracciones grises. Atiende 6 llamadas.','Para Campbell, la llamada puede nacer del azar o de un "error". Aparece entre distracciones, y solo quien presta atención la percibe.'],
+  ['La Negativa al Llamado','Negativa','El héroe rechaza la llamada por miedo, deber o comodidad, y corre el riesgo de quedar atrapado en su vida de antes.','Esquiva los miedos que caen. Cada miedo que te golpea te hace retroceder.','Rechazar la llamada marchita la vida. Al seguir a pesar de los miedos, no te quedaste atrapado en la rutina.'],
+  ['La Ayuda Sobrenatural','Ayuda','Quien acepta la llamada recibe ayuda de una figura protectora, muchas veces con un amuleto mágico.','Observa las runas que enciende la figura protectora y repítelas en el mismo orden.','Aprendiste de la figura protectora y ganaste el AMULETO. Te protegerá en la Reconciliación con el Padre. Quien acepta la llamada no va solo.'],
+  ['El Cruce del Primer Umbral','1er Umbral','El héroe pasa al guardián del umbral y entra en lo desconocido, donde las reglas son otras.','Toca cuando el marcador esté en la zona verde para pasar al Guardián. Cruza 3 puertas.','El guardián marca la frontera entre lo conocido y lo desconocido. Al cruzar, el puente cayó detrás de ti: no hay vuelta atrás.'],
+  ['El Vientre de la Ballena','Ballena','En vez de conquistar el umbral, el héroe es tragado por lo desconocido. Parece morir para el mundo de antes.','Atraviesa el vientre oscuro sin tocar las paredes. Toma antorchas para mantener la luz encendida.','Tragado y a oscuras, seguiste adelante. El vientre de la ballena es la separación final del mundo de antes, una muerte simbólica antes de renacer.'],
+  ['El Camino de las Pruebas','Pruebas','Una serie de pruebas pone a prueba al héroe. Falla en algunas, pero encuentra ayuda en el camino.','Atrapa a los aliados verdes y esquiva a los enemigos rojos. Reúne 10 aliados.','Las pruebas muestran de qué está hecho el héroe. Y fíjate: nadie recorre el camino de las pruebas solo.'],
+  ['El Encuentro con la Diosa','Diosa','El héroe vive un encuentro de amor incondicional, un vínculo profundo que lo hace sentirse completo.','Mueve al héroe y quédate dentro de la luz mientras baila. Llena la armonía hasta 100%.','Tuviste que acompañar la luz, no dominarla. El encuentro con la diosa trata de conexión, no de conquista.'],
+  ['La Mujer como Tentación','Tentación','Placeres y comodidades intentan desviar al héroe de su misión.','Atrapa las estrellas azules. Las tentaciones doradas te atraen: resiste y esquívalas. Reúne 10 estrellas.','Las tentaciones te atraían solas, y tuviste que resistir. La tentación no es una persona malvada: es todo lo que hace que el héroe olvide su misión.'],
+  ['La Reconciliación con el Padre','Padre','El héroe enfrenta a la figura que tiene poder sobre su vida y debe reconciliarse con ella.','Esquiva los ataques. Tus disparos solo alcanzan a la figura cuando su núcleo brilla en amarillo.','Tuviste que entender el ritmo de esa fuerza para vencerla. En la reconciliación, el héroe deja de temer al poder y empieza a comprenderlo.'],
+  ['La Apoteosis','Apoteosis','El héroe va más allá de sus límites y alcanza un estado de comprensión mayor, casi divino.','Toca sin parar (o pulsa espacio) para subir hacia la luz contra la fuerza de la oscuridad.','Subiste hacia la luz y te volviste dorado. La apoteosis es cuando el héroe se vuelve más grande de lo que era.'],
+  ['La Gracia Última','Gracia','Se cumple el objetivo de la búsqueda: el héroe obtiene el elixir, la gracia que buscaba.','Atrapa las joyas y, sobre todo, el Elixir brillante.','La gracia es lo que preparó todo el viaje. Ahora viene la pregunta: ¿llevarla de vuelta o quedarse?'],
+  ['La Negativa al Regreso','Negativa al Regreso','Tras la gracia, el héroe no quiere volver. ¿Para qué dejar un mundo tan maravilloso?','Esquiva las razones para quedarte y sigue hacia casa. Cada una que te golpea te hace retroceder.','Fue la misma lucha de la Negativa al Llamado, pero al revés. Ahora la comodidad estaba en el mundo especial, y volver exigió coraje.'],
+  ['La Huida Mágica','Huida','A veces el héroe debe huir con la gracia, perseguido por quienes quieren detenerlo.','Toca o pulsa espacio para saltar los obstáculos. Llega a casa.','El regreso puede ser una huida peligrosa. El héroe debe proteger lo que ganó hasta llegar a casa.'],
+  ['El Rescate del Exterior','Rescate','Herido o perdido, el héroe necesita ayuda de fuera para poder volver.','No puedes moverte. Toca cuando la cuerda de un aliado pase por tus manos.','No podías salvarte solo. El rescate muestra que hasta los mayores héroes necesitan ayuda.'],
+  ['El Cruce del Umbral del Regreso','Umbral del Regreso','El héroe cruza de vuelta y debe conservar en el mundo ordinario la sabiduría que ganó.','Toca cuando el marcador esté en la zona verde. Cruza 3 puertas de vuelta a casa.','Esta vez cruzaste hacia el mundo ordinario, todavía dorado. El reto es traer la sabiduría sin perderla en el camino.'],
+  ['Señor de los Dos Mundos','Dos Mundos','El héroe aprende a moverse entre el mundo ordinario y el especial, en equilibrio.','Un solo movimiento controla a los dos héroes, en espejo. Atrapa los objetos de ambos lados. Reúne 14.','Cuidar ambos lados a la vez fue difícil, ¿verdad? Ser señor de los dos mundos es vivir en ambos sin perder el equilibrio.'],
+  ['Libertad para Vivir','Libertad','Libre del miedo, el héroe vive el presente, sin aferrarse al pasado ni al futuro.','Sin tiempo ni enemigos. Pasea por la aldea y atrapa luciérnagas cuando quieras. Atrapa 12.','Sin prisa, sin peligro. La libertad para vivir es el final del viaje: vivir el momento sin miedo.']]
+};
+
+
+/* ================= STATES ================= */
+let state='title',cur=0,game=null,sel=0,stT=0,newBest=false;
+function startIntro(i){cur=i;state='intro';stT=0;}
+function startPlay(i){cur=i;game=list()[i].make();parts=[];pops=[];state='play';stT=0;musI=0;}
+function toResult(){state='result';stT=0;newBest=false;
+  if(game.win){const pr=P(),N=list().length;if(game.score>pr.best[cur]){pr.best[cur]=game.score;newBest=true;}pr.unlocked=Math.max(pr.unlocked,Math.min(N-1,cur+1));if(cur===N-1)pr.done=true;persist();}}
+
+function sTitle(){synth();
+  txt(t('title1'),180,140,26,C.pink,'center',16);txt(t('title2'),180,182,26,C.cyan,'center',16);
+  txt(t('subtitle'),180,224,8,C.yel);
+  hero(180,320+Math.sin(T*3)*4,PH,5);
+  if((T*2|0)%2===0)txt(t('tapStart'),180,520,10,C.ink,'center',6);
+  if(total())txt(t('totalScore')+total(),180,556,8,C.yel);
+  txt(t('kbd1'),180,596,7,C.gray);txt(t('kbd2'),180,612,7,C.gray);
+  muteBtn();langBtn();
+  if(act()){state='map';sel=Math.min(P().unlocked,list().length-1);SFX.tap();inp.tap=false;}
+}
+function mapGeo(){const c=save.struct==='c',N=c?17:12,step=360/N,a=c?3:4,b=c?14:9,th=(180-(b-a)*step)/2,r=c?118:110;return{N,step,a,th,r,cy:282+r*Math.sin(th*Math.PI/180),hx:r*Math.cos(th*Math.PI/180)};}
+function nodePos(i){const m=mapGeo(),ang=(m.th+(i-m.a)*m.step)*Math.PI/180;return[180+Math.cos(ang)*m.r,282+Math.sin(ang)*m.r];}
+function sMap(){ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);stars('#c9b8ff',0.5);
+  txt(t('mapTitle'),180,40,12,C.pink,'center',10);
+  const N=list().length,MG=mapGeo(),RR=MG.r,NR=N>12?14:16,PR=P(),TH=MG.th*Math.PI/180,LY=MG.cy;
+  [['v','VOGLER · 12'],['c','CAMPBELL · 17']].forEach(([k,l],j)=>{const x=24+j*160,y=60,w=152,h=26,on=save.struct===k;ctx.fillStyle=on?'#ffd31933':'#1d1636';ctx.fillRect(x,y,w,h);ctx.strokeStyle=on?C.yel:'#3a3450';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,w-2,h-2);txt(l,x+w/2,y+h/2+1,8,on?C.yel:C.gray);
+    if(!on&&((inp.tap&&inp.tapX>=x&&inp.tapX<=x+w&&inp.tapY>=y&&inp.tapY<=y+h)||inp.kp.C)){inp.kp.C=false;save.struct=k;persist();sel=Math.min(P().unlocked,list().length-1);SFX.tap();inp.tap=false;}});
+  if(save.struct!==(N>12?'c':'v'))return;
+  ctx.fillStyle='rgba(255,62,165,0.08)';ctx.beginPath();ctx.arc(180,282,RR,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(45,226,230,0.10)';ctx.beginPath();ctx.arc(180,282,RR,Math.PI-TH,TH);ctx.closePath();ctx.fill();
+  ring(180,282,RR,'#3a3060',3);
+  ctx.setLineDash([6,5]);ctx.strokeStyle=C.yel;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(180-MG.hx-26,LY);ctx.lineTo(180+MG.hx+26,LY);ctx.stroke();ctx.setLineDash([]);
+  {ctx.font=font(6);const tw=ctx.measureText(t('threshold')).width+10;ctx.fillStyle=C.bg;ctx.fillRect(180-tw/2,LY-6,tw,12);txt(t('threshold'),180,LY+1,6,C.yel);}
+  {const oy=Math.max((282-RR+LY)/2,LY-26),sy=(LY+282+RR)/2;txt(t('ow1'),180,oy-7,7,C.cyan);txt(t('ow2'),180,oy+7,7,C.cyan);txt(t('sw1'),180,sy-7,7,C.pink);txt(t('sw2'),180,sy+7,7,C.pink);}
+  for(let i=0;i<N;i++){const[a,b]=nodePos(i),[c,d]=nodePos((i+1)%N);if(i<PR.unlocked||PR.done){ctx.strokeStyle=ACTC[list()[i].act]+'88';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();}}
+  if(inp.kp.R||inp.kp.D)sel=(sel+1)%N;if(inp.kp.L||inp.kp.U)sel=(sel+N-1)%N;
+  for(let i=0;i<N;i++){const[x,y]=nodePos(i),open=i<=PR.unlocked,col=ACTC[list()[i].act];
+    if(i===sel){glowDot(x,y,34,col);ring(x,y,20+Math.sin(T*5)*2,col,2);}
+    ctx.fillStyle=open?(PR.best[i]?col:'#1d1636'):'#14101f';circle(x,y,NR);ring(x,y,NR,open?col:'#3a3450',2);
+    txt(String(i+1),x,y+1,N>12?7:8,open?(PR.best[i]?C.dark:col):'#4a4560');
+    if(inp.tap&&Math.hypot(inp.tapX-x,inp.tapY-y)<(N>12?19:24)){if(sel===i&&open){startIntro(i);SFX.tap();inp.tap=false;return;}sel=i;SFX.tap();}}
+  const s=st(sel),col=ACTC[s.act],open=sel<=PR.unlocked;
+  ctx.fillStyle='rgba(20,14,40,0.9)';ctx.fillRect(16,420,328,196);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.strokeRect(17,421,326,194);
+  txt(`${t('stage')} ${sel+1} · ${t('acts')[s.act]}`,180,440,8,col);
+  wrapT(s.name.toUpperCase(),180,464,300,11,C.ink,18);
+  wrapT(s.concept,180,s.name.length>22?514:500,296,8,'#cfc8ea',14);
+  if(open){txt(PR.best[sel]?t('record')+PR.best[sel]:t('newStage'),180,560,7,C.yel);if(btn(110,574,140,30,t('play'),col,'A'))startIntro(sel);}
+  else txt(t('locked'),180,580,7,C.gray);
+  txt(t('total')+total(),20,628,7,C.gray,'left');
+  muteBtn();langBtn();
+  if(inp.kp.E)state='title';
+}
+function sIntro(dt){stT+=dt;const s=st(cur),col=ACTC[s.act];
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);stars(col,0.4);
+  txt(t('acts')[s.act],180,96,10,col,'center',8);txt(t('stageOf')(cur+1,list().length),180,120,8,C.gray);
+  const nh=wrapT(s.name.toUpperCase(),180,166,320,15,C.ink,24);
+  hero(180,170+nh+40+Math.sin(T*3)*3,cur>=(save.struct==='c'?9:10)?PH_GOLD:cur===0?PH_GRAY:PH,4);
+  let y=170+nh+100;
+  y+=wrapT(s.concept,180,y,310,9,'#e0dbf5',16)+22;
+  txt(t('howTo'),180,y,8,col);y+=22;
+  wrapT(s.howto,180,y,310,8,C.ink,15);
+  if(stT>0.4&&(T*2|0)%2===0)txt(t('tapStart'),180,600,9,C.yel,'center',6);
+  if(stT>0.4&&act()){inp.tap=false;startPlay(cur);}
+  if(inp.kp.E)state='map';
+}
+function hud(g){ctx.fillStyle='rgba(5,3,15,0.88)';ctx.fillRect(0,0,W,44);ctx.fillStyle=ACTC[list()[cur].act];ctx.fillRect(0,43,W,1);
+  txt((cur+1)+'. '+st(cur).short.toUpperCase(),10,14,8,ACTC[list()[cur].act],'left');
+  txt(String(g.score).padStart(5,'0'),318,14,8,C.yel,'right');
+  txt(g.hud(),180,31,7,C.ink);
+  ctx.strokeStyle=C.gray;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(332,8);ctx.lineTo(348,24);ctx.moveTo(348,8);ctx.lineTo(332,24);ctx.stroke();}
+function sPlay(dt){const g=game;
+  const exit=(inp.tap&&inp.tapX>322&&inp.tapY<40)||inp.kp.E;
+  if(exit){state='map';sel=cur;inp.tap=false;return;}
+  if(!g.fin)g.update(dt);else g.endT-=dt;
+  updFx(dt);g.draw();drawFx();hud(g);
+  if(g.fin){ctx.globalAlpha=Math.min(1,(1.3-g.endT));txt(g.win?t('success'):t('failed'),180,H/2,16,g.win?C.yel:C.red,'center',14);ctx.globalAlpha=1;}
+  if(g.fin&&g.endT<=0)toResult();
+  music(dt);
+}
+function sResult(dt){stT+=dt;const g=game,s=st(cur),col=ACTC[s.act];
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);stars(g.win?col:'#5a5766',0.5);
+  if(g.win){txt(t('stageDone'),180,110,13,C.yel,'center',12);txt(s.name.toUpperCase(),180,140,8,col);
+    txt(t('points')+g.score,180,180,11,C.ink);txt(newBest?t('newRecord'):t('record')+P().best[cur],180,204,8,newBest?C.grn:C.gray);
+    txt(t('lived'),180,262,9,col);ctx.fillStyle=col;ctx.fillRect(110,276,140,2);
+    wrapT(s.lesson,180,304,310,9,'#e9e4fb',17);
+    if(stT>0.5){if(btn(80,500,200,34,cur<list().length-1?t('nextStage'):t('finale'),col,'A')){cur<list().length-1?startIntro(cur+1):(state='end',stT=0);}
+      if(btn(110,548,140,30,t('map'),'#8a8799','E')){state='map';sel=Math.min(cur+1,list().length-1);}}}
+  else{txt(t('notThisTime'),180,150,12,C.red,'center',10);txt(s.name.toUpperCase(),180,180,8,col);
+    wrapT(t('failMsg'),180,250,300,9,'#e9e4fb',17);
+    txt(t('tip'),180,340,8,col);wrapT(s.howto,180,364,300,8,C.ink,15);
+    if(stT>0.5){if(btn(80,500,200,34,t('retry'),col,'A'))startPlay(cur);
+      if(btn(110,548,140,30,t('map'),'#8a8799','E')){state='map';sel=cur;}}}
+}
+function sEnd(dt){stT+=dt;synth();ctx.fillStyle='rgba(11,8,32,0.78)';ctx.fillRect(0,0,W,H);
+  txt(t('journey1'),180,56,18,C.yel,'center',14);txt(t('journey2'),180,84,18,C.yel,'center',14);
+  const N=list().length,step=N>12?17:25,fz=N>12?7:8;for(let i=0;i<N;i++){const y=(N>12?114:124)+i*step,col=ACTC[list()[i].act];txt((i+1)+'. '+st(i).short.toUpperCase(),40,y,fz,col,'left');txt(String(P().best[i]),320,y,fz,C.ink,'right');}
+  txt(t('total')+total(),180,436,11,C.pink,'center',8);
+  wrapT(t('cycleMsg'),180,476,300,8,'#e9e4fb',15);
+  hero(180,540,PH_GOLD,3);langBtn();
+  if(stT>0.8&&btn(90,580,180,32,t('backMap'),C.cyan,'A')){state='map';sel=0;}
+}
+
+/* ================= LOOP ================= */
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;
+  ctx.setTransform(SC*DPR,0,0,SC*DPR,0,0);ctx.imageSmoothingEnabled=false;
+  let sx=0,sy=0;if(shakeT>0){shakeT-=dt;sx=(Math.random()-0.5)*shakeM;sy=(Math.random()-0.5)*shakeM;}
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(sx,sy);
+  if(inp.kp.M)toggleMute();if(inp.kp.I)cycleLang();
+  try{
+    if(state==='title')sTitle();else if(state==='map')sMap();else if(state==='intro')sIntro(dt);
+    else if(state==='play')sPlay(dt);else if(state==='result')sResult(dt);else if(state==='end')sEnd(dt);
+  }catch(err){console.error(err);window.__err=String(err&&err.stack||err);}
+  ctx.restore();crt();
+  inp.tap=false;inp.kp={};
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__saga={STAGES,get state(){return state;},startPlay,save,get game(){return game;}};
+</script>
+</body>
+</html>

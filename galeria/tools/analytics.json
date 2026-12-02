@@ -1,0 +1,4 @@
+{
+  "nota": "ID de medição do GA4 (conta Galer.ia). tools/site.py injeta a tag em todas as páginas de dist/ — os arquivos de apps/ continuam sem rastreamento. Vazio = sem Analytics.",
+  "ga4": ""
+}

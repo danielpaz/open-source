@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Captura de destaque da listagem (1280×800 a 2×). Parâmetros na URL: ?lang=en|pt|es -->
+<style>
+@font-face{font-family:IS;font-weight:400;src:url(../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2)}
+@font-face{font-family:IS;font-weight:500;src:url(../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2)}
+@font-face{font-family:IS;font-weight:600;src:url(../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+@font-face{font-family:IS;font-weight:700;src:url(../../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff2)}
+@font-face{font-family:Mono;font-weight:500;src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:800px;overflow:hidden}
+body{font-family:IS,sans-serif;color:#fff;position:relative;
+  background:radial-gradient(700px 520px at 86% 30%,rgba(22,160,172,.5),transparent 62%),linear-gradient(155deg,#04252a 0%,#08454d 55%,#0c6570 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px}
+.left{position:absolute;left:64px;top:62px;width:420px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;margin-bottom:46px}
+.brand svg{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
+.pill{display:inline-flex;align-items:center;gap:9px;font:500 12px Mono,monospace;letter-spacing:.07em;text-transform:uppercase;color:#bfe7ea;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:7px 12px;border-radius:99px}
+.pill i{width:8px;height:8px;background:#f2a93b;transform:rotate(45deg)}
+h1{font-size:47px;line-height:1.04;letter-spacing:-.035em;margin:20px 0 18px;font-weight:700}
+h1 em{font-style:normal;color:#f7b955}
+.sub{font-size:17.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:13px}
+li{display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:500}
+li b{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+li svg{width:17px;height:17px}
+.win{position:absolute;left:520px;top:112px;width:720px;border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 50px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);transform:perspective(1800px) rotateY(-9deg) rotateX(2deg);transform-origin:left center}
+.win img{display:block;width:100%}
+.road{position:absolute;left:470px;top:456px;width:440px;height:244px;border-radius:12px;overflow:hidden;background:#fff;
+  box-shadow:0 40px 70px -25px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.06)}
+.road img{display:block;width:451.3px;margin:-38.1px 0 0 -5.6px}
+.sheet{position:absolute;right:28px;top:478px;width:318px;background:#fff;color:#15212b;border-radius:12px;overflow:hidden;
+  box-shadow:0 40px 70px -25px rgba(0,0,0,.75);font-size:11.5px}
+.sheet .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f3f6f7;border-bottom:1px solid #dde3e8;font-weight:600;font-size:12px}
+.sheet .bar span{margin-left:auto;font:500 10px Mono,monospace;color:#0d7480;background:#e3f3f4;padding:2px 7px;border-radius:5px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{overflow:hidden;text-overflow:ellipsis}
+th,td{border:1px solid #e3e8ec;padding:4px 7px;white-space:nowrap;text-align:left}
+th{background:#0d7480;color:#fff;font-weight:600;font-size:10.5px}
+td.c{color:#8796a2;background:#f6f8f9;text-align:center;font:500 10px Mono,monospace;width:22px}
+td.w{font:500 10.5px Mono,monospace;color:#566673}
+td.b{font-weight:700}
+.tab{display:flex;gap:2px;padding:6px 8px;white-space:nowrap;overflow:hidden;background:#f3f6f7;border-top:1px solid #dde3e8;font-size:10.5px}
+.tab span{padding:3px 9px;border-radius:5px 5px 0 0;color:#566673}
+.tab span.on{background:#fff;color:#0d7480;font-weight:600;box-shadow:inset 0 -2px #0d7480}
+.chip{position:absolute;left:1052px;top:60px;background:#fff;color:#15212b;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 24px 40px -18px rgba(0,0,0,.6);font-size:12px}
+.chip b{display:block;font-size:14px}
+.chip small{color:#566673}
+.chip .d{width:28px;height:28px;border-radius:8px;background:#fde6e2;display:grid;place-items:center}
+</style></head><body>
+<div class="grid"></div>
+<div class="left">
+  <div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d7480"/><rect x="10" y="14" width="26" height="9" rx="4.5" fill="#fff"/><rect x="18" y="27.5" width="26" height="9" rx="4.5" fill="#fff"/><rect x="26" y="41" width="13" height="9" rx="4.5" fill="#fff"/><path d="M49.5 37 L58 45.5 L49.5 54 L41 45.5 Z" fill="#f2a93b"/></svg>Marco Polo</div>
+  <span class="pill"><i></i><span id="pill"></span></span>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <ul id="list"></ul>
+</div>
+<div class="win"><img id="g"></div>
+<div class="road"><img id="r"></div>
+<div class="sheet"><div class="bar" id="sbar"></div><table id="tbl"></table><div class="tab" id="tabs"></div></div>
+<div class="chip"><span class="d"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e5533d" stroke-width="2.6" stroke-linecap="round"><path d="M4 17l5-5 4 4 7-8"/></svg></span><span><b id="c1"></b><small id="c2"></small></span></div>
+<script>
+const T={
+en:{pill:'Add-on for Google Sheets™',h1:'Plan every project <em>inside your spreadsheet</em>.',sub:'Gantt charts, dependencies, critical path and executive roadmaps. Each project is a tab your team already shares.',
+ list:['Drag-and-drop Gantt with dependencies','Critical path and slack, always up to date','Owners and milestones for every task','One-click executive roadmap for leadership'],
+ head:['','WBS','Task','Owner','Start'],rows:[['1','Discovery','','Oct 12'],['1.1','User interviews','Ana','Oct 12'],['1.2','Competitor analysis','Ana','Oct 12'],['1.3','Requirements','Bruno','Oct 17'],['2','Design','','Oct 21'],['2.1','Wireframes','Carla','Oct 21']],
+ bar:'Product portfolio 2026',tabs:['Delivery app launch','Company website','Office move'],c1:'Critical path',c2:'8 of 15 tasks · updated live'},
+pt:{pill:'Complemento do Google Sheets™',h1:'Planeje cada projeto <em>dentro da sua planilha</em>.',sub:'Gráfico de Gantt, dependências, caminho crítico e roadmaps executivos. Cada projeto é uma aba que a equipe já compartilha.',
+ list:['Gantt de arrastar e soltar, com dependências','Caminho crítico e folga sempre atualizados','Responsável e marcos em cada tarefa','Roadmap executivo em um clique'],
+ head:['','EAP','Tarefa','Responsável','Início'],rows:[['1','Descoberta','','12/10'],['1.1','Entrevistas com usuários','Ana','12/10'],['1.2','Análise de concorrentes','Ana','12/10'],['1.3','Requisitos','Bruno','17/10'],['2','Design','','21/10'],['2.1','Wireframes','Carla','21/10']],
+ bar:'Portfólio de produto 2026',tabs:['Lançamento do app','Site institucional','Mudança'],c1:'Caminho crítico',c2:'8 de 15 tarefas · ao vivo'},
+es:{pill:'Complemento de Google Sheets™',h1:'Planifica cada proyecto <em>dentro de tu hoja</em>.',sub:'Diagramas de Gantt, dependencias, ruta crítica y roadmaps ejecutivos. Cada proyecto es una pestaña que tu equipo ya comparte.',
+ list:['Gantt de arrastrar y soltar, con dependencias','Ruta crítica y holgura siempre al día','Responsable e hitos en cada tarea','Roadmap ejecutivo en un clic'],
+ head:['','EDT','Tarea','Responsable','Inicio'],rows:[['1','Descubrimiento','','12/10'],['1.1','Entrevistas con usuarios','Ana','12/10'],['1.2','Análisis de competidores','Ana','12/10'],['1.3','Requisitos','Bruno','17/10'],['2','Diseño','','21/10'],['2.1','Wireframes','Carla','21/10']],
+ bar:'Portafolio de producto 2026',tabs:['Lanzamiento de la app','Sitio web','Mudanza'],c1:'Ruta crítica',c2:'8 de 15 tareas · en vivo'}};
+const ICONS=['<path d="M4 6h9M7 12h11M5 18h7"/>','<path d="M4 18l5-6 4 3 7-9"/>','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>','<path d="M12 3l9 9-9 9-9-9z"/>'];
+const q=new URLSearchParams(location.search),l=T[q.get('lang')]?q.get('lang'):'en',L=T[l];
+document.documentElement.lang=l;
+pill.textContent=L.pill;h1.innerHTML=L.h1;sub.textContent=L.sub;
+list.innerHTML=L.list.map((x,i)=>`<li><b><svg viewBox="0 0 24 24" fill="none" stroke="#f7b955" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></b>${x}</li>`).join('');
+g.src=`../../addon/listagem/screenshots/01-gantt-${l}.png`;r.src=`../../addon/listagem/screenshots/02-roadmap-${l}.png`;
+sbar.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d7480" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>${L.bar}<span>A–J</span>`;
+tbl.innerHTML=`<colgroup><col style="width:24px"><col style="width:40px"><col><col style="width:80px"><col style="width:60px"></colgroup><tr>${L.head.map(h=>`<th>${h}</th>`).join('')}</tr>`+L.rows.map((r,i)=>`<tr><td class="c">${i+2}</td><td class="w">${r[0]}</td><td class="${r[0].includes('.')?'':'b'}">${r[1]}</td><td>${r[2]}</td><td class="w">${r[3]}</td></tr>`).join('');
+tabs.innerHTML=L.tabs.map((x,i)=>`<span class="${i?'':'on'}">${x}</span>`).join('');
+c1.textContent=L.c1;c2.textContent=L.c2;
+</script></body></html>

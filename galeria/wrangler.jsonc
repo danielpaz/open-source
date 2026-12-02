@@ -1,0 +1,16 @@
+// Worker "galeria": serve o galer.ia.br como site estático (dist/, gerado por tools/site.py).
+// Ligado ao GitHub pelo Workers Builds — build: python3 tools/site.py · deploy: npx wrangler deploy.
+// Domínio personalizado www.galer.ia.br (routes abaixo): o deploy liga o domínio ao Worker; workers.dev fica ativo para testes.
+{
+  "name": "galeria",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "www.galer.ia.br", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true }
+}

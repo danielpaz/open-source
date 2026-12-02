@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Tuke · Histórias do Fogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120d1c;--bg2:#1b1428;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);
+  --tx:#f6efe6;--tx2:#c9bcae;--ac:#ff7a2f;--ac2:#ffc04a;--ok:#5fd18b;
+  --card:rgba(24,16,34,.82);
+}
+[data-theme=light]{
+  --bg:#fbf4ea;--bg2:#f3e7d6;--panel:rgba(0,0,0,.04);--line:rgba(60,30,10,.14);
+  --tx:#2b1a10;--tx2:#7a5b45;--ac:#e8611a;--ac2:#d99312;--card:rgba(255,250,243,.9);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Fredoka,system-ui,sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+header{flex-shrink:0;display:flex;align-items:center;gap:10px;
+  padding:calc(6px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 6px calc(8px + env(safe-area-inset-left));
+  background:var(--bg2);border-bottom:1px solid var(--line)}
+#bMenu{width:40px;height:40px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center}
+#bMenu:hover{background:var(--panel)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px;letter-spacing:.3px}
+.brand small{font-weight:400;color:var(--tx2);font-size:13px}
+.corpo{flex:1;min-height:0;display:flex}
+nav{flex-shrink:0;width:78px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;
+  padding:10px 6px calc(10px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+  background:var(--bg2);border-right:1px solid var(--line)}
+nav.oculto{display:none}
+nav button{border:0;background:transparent;border-radius:14px;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--tx2)}
+nav button svg{width:22px;height:22px}
+nav button:hover{background:var(--panel)}
+nav button.on{background:linear-gradient(160deg,rgba(255,122,47,.22),rgba(255,192,74,.12));color:var(--tx)}
+nav button.on svg{color:var(--ac)}
+.grupo{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+main{flex:1;min-width:0;overflow-y:auto;position:relative}
+.tela{display:none}
+.tela.on{display:block}
+#tela-jogar.on{display:block;height:100%}
+/* ---------- jogo ---------- */
+#game{position:relative;width:100%;height:100%;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hudbtns{position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:6}
+.hudbtns button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(10,6,18,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center}
+.hudbtns svg{width:20px;height:20px}
+#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;z-index:5;
+  background:radial-gradient(ellipse at center,rgba(10,5,20,.35),rgba(10,5,20,.75))}
+#ov.on{display:flex}
+.card{max-width:460px;width:100%;max-height:100%;overflow-y:auto;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.card h2{margin:4px 0 6px;font-size:26px;font-weight:700}
+.card .kick{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ac);font-weight:600}
+.card p{margin:8px 0;color:var(--tx2);line-height:1.5;font-size:15.5px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-size:16px;font-weight:600;background:var(--panel);border:1px solid var(--line)}
+.btn.pri{background:linear-gradient(135deg,#ff7a2f,#ffb43a);color:#2a1205;border:0;box-shadow:0 6px 20px rgba(255,122,47,.35)}
+.btn:disabled{opacity:.35;cursor:default}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:13.5px}
+.chip:disabled{opacity:.35}
+.camps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.camps .chip{font-size:14.5px;padding:8px 15px}
+.camps .chip.on{background:linear-gradient(160deg,rgba(255,122,47,.3),rgba(255,192,74,.16));border-color:var(--ac);font-weight:600}
+.stats{display:flex;justify-content:center;gap:18px;margin:12px 0 2px}
+.stats div{display:flex;flex-direction:column;font-size:12px;color:var(--tx2)}
+.stats b{font-size:22px;color:var(--tx)}
+.logo{width:74px;height:74px;margin:0 auto 2px;display:block;filter:drop-shadow(0 0 18px rgba(255,140,40,.6))}
+.grafismo{height:10px;margin:10px auto 0;width:160px;opacity:.7;
+  background:linear-gradient(135deg,transparent 35%,var(--ac) 35% 50%,transparent 50%) 0 0/10px 10px,linear-gradient(45deg,transparent 35%,var(--ac2) 35% 50%,transparent 50%) 0 0/10px 10px}
+#touch{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;z-index:4;pointer-events:none;
+  padding:0 calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) 14px}
+#touch.on{display:flex}
+#touch .tl{display:flex;gap:12px}
+#touch button{pointer-events:auto;width:70px;height:70px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(15,8,25,.38);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;touch-action:none}
+#touch button svg{width:30px;height:30px}
+#touch button.dn{background:rgba(255,122,47,.5);transform:scale(.94)}
+#tJ{width:84px!important;height:84px!important}
+/* ---------- textos ---------- */
+.texto{max-width:720px;margin:0 auto;padding:26px 22px 60px;line-height:1.65;font-size:16.5px}
+.texto h1{font-size:30px;margin:0 0 4px}
+.texto h2{font-size:19px;margin:26px 0 6px;color:var(--ac)}
+.texto p,.texto li{color:var(--tx2)}
+.texto .nota{border-left:3px solid var(--ac);padding:8px 14px;background:var(--panel);border-radius:0 12px 12px 0;font-size:14.5px}
+.texto table{border-collapse:collapse;width:100%;font-size:15px}
+.texto td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--tx2)}
+.texto td:first-child{font-weight:600;color:var(--tx);white-space:nowrap}
+.texto a{color:var(--ac)}
+.texto kbd{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-family:inherit;font-size:14px;color:var(--tx)}
+.hero-art{width:100%;height:120px;border-radius:18px;margin:14px 0 6px;
+  background:radial-gradient(circle at 50% 85%,rgba(255,170,60,.95),rgba(255,90,30,.45) 14%,transparent 34%),radial-gradient(1px 1px at 20% 20%,#fff,transparent),radial-gradient(1px 1px at 70% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 12%,#fff,transparent),radial-gradient(1px 1px at 85% 15%,#fff,transparent),linear-gradient(180deg,#050a1c,#16234a 70%,#3a2a3a)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button id="bMenu" aria-label="Menu" aria-expanded="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs><path fill="url(#fg)" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>
+      <span>Tuke</span><small data-i="sub"></small>
+    </div>
+  </header>
+  <div class="corpo">
+    <nav id="nav">
+      <button data-tela="jogar" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 1.6.8 2.5 1.7 2.5 0-3.5-.8-5 .8-7.5z"/></svg><span data-i="nav_play"></span></button>
+      <button data-tela="lenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg><span data-i="nav_legend"></span></button>
+      <button data-tela="como"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.8" r=".6" fill="currentColor"/></svg><span data-i="nav_how"></span></button>
+      <button data-tela="sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i="nav_about"></span></button>
+      <div class="grupo">
+        <button id="bLang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langCode">PT</span></button>
+        <button id="bTheme"><svg id="icoTheme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg><span data-i="theme"></span></button>
+      </div>
+    </nav>
+    <main id="main">
+      <section class="tela on" id="tela-jogar">
+        <div id="game">
+          <canvas id="cv"></canvas>
+          <div class="hudbtns">
+            <button id="bMus" aria-label="Música"></button>
+            <button id="bSom" aria-label="Som"></button>
+            <button id="bPausa" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+          </div>
+          <div id="ov"><div class="card" id="ovCard"></div></div>
+          <div id="touch">
+            <div class="tl">
+              <button id="tL" aria-label="Esquerda"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 5 7 12l8 7z"/></svg></button>
+              <button id="tR" aria-label="Direita"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m9 5 8 7-8 7z"/></svg></button>
+            </div>
+            <button id="tJ" aria-label="Pular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <section class="tela" id="tela-lenda"><div class="texto" id="txLenda"></div></section>
+      <section class="tela" id="tela-como"><div class="texto" id="txComo"></div></section>
+      <section class="tela" id="tela-sobre"><div class="texto" id="txSobre"></div></section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ===================== armazenamento seguro ===================== */
+const store={get(k,d){try{const v=localStorage.getItem('tuke.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('tuke.'+k,JSON.stringify(v))}catch(e){}},
+  old(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}};
+// herda preferências das versões separadas (tuke2.* = Tataruçu, tata.* = Kuaray)
+const pref=(k,d)=>store.get(k,store.old('tuke2.'+k,store.old('tata.'+k,d)));
+
+/* ===================== textos gerais (dados) ===================== */
+const I18N={
+pt:{app_sub:'histórias do fogo',nav_play:'Jogar',nav_legend:'Histórias',nav_how:'Como jogar',nav_about:'Sobre',theme:'Tema',
+ start:'Começar',cont:'Continuar',again:'Jogar de novo',next:'Próxima fase',resume:'Voltar ao jogo',restart:'Reiniciar fase',
+ paused:'Pausa',levels:'Fases',go:'Vamos!',intro_kick:'Fase',journey:'Jornada',menu:'Menu',
+ st_time:'tempo',st_falls:'recomeços',
+ t_out:'A brasa apagou…',t_fell:'Tente de novo!',t_cp:'Marco ativado',t_kur:'Kururu protege a brasa!',t_fire:'Você tem a brasa!',t_canoe:'Canoa!'},
+en:{app_sub:'stories of fire',nav_play:'Play',nav_legend:'Stories',nav_how:'How to play',nav_about:'About',theme:'Theme',
+ start:'Start',cont:'Continue',again:'Play again',next:'Next stage',resume:'Resume',restart:'Restart stage',
+ paused:'Paused',levels:'Stages',go:"Let's go!",intro_kick:'Stage',journey:'Journey',menu:'Menu',
+ st_time:'time',st_falls:'restarts',
+ t_out:'The ember went out…',t_fell:'Try again!',t_cp:'Marker activated',t_kur:'Kururu shields the ember!',t_fire:'You have the ember!',t_canoe:'Canoe!'},
+es:{app_sub:'historias del fuego',nav_play:'Jugar',nav_legend:'Historias',nav_how:'Cómo jugar',nav_about:'Acerca',theme:'Tema',
+ start:'Empezar',cont:'Continuar',again:'Jugar otra vez',next:'Siguiente fase',resume:'Volver al juego',restart:'Reiniciar fase',
+ paused:'Pausa',levels:'Fases',go:'¡Vamos!',intro_kick:'Fase',journey:'Jornada',menu:'Menú',
+ st_time:'tiempo',st_falls:'reinicios',
+ t_out:'La brasa se apagó…',t_fell:'¡Inténtalo otra vez!',t_cp:'Marcador activado',t_kur:'¡Kururu protege la brasa!',t_fire:'¡Tienes la brasa!',t_canoe:'¡Canoa!'}
+};
+/* ===================== textos por jornada (dados) ===================== */
+const CI18N={
+k:{
+pt:{name:'O Fogo de Kuaray',sub:'o fogo de Kuaray',st_seeds:'sementes',t_hit:'Um urubu bicou a brasa!',
+ tagline:'Ajude Kuaray a roubar o fogo dos urubus e levar a brasa até a tekoa, antes que ela se apague.',
+ l1:"Ka'aguy · A mata",l1g:'Suba pela mata até o alto do morro, onde os urubus guardam o único fogo do mundo.',
+ l2:'Yvytu · O vento',l2g:'Com a brasa na mão, atravesse as pedras ventosas. O vento a favor ajuda nos saltos longos.',
+ l3:'Ama · A chuva',l3g:'A chuva apaga a brasa! Abrigue-se sob as árvores e leve o fogo até a tekoa.',
+ e1t:'O fogo foi roubado!',e1:'Kuaray deitou-se e fingiu estar morto. Os urubus acenderam o fogo sobre ele — ele se sacudiu, as brasas voaram, e Kururu, o sapo, engoliu uma. Agora a brasa é sua.',
+ e2t:'O vento ficou para trás',e2:'Lá embaixo, nuvens pesadas cobrem a mata. Mantenha a brasa viva com folhas secas e fuja da chuva.',
+ e3t:'O fogo chegou à tekoa',e3:'Kuaray entregou a brasa ao povo e guardou o fogo dentro da madeira. Por isso, até hoje, esfregando gravetos, o fogo desperta.'},
+en:{name:"Kuaray's Fire",sub:"Kuaray's fire",st_seeds:'seeds',t_hit:'A vulture pecked the ember!',
+ tagline:'Help Kuaray steal fire from the vultures and carry the ember to the tekoa before it goes out.',
+ l1:"Ka'aguy · The forest",l1g:'Climb through the forest to the hilltop, where the vultures guard the only fire in the world.',
+ l2:'Yvytu · The wind',l2g:'Ember in hand, cross the windy rocks. A tailwind helps with long jumps.',
+ l3:'Ama · The rain',l3g:'Rain puts the ember out! Shelter under the trees and bring the fire to the tekoa.',
+ e1t:'The fire is stolen!',e1:'Kuaray lay down and pretended to be dead. The vultures lit their fire on him — he shook himself, embers flew, and Kururu the toad swallowed one. Now the ember is yours.',
+ e2t:'The wind is behind you',e2:'Below, heavy clouds cover the forest. Keep the ember alive with dry leaves and avoid the rain.',
+ e3t:'Fire reached the tekoa',e3:'Kuaray gave the ember to the people and hid the fire inside the wood. That is why, to this day, rubbing sticks wakes the fire.'},
+es:{name:'El Fuego de Kuaray',sub:'el fuego de Kuaray',st_seeds:'semillas',t_hit:'¡Un buitre picoteó la brasa!',
+ tagline:'Ayuda a Kuaray a robar el fuego de los buitres y llevar la brasa a la tekoa antes de que se apague.',
+ l1:"Ka'aguy · La selva",l1g:'Sube por la selva hasta la cima, donde los buitres guardan el único fuego del mundo.',
+ l2:'Yvytu · El viento',l2g:'Con la brasa en la mano, cruza las rocas ventosas. El viento a favor ayuda en los saltos largos.',
+ l3:'Ama · La lluvia',l3g:'¡La lluvia apaga la brasa! Refúgiate bajo los árboles y lleva el fuego a la tekoa.',
+ e1t:'¡El fuego fue robado!',e1:'Kuaray se acostó y fingió estar muerto. Los buitres encendieron el fuego sobre él — se sacudió, las brasas volaron y Kururu, el sapo, se tragó una. Ahora la brasa es tuya.',
+ e2t:'El viento quedó atrás',e2:'Abajo, nubes pesadas cubren la selva. Mantén viva la brasa con hojas secas y huye de la lluvia.',
+ e3t:'El fuego llegó a la tekoa',e3:'Kuaray entregó la brasa al pueblo y guardó el fuego dentro de la madera. Por eso, hasta hoy, frotando palitos, el fuego despierta.'}},
+t:{
+pt:{name:'Rumo ao Tataruçu',sub:'rumo ao Tataruçu',st_seeds:'gravetos',t_hit:'A brasa enfraqueceu!',
+ tagline:'É lua nova de agosto. Na aldeia, todos esperam o grande fogo. Suba a serra, busque a brasa antiga, desça o rio de canoa e atravesse a restinga até a Ocaruçu — e recolha gravetos pelo caminho.',
+ l1:"Ka'aguy · A serra",l1g:'Suba a Mata Atlântica até o alto da serra, onde os urubus guardam a brasa antiga.',
+ l2:'Y · O rio',l2g:'Pule na canoa e desça o rio. Salte os troncos que boiam, mas cuidado: galhos baixos derrubam quem pula na hora errada.',
+ l3:"Yvyku'i · A restinga",l3g:'Atravesse a praia e a restinga contra a brisa do mar. A aldeia já acendeu as tochas: leve a brasa até a Ocaruçu.',
+ e1t:'A brasa antiga é sua!',e1:'Como na história contada pelos mais velhos, o herói fingiu-se de morto, os urubus acenderam o fogo e Kururu guardou uma brasa. Agora é descer a serra até o rio.',
+ e2t:'O rio ficou para trás',e2:'A canoa chega à beira da restinga. Dá para ouvir o mar — e, longe, os cantos que começam na aldeia.',
+ e3t:'Tataruçu Katu!',e3:'A brasa chegou à Ocaruçu e o grande fogo se acendeu sob a lua nova. A roda se forma, o canto começa: é o renascer da grande aldeia.'},
+en:{name:'To the Tataruçu',sub:'to the Tataruçu',st_seeds:'sticks',t_hit:'The ember weakened!',
+ tagline:"It's the new moon of August. In the village, everyone awaits the great fire. Climb the range, fetch the ancient ember, paddle down the river and cross the restinga to the Ocaruçu — gathering sticks on the way.",
+ l1:"Ka'aguy · The range",l1g:'Climb through the Atlantic Forest to the top of the range, where vultures guard the ancient ember.',
+ l2:'Y · The river',l2g:'Jump into the canoe and ride downriver. Leap over floating logs — but low branches knock down whoever jumps at the wrong time.',
+ l3:"Yvyku'i · The restinga",l3g:'Cross the beach and the coastal scrub against the sea breeze. The village has lit its torches: bring the ember to the Ocaruçu.',
+ e1t:'The ancient ember is yours!',e1:'As in the story the elders tell, the hero played dead, the vultures lit their fire and Kururu kept an ember. Now head down the range to the river.',
+ e2t:'The river is behind you',e2:'The canoe reaches the edge of the restinga. You can hear the sea — and, far away, songs beginning in the village.',
+ e3t:'Tataruçu Katu!',e3:'The ember reached the Ocaruçu and the great fire rose under the new moon. The circle forms, the singing begins: the great village is reborn.'},
+es:{name:'Rumbo al Tataruçu',sub:'rumbo al Tataruçu',st_seeds:'ramitas',t_hit:'¡La brasa se debilitó!',
+ tagline:'Es luna nueva de agosto. En la aldea, todos esperan el gran fuego. Sube la sierra, busca la brasa antigua, baja el río en canoa y cruza la restinga hasta la Ocaruçu — y junta ramitas por el camino.',
+ l1:"Ka'aguy · La sierra",l1g:'Sube por la Mata Atlántica hasta lo alto de la sierra, donde los buitres guardan la brasa antigua.',
+ l2:'Y · El río',l2g:'Salta a la canoa y baja el río. Salta los troncos que flotan, pero cuidado: las ramas bajas derriban a quien salta a destiempo.',
+ l3:"Yvyku'i · La restinga",l3g:'Cruza la playa y la restinga contra la brisa del mar. La aldea ya encendió las antorchas: lleva la brasa hasta la Ocaruçu.',
+ e1t:'¡La brasa antigua es tuya!',e1:'Como en la historia que cuentan los mayores, el héroe se fingió muerto, los buitres encendieron el fuego y Kururu guardó una brasa. Ahora baja la sierra hasta el río.',
+ e2t:'El río quedó atrás',e2:'La canoa llega al borde de la restinga. Se oye el mar — y, a lo lejos, los cantos que empiezan en la aldea.',
+ e3t:'¡Tataruçu Katu!',e3:'La brasa llegó a la Ocaruçu y el gran fuego se encendió bajo la luna nueva. Se forma la rueda, empieza el canto: renace la gran aldea.'}}
+};
+const GLOSS=[['tata',{pt:'fogo',en:'fire',es:'fuego'}],['Kuaray',{pt:'o Sol; irmão mais velho dos gêmeos',en:'the Sun; elder of the twins',es:'el Sol; hermano mayor de los gemelos'}],
+ ['Tataruçu',{pt:'fogo grande — o Fogo Sagrado do festival',en:'great fire — the festival\'s Sacred Fire',es:'fuego grande — el Fuego Sagrado del festival'}],
+ ['Tataruçu Katu',{pt:'nome do Festival do Fogo Sagrado da aldeia Tabaçu Reko Ypy',en:'name of the Sacred Fire Festival of Tabaçu Reko Ypy village',es:'nombre del Festival del Fuego Sagrado de la aldea Tabaçu Reko Ypy'}],
+ ['Ocaruçu',{pt:'oca grande, espaço coletivo da aldeia',en:'great house, the village\'s collective space',es:'casa grande, espacio colectivo de la aldea'}],
+ ['tekoa',{pt:'aldeia, lugar onde se vive o modo de ser guarani',en:'village; the place where the Guarani way of life is lived',es:'aldea; lugar donde se vive el modo de ser guaraní'}],
+ ['Kururu',{pt:'sapo',en:'toad',es:'sapo'}],['yryvu',{pt:'urubu',en:'vulture',es:'buitre'}],['mbói',{pt:'cobra',en:'snake',es:'serpiente'}],
+ ["ka'aguy",{pt:'mata, floresta',en:'forest',es:'selva, bosque'}],['yvytu',{pt:'vento',en:'wind',es:'viento'}],['ama',{pt:'chuva',en:'rain',es:'lluvia'}],
+ ['y',{pt:'água, rio',en:'water, river',es:'agua, río'}],["yvyku'i",{pt:'areia',en:'sand',es:'arena'}],
+ ['yvyra',{pt:'árvore, madeira',en:'tree, wood',es:'árbol, madera'}],['jasy pyahu',{pt:'lua nova',en:'new moon',es:'luna nueva'}],
+ ['morubixaba',{pt:'liderança da aldeia',en:'village leader',es:'líder de la aldea'}],['juçara',{pt:'palmeira da Mata Atlântica',en:'Atlantic Forest palm',es:'palmera de la Mata Atlántica'}],
+ ['jeguaka',{pt:'adorno de cabeça',en:'headdress band',es:'adorno de cabeza'}],['urucum',{pt:'semente vermelha usada na pintura corporal',en:'red seed used for body paint (annatto)',es:'semilla roja usada en pintura corporal (achiote)'}]];
+const SITE='<a href="https://www.fogosagrado.eco.br" target="_blank" rel="noopener">fogosagrado.eco.br</a>';
+const PAGES={
+pt:{lenda:`<h1>Histórias do fogo</h1><div class="hero-art"></div>
+<h2>A lenda do fogo</h2>
+<p>Há muito tempo, contam os Guarani, as pessoas não tinham fogo. Comiam tudo cru e passavam frio nas noites longas. O fogo existia, mas pertencia aos urubus (em outras versões, a feiticeiros), que o guardavam com ciúme.</p>
+<p>Para trazê-lo à humanidade, foi armado um plano. Kururu, o sapo, ficaria à espreita. O herói se deitaria no chão fingindo estar morto; quando os urubus acendessem a fogueira sobre ele, ele se sacudiria e espalharia as brasas — e Kururu deveria engoli-las.</p>
+<p>Os urubus juntaram lenha e acenderam o fogo. Na primeira vez, Kururu não conseguiu engolir nada. O herói deitou-se de novo, os urubus reacenderam a fogueira, e na segunda vez Kururu guardou uma pequena brasa na boca.</p>
+<p>A brasa foi então depositada dentro da madeira. É por isso que, até hoje, quando se esfregam dois gravetos, o fogo desperta.</p>
+<p class="nota">Em registros mbyá, quem finge a morte é Nhanderu, o Primeiro Pai (Pa'i / Papá Mirí); em registros apapocúva (nhandeva), é o herói gêmeo Nhanderyke'y, associado a Kuaray, o Sol. A jornada <b>O Fogo de Kuaray</b> segue esta segunda linha. As narrativas variam entre comunidades e pertencem a quem as conta — aqui elas são apenas inspiração.</p>
+<h2>O Fogo Sagrado</h2>
+<p>Na Terra Indígena Piaçaguera, na divisa entre Peruíbe e Itanhaém, no litoral sul de São Paulo, vivem comunidades Tupi Guarani em plena Mata Atlântica — da beira do mar até a mata da serra.</p>
+<p>Ali fica a aldeia <b>Tabaçu Reko Ypy</b> (TRY), fundada em 2012, cujo nome significa “Renascer da Grande Aldeia”. Todo mês de agosto, na lua nova, ela realiza o <b>Festival do Fogo Sagrado — Tataruçu Katu</b>: três dias de canto sagrado, jogos indígenas, refeições coletivas e a cerimônia de acendimento do fogo, que simboliza renovação, força e união.</p>
+<p>A aldeia tem a <b>Ocaruçu</b>, a oca grande, espaço de encontro e fortalecimento da comunidade. É até ela que o herói da jornada <b>Rumo ao Tataruçu</b> leva a brasa.</p>
+<h2>O Projeto Fogo Sagrado Tupi</h2>
+<p>O projeto nasceu de um edital do ProAC-SP (nº 28/2020) para desenvolver um jogo de forma colaborativa com comunidades Tupi-Guarani, com oficinas com as crianças das aldeias Tabaçu Reko Ypy e Bananal. Entre os minigames está o Jogo das Duas Canoas — que inspirou a fase do rio aqui.</p>
+<p class="nota">Este jogo é uma homenagem independente e não faz parte do projeto. Para conhecer o trabalho original, visite ${SITE}.</p>`,
+como:`<h1>Como jogar</h1>
+<h2>Duas jornadas</h2><ul><li><b>O Fogo de Kuaray</b>: a mata, o vento e a chuva — do morro dos urubus até a tekoa. As <b>sementes de urucum</b> são para colecionar.</li><li><b>Rumo ao Tataruçu</b>: a serra, o rio e a restinga — da brasa antiga até a Ocaruçu, sob a lua nova. Os <b>gravetos</b> são para o Tataruçu: quanto mais você recolher, maior o fogo no final.</li></ul><p>Escolha a jornada no menu inicial. O progresso de cada uma é guardado à parte.</p>
+<h2>Controles</h2><p>Teclado: <kbd>←</kbd> <kbd>→</kbd> ou <kbd>A</kbd> <kbd>D</kbd> para andar; <kbd>Espaço</kbd>, <kbd>↑</kbd> ou <kbd>W</kbd> para pular (segure para ir mais alto); <kbd>P</kbd> ou <kbd>Esc</kbd> pausa. No celular, use os botões na tela.</p>
+<h2>A brasa</h2><p>Depois de pegar a brasa, a barra no topo mostra sua força. Ela enfraquece aos poucos e muito rápido na chuva. Se chegar a zero, você volta ao último marco.</p>
+<ul><li><b>Folhas secas</b> alimentam a brasa.</li><li><b>Árvores grandes</b> abrigam da chuva.</li><li><b>Kururu</b>, o sapo, protege a brasa por 8 segundos e absorve um golpe.</li><li><b>Marcos de yvyra</b> (postes entalhados) salvam o progresso e reacendem a brasa.</li></ul>
+<h2>A canoa</h2><ul><li>Pule na canoa e ela desce o rio sozinha.</li><li><b>Troncos</b> boiando: pule por cima.</li><li><b>Galhos baixos</b>: não pule embaixo deles.</li></ul>
+<h2>Perigos</h2><ul><li><b>Urubus</b> querem o fogo de volta e mergulham sobre você; pule em cima deles.</li><li><b>Cobras</b> e <b>caranguejos</b> patrulham o chão; também dá para pular sobre eles.</li><li><b>Espinhos, água funda e abismos</b> fazem você voltar ao marco.</li><li><b>Vento</b> e <b>brisa do mar</b>: contra, deixam você lento; a favor, ajudam nos saltos longos.</li></ul>`,
+sobre:`<h1>Sobre</h1><p><b>Tuke</b> é um jogo de plataforma leve, num único arquivo HTML, inspirado na narrativa guarani sobre a origem do fogo. Reúne duas jornadas de três fases: <b>O Fogo de Kuaray</b>, que segue o mito da mata até a tekoa, e <b>Rumo ao Tataruçu</b>, ambientada no território Tupi Guarani do litoral sul paulista e no Festival do Fogo Sagrado.</p>
+<p class="nota">O jogo é uma homenagem independente, não um registro etnográfico, e não tem vínculo com o Projeto Fogo Sagrado Tupi nem com as aldeias citadas. As informações vêm de fontes públicas; para as vozes da própria comunidade, procure ${SITE}, a aldeia Tabaçu Reko Ypy e lideranças, educadores e artistas guarani que falam a partir das próprias aldeias.</p><h2>Pequeno glossário</h2>`},
+en:{lenda:`<h1>Stories of fire</h1><div class="hero-art"></div>
+<h2>The legend of fire</h2>
+<p>Long ago, the Guarani say, people had no fire. They ate everything raw and shivered through long nights. Fire existed, but it belonged to the vultures (in other versions, to sorcerers), who guarded it jealously.</p>
+<p>To bring it to humankind, a plan was made. Kururu the toad would lie in wait. The hero would lie on the ground pretending to be dead; when the vultures lit their fire on him, he would shake and scatter the embers — and Kururu would swallow them.</p>
+<p>The vultures gathered wood and lit the fire. The first time, Kururu swallowed nothing. The hero lay down again, the vultures relit the fire, and the second time Kururu kept a small ember in his mouth.</p>
+<p>The ember was then placed inside the wood. That is why, to this day, when two sticks are rubbed together, fire wakes up.</p>
+<p class="nota">In Mbyá records, the one who feigns death is Nhanderu, the First Father (Pa'i / Papá Mirí); in Apapocúva (Nhandeva) records it is the twin hero Nhanderyke'y, associated with Kuaray, the Sun. The <b>Kuaray's Fire</b> journey follows the latter. The stories vary between communities and belong to those who tell them — here they are only inspiration.</p>
+<h2>The Sacred Fire</h2>
+<p>In the Piaçaguera Indigenous Land, between Peruíbe and Itanhaém on the south coast of São Paulo, Tupi Guarani communities live in the Atlantic Forest — from the seashore to the forested range.</p>
+<p>There lies <b>Tabaçu Reko Ypy</b> village (TRY), founded in 2012, whose name means “Rebirth of the Great Village”. Every August, at the new moon, it holds the <b>Sacred Fire Festival — Tataruçu Katu</b>: three days of sacred song, Indigenous games, shared meals and the fire-lighting ceremony, a symbol of renewal, strength and unity.</p>
+<p>The village has the <b>Ocaruçu</b>, the great house, a space for gathering and strengthening the community. That is where the hero of the <b>To the Tataruçu</b> journey carries the ember.</p>
+<h2>The Fogo Sagrado Tupi Project</h2>
+<p>The project came from a São Paulo ProAC call (no. 28/2020) to develop a game collaboratively with Tupi-Guarani communities, through workshops with children from Tabaçu Reko Ypy and Bananal villages. Its minigames include the Two Canoes Game — which inspired the river stage here.</p>
+<p class="nota">This game is an independent tribute and is not part of the project. To see the original work, visit ${SITE}.</p>`,
+como:`<h1>How to play</h1>
+<h2>Two journeys</h2><ul><li><b>Kuaray's Fire</b>: forest, wind and rain — from the vultures' hilltop to the tekoa. <b>Annatto seeds</b> are collectibles.</li><li><b>To the Tataruçu</b>: range, river and restinga — from the ancient ember to the Ocaruçu, under the new moon. <b>Sticks</b> are for the Tataruçu: the more you gather, the bigger the final fire.</li></ul><p>Pick the journey in the start menu. Each one keeps its own progress.</p>
+<h2>Controls</h2><p>Keyboard: <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move; <kbd>Space</kbd>, <kbd>↑</kbd> or <kbd>W</kbd> to jump (hold to go higher); <kbd>P</kbd> or <kbd>Esc</kbd> pauses. On phones, use the on-screen buttons.</p>
+<h2>The ember</h2><p>After you take the ember, the bar at the top shows its strength. It fades slowly, and very fast in the rain. If it hits zero, you return to the last marker.</p>
+<ul><li><b>Dry leaves</b> feed the ember.</li><li><b>Big trees</b> shelter you from rain.</li><li><b>Kururu</b> the toad shields the ember for 8 seconds and absorbs one hit.</li><li><b>Yvyra markers</b> (carved posts) save progress and rekindle the ember.</li></ul>
+<h2>The canoe</h2><ul><li>Jump into the canoe and it rides downriver by itself.</li><li><b>Floating logs</b>: jump over them.</li><li><b>Low branches</b>: don't jump under them.</li></ul>
+<h2>Dangers</h2><ul><li><b>Vultures</b> want their fire back and dive at you; jump on them.</li><li><b>Snakes</b> and <b>crabs</b> patrol the ground; you can stomp them too.</li><li><b>Thorns, deep water and cliffs</b> send you back to the marker.</li><li><b>Wind</b> and <b>sea breeze</b>: against you they slow you; behind you they help long jumps.</li></ul>`,
+sobre:`<h1>About</h1><p><b>Tuke</b> is a light platformer in a single HTML file, inspired by the Guarani story of the origin of fire. It brings together two three-stage journeys: <b>Kuaray's Fire</b>, following the myth from the forest to the tekoa, and <b>To the Tataruçu</b>, set in the Tupi Guarani territory of São Paulo's south coast and the Sacred Fire Festival.</p>
+<p class="nota">The game is an independent tribute, not an ethnographic record, and is not affiliated with the Fogo Sagrado Tupi Project or the villages mentioned. Information comes from public sources; for the community's own voices, see ${SITE}, Tabaçu Reko Ypy village, and Guarani leaders, educators and artists speaking from their own communities.</p><h2>Small glossary</h2>`},
+es:{lenda:`<h1>Historias del fuego</h1><div class="hero-art"></div>
+<h2>La leyenda del fuego</h2>
+<p>Hace mucho tiempo, cuentan los guaraníes, la gente no tenía fuego. Comían todo crudo y pasaban frío en las noches largas. El fuego existía, pero pertenecía a los buitres (en otras versiones, a hechiceros), que lo guardaban con celo.</p>
+<p>Para traerlo a la humanidad se armó un plan. Kururu, el sapo, estaría al acecho. El héroe se acostaría en el suelo fingiendo estar muerto; cuando los buitres encendieran el fuego sobre él, se sacudiría y esparciría las brasas — y Kururu debía tragarlas.</p>
+<p>Los buitres juntaron leña y encendieron el fuego. La primera vez, Kururu no logró tragar nada. El héroe se acostó otra vez, los buitres reavivaron la hoguera, y la segunda vez Kururu guardó una pequeña brasa en la boca.</p>
+<p>La brasa fue depositada dentro de la madera. Por eso, hasta hoy, al frotar dos palitos, el fuego despierta.</p>
+<p class="nota">En registros mbyá, quien finge la muerte es Ñanderu, el Primer Padre (Pa'i / Papá Mirí); en registros apapocúva (ñandeva) es el héroe gemelo Ñanderyke'y, asociado a Kuaray, el Sol. La jornada <b>El Fuego de Kuaray</b> sigue esta segunda línea. Las narrativas varían entre comunidades y pertenecen a quienes las cuentan — aquí son solo inspiración.</p>
+<h2>El Fuego Sagrado</h2>
+<p>En la Tierra Indígena Piaçaguera, entre Peruíbe e Itanhaém, en el litoral sur de São Paulo, viven comunidades Tupi Guarani en plena Mata Atlántica — desde la orilla del mar hasta la selva de la sierra.</p>
+<p>Allí está la aldea <b>Tabaçu Reko Ypy</b> (TRY), fundada en 2012, cuyo nombre significa “Renacer de la Gran Aldea”. Cada agosto, en luna nueva, realiza el <b>Festival del Fuego Sagrado — Tataruçu Katu</b>: tres días de canto sagrado, juegos indígenas, comidas colectivas y la ceremonia de encendido del fuego, que simboliza renovación, fuerza y unión.</p>
+<p>La aldea tiene la <b>Ocaruçu</b>, la casa grande, espacio de encuentro y fortalecimiento de la comunidad. Hasta ella lleva la brasa el héroe de la jornada <b>Rumbo al Tataruçu</b>.</p>
+<h2>El Proyecto Fogo Sagrado Tupi</h2>
+<p>El proyecto nació de una convocatoria del ProAC-SP (nº 28/2020) para desarrollar un juego de forma colaborativa con comunidades Tupi-Guarani, con talleres con los niños de las aldeas Tabaçu Reko Ypy y Bananal. Entre sus minijuegos está el Juego de las Dos Canoas — que inspiró aquí la fase del río.</p>
+<p class="nota">Este juego es un homenaje independiente y no forma parte del proyecto. Para conocer el trabajo original, visita ${SITE}.</p>`,
+como:`<h1>Cómo jugar</h1>
+<h2>Dos jornadas</h2><ul><li><b>El Fuego de Kuaray</b>: la selva, el viento y la lluvia — de la cima de los buitres hasta la tekoa. Las <b>semillas de urucum</b> son coleccionables.</li><li><b>Rumbo al Tataruçu</b>: la sierra, el río y la restinga — de la brasa antigua hasta la Ocaruçu, bajo la luna nueva. Las <b>ramitas</b> son para el Tataruçu: cuantas más juntes, mayor el fuego final.</li></ul><p>Elige la jornada en el menú inicial. Cada una guarda su propio progreso.</p>
+<h2>Controles</h2><p>Teclado: <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> para caminar; <kbd>Espacio</kbd>, <kbd>↑</kbd> o <kbd>W</kbd> para saltar (mantén para subir más); <kbd>P</kbd> o <kbd>Esc</kbd> pausa. En el móvil, usa los botones en pantalla.</p>
+<h2>La brasa</h2><p>Tras tomar la brasa, la barra superior muestra su fuerza. Se debilita poco a poco y muy rápido bajo la lluvia. Si llega a cero, vuelves al último marcador.</p>
+<ul><li><b>Hojas secas</b> alimentan la brasa.</li><li><b>Árboles grandes</b> protegen de la lluvia.</li><li><b>Kururu</b>, el sapo, protege la brasa 8 segundos y absorbe un golpe.</li><li><b>Marcadores de yvyra</b> (postes tallados) guardan el progreso y reavivan la brasa.</li></ul>
+<h2>La canoa</h2><ul><li>Salta a la canoa y baja el río sola.</li><li><b>Troncos</b> flotando: sáltalos.</li><li><b>Ramas bajas</b>: no saltes debajo de ellas.</li></ul>
+<h2>Peligros</h2><ul><li><b>Buitres</b> quieren su fuego y se lanzan sobre ti; salta encima de ellos.</li><li><b>Serpientes</b> y <b>cangrejos</b> patrullan el suelo; también puedes saltar sobre ellos.</li><li><b>Espinas, agua honda y abismos</b> te devuelven al marcador.</li><li><b>Viento</b> y <b>brisa del mar</b>: en contra te frenan; a favor ayudan en saltos largos.</li></ul>`,
+sobre:`<h1>Acerca</h1><p><b>Tuke</b> es un juego de plataformas ligero, en un único archivo HTML, inspirado en la narrativa guaraní sobre el origen del fuego. Reúne dos jornadas de tres fases: <b>El Fuego de Kuaray</b>, que sigue el mito de la selva a la tekoa, y <b>Rumbo al Tataruçu</b>, ambientada en el territorio Tupi Guarani del litoral sur paulista y en el Festival del Fuego Sagrado.</p>
+<p class="nota">El juego es un homenaje independiente, no un registro etnográfico, y no tiene vínculo con el Proyecto Fogo Sagrado Tupi ni con las aldeas citadas. La información proviene de fuentes públicas; para las voces de la propia comunidad, visita ${SITE}, la aldea Tabaçu Reko Ypy y a líderes, educadores y artistas guaraníes que hablan desde sus propias comunidades.</p><h2>Pequeño glosario</h2>`}
+};
+
+/* ===================== fases (dados) =====================
+ g x0 x1 h chão · p x linha n plataforma · ~ x0 x1 água · ^ x0 x1 espinhos · o x0 x1 linha coletáveis
+ L x linha folha · K x linha Kururu · C x marco · S x0 x1 cobra/caranguejo · U x linha amp urubu
+ M x linha n amp plataforma móvel · N x0 x1 canoa · l x tronco boiando · b x galho baixo
+ T x árvore-abrigo · D x árvore decorativa · R x0 x1 chuva · W x0 x1 força vento · P x início · F x objetivo
+ meta: bg cenário · amb som ambiente · goal objetivo · sand areia · stone plataformas de pedra · crab caranguejos · deco enfeite */
+const LEVELS_K=[
+ {key:'l1',carry:false,len:132,bg:'k',amb:'forest',goal:'fire',ops:[
+  ['g',0,18,3],['~',19,21],['g',22,34,4],['~',35,45],['p',36,9,3],['p',41,7,3],['g',46,60,5],['g',61,70,3],['~',71,80],
+  ['g',81,95,6],['~',96,103],['p',97,7,2],['p',101,5,2],['g',104,131,8],
+  ['P',2],['o',6,10,10],['S',25,33],['o',36,38,7],['o',41,43,5],['C',48],['o',50,54,8],['U',55,5,3],['^',57,58],
+  ['o',63,68,10],['M',72,10,3,5],['C',83],['S',86,94],['U',90,4,3],['o',87,93,6],['o',101,102,3],
+  ['C',106],['^',110,111],['U',113,2,2],['U',118,3,2],['o',113,117,5],['F',122]]},
+ {key:'l2',carry:true,len:140,bg:'k',amb:'wind',goal:'gate',stone:true,ops:[
+  ['g',0,12,6],['p',14,8,2],['g',17,30,6],['g',38,50,7],['p',52,6,3],['g',64,84,5],['p',86,8,2],['g',89,104,7],['p',108,7,2],['g',113,139,6],
+  ['P',2],['L',9,7],['W',18,37,135],['S',22,29],['o',24,29,7],['o',32,36,5],['C',40],['L',46,6],['U',48,3,3],
+  ['M',57,6,2,4],['W',66,84,-115],['^',70,71],['K',73,7],['^',77,77],['o',79,83,8],['C',91],['L',95,6],['U',98,3,2],['U',103,4,2],
+  ['W',105,118,140],['o',106,111,4],['S',116,124],['L',120,7],['U',126,3,3],['F',132]]},
+ {key:'l3',carry:true,len:142,bg:'k',amb:'rain',goal:'oca',ops:[
+  ['g',0,24,3],['~',25,28],['g',29,44,3],['g',45,60,4],['~',61,66],['g',67,85,3],['~',86,89],['p',87,10,2],['g',90,104,4],['~',105,108],['g',109,141,3],
+  ['P',2],['L',6,10],['R',10,40],['T',18],['T',30],['S',33,42],['o',20,23,9],['C',46],['L',50,9],['K',55,8],
+  ['R',58,96],['M',61,10,2,3],['T',59],['U',72,5,3],['S',74,84],['T',78],['^',82,82],['L',76,10],['T',90],['C',93],['L',97,9],['U',100,5,2],['o',96,101,7],
+  ['R',105,126],['T',112],['S',114,120],['L',117,10],['T',121],['o',122,127,9],['F',133]]}
+];
+const LEVELS_T=[
+ // serra: mapa próprio, em subida constante até o alto
+ {key:'l1',carry:false,len:140,bg:'serra',amb:'forest',goal:'fire',deco:'palm',ops:[
+  ['g',0,14,3],['g',15,22,5],['~',23,27],['p',25,8,2],['g',28,38,6],['g',39,46,8],['~',47,55],['g',56,66,7],
+  ['~',67,74],['p',68,8,3],['p',72,7,2],['g',75,86,9],['g',87,92,7],['~',93,99],['p',95,6,2],['g',100,139,10],
+  ['P',2],['D',8],['o',5,9,10],['S',16,21],['o',16,20,7],['C',30],['D',33],['U',34,4,3],['o',31,35,6],['^',37,37],
+  ['D',42],['M',48,7,3,4],['o',49,53,5],['C',57],['S',60,66],['o',61,65,5],['D',64],
+  ['C',77],['U',82,2,3],['o',79,83,4],['^',84,84],['D',89],['o',95,96,4],
+  ['C',102],['D',105],['^',108,109],['U',111,1,2],['U',117,1,2],['o',111,115,3],['F',128]]},
+ {key:'l2',carry:true,len:162,bg:'rio',amb:'river',goal:'pier',stone:true,deco:'brom',ops:[
+  ['g',0,10,4],['~',11,40],['g',41,52,4],['~',53,60],['p',55,10,2],['g',61,68,4],['~',69,104],['g',105,120,4],['~',121,146],['g',147,161,4],
+  ['P',2],['L',7,9],['N',11,37],['l',17],['l',24],['b',29],['l',34],['U',26,4,3],['o',20,22,9],
+  ['C',43],['L',48,9],['o',45,50,9],['K',64,9],['D',66],
+  ['N',69,101],['R',78,90],['l',76],['b',82],['L',86,10],['l',89],['l',95],['b',99],['U',92,4,2],
+  ['C',107],['S',110,118],['L',116,9],['o',111,117,8],['D',119],
+  ['N',121,143],['l',127],['b',132],['o',128,130,10],['l',138],['U',140,4,2],['F',154]]},
+ {key:'l3',carry:true,len:164,bg:'restinga',amb:'sea',goal:'ocarucu',sand:true,stone:true,crab:true,deco:'palm',ops:[
+  ['g',0,20,3],['~',21,23],['g',24,40,3],['~',41,46],['p',42,10,2],['g',47,60,4],['~',61,67],['g',68,80,3],['~',81,85],['p',83,9,2],
+  ['g',86,100,5],['g',101,125,3],['~',126,129],['g',130,163,3],
+  ['P',2],['L',8,10],['W',10,30,-110],['S',28,38],['o',30,35,9],['C',49],['L',55,9],['U',58,5,3],['o',50,53,10],
+  ['W',61,72,190],['S',70,79],['K',76,9],['^',80,80],['C',88],['L',94,8],['U',97,4,2],['o',90,95,7],
+  ['R',101,125],['T',105],['T',116],['^',111,111],['L',113,10],['o',118,122,9],['S',133,139],['L',136,10],['F',143]]}
+];
+
+/* ===================== paletas ===================== */
+const PAL_K={
+ day:[{sky:['#7cc6e8','#ffe6b0'],far:'#9cc3b6',mid:'#5e9d78',near:'#2f6a4a',sun:'#fff3c4'},
+      {sky:['#f39a6b','#ffe0ad'],far:'#d08a78',mid:'#9c5866',near:'#53304a',sun:'#fff0c0'},
+      {sky:['#8fa6b8','#dae2e6'],far:'#a8bab8',mid:'#6f8f88',near:'#3d6058',sun:'#f0f4f6'}],
+ night:[{sky:['#0a1430','#2b3b6e'],far:'#1f2f55',mid:'#172742',near:'#0d1a2c',sun:'#f6f1d8'},
+      {sky:['#1a0f2e','#5a2e52'],far:'#3a2448',mid:'#2a1a3a',near:'#160d22',sun:'#ffe9c4'},
+      {sky:['#0c1820','#2a3e4a'],far:'#1e3038',mid:'#16262e',near:'#0c181e',sun:'#dfe9ee'}]};
+const PAL_T={ // lua nova
+ day:[{sky:['#4f6fa8','#f7b98a'],far:'#7a8fae',mid:'#4f7a6a',near:'#24503d',sun:'#ffd9a0'},
+      {sky:['#5a5f9e','#f2a77c'],far:'#7b7a9e',mid:'#476b62',near:'#1f3f36',sun:'#ffd0a0'},
+      {sky:['#3e4f8a','#f59a6c'],far:'#6d78a0',mid:'#c99a70',near:'#5a6b3a',sun:'#ffc890'}],
+ night:[{sky:['#050a1c','#16234a'],far:'#141f3c',mid:'#0f1a2e',near:'#08121e',sun:null},
+      {sky:['#060b1e','#1b2a4c'],far:'#152340',mid:'#0e1c2a',near:'#07131a',sun:null},
+      {sky:['#04081a','#1d2650'],far:'#121c3a',mid:'#2a2a3a',near:'#0e1612',sun:null}]};
+
+/* ===================== jornadas ===================== */
+const LOGO_K='<svg class="logo" viewBox="0 0 64 64"><defs><radialGradient id="lg" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffc04a"/><stop offset=".75" stop-color="#ff6a1f"/><stop offset="1" stop-color="#c2271a"/></radialGradient></defs><path fill="url(#lg)" d="M32 4c3 10 16 15 16 32a16 16 0 0 1-32 0c0-8 5-13 8-16 0 5 2 8 5 8 0-10-3-16 3-24z"/></svg>';
+const LOGO_T=LOGO_K.replace('</svg>','<path d="M14 58l36-8M14 50l36 8" stroke="#6b4226" stroke-width="4" stroke-linecap="round"/></svg>');
+const CAMPS={
+ k:{id:'k',levels:LEVELS_K,pal:PAL_K,bg:'k',seed:'urucum',paint:false,cele:false,dark:.55,logo:LOGO_K},
+ t:{id:'t',levels:LEVELS_T,pal:PAL_T,bg:'t',seed:'stick',paint:true,cele:true,dark:.62,logo:LOGO_T}};
+const CAMP_IDS=['k','t'];
+let camp=store.get('camp','t');if(!CAMPS[camp])camp='t';let C=CAMPS[camp];
+function getUnlocked(){const legacy=camp==='k'?store.old('tata.unlocked',0):store.old('tuke2.unlocked',0);
+  return clamp(store.get('unlocked_'+camp,legacy)|0,0,C.levels.length-1);}
+
+/* ===================== utilidades ===================== */
+const $=s=>document.querySelector(s);
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+let lang=pref('lang','pt'), theme=pref('theme','dark');if(!I18N[lang])lang='pt';
+const t=k=>{const c=CI18N[camp];return (c[lang]&&c[lang][k])||(I18N[lang]&&I18N[lang][k])||c.pt[k]||I18N.pt[k]||k;};
+
+/* ===================== shell ===================== */
+function fitVh(){const app=$('#app');const vv=window.visualViewport;
+  const top=vv?vv.offsetTop:0,h=vv?vv.height:window.innerHeight;app.style.top=top+'px';app.style.height=h+'px';app.style.bottom='auto';}
+['load','resize','orientationchange'].forEach(e=>window.addEventListener(e,fitVh));
+if(window.visualViewport){visualViewport.addEventListener('resize',fitVh);visualViewport.addEventListener('scroll',fitVh);}
+fitVh();{const iv=setInterval(fitVh,500);setTimeout(()=>clearInterval(iv),5000);}
+
+const nav=$('#nav'),bMenu=$('#bMenu');
+function setMenu(open){nav.classList.toggle('oculto',!open);bMenu.setAttribute('aria-expanded',open);store.set('menu',open);setTimeout(resize,30);}
+bMenu.onclick=()=>setMenu(nav.classList.contains('oculto'));
+setMenu(pref('menu',true));
+
+let tela='jogar';
+function irTela(n){tela=n;document.querySelectorAll('nav button[data-tela]').forEach(b=>b.classList.toggle('on',b.dataset.tela===n));
+  document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('on',s.id==='tela-'+n));
+  store.set('tela',n);if(n!=='jogar'&&G.state==='play')pause();if(n==='jogar')setTimeout(resize,20);$('#main').scrollTop=0;}
+document.querySelectorAll('nav button[data-tela]').forEach(b=>b.addEventListener('click',()=>irTela(b.dataset.tela)));
+
+const MOON='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function applyTheme(){document.documentElement.dataset.theme=theme;$('#icoTheme').innerHTML=theme==='dark'?MOON:SUN;store.set('theme',theme);}
+$('#bTheme').onclick=()=>{theme=theme==='dark'?'light':'dark';applyTheme();};
+const LANGS=['pt','en','es'];
+function applyLang(){document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('#langCode').textContent=lang.toUpperCase();
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  const P=PAGES[lang];$('#txLenda').innerHTML=P.lenda;$('#txComo').innerHTML=P.como;
+  $('#txSobre').innerHTML=P.sobre+'<table>'+GLOSS.map(([w,d])=>`<tr><td>${w}</td><td>${d[lang]}</td></tr>`).join('')+'</table>';
+  store.set('lang',lang);if(G.ovRender)G.ovRender();}
+$('#bLang').onclick=()=>{lang=LANGS[(LANGS.indexOf(lang)+1)%3];applyLang();};
+function setCamp(id){if(!CAMPS[id]||id===camp)return;camp=id;C=CAMPS[id];store.set('camp',id);loadLevel(getUnlocked());applyLang();}
+
+/* ===================== áudio ===================== */
+let AC=null,soundOn=pref('sound',true);
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f1,f2,dur,type='sine',vol=.12,delay=0){if(!soundOn)return;const a=ac();if(!a)return;const t0=a.currentTime+delay;
+  const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+  g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dur+.02);}
+const SFX={jump:()=>tone(320,640,.16,'triangle',.09),
+ seed:()=>{if(C.seed==='urucum'){tone(880,1320,.09,'sine',.08);tone(1320,1760,.08,'sine',.06,.06)}else{tone(660,990,.08,'triangle',.07);tone(990,1320,.07,'triangle',.05,.05)}},
+ leaf:()=>{tone(300,900,.25,'sawtooth',.05)},hurt:()=>tone(300,90,.3,'square',.07),stomp:()=>tone(200,520,.12,'square',.07),
+ cp:()=>{[523,659,784].forEach((f,i)=>tone(f,f,.18,'triangle',.08,i*.08))},kur:()=>{tone(180,120,.15,'sine',.12);tone(180,120,.15,'sine',.12,.18)},
+ canoe:()=>{tone(140,90,.25,'sine',.14)},
+ win:()=>{[392,494,587,784,988].forEach((f,i)=>tone(f,f*1.01,.35,'triangle',.09,i*.14))},out:()=>tone(500,60,.6,'sine',.1)};
+function sfx(n){try{SFX[n]&&SFX[n]()}catch(e){}}
+const ICO_SND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICO_SND_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>';
+function drawSnd(){$('#bSom').innerHTML=soundOn?ICO_SND_ON:ICO_SND_OFF;}
+$('#bSom').onclick=()=>{soundOn=!soundOn;store.set('sound',soundOn);drawSnd();if(soundOn){ac();musStart();}else musStop();};
+/* ===================== música ambiente (gerada em tempo real) ===================== */
+const MUS={on:pref('music',true),timer:null,step:0,next:0,lvl:-1,nb:null,mel:4};
+const PENTA=[220,261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99]; // lá menor pentatônica
+// perfis do som de fundo: ix escolhe o padrão rítmico (0 mata, 1 água, 2 mar/vento)
+const AMBP={forest:{ty:'bandpass',f:5200,q:.8,g:.012,l:.006,ix:0},river:{ty:'lowpass',f:900,q:.5,g:.05,l:.015,ix:1},
+ sea:{ty:'lowpass',f:520,q:.3,g:.07,l:.06,ix:2},wind:{ty:'bandpass',f:650,q:.7,g:.06,l:.045,ix:2},rain:{ty:'highpass',f:3000,q:.3,g:.035,l:.006,ix:1}};
+function nbuf(a){if(!MUS.nb){const b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;MUS.nb=b;}return MUS.nb;}
+function musStart(){if(!MUS.on||!soundOn||MUS.timer)return;const a=ac();if(!a)return;
+  const out=a.createGain();out.gain.setValueAtTime(0,a.currentTime);out.connect(a.destination);MUS.out=out;
+  const dl=a.createDelay(1);dl.delayTime.value=.42;const fb=a.createGain();fb.gain.value=.3;const wet=a.createGain();wet.gain.value=.3;dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(out);MUS.fx=dl;
+  const dg=a.createGain();dg.gain.value=.045;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;lp.Q.value=2;dg.connect(lp);lp.connect(out);
+  const lfo=a.createOscillator();lfo.frequency.value=.07;const lg=a.createGain();lg.gain.value=220;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  MUS.osc=[lfo];for(const f of [110,110.7,164.8]){const o=a.createOscillator();o.type='triangle';o.frequency.value=f;o.connect(dg);o.start();MUS.osc.push(o);}
+  const n=a.createBufferSource();n.buffer=nbuf(a);n.loop=true;const af=a.createBiquadFilter();const ag=a.createGain();ag.gain.value=0;n.connect(af);af.connect(ag);ag.connect(out);n.start();
+  const alfo=a.createOscillator();alfo.frequency.value=.12;const alg=a.createGain();alg.gain.value=0;alfo.connect(alg);alg.connect(ag.gain);alfo.start();
+  MUS.osc.push(n,alfo);MUS.amb={f:af,g:ag,lg:alg};MUS.lvl=-1;
+  MUS.next=a.currentTime+.15;MUS.step=0;MUS.timer=setInterval(musSched,100);musSched();}
+function musStop(){if(!MUS.timer)return;clearInterval(MUS.timer);MUS.timer=null;const a=AC,out=MUS.out,os=MUS.osc;
+  out.gain.cancelScheduledValues(a.currentTime);out.gain.setTargetAtTime(0,a.currentTime,.2);
+  setTimeout(()=>{os.forEach(o=>{try{o.stop()}catch(e){}});try{out.disconnect()}catch(e){}},1200);}
+function ambFor(k){const p=AMBP[k]||AMBP.forest,t0=AC.currentTime,m=MUS.amb;
+  m.f.type=p.ty;m.f.frequency.setTargetAtTime(p.f,t0,.5);m.f.Q.value=p.q;m.g.gain.setTargetAtTime(p.g,t0,.5);m.lg.gain.setTargetAtTime(p.l,t0,.5);}
+function mDrum(t,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(42,t+.3);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(MUS.out);o.start(t);o.stop(t+.5);}
+function mShaker(t,v,d){const a=AC,s=a.createBufferSource();s.buffer=nbuf(a);const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=5500;const g=a.createGain();
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(MUS.out);s.start(t,Math.random()*1.5,d+.05);}
+function mBamboo(t,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(140,t+.1);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(MUS.out);o.start(t);o.stop(t+.16);}
+function mFlute(t,f,d,v){const a=AC,o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain(),vib=a.createOscillator(),vg=a.createGain();
+  o.frequency.setValueAtTime(f,t);o2.type='triangle';o2.frequency.setValueAtTime(f*2,t);g2.gain.value=.12;
+  vib.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(f*.012,t+d*.6);vib.connect(vg);vg.connect(o.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.09);g.gain.setValueAtTime(v*.85,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d+.25);
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(MUS.out);g.connect(MUS.fx);[o,o2,vib].forEach(x=>{x.start(t);x.stop(t+d+.3);});}
+function mChirp(t){const a=AC;for(let k=0;k<2;k++){const o=a.createOscillator(),g=a.createGain(),s=t+k*.11;o.frequency.setValueAtTime(2600,s);o.frequency.exponentialRampToValueAtTime(4300,s+.07);
+  g.gain.setValueAtTime(.025,s);g.gain.exponentialRampToValueAtTime(.001,s+.09);o.connect(g);g.connect(MUS.out);g.connect(MUS.fx);o.start(s);o.stop(s+.1);}}
+function mCroak(t){const a=AC;for(let k=0;k<2;k++){const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain(),s=t+k*.16;o.type='square';o.frequency.setValueAtTime(115,s);
+  f.type='lowpass';f.frequency.value=600;g.gain.setValueAtTime(.04,s);g.gain.exponentialRampToValueAtTime(.001,s+.1);o.connect(f);f.connect(g);g.connect(MUS.out);o.start(s);o.stop(s+.12);}}
+function musSched(){const a=AC;if(!a||!MUS.timer)return;
+  const ak=G.L?G.L.S.amb:'forest';if(ak!==MUS.lvl){MUS.lvl=ak;ambFor(ak);}const lvl=(AMBP[ak]||AMBP.forest).ix;
+  const fest=!!(G.L&&G.L.lit),active=tela==='jogar'&&(G.state==='play'||fest);
+  MUS.out.gain.setTargetAtTime(fest?.75:active?.6:.3,a.currentTime,.4);
+  const spb=fest?60/104/2:60/80/2;
+  while(MUS.next<a.currentTime+.35){const s=MUS.step,t=MUS.next,b=s%8;
+    if(fest){if(b%2===0)mDrum(t,b===0?.4:.26);mShaker(t,b%2?.09:.05,.07);if(b===3||b===7)mBamboo(t,.12);}
+    else{if(active&&(b===0||b===3||(lvl===2&&b===6)))mDrum(t,b===0?.26:.15);
+      if(lvl!==0||s%2===0)mShaker(t,b%2?.045:.025,.06);
+      if(lvl===2&&(b===2||b===6))mBamboo(t,.06);}
+    if(s%2===0&&Math.random()<(fest?.55:[.22,.28,.33][lvl])){
+      if(b===0&&Math.random()<.5)MUS.mel=Math.random()<.5?0:5;
+      else MUS.mel=clamp(MUS.mel+[-2,-1,-1,1,1,2,0][Math.floor(Math.random()*7)],0,PENTA.length-1);
+      mFlute(t,PENTA[MUS.mel],spb*(fest?[1,2][Math.random()*2|0]:[2,3,4][Math.random()*3|0]),fest?.07:.05);}
+    if(!fest&&lvl===0&&Math.random()<.05)mChirp(t);
+    if(!fest&&lvl===1&&Math.random()<.035)mCroak(t);
+    MUS.next+=spb;MUS.step=(s+1)%32;}}
+const ICO_MUS_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+const ICO_MUS_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18" opacity="1"/></svg>';
+function drawMus(){$('#bMus').innerHTML=MUS.on?ICO_MUS_ON:ICO_MUS_OFF;}
+$('#bMus').onclick=()=>{MUS.on=!MUS.on;store.set('music',MUS.on);drawMus();if(MUS.on)musStart();else musStop();};
+
+/* ===================== construção das fases ===================== */
+const T=32,ROWS=15,LH=ROWS*T,SURF=13*T+8;
+function build(i){
+  const S=C.levels[i],len=S.len,g=Array.from({length:ROWS},()=>Array(len).fill(' '));
+  const L={i,S,key:S.key,carry:S.carry,len,g,ents:[],movers:[],rain:[],wind:[],trees:[],deco:[],logs:[],branches:[],start:null,goal:null,cps:[],lit:false,litT:0};
+  const top=x=>{for(let y=0;y<ROWS;y++)if(g[y][x]==='#')return y;return ROWS;};
+  for(const [k,...a] of S.ops){
+    if(k==='g')for(let x=a[0];x<=a[1];x++)for(let y=ROWS-a[2];y<ROWS;y++)g[y][x]='#';
+    else if(k==='p')for(let x=a[0];x<a[0]+a[2];x++)g[a[1]][x]='=';
+    else if(k==='~')for(let x=a[0];x<=a[1];x++){g[ROWS-1][x]='~';g[ROWS-2][x]='~';}
+  }
+  for(const [k,...a] of S.ops){
+    switch(k){
+      case '^':for(let x=a[0];x<=a[1];x++){const tp=top(x);if(tp>0)g[tp-1][x]='^';}break;
+      case 'o':for(let x=a[0];x<=a[1];x++)L.ents.push({type:'seed',x:x*T+16,y:a[2]*T+16,ph:x*.7});break;
+      case 'L':L.ents.push({type:'leaf',x:a[0]*T+16,y:a[1]*T+16,ph:a[0]});break;
+      case 'K':L.ents.push({type:'kururu',x:a[0]*T+16,y:a[1]*T+18,ph:0});break;
+      case 'C':{const c={type:'cp',x:a[0]*T+16,y:top(a[0])*T,on:false};L.ents.push(c);L.cps.push(c);break;}
+      case 'S':{const y=top(a[0])*T;L.ents.push({type:'snake',x:a[0]*T,y:y-12,w:32,h:12,x0:a[0]*T,x1:(a[1]+1)*T-32,vx:55,alive:true,ph:a[0]});break;}
+      case 'U':L.ents.push({type:'bird',bx:a[0]*T,by:a[1]*T,x:a[0]*T,y:a[1]*T,amp:a[2]*T,ph:a[0]*1.3,tt:0,st:'hover',cd:1.5+Math.random(),vx:0,vy:0,face:1,alive:true});break;
+      case 'M':L.movers.push({x0:a[0]*T,x:a[0]*T,y:a[1]*T,w:a[2]*T,h:12,range:a[3]*T,sp:.9,dx:0});break;
+      case 'N':L.movers.push({canoe:true,x0:a[0]*T,x:a[0]*T,xEnd:a[1]*T,y:SURF-8,w:3*T,h:12,dx:0,go:false});break;
+      case 'l':L.logs.push({x:a[0]*T+2,w:T*1.1});break;
+      case 'b':L.branches.push({x:a[0]*T,w:T*1.2,y:9*T});break;
+      case 'T':L.trees.push({x:a[0]*T+16,gy:top(a[0])*T,c0:(a[0]-2)*T,c1:(a[0]+3)*T});break;
+      case 'D':L.deco.push({x:a[0]*T+16,gy:top(a[0])*T,k:a[0]%2});break;
+      case 'R':L.rain.push([a[0]*T,(a[1]+1)*T]);break;
+      case 'W':L.wind.push([a[0]*T,(a[1]+1)*T,a[2]]);break;
+      case 'P':L.start={x:a[0]*T+6,y:top(a[0])*T};break;
+      case 'F':L.goal={x:a[0]*T,y:top(a[0])*T};break;
+    }
+  }
+  return L;
+}
+
+/* ===================== estado ===================== */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const dark=document.createElement('canvas'),dctx=dark.getContext('2d');
+const G={state:'menu',L:null,lvl:0,time:0,lt:0,seeds:0,falls:0,camX:0,shake:0,flash:0,toast:'',toastT:0,parts:[],rainP:[],windP:[],ovRender:null,
+  scale:1,dpr:1,vw:800,vh:480,offY:0,total:{time:0,seeds:0,falls:0}};
+const P={x:0,y:0,w:20,h:38,vx:0,vy:0,pvx:0,on:false,face:1,coy:0,buf:0,inv:0,anim:0,ember:100,shield:0,plat:null,cp:null,carry:false,hand:{x:0,y:0}};
+const input={l:false,r:false,j:false,jp:false};
+
+/* ===================== tela/canvas ===================== */
+function resize(){const r=$('#game').getBoundingClientRect();if(!r.width||!r.height)return;
+  G.dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*G.dpr);cv.height=Math.round(r.height*G.dpr);
+  dark.width=cv.width;dark.height=cv.height;
+  G.scale=Math.min(cv.height/LH,cv.width/((cv.width<cv.height?11:15)*T));G.vw=cv.width/G.scale;G.vh=cv.height/G.scale;G.offY=Math.max(0,(G.vh-LH)*.4);}
+window.addEventListener('resize',()=>setTimeout(resize,30));
+if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe($('#game'));
+
+/* ===================== mapa ===================== */
+function tile(cx,cy){const L=G.L;if(cx<0||cx>=L.len)return '#';if(cy<0||cy>=ROWS)return ' ';return L.g[cy][cx];}
+function moveX(dx){P.x+=dx;const t0=Math.floor(P.y/T),t1=Math.floor((P.y+P.h-.01)/T);
+  if(dx>0){const cx=Math.floor((P.x+P.w-.01)/T);for(let cy=t0;cy<=t1;cy++)if(tile(cx,cy)==='#'){P.x=cx*T-P.w;P.vx=0;P.pvx=0;break;}}
+  else if(dx<0){const cx=Math.floor(P.x/T);for(let cy=t0;cy<=t1;cy++)if(tile(cx,cy)==='#'){P.x=(cx+1)*T;P.vx=0;P.pvx=0;break;}}}
+function moveY(dy){const pb=P.y+P.h;P.y+=dy;P.on=false;const wasPlat=P.plat;P.plat=null;
+  const l=Math.floor(P.x/T),r=Math.floor((P.x+P.w-.01)/T);
+  if(dy>0){const cy=Math.floor((P.y+P.h-.01)/T);
+    for(let cx=l;cx<=r;cx++){const tt=tile(cx,cy);if(tt==='#'||(tt==='='&&pb<=cy*T+.5)){P.y=cy*T-P.h;P.vy=0;P.on=true;break;}}}
+  else if(dy<0){const cy=Math.floor(P.y/T);for(let cx=l;cx<=r;cx++)if(tile(cx,cy)==='#'){P.y=(cy+1)*T;P.vy=0;break;}}
+  if(P.vy>=0)for(const m of G.L.movers){if(P.x+P.w>m.x+2&&P.x<m.x+m.w-2&&pb<=m.y+2&&P.y+P.h>=m.y){P.y=m.y-P.h;P.vy=0;P.on=true;P.plat=m;
+    if(m.canoe&&!m.go&&m.x<m.xEnd){m.go=true;sfx('canoe');toast(t('t_canoe'));}}}
+  if(P.on&&!P.plat)P.pvx=0;
+  if(wasPlat&&!P.plat&&!P.on)P.pvx=wasPlat.dx/(G.dt||1/120);}
+const inRange=(x,arr)=>arr.some(r=>x>=r[0]&&x<r[1]);
+function windAt(x){for(const w of G.L.wind)if(x>=w[0]&&x<w[1])return w[2];return 0;}
+function sheltered(x,y){return G.L.trees.some(tr=>x>=tr.c0&&x<tr.c1&&y>tr.gy-5.2*T);}
+
+/* ===================== fluxo ===================== */
+function loadLevel(i,fresh=true){G.lvl=i;G.L=build(i);const L=G.L;
+  P.x=L.start.x;P.y=L.start.y-P.h;P.vx=P.vy=P.pvx=0;P.cp={x:P.x,y:P.y};P.carry=L.carry;P.ember=100;P.shield=0;P.inv=0;P.face=1;P.plat=null;
+  G.camX=0;G.parts=[];G.rainP=[];G.windP=[];G.lt=0;if(fresh){G.time=0;G.seeds=0;G.falls=0;}}
+function startLevel(i){loadLevel(i);showIntro();}
+function toast(s){G.toast=s;G.toastT=2.2;}
+function resetCanoes(){for(const m of G.L.movers)if(m.canoe){m.x=m.x0;m.go=false;m.dx=0;}}
+function respawn(msg){G.falls++;G.flash=.5;sfx(msg===t('t_out')?'out':'hurt');toast(msg);
+  P.x=P.cp.x;P.y=P.cp.y;P.vx=P.vy=P.pvx=0;P.ember=100;P.shield=0;P.inv=1;P.plat=null;resetCanoes();
+  for(const e of G.L.ents)if(e.type==='bird'&&e.alive){e.st='back';}}
+function hurt(soft){if(P.inv>0)return;
+  if(P.shield>0){P.shield=0;P.inv=1;sfx('kur');burst(P.x+P.w/2,P.y+10,'#9be37a',14);return;}
+  if(P.carry){P.ember-=30;P.inv=1.3;if(!soft&&!(P.plat&&P.plat.canoe)){P.vx=-P.face*260;P.vy=-380;}G.shake=.25;sfx('hurt');toast(t('t_hit'));burst(P.hand.x,P.hand.y,'#ffb347',16);
+    if(P.ember<=0)respawn(t('t_out'));}
+  else respawn(t('t_fell'));}
+function complete(){sfx('win');G.total.time+=G.time;G.total.seeds+=G.seeds;G.total.falls+=G.falls;
+  const nx=G.lvl+1,n=C.levels.length;if(nx<n)store.set('unlocked_'+camp,Math.max(getUnlocked(),nx));
+  if(nx>=n&&C.cele){G.L.lit=true;G.L.litT=0;G.state='cele';setTimeout(()=>{if(G.state==='cele'){G.state='done';showEnd();}},3200);}
+  else{G.state='done';showEnd();}}
+function pause(){if(G.state!=='play')return;G.state='pause';showPause();}
+function resume(){hideOv();G.state='play';}
+
+/* ===================== overlays ===================== */
+const ov=$('#ov'),card=$('#ovCard');
+function setOv(fn){ov.style.alignItems='';G.ovRender=fn;fn();ov.classList.add('on');}
+function hideOv(){ov.classList.remove('on');G.ovRender=null;}
+function btn(label,cls,fn){const b=document.createElement('button');b.className='btn '+(cls||'');b.textContent=label;b.onclick=()=>{ac();musStart();fn();};return b;}
+function showMenu(){G.state='menu';setOv(()=>{const un=getUnlocked();
+  card.innerHTML=`${C.logo}<h2>Tuke</h2><div class="kick">${t('app_sub')}</div>
+   <div class="kick" style="margin-top:14px">${t('journey')}</div><div class="camps" id="camps"></div>
+   <p>${t('tagline')}</p><div class="grafismo"></div>
+   <div class="kick" style="margin-top:14px">${t('levels')}</div><div class="chips" id="chips"></div><div class="btns" id="bb"></div>`;
+  const cs=$('#camps');CAMP_IDS.forEach(id=>{const b=document.createElement('button');b.className='chip'+(id===camp?' on':'');
+    b.textContent=(CI18N[id][lang]||CI18N[id].pt).name;b.setAttribute('aria-pressed',id===camp);b.onclick=()=>setCamp(id);cs.appendChild(b);});
+  const ch=$('#chips');C.levels.forEach((l,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=(i+1)+' · '+t(l.key).split('·')[1].trim();b.disabled=i>un;b.onclick=()=>{ac();musStart();G.total={time:0,seeds:0,falls:0};startLevel(i);};ch.appendChild(b);});
+  $('#bb').appendChild(btn(un>0?t('cont'):t('start'),'pri',()=>{G.total={time:0,seeds:0,falls:0};startLevel(un);}));});}
+function showIntro(){G.state='intro';const k=C.levels[G.lvl].key;setOv(()=>{
+  card.innerHTML=`<div class="kick">${t('intro_kick')} ${G.lvl+1}/${C.levels.length}</div><h2>${t(k)}</h2><p>${t(k+'g')}</p><div class="grafismo"></div><div class="btns" id="bb"></div>`;
+  $('#bb').appendChild(btn(t('go'),'pri',()=>{hideOv();G.state='play';}));});}
+function showPause(){setOv(()=>{card.innerHTML=`<h2>${t('paused')}</h2><p>${t(C.levels[G.lvl].key)}</p><div class="btns" id="bb"></div>`;
+  const bb=$('#bb');bb.appendChild(btn(t('resume'),'pri',resume));bb.appendChild(btn(t('restart'),'',()=>startLevel(G.lvl)));bb.appendChild(btn(t('menu'),'',showMenu));});}
+const fmt=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function showEnd(){const n=G.lvl+1,N=C.levels.length,last=n>=N;setOv(()=>{
+  const st=last?G.total:{time:G.time,seeds:G.seeds,falls:G.falls};
+  card.innerHTML=`${last?C.logo:''}<div class="kick">${t('intro_kick')} ${n}/${N} ✓</div><h2>${t('e'+n+'t')}</h2><p>${t('e'+n)}</p>
+   <div class="stats"><div><b>${fmt(st.time)}</b>${t('st_time')}</div><div><b>${st.seeds}</b>${t('st_seeds')}</div><div><b>${st.falls}</b>${t('st_falls')}</div></div>
+   <div class="btns" id="bb"></div>`;
+  const bb=$('#bb');if(!last)bb.appendChild(btn(t('next'),'pri',()=>startLevel(n)));
+  else{bb.appendChild(btn(t('again'),'pri',()=>{G.total={time:0,seeds:0,falls:0};startLevel(0);}));bb.appendChild(btn(t('menu'),'',showMenu));}});
+  if(last&&C.cele)ov.style.alignItems='flex-end';}
+
+/* ===================== partículas ===================== */
+function burst(x,y,col,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=60+Math.random()*160;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:.6+Math.random()*.4,max:1,col,r:2+Math.random()*2.5,g:300});}}
+function spark(x,y){G.parts.push({x:x+(Math.random()-.5)*8,y,vx:(Math.random()-.5)*30,vy:-40-Math.random()*60,life:.5+Math.random()*.5,max:1,col:Math.random()<.5?'#ffd25a':'#ff7a2f',r:1.2+Math.random()*1.8,g:-20});}
+
+/* ===================== atualização ===================== */
+function update(dt){
+  const L=G.L;G.dt=dt;G.lt+=dt;G.time+=dt;
+  for(const m of L.movers){const px=m.x;
+    if(m.canoe){if(m.go){m.x=Math.min(m.xEnd,m.x+100*dt);if(m.x>=m.xEnd)m.go=false;}}
+    else m.x=m.x0+(1-Math.cos(G.lt*m.sp))/2*m.range;
+    m.dx=m.x-px;}
+  const acc=P.on?2600:1600,maxV=230;let ax=(input.r?1:0)-(input.l?1:0);
+  if(ax){P.vx+=ax*acc*dt;P.face=ax;}else{const f=(P.on?2400:500)*dt;P.vx=Math.abs(P.vx)<=f?0:P.vx-Math.sign(P.vx)*f;}
+  if(P.inv<1)P.vx=clamp(P.vx,-maxV,maxV);
+  if(input.jp){P.buf=.13;input.jp=false;}
+  P.buf-=dt;P.coy-=dt;if(P.on)P.coy=.1;
+  if(P.buf>0&&P.coy>0){if(P.plat)P.pvx=P.plat.dx/dt;P.vy=-680;P.buf=0;P.coy=0;P.on=false;sfx('jump');for(let i=0;i<6;i++)G.parts.push({x:P.x+P.w/2,y:P.y+P.h,vx:(Math.random()-.5)*120,vy:-Math.random()*40,life:.35,max:.35,col:'rgba(230,210,180,.8)',r:2.5,g:0});}
+  let grav=1850;if(!input.j&&P.vy<0)grav*=2.4;P.vy=Math.min(P.vy+grav*dt,900);
+  const wind=windAt(P.x+P.w/2)*.55;
+  let dx=(P.vx+wind)*dt;if(P.plat&&P.vy>=0)dx+=P.plat.dx;else if(!P.on)dx+=P.pvx*dt;
+  moveX(dx);moveY(P.vy*dt);
+  if(Math.abs(P.vx)>10&&P.on)P.anim+=dt*Math.abs(P.vx)*.055;else if(P.on)P.anim=0;
+  P.inv=Math.max(0,P.inv-dt);P.shield=Math.max(0,P.shield-dt);
+  const cx=P.x+P.w/2;
+  if(P.y>LH+60){respawn(t('t_fell'));return;}
+  const c0=Math.floor((P.x+3)/T),c1=Math.floor((P.x+P.w-3)/T),r0=Math.floor(P.y/T),r1=Math.floor((P.y+P.h-1)/T);
+  for(let cy=r0;cy<=r1;cy++)for(let cxx=c0;cxx<=c1;cxx++){const tt=tile(cxx,cy);
+    if(tt==='^'&&P.y+P.h>cy*T+16){respawn(t('t_fell'));return;}
+    if(tt==='~'&&P.y+P.h>SURF+6){burst(cx,SURF,'#7fd3ff',14);respawn(t('t_fell'));return;}}
+  // troncos e galhos
+  for(const lg of L.logs)if(P.x+P.w>lg.x+10&&P.x<lg.x+lg.w-10&&P.y+P.h>SURF-10&&P.y+P.h<=SURF+12)hurt(true);
+  for(const br of L.branches)if(P.x+P.w>br.x+4&&P.x<br.x+br.w-4&&P.y<br.y+T-6)hurt(true);
+  if(P.carry){let d=1.4;if(inRange(cx,L.rain)&&!sheltered(cx,P.y))d=20;if(P.shield>0)d=0;
+    P.ember-=d*dt;if(Math.random()<dt*30)spark(P.hand.x,P.hand.y-4);
+    if(P.ember<=0){respawn(t('t_out'));return;}}
+  for(const e of L.ents){
+    if(e.dead)continue;
+    if(e.type==='seed'||e.type==='leaf'||e.type==='kururu'){
+      if(Math.abs(cx-e.x)<20&&Math.abs(P.y+P.h/2-e.y)<28){e.dead=true;
+        if(e.type==='seed'){G.seeds++;sfx('seed');burst(e.x,e.y,C.seed==='urucum'?'#ff5b3a':'#c98a4a',8);}
+        else if(e.type==='leaf'){P.ember=Math.min(100,P.ember+35);sfx('leaf');burst(e.x,e.y,'#ffb347',14);}
+        else {P.shield=8;sfx('kur');toast(t('t_kur'));burst(e.x,e.y,'#9be37a',16);}}}
+    else if(e.type==='cp'){if(!e.on&&Math.abs(cx-e.x)<24&&P.y+P.h>e.y-60){L.cps.forEach(c=>c.on=false);e.on=true;P.cp={x:e.x-P.w/2,y:e.y-P.h};P.ember=100;sfx('cp');toast(t('t_cp'));burst(e.x,e.y-44,'#ffd25a',18);}}
+    else if(e.type==='snake'){
+      if(!e.alive){e.y+=200*dt;if(e.y>LH+50)e.dead=true;continue;}
+      e.x+=e.vx*dt;if(e.x<e.x0){e.x=e.x0;e.vx*=-1}if(e.x>e.x1){e.x=e.x1;e.vx*=-1}
+      if(P.x+P.w>e.x+4&&P.x<e.x+e.w-4&&P.y+P.h>e.y+2&&P.y<e.y+e.h){
+        if(P.vy>0&&P.y+P.h-P.vy*dt<=e.y+8){e.alive=false;P.vy=-520;sfx('stomp');burst(e.x+16,e.y,L.S.crab?'#e0603a':'#7cc96a',12);}else hurt();}}
+    else if(e.type==='bird'){
+      if(!e.alive){e.vy+=900*dt;e.y+=e.vy*dt;e.x+=e.vx*dt;if(e.y>LH+80)e.dead=true;continue;}
+      e.tt+=dt;
+      if(e.st==='hover'){const nx=e.bx+Math.sin(e.tt*.9+e.ph)*e.amp;e.face=nx>=e.x?1:-1;e.x=nx;e.y=e.by+Math.sin(e.tt*2.2+e.ph)*10;e.cd-=dt;
+        const ddx=cx-e.x,ddy=(P.y+P.h/2)-e.y;
+        if(e.cd<=0&&Math.abs(ddx)<230&&ddy>20&&ddy<330&&P.inv<=0){const d=Math.hypot(ddx,ddy);e.vx=ddx/d*300;e.vy=ddy/d*300;e.st='dive';e.timer=1.15;e.face=Math.sign(ddx)||1;}}
+      else if(e.st==='dive'){e.x+=e.vx*dt;e.y+=e.vy*dt;e.vy-=180*dt;e.timer-=dt;if(e.timer<=0||e.y>LH-40)e.st='back';}
+      else {const ddx=e.bx-e.x,ddy=e.by-e.y,d=Math.hypot(ddx,ddy);
+        if(d<6){e.st='hover';e.tt=-e.ph/.9;e.cd=2.2+Math.random()*1.2;}else{e.x+=ddx/d*170*dt;e.y+=ddy/d*170*dt;e.face=Math.sign(ddx)||1;}}
+      if(Math.abs(cx-e.x)<22&&Math.abs((P.y+P.h/2)-e.y)<26){
+        if(P.vy>0&&P.y+P.h<e.y+6){e.alive=false;e.vx=e.face*60;e.vy=-120;P.vy=-560;sfx('stomp');burst(e.x,e.y,'#444',12);}else hurt();}}
+  }
+  const gl=L.goal;if(cx>gl.x&&cx<gl.x+2*T&&P.y+P.h>gl.y-3*T){
+    if(!L.carry){P.carry=true;toast(t('t_fire'));}
+    complete();return;}
+  const target=cx-G.vw*.42+P.face*30;G.camX+=(target-G.camX)*Math.min(1,dt*5);G.camX=clamp(G.camX,0,Math.max(0,L.len*T-G.vw));
+  stepFx(dt);
+}
+function stepFx(dt){const L=G.L;
+  for(const p of G.parts){p.life-=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
+  G.parts=G.parts.filter(p=>p.life>0);if(G.parts.length>300)G.parts.splice(0,G.parts.length-300);
+  const vx0=G.camX,vx1=G.camX+G.vw;
+  for(const r of L.rain){if(r[1]<vx0||r[0]>vx1)continue;const a=Math.max(r[0],vx0-40),b=Math.min(r[1],vx1+40);const n=Math.round((b-a)/T*dt*22);
+    for(let i=0;i<n;i++)G.rainP.push({x:a+Math.random()*(b-a),y:-G.offY-20,vy:620+Math.random()*120});}
+  for(const d of G.rainP){d.y+=d.vy*dt;d.x-=60*dt;}
+  G.rainP=G.rainP.filter(d=>d.y<SURF&&!(sheltered(d.x,d.y)&&d.y>0)&&tile(Math.floor(d.x/T),Math.floor(d.y/T))!=='#');
+  for(const w of L.wind){if(w[1]<vx0||w[0]>vx1)continue;if(Math.random()<dt*14){const sx=w[2]>0?Math.max(w[0],vx0):Math.min(w[1],vx1);
+    G.windP.push({x:sx,y:40+Math.random()*(LH-120),vx:w[2]*2.4,life:1.2,len:30+Math.random()*50});}}
+  for(const s of G.windP){s.x+=s.vx*dt;s.life-=dt;}G.windP=G.windP.filter(s=>s.life>0);
+  if(L.lit){L.litT+=dt;const g=L.goal;const tg=clamp(g.x+T-G.vw*.45,0,Math.max(0,L.len*T-G.vw));G.camX+=(tg-G.camX)*Math.min(1,dt*3);if(Math.random()<dt*60){const s=18+G.seeds*.35;G.parts.push({x:g.x+T+(Math.random()-.5)*s*1.6,y:g.y-s,vx:(Math.random()-.5)*50,vy:-80-Math.random()*120,life:1+Math.random(),max:2,col:Math.random()<.5?'#ffd25a':'#ff7a2f',r:1.5+Math.random()*2,g:-30});}}
+  G.shake=Math.max(0,G.shake-dt);G.flash=Math.max(0,G.flash-dt);G.toastT=Math.max(0,G.toastT-dt);
+}
+
+const noise=x=>Math.sin(x*.011)*.5+Math.sin(x*.023+1.7)*.3+Math.sin(x*.0047+4)*.6;
+const hash=i=>{const h=Math.sin(i*12.9898)*43758.5453;return h-Math.floor(h);};
+
+/* ===================== desenho: elementos ===================== */
+function drawFlame(c,x,y,s,tm){
+  const fl=Math.sin(tm*18)*.08+Math.sin(tm*11.3)*.06;
+  let g=c.createRadialGradient(x,y,0,x,y,s*2.6);g.addColorStop(0,'rgba(255,190,80,.45)');g.addColorStop(1,'rgba(255,120,40,0)');
+  c.fillStyle=g;c.beginPath();c.arc(x,y,s*2.6,0,6.283);c.fill();
+  const lay=[[1,'#d6301b'],[.75,'#ff7a2f'],[.5,'#ffc04a'],[.28,'#fff3c4']];
+  for(const [k,col] of lay){const w=s*k,h=s*k*(2.1+fl);c.fillStyle=col;c.beginPath();
+    c.moveTo(x,y-h);c.bezierCurveTo(x+w*.9,y-h*.45,x+w,y-w*.1,x,y+w*.55);c.bezierCurveTo(x-w,y-w*.1,x-w*.9,y-h*.45,x,y-h);c.fill();}}
+function drawHero(c,tm){
+  const x=P.x+P.w/2,y=P.y+P.h;if(P.inv>0&&Math.floor(tm*20)%2)c.globalAlpha=.45;
+  c.save();c.translate(x,y);c.scale(P.face,1);
+  const run=P.on&&Math.abs(P.vx)>10,sw=run?Math.sin(P.anim)*7:(P.on?0:4);
+  const skin='#b8703f',skinD='#93552c';
+  c.lineCap='round';c.lineWidth=5;
+  c.strokeStyle=skinD;c.beginPath();c.moveTo(-2,-14);c.lineTo(-2-sw,0);c.stroke();
+  c.strokeStyle=skin;c.beginPath();c.moveTo(3,-14);c.lineTo(3+sw,P.on?0:-3);c.stroke();
+  // pintura de jenipapo nas pernas (Tataruçu)
+  if(C.paint){c.strokeStyle='#1d1a2a';c.lineWidth=1.2;c.beginPath();c.moveTo(-3-sw*.5,-8);c.lineTo(-1-sw*.5,-8);c.moveTo(2+sw*.5,-8);c.lineTo(4+sw*.5,-8);c.stroke();}
+  if(!P.carry){c.strokeStyle=skinD;c.lineWidth=4;c.beginPath();c.moveTo(-3,-26);c.lineTo(-4+sw*.8,-16);c.stroke();}
+  c.fillStyle=skin;c.beginPath();c.roundRect(-7,-29,14,15,5);c.fill();
+  // grafismo no peito (Tataruçu)
+  if(C.paint){c.strokeStyle='#1d1a2a';c.lineWidth=1.1;c.beginPath();c.moveTo(-5,-22);c.lineTo(-2.5,-25);c.lineTo(0,-22);c.lineTo(2.5,-25);c.lineTo(5,-22);c.stroke();}
+  c.fillStyle='#efe6d2';c.fillRect(-7.5,-16,15,5);c.fillStyle='#c0392b';c.fillRect(-7.5,-16,15,1.8);
+  c.fillStyle='#d7442e';for(let i=-2;i<=2;i++){c.beginPath();c.arc(i*2.6,-27+Math.abs(i)*.6,1.3,0,6.28);c.fill();}
+  c.strokeStyle=skin;c.lineWidth=4;c.beginPath();
+  if(P.carry){c.moveTo(4,-26);c.lineTo(9,-36);}else{c.moveTo(4,-26);c.lineTo(5-sw*.8,-16);}c.stroke();
+  c.fillStyle=skin;c.beginPath();c.arc(1,-35,7.5,0,6.283);c.fill();
+  c.fillStyle='#17110d';c.beginPath();c.arc(0,-37,7.8,Math.PI*.95,Math.PI*2.05);c.lineTo(8,-36);c.lineTo(-7,-33);c.closePath();c.fill();
+  c.fillRect(-8,-37,4,8);
+  c.beginPath();c.arc(4.5,-35,1.2,0,6.283);c.fill();
+  c.strokeStyle='#d0301e';c.lineWidth=1.8;c.beginPath();c.moveTo(2.5,-32);c.lineTo(7,-32);c.stroke();
+  c.fillStyle='#f1b72f';c.fillRect(-8,-41,16,3);c.fillStyle='#c0392b';for(let i=-7;i<8;i+=4)c.fillRect(i,-41,2,3);
+  c.save();c.translate(-7,-41);c.rotate(-.9+Math.sin(tm*6)*.08);c.fillStyle='#2a7fc4';c.beginPath();c.ellipse(0,-7,2.6,8,0,0,6.283);c.fill();
+  c.fillStyle='#e8402a';c.beginPath();c.ellipse(0,-11,1.8,4,0,0,6.283);c.fill();c.restore();
+  c.restore();c.globalAlpha=1;
+  P.hand.x=x+P.face*9;P.hand.y=y-40;
+  if(P.carry){const s=3+P.ember/100*5;drawFlame(c,P.hand.x,P.hand.y,s,tm);
+    if(P.shield>0){c.strokeStyle='rgba(155,227,122,'+(.5+Math.sin(tm*8)*.2)+')';c.lineWidth=2;c.beginPath();c.arc(P.hand.x,P.hand.y-4,s*2.2+4,0,6.283);c.stroke();}}
+}
+function drawBird(c,e,tm){c.save();c.translate(e.x,e.y);c.scale(e.face,1);if(!e.alive)c.rotate(tm*8);
+  const fl=Math.sin(tm*(e.st==='dive'?5:12)+e.ph)*(e.st==='dive'?3:9);
+  c.fillStyle='#1b1a20';
+  c.beginPath();c.moveTo(-4,-2);c.quadraticCurveTo(-14,-10-fl,-24,-4-fl*1.4);c.quadraticCurveTo(-14,-2,-4,3);c.fill();
+  c.beginPath();c.ellipse(0,0,12,6.5,0,0,6.283);c.fill();
+  c.beginPath();c.moveTo(-10,0);c.lineTo(-17,3);c.lineTo(-10,4);c.fill();
+  c.beginPath();c.moveTo(2,-2);c.quadraticCurveTo(10,-12-fl,20,-6-fl*1.4);c.quadraticCurveTo(10,-1,2,3);c.fillStyle='#26252c';c.fill();
+  c.fillStyle='#5b5a62';c.beginPath();c.arc(12,-3,4.2,0,6.283);c.fill();
+  c.fillStyle='#d9cfb8';c.beginPath();c.moveTo(15,-4);c.lineTo(20,-2);c.lineTo(15,-1);c.fill();
+  c.fillStyle='#ffde7a';c.beginPath();c.arc(13,-4,1,0,6.283);c.fill();c.restore();}
+function drawSnake(c,e,tm){c.save();const dir=Math.sign(e.vx)||1;c.translate(e.x+16,e.y+8);c.scale(dir,1);
+  c.strokeStyle='#4f9e3f';c.lineWidth=6;c.lineCap='round';c.beginPath();
+  for(let i=0;i<=12;i++){const xx=-15+i*2.4,yy=Math.sin(tm*8+i*.8+e.ph)*2.5;i?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();
+  c.strokeStyle='#e8d25a';c.lineWidth=1.5;c.setLineDash([2,4]);c.stroke();c.setLineDash([]);
+  const hy=Math.sin(tm*8+9.6+e.ph)*2.5;c.fillStyle='#3f8a33';c.beginPath();c.ellipse(15,hy,5,3.8,0,0,6.283);c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(16.5,-1.5+hy,1.2,0,6.283);c.fill();
+  if(Math.sin(tm*5)>0){c.strokeStyle='#d0301e';c.lineWidth=1;c.beginPath();c.moveTo(20,hy);c.lineTo(24,hy);c.lineTo(26,hy-1.5);c.moveTo(24,hy);c.lineTo(26,hy+1.5);c.stroke();}
+  c.restore();}
+function drawCrab(c,e,tm){const x=e.x+16,y=e.y+6,w=Math.sin(tm*14+e.ph);c.save();c.translate(x,y);
+  c.strokeStyle='#b8402a';c.lineWidth=2;c.lineCap='round';
+  for(let i=0;i<3;i++){const o=-3+i*3;c.beginPath();c.moveTo(-6,o*.5);c.lineTo(-12,o+3+w*(i%2?2:-2));c.moveTo(6,o*.5);c.lineTo(12,o+3-w*(i%2?2:-2));c.stroke();}
+  c.fillStyle='#e0603a';c.beginPath();c.ellipse(0,0,10,6.5,0,0,6.283);c.fill();
+  c.fillStyle='#f08a5a';c.beginPath();c.ellipse(-2,-2,5,2.5,0,0,6.283);c.fill();
+  c.fillStyle='#e0603a';c.beginPath();c.arc(-12,-6+w,3.5,0,6.283);c.arc(12,-6-w,3.5,0,6.283);c.fill();
+  c.strokeStyle='#e0603a';c.beginPath();c.moveTo(-8,-3);c.lineTo(-11,-5+w);c.moveTo(8,-3);c.lineTo(11,-5-w);c.moveTo(-3,-5);c.lineTo(-3,-9);c.moveTo(3,-5);c.lineTo(3,-9);c.stroke();
+  c.fillStyle='#111';c.beginPath();c.arc(-3,-9.5,1.4,0,6.283);c.arc(3,-9.5,1.4,0,6.283);c.fill();c.restore();}
+function drawKururu(c,e,tm){const y=e.y+Math.sin(tm*3)*2;
+  let g=c.createRadialGradient(e.x,y,0,e.x,y,24);g.addColorStop(0,'rgba(155,227,122,.45)');g.addColorStop(1,'rgba(155,227,122,0)');c.fillStyle=g;c.beginPath();c.arc(e.x,y,24,0,6.283);c.fill();
+  c.fillStyle='#6b7a3a';c.beginPath();c.ellipse(e.x,y+2,11,7.5,0,0,6.283);c.fill();
+  c.fillStyle='#8d9b4c';c.beginPath();c.ellipse(e.x,y+4,7,4,0,0,6.283);c.fill();
+  c.fillStyle='#6b7a3a';c.beginPath();c.arc(e.x-5,y-4,3.6,0,6.283);c.arc(e.x+5,y-4,3.6,0,6.283);c.fill();
+  c.fillStyle='#ffd25a';c.beginPath();c.arc(e.x-5,y-4.5,2,0,6.283);c.arc(e.x+5,y-4.5,2,0,6.283);c.fill();
+  c.fillStyle='#111';c.fillRect(e.x-5.8,y-5,1.6,1.4);c.fillRect(e.x+4.2,y-5,1.6,1.4);}
+function drawLeaf(c,e,tm){c.save();c.translate(e.x,e.y+Math.sin(tm*2.5+e.ph)*3);c.rotate(Math.sin(tm*2+e.ph)*.4);
+  let g=c.createRadialGradient(0,0,0,0,0,18);g.addColorStop(0,'rgba(255,170,60,.35)');g.addColorStop(1,'rgba(255,170,60,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,18,0,6.283);c.fill();
+  c.fillStyle='#c9762a';c.beginPath();c.moveTo(0,-10);c.quadraticCurveTo(9,-2,0,10);c.quadraticCurveTo(-9,-2,0,-10);c.fill();
+  c.strokeStyle='#7a3f12';c.lineWidth=1.2;c.beginPath();c.moveTo(0,-9);c.lineTo(0,11);c.moveTo(0,-2);c.lineTo(4,-5);c.moveTo(0,3);c.lineTo(-4,0);c.stroke();c.restore();}
+function drawStick(c,e,tm){const y=e.y+Math.sin(tm*3+e.ph)*3;c.save();c.translate(e.x,y);c.rotate(-.6+Math.sin(tm*1.5+e.ph)*.15);
+  c.fillStyle='rgba(255,200,120,.18)';c.beginPath();c.arc(0,0,11,0,6.283);c.fill();
+  c.strokeStyle='#8a5a34';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(-8,0);c.lineTo(8,0);c.moveTo(2,0);c.lineTo(6,-4);c.stroke();
+  c.strokeStyle='#c99a62';c.lineWidth=1;c.beginPath();c.moveTo(-7,-1);c.lineTo(7,-1);c.stroke();c.restore();}
+function drawSeed(c,e,tm){const y=e.y+Math.sin(tm*3+e.ph)*3; // semente de urucum (Kuaray)
+  c.fillStyle='rgba(255,90,60,.22)';c.beginPath();c.arc(e.x,y,10,0,6.283);c.fill();
+  c.fillStyle='#d9361e';c.beginPath();c.ellipse(e.x,y,4.5,5.5,0,0,6.283);c.fill();
+  c.fillStyle='#ff8a6a';c.beginPath();c.arc(e.x-1.5,y-2,1.5,0,6.283);c.fill();}
+function drawCP(c,e,tm){const x=e.x,y=e.y;
+  c.fillStyle='#6b4226';c.fillRect(x-5,y-46,10,46);c.fillStyle='#8a5a34';c.fillRect(x-5,y-46,4,46);
+  for(let i=0;i<4;i++){const yy=y-40+i*10;c.fillStyle=e.on?'#ffc04a':'#3c2414';c.beginPath();c.moveTo(x,yy-4);c.lineTo(x+4,yy);c.lineTo(x,yy+4);c.lineTo(x-4,yy);c.fill();}
+  if(e.on)drawFlame(c,x,y-50,5,tm+x);}
+function drawTree(c,tr,tm){const x=tr.x,y=tr.gy;
+  c.fillStyle='#4a2e1c';c.beginPath();c.moveTo(x-7,y);c.quadraticCurveTo(x-4,y-80,x-3,y-5*T+10);c.lineTo(x+3,y-5*T+10);c.quadraticCurveTo(x+4,y-80,x+7,y);c.fill();
+  const cy=y-5*T,sway=Math.sin(tm*1.2+x)*2;
+  c.fillStyle='#24543a';c.beginPath();c.ellipse(x+sway,cy+6,2.7*T,30,0,0,6.283);c.fill();
+  c.fillStyle='#2f6b47';c.beginPath();c.ellipse(x-20+sway,cy-6,1.6*T,24,0,0,6.283);c.ellipse(x+26+sway,cy-2,1.5*T,22,0,0,6.283);c.fill();
+  c.fillStyle='#3f8a59';c.beginPath();c.ellipse(x+sway,cy-14,1.4*T,18,0,0,6.283);c.fill();}
+// palmeira juçara (silhueta ou colorida)
+function juçara(c,x,yb,h,col,tm,ph){c.strokeStyle=col;c.lineWidth=Math.max(2,h/40);c.beginPath();c.moveTo(x,yb);c.quadraticCurveTo(x+6,yb-h*.5,x+2,yb-h);c.stroke();
+  c.fillStyle=col;const tx=x+2,ty=yb-h;for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.42+Math.sin(tm*1.3+ph+k)*.04,L=h*.32;
+    c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(tx+Math.cos(a)*L*.6,ty+Math.sin(a)*L*.6-6,tx+Math.cos(a)*L,ty+Math.sin(a)*L+L*.35);c.quadraticCurveTo(tx+Math.cos(a)*L*.5,ty+Math.sin(a)*L*.5,tx,ty+2);c.fill();}}
+function drawDeco(c,d,tm){const L=G.L;if(L.S.deco==='brom'){ // bromélia na margem
+    c.fillStyle='#2f6b47';for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(d.x,d.gy);c.quadraticCurveTo(d.x+k*6,d.gy-18,d.x+k*9,d.gy-26+Math.abs(k)*3);c.quadraticCurveTo(d.x+k*4,d.gy-10,d.x+2,d.gy);c.fill();}
+    c.fillStyle='#e0405a';c.beginPath();c.moveTo(d.x,d.gy-30);c.lineTo(d.x+4,d.gy-12);c.lineTo(d.x-4,d.gy-12);c.fill();return;}
+  juçara(c,d.x,d.gy,150+d.k*30,'#2c5a3c',tm,d.x);}
+function drawLog(c,lg,tm){const y=SURF-6+Math.sin(tm*2+lg.x)*1.5;c.fillStyle='#5b3a22';c.beginPath();c.roundRect(lg.x,y-8,lg.w,14,7);c.fill();
+  c.fillStyle='#7a5030';c.fillRect(lg.x+4,y-7,lg.w-8,3);c.fillStyle='#c9a06a';c.beginPath();c.ellipse(lg.x+lg.w-4,y-1,3.5,6,0,0,6.283);c.fill();
+  c.strokeStyle='rgba(220,245,255,.5)';c.lineWidth=1.2;c.beginPath();c.moveTo(lg.x-4,SURF);c.lineTo(lg.x+lg.w+4,SURF);c.stroke();}
+function drawBranch(c,br,tm){const sw=Math.sin(tm*1.4+br.x)*3;c.strokeStyle='#4a2e1c';c.lineWidth=7;c.lineCap='round';
+  c.beginPath();c.moveTo(br.x-70,br.y-90);c.quadraticCurveTo(br.x,br.y-40,br.x+br.w/2+sw,br.y+T-8);c.stroke();c.fillStyle='#24543a';c.beginPath();c.ellipse(br.x-70,br.y-96,46,24,0,0,6.283);c.fill();
+  c.fillStyle='#2f6b47';for(let k=0;k<6;k++){c.beginPath();c.ellipse(br.x+br.w/2+sw+(k-2.5)*9,br.y+T-12+(k%2)*6,9,5,(k-2.5)*.4,0,6.283);c.fill();}
+  c.strokeStyle='#3f8a59';c.lineWidth=1.5;for(let k=0;k<3;k++){c.beginPath();c.moveTo(br.x+k*14,br.y-20);c.quadraticCurveTo(br.x+k*14+4,br.y+6,br.x+k*14+sw,br.y+T-4);c.stroke();}}
+function drawCanoe(c,m,tm){const bob=Math.sin(tm*2.4+m.x0)*1.2,x=m.x,y=m.y+bob;
+  c.fillStyle='#5b3a22';c.beginPath();c.moveTo(x-8,y);c.quadraticCurveTo(x+m.w/2,y+22,x+m.w+8,y);c.lineTo(x+m.w,y+2);c.lineTo(x,y+2);c.closePath();c.fill();
+  c.fillStyle='#8a5a34';c.fillRect(x,y-1,m.w,4);
+  c.strokeStyle='#e8c060';c.lineWidth=1.5;c.beginPath();for(let k=0;k<6;k++){const xx=x+10+k*13;c.moveTo(xx,y+6);c.lineTo(xx+5,y+10);c.lineTo(xx+10,y+6);}c.stroke();
+  if(m.go){c.strokeStyle='rgba(220,245,255,.6)';c.lineWidth=1.5;for(let k=1;k<4;k++){c.beginPath();c.moveTo(x-8-k*10,SURF+k*2);c.lineTo(x-14-k*10,SURF+k*2);c.stroke();}
+    c.strokeStyle='#6b4226';c.lineWidth=3;const a=Math.sin(tm*4)*.5;c.beginPath();c.moveTo(x+m.w-14,y-2);c.lineTo(x+m.w-14+Math.cos(1.9+a)*30,y+Math.sin(1.9+a)*30);c.stroke();}}
+function person(c,x,y,s,tm,ph,col){const b=Math.abs(Math.sin(tm*4+ph))*4;c.fillStyle=col;
+  c.beginPath();c.arc(x,y-34*s-b,5.5*s,0,6.283);c.fill();
+  c.beginPath();c.moveTo(x-7*s,y-b);c.lineTo(x-5*s,y-26*s-b);c.lineTo(x+5*s,y-26*s-b);c.lineTo(x+7*s,y-b);c.fill();
+  c.strokeStyle=col;c.lineWidth=3*s;c.lineCap='round';c.beginPath();c.moveTo(x-5*s,y-24*s-b);c.lineTo(x-11*s,y-14*s-b+Math.sin(tm*4+ph)*4);c.moveTo(x+5*s,y-24*s-b);c.lineTo(x+11*s,y-14*s-b-Math.sin(tm*4+ph)*4);c.stroke();
+  c.beginPath();c.moveTo(x-3*s,y-b);c.lineTo(x-4*s,y+2);c.moveTo(x+3*s,y-b);c.lineTo(x+4*s,y+2);c.stroke();}
+function spark0(c,x,y,tm){c.fillStyle='rgba(255,200,90,.8)';c.beginPath();c.arc(x+Math.sin(tm*3)*6,y,1.5,0,6.283);c.fill();}
+function drawGoal(c,L,tm){const g=L.goal,x=g.x+T,y=g.y,k=L.S.goal;
+  if(k==='fire'){ // fogueira dos urubus
+    c.fillStyle='#5a5560';for(let i=-3;i<=3;i++){c.beginPath();c.ellipse(x+i*9,y-3,6,5,0,0,6.283);c.fill();}
+    c.strokeStyle='#5b3a22';c.lineWidth=5;c.beginPath();c.moveTo(x-18,y-4);c.lineTo(x+16,y-14);c.moveTo(x+18,y-4);c.lineTo(x-16,y-14);c.stroke();
+    drawFlame(c,x,y-10,15,tm);
+    for(let i=0;i<3;i++){const a=tm*1.2+i*2.09;drawBird(c,{x:x+Math.cos(a)*70,y:y-110+Math.sin(a)*22,face:-Math.sin(a)>0?1:-1,st:'hover',ph:i,alive:true},tm);}}
+  else if(k==='gate'){ // portal de pedra (Kuaray, vento)
+    c.fillStyle='#6d6672';c.beginPath();c.roundRect(x-40,y-80,18,80,6);c.roundRect(x+22,y-80,18,80,6);c.fill();
+    c.fillStyle='#7d7682';c.beginPath();c.roundRect(x-46,y-96,92,20,8);c.fill();
+    c.fillStyle='#ffc04a';for(let i=0;i<6;i++){c.beginPath();const xx=x-38+i*15;c.moveTo(xx,y-86);c.lineTo(xx+5,y-91);c.lineTo(xx+10,y-86);c.lineTo(xx+5,y-81);c.fill();}
+    let gg=c.createLinearGradient(0,y-76,0,y);gg.addColorStop(0,'rgba(255,200,100,0)');gg.addColorStop(1,'rgba(255,200,100,.35)');c.fillStyle=gg;c.fillRect(x-22,y-76,44,76);}
+  else if(k==='oca'){ // oca da tekoa (Kuaray, chuva)
+    c.fillStyle='#8a6a3a';c.beginPath();c.moveTo(x-60,y);c.quadraticCurveTo(x-58,y-70,x,y-84);c.quadraticCurveTo(x+58,y-70,x+60,y);c.fill();
+    c.strokeStyle='#6d5028';c.lineWidth=2;for(let i=1;i<6;i++){c.beginPath();c.moveTo(x-60+i*4,y-i*13);c.quadraticCurveTo(x,y-84+i*6,x+60-i*4,y-i*13);c.stroke();}
+    c.fillStyle='#2a1a0e';c.beginPath();c.roundRect(x-12,y-34,24,34,[12,12,0,0]);c.fill();
+    drawFlame(c,x+80,y-8,9,tm);c.fillStyle='#5b3a22';c.fillRect(x+66,y-6,28,5);
+    for(let i=0;i<5;i++)spark0(c,x+80,y-30-((tm*30+i*13)%40),tm+i);}
+  else if(k==='pier'){ // trapiche com tocha
+    c.fillStyle='#5b3a22';for(let j=0;j<4;j++)c.fillRect(x-40+j*26,y-14,6,SURF-y+30);
+    c.fillStyle='#8a5a34';c.fillRect(x-46,y-18,100,8);
+    c.fillStyle='#6b4226';c.fillRect(x+30,y-70,6,56);drawFlame(c,x+33,y-74,7,tm);
+    drawCanoe(c,{x:x-110,y:SURF-8,w:3*T,x0:7,go:false},tm);}
+  else{ // Ocaruçu + Tataruçu
+    const ox=x+150;
+    c.fillStyle='#7a5a2e';c.beginPath();c.moveTo(ox-130,y);c.quadraticCurveTo(ox-125,y-120,ox,y-136);c.quadraticCurveTo(ox+125,y-120,ox+130,y);c.fill();
+    c.strokeStyle='#5e4420';c.lineWidth=2;for(let i=1;i<9;i++){c.beginPath();c.moveTo(ox-130+i*6,y-i*14);c.quadraticCurveTo(ox,y-136+i*8,ox+130-i*6,y-i*14);c.stroke();}
+    c.fillStyle='#2a1a0e';c.beginPath();c.roundRect(ox-18,y-50,36,50,[18,18,0,0]);c.fill();
+    if(L.lit||theme==='dark'){c.fillStyle='rgba(255,170,70,.55)';c.beginPath();c.roundRect(ox-14,y-46,28,46,[14,14,0,0]);c.fill();}
+    for(const tx of [x-70,ox+150]){c.fillStyle='#6b4226';c.fillRect(tx-2,y-56,5,56);drawFlame(c,tx,y-60,6,tm+tx);}
+    // fogueira
+    c.fillStyle='#5a5560';for(let i=-4;i<=4;i++){c.beginPath();c.ellipse(x+i*9,y-3,6,5,0,0,6.283);c.fill();}
+    c.strokeStyle='#5b3a22';c.lineWidth=6;c.lineCap='round';for(let j=0;j<5;j++){c.beginPath();c.moveTo(x-26+j*4,y-2);c.lineTo(x+6-j*3,y-34+j*2);c.moveTo(x+26-j*4,y-2);c.lineTo(x-6+j*3,y-34+j*2);c.stroke();}
+    if(L.lit){const s=Math.min(1,L.litT/1.2)*(16+G.seeds*.35);drawFlame(c,x,y-14,s,tm);
+      const n=8;for(let i=0;i<n;i++){const a=L.litT*.6+i*6.283/n,px=x+Math.cos(a)*95,py=y+Math.sin(a)*6;if(Math.sin(a)<0)person(c,px,py,.9,tm,i,'#1a1210');}
+      for(let i=0;i<n;i++){const a=L.litT*.6+i*6.283/n,px=x+Math.cos(a)*95,py=y+Math.sin(a)*6;if(Math.sin(a)>=0)person(c,px,py,.95,tm,i,'#120c0a');}}
+    else{c.fillStyle='rgba(255,140,60,.35)';c.beginPath();c.arc(x,y-14,6+Math.sin(tm*3)*2,0,6.283);c.fill();
+      for(let i=0;i<4;i++)person(c,x+60+i*34,y,.85,tm*.3,i,'#2a1e18');}}
+}
+
+/* ===================== desenho: cenário ===================== */
+// O Fogo de Kuaray: sol/lua, nuvens e araucárias
+function drawBGK(c,pal,night,tm){
+  const vw=G.vw,vh=G.vh,cam=G.camX;
+  let g=c.createLinearGradient(0,0,0,vh);g.addColorStop(0,pal.sky[0]);g.addColorStop(.75,pal.sky[1]);g.addColorStop(1,pal.sky[1]);c.fillStyle=g;c.fillRect(0,0,vw,vh);
+  const sx=vw*.78-cam*.02,sy=G.offY+70;g=c.createRadialGradient(sx,sy,0,sx,sy,90);g.addColorStop(0,pal.sun);g.addColorStop(.25,pal.sun);g.addColorStop(.26,night?'rgba(240,240,220,.18)':'rgba(255,240,190,.4)');g.addColorStop(1,'rgba(255,240,190,0)');
+  c.fillStyle=g;c.beginPath();c.arc(sx,sy,90,0,6.283);c.fill();
+  if(night){c.fillStyle='rgba(255,255,255,.8)';for(let i=0;i<60;i++){const x=((i*137.5-cam*.03)%vw+vw)%vw,y=(i*61.3)%(G.offY+LH*.5);c.globalAlpha=.3+.5*Math.abs(Math.sin(tm*1.5+i));c.fillRect(x,y,1.6,1.6);}c.globalAlpha=1;}
+  c.fillStyle=night?'rgba(200,210,255,.06)':'rgba(255,255,255,.55)';
+  for(let i=0;i<6;i++){const x=((i*260-cam*.08-tm*6)%(vw+300)+vw+300)%(vw+300)-150,y=G.offY+40+(i*47)%120;c.beginPath();c.ellipse(x,y,60,14,0,0,6.283);c.ellipse(x+30,y-8,36,14,0,0,6.283);c.fill();}
+  const base=G.offY;
+  const layer=(par,amp,yb,col,step)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,vh);for(let x=0;x<=vw+step;x+=step){const wx=x+cam*par;c.lineTo(x,base+yb-amp*noise(wx*1.2+par*1000));}c.lineTo(vw,vh);c.fill();};
+  layer(.15,60,250,pal.far,24);
+  layer(.3,40,320,pal.mid,20);
+  c.fillStyle=pal.near;const par=.5,sp=90,off=cam*par;const i0=Math.floor(off/sp)-1;
+  for(let i=i0;i<i0+vw/sp+3;i++){const hh=Math.abs((Math.sin(i*12.9898)*43758.5453)%1);const x=i*sp-off+hh*40,ht=120+hh*80,yb=base+LH-20;
+    c.fillRect(x-2.5,yb-ht,5,ht);c.beginPath();c.moveTo(x-34-hh*10,yb-ht+10);c.quadraticCurveTo(x,yb-ht+28,x+34+hh*10,yb-ht+10);c.quadraticCurveTo(x+18,yb-ht-14,x,yb-ht-6);c.quadraticCurveTo(x-18,yb-ht-14,x-34-hh*10,yb-ht+10);c.fill();
+    c.beginPath();c.moveTo(x-22,yb-ht+36);c.quadraticCurveTo(x,yb-ht+48,x+22,yb-ht+36);c.lineTo(x,yb-ht+22);c.fill();}
+  layer(.6,18,LH-30,pal.near,16);
+}
+// Rumo ao Tataruçu: céu de lua nova e cenários de serra, rio e restinga
+function drawBG(c,pal,night,tm){
+  const vw=G.vw,vh=G.vh,cam=G.camX,L=G.L,base=G.offY,bg=L.S.bg;
+  let g=c.createLinearGradient(0,0,0,vh);g.addColorStop(0,pal.sky[0]);g.addColorStop(.75,pal.sky[1]);g.addColorStop(1,pal.sky[1]);c.fillStyle=g;c.fillRect(0,0,vw,vh);
+  if(night){ // céu de lua nova: via láctea e estrelas
+    c.save();c.translate(vw*.5,base+120);c.rotate(-.35);g=c.createLinearGradient(0,-60,0,60);g.addColorStop(0,'rgba(140,150,220,0)');g.addColorStop(.5,'rgba(170,170,230,.16)');g.addColorStop(1,'rgba(140,150,220,0)');
+    c.fillStyle=g;c.fillRect(-vw,-60,vw*2,120);c.restore();
+    c.fillStyle='#fff';for(let i=0;i<120;i++){const x=((hash(i)*vw*1.3-cam*.02)%vw+vw)%vw,y=hash(i+300)*(base+LH*.55);c.globalAlpha=.25+.6*Math.abs(Math.sin(tm*(.8+hash(i+7))+i));const s=hash(i+50)<.1?2.2:1.3;c.fillRect(x,y,s,s);}c.globalAlpha=1;}
+  else{const sx=vw*.72-cam*.02,sy=base+LH*.62;g=c.createRadialGradient(sx,sy,0,sx,sy,160);g.addColorStop(0,'rgba(255,220,160,.9)');g.addColorStop(.15,'rgba(255,200,130,.55)');g.addColorStop(1,'rgba(255,180,120,0)');c.fillStyle=g;c.beginPath();c.arc(sx,sy,160,0,6.283);c.fill();
+    c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<14;i++){const x=((hash(i)*vw-cam*.02)%vw+vw)%vw;c.globalAlpha=.4;c.fillRect(x,hash(i+9)*base*.8+10,1.5,1.5);}c.globalAlpha=1;}
+  const layer=(par,amp,yb,col,step,f=1)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,vh);for(let x=0;x<=vw+step;x+=step){const wx=x+cam*par;c.lineTo(x,base+yb-amp*noise(wx*f+par*1000));}c.lineTo(vw,vh);c.fill();};
+  if(bg==='serra'){ // serra do mar
+    layer(.1,110,230,pal.far,20,.9);
+    c.fillStyle=night?'rgba(120,140,200,.08)':'rgba(255,240,230,.35)';for(let k=0;k<3;k++){const y=base+210+k*40+Math.sin(tm*.3+k)*6;c.fillRect(0,y,vw,18);}
+    layer(.25,60,310,pal.mid,18,1.3);
+    const par=.45,sp=70,off=cam*par,i0=Math.floor(off/sp)-1;
+    for(let i=i0;i<i0+vw/sp+3;i++){const h=hash(i);juçara(c,i*sp-off+h*30,base+LH-10,110+h*90,pal.near,tm,i);}
+    layer(.6,14,LH-26,pal.near,16);}
+  else if(bg==='rio'){ // rio e mangue
+    layer(.08,70,250,pal.far,22,.8);layer(.2,30,330,pal.mid,18,1.1);
+    const par=.4,sp=55,off=cam*par,i0=Math.floor(off/sp)-1;c.strokeStyle=pal.near;c.fillStyle=pal.near;
+    for(let i=i0;i<i0+vw/sp+3;i++){const h=hash(i+40),x=i*sp-off+h*20,yb=base+LH-70,ht=60+h*50;
+      c.lineWidth=2;for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(x,yb-16);c.quadraticCurveTo(x+k*8,yb-10,x+k*14,yb+4);c.stroke();}
+      c.beginPath();c.ellipse(x,yb-ht,26+h*12,18+h*8,0,0,6.283);c.fill();c.fillRect(x-2,yb-ht,4,ht-14);}
+    g=c.createLinearGradient(0,base+LH-70,0,base+LH);g.addColorStop(0,night?'#0b1a2c':'#6a8aa8');g.addColorStop(1,night?'#06101c':'#41617e');c.fillStyle=g;c.fillRect(0,base+LH-62,vw,vh);
+    c.strokeStyle=night?'rgba(180,200,255,.12)':'rgba(255,230,200,.35)';c.lineWidth=1;for(let k=0;k<10;k++){const y=base+LH-56+k*6,o=(tm*12+k*37)%vw;c.beginPath();c.moveTo(o,y);c.lineTo(o+40+k*4,y);c.stroke();}}
+  else{ // praia, mar e restinga
+    const hz=base+300;g=c.createLinearGradient(0,hz,0,hz+70);g.addColorStop(0,night?'#0e1838':'#5a73a8');g.addColorStop(1,night?'#09122a':'#3e5a8c');c.fillStyle=g;c.fillRect(0,hz,vw,80);
+    c.strokeStyle=night?'rgba(170,190,255,.25)':'rgba(255,240,220,.6)';c.lineWidth=1.3;
+    for(let k=0;k<7;k++){const y=hz+8+k*9;c.beginPath();for(let x=0;x<=vw;x+=12){const yy=y+Math.sin(x*.05+tm*(1+k*.2)+k)*1.5;x?c.lineTo(x,yy):c.moveTo(x,yy);}c.globalAlpha=.3+k*.08;c.stroke();}c.globalAlpha=1;
+    layer(.3,12,375,pal.mid,16,1.4);
+    const par=.5,sp=60,off=cam*par,i0=Math.floor(off/sp)-1;c.fillStyle=pal.near;
+    for(let i=i0;i<i0+vw/sp+3;i++){const h=hash(i+90),x=i*sp-off+h*20,yb=base+LH-30;c.beginPath();c.ellipse(x,yb-12,18+h*16,12+h*8,0,0,6.283);c.ellipse(x+14,yb-20,12+h*8,10+h*6,0,0,6.283);c.fill();
+      if(h>.7)juçara(c,x+8,yb,90+h*40,pal.near,tm,i);}
+    // luzes da aldeia ao longe
+    const sx=(L.goal.x-cam)*.4+vw*.6;
+    for(let k=0;k<6;k++){const lx=sx+k*22,ly=base+LH-44-(k%2)*6;g=c.createRadialGradient(lx,ly,0,lx,ly,14);g.addColorStop(0,'rgba(255,190,90,'+(.55+.25*Math.sin(tm*5+k))+')');g.addColorStop(1,'rgba(255,150,60,0)');c.fillStyle=g;c.beginPath();c.arc(lx,ly,14,0,6.283);c.fill();}}
+  // vaga-lumes
+  if(bg!=='restinga'||night){for(let i=0;i<26;i++){const x=((hash(i+11)*vw*1.6-cam*.55+Math.sin(tm*.5+i)*30)%vw+vw)%vw,y=base+LH*.45+hash(i+21)*LH*.45+Math.sin(tm*.8+i*2)*14;
+    const a=Math.max(0,Math.sin(tm*1.7+i*3));c.fillStyle='rgba(220,255,140,'+(a*(night?.9:.5))+')';c.beginPath();c.arc(x,y,1.8,0,6.283);c.fill();}}
+}
+function drawTiles(c,tm){
+  const L=G.L,x0=Math.max(0,Math.floor(G.camX/T)-1),x1=Math.min(L.len-1,Math.ceil((G.camX+G.vw)/T)+1),sand=!!L.S.sand,stone=!!L.S.stone;
+  const extra=G.vh-G.offY-LH;
+  const ear=sand?['#d9b67a','#cfa86a','#b89058']:['#8a4328','#7a3a22','#5a2a18'];
+  for(let x=x0;x<=x1;x++){
+    if(L.g[ROWS-1][x]==='#'){c.fillStyle=ear[2];c.fillRect(x*T,LH,T+.5,extra+2);}
+    else if(L.g[ROWS-1][x]==='~'){c.fillStyle='#164a6a';c.fillRect(x*T,LH,T+.5,extra+2);}
+    for(let y=0;y<ROWS;y++){const tt=L.g[y][x],px=x*T,py=y*T;
+      if(tt==='#'){const topT=y===0||L.g[y-1][x]!=='#';
+        c.fillStyle=topT?ear[0]:ear[1];c.fillRect(px,py,T+.5,T+.5);
+        const h=((x*73856093)^(y*19349663))>>>0;c.fillStyle=sand?'rgba(120,80,40,.18)':'rgba(40,15,5,.25)';c.fillRect(px+(h%22)+3,py+((h>>5)%20)+6,3,3);c.fillRect(px+((h>>9)%20)+4,py+((h>>13)%18)+8,2,2);
+        if(topT){if(sand){c.fillStyle='#ecd29c';c.fillRect(px,py,T+.5,4);if((h&7)===0){c.fillStyle='#f3ece0';c.beginPath();c.arc(px+12,py+7,2.5,Math.PI,0);c.fill();}
+            if((h&15)===3){c.strokeStyle='#5a8a3a';c.lineWidth=1.5;c.beginPath();c.moveTo(px+20,py);c.quadraticCurveTo(px+24,py-10,px+30,py-12);c.moveTo(px+20,py);c.quadraticCurveTo(px+16,py-9,px+10,py-10);c.stroke();}}
+          else{c.fillStyle='#4f9d43';c.fillRect(px,py,T+.5,8);c.fillStyle='#6bbf55';c.fillRect(px,py,T+.5,3);
+            c.fillStyle='#3e8536';for(let k=0;k<4;k++){const bx=px+4+k*8+(h>>k&3);c.beginPath();c.moveTo(bx,py+8);c.lineTo(bx+2,py+12+(h>>(k+3)&3));c.lineTo(bx+4,py+8);c.fill();}}
+          if(L.g[y+1]&&L.g[y+1][x]==='#'){c.strokeStyle=sand?'rgba(160,110,60,.35)':'rgba(255,190,120,.28)';c.lineWidth=2;c.beginPath();c.moveTo(px,py+T+16);for(let k=1;k<=4;k++)c.lineTo(px+k*8,py+T+(k%2?10:16));c.stroke();}}}
+      else if(tt==='='){c.fillStyle=stone?'#6d6a72':'#8a5a34';c.beginPath();c.roundRect(px,py,T+.5,12,5);c.fill();c.fillStyle=stone?'#8d8a92':'#a8743f';c.fillRect(px+2,py,T-4,3);}
+      else if(tt==='^'){c.fillStyle='#3d6a2a';for(let k=0;k<3;k++){c.beginPath();c.moveTo(px+4+k*9,py+T);c.quadraticCurveTo(px+k*9-2,py+14,px+2+k*9,py+8);c.quadraticCurveTo(px+8+k*9,py+16,px+10+k*9,py+T);c.fill();}
+        c.fillStyle='#d9d0a8';for(let k=0;k<3;k++){c.beginPath();c.moveTo(px+1+k*9,py+12);c.lineTo(px+3+k*9,py+8);c.lineTo(px+4+k*9,py+13);c.fill();}}
+      else if(tt==='~'){const top=y===0||L.g[y-1][x]!=='~';c.fillStyle=top?(sand?'rgba(70,170,200,.85)':'rgba(60,140,180,.85)'):'rgba(30,100,150,.92)';
+        if(top){c.beginPath();c.moveTo(px,py+T);for(let k=0;k<=8;k++)c.lineTo(px+k*4,py+8+Math.sin(tm*3+(px+k*4)*.12)*3);c.lineTo(px+T,py+T);c.fill();
+          c.strokeStyle='rgba(220,245,255,.7)';c.lineWidth=1.5;c.beginPath();for(let k=0;k<=8;k++){const yy=py+8+Math.sin(tm*3+(px+k*4)*.12)*3;k?c.lineTo(px+k*4,yy):c.moveTo(px,yy);}c.stroke();}
+        else c.fillRect(px,py,T+.5,T+.5);}
+    }}
+  for(const m of L.movers){if(m.canoe){drawCanoe(c,m,tm);continue;}
+    c.fillStyle='#6b4a2c';c.beginPath();c.roundRect(m.x,m.y,m.w,m.h,4);c.fill();c.fillStyle='#9a6c3e';c.fillRect(m.x+2,m.y+1,m.w-4,3);
+    c.strokeStyle='rgba(120,170,90,.8)';c.lineWidth=2;c.beginPath();c.moveTo(m.x+8,m.y);c.lineTo(m.x+8,m.y-70);c.moveTo(m.x+m.w-8,m.y);c.lineTo(m.x+m.w-8,m.y-70);c.stroke();}
+}
+function render(){
+  const c=ctx,tm=performance.now()/1000,night=theme==='dark',L=G.L;
+  if(!L)return;
+  const pal=C.pal[night?'night':'day'][L.i];
+  c.setTransform(G.scale,0,0,G.scale,0,0);
+  if(C.bg==='k')drawBGK(c,pal,night,tm);else drawBG(c,pal,night,tm);
+  let sx=0,sy=0;if(G.shake>0){sx=(Math.random()-.5)*G.shake*32;sy=(Math.random()-.5)*G.shake*32;}
+  c.save();c.translate(-G.camX+sx,G.offY+sy);
+  for(const r of L.rain){c.fillStyle=night?'rgba(30,50,70,.25)':'rgba(90,110,130,.18)';c.fillRect(r[0],-G.offY,r[1]-r[0],G.vh);}
+  for(const d of L.deco)drawDeco(c,d,tm);
+  for(const tr of L.trees)drawTree(c,tr,tm);
+  drawGoal(c,L,tm);
+  drawTiles(c,tm);
+  for(const lg of L.logs)drawLog(c,lg,tm);
+  for(const e of L.ents){if(e.dead)continue;
+    if(e.type==='seed')(C.seed==='urucum'?drawSeed:drawStick)(c,e,tm);else if(e.type==='leaf')drawLeaf(c,e,tm);else if(e.type==='kururu')drawKururu(c,e,tm);
+    else if(e.type==='cp')drawCP(c,e,tm);else if(e.type==='snake')(L.S.crab?drawCrab:drawSnake)(c,e,tm);}
+  drawHero(c,tm);
+  for(const br of L.branches)drawBranch(c,br,tm);
+  for(const e of L.ents)if(e.type==='bird'&&!e.dead)drawBird(c,e,tm);
+  for(const p of G.parts){c.globalAlpha=clamp(p.life/p.max,0,1);c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();}c.globalAlpha=1;
+  c.strokeStyle=night?'rgba(170,200,230,.45)':'rgba(70,100,140,.45)';c.lineWidth=1.3;c.beginPath();for(const d of G.rainP){c.moveTo(d.x,d.y);c.lineTo(d.x-3,d.y-12);}c.stroke();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.5;c.lineCap='round';for(const s of G.windP){c.globalAlpha=clamp(s.life,0,1)*.7;c.beginPath();c.moveTo(s.x,s.y);c.quadraticCurveTo(s.x-Math.sign(s.vx)*s.len*.5,s.y-4,s.x-Math.sign(s.vx)*s.len,s.y);c.stroke();}c.globalAlpha=1;
+  c.restore();
+  if(night){const d=dctx;d.setTransform(1,0,0,1,0,0);d.globalCompositeOperation='source-over';d.clearRect(0,0,dark.width,dark.height);
+    d.fillStyle='rgba(2,4,16,'+C.dark+')';d.fillRect(0,0,dark.width,dark.height);d.globalCompositeOperation='destination-out';
+    const S=G.scale,light=(x,y,r,a=1)=>{const X=(x-G.camX)*S,Y=(y+G.offY)*S,R=r*S;if(X<-R||X>dark.width+R)return;const g=d.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=g;d.beginPath();d.arc(X,Y,R,0,6.283);d.fill();};
+    if(P.carry)light(P.hand.x,P.hand.y,90+P.ember*1.6);else light(P.x+P.w/2,P.y+P.h/2,110,.7);
+    for(const cp of L.cps)if(cp.on)light(cp.x,cp.y-50,120,.9);
+    const gx=L.goal.x+T,gy=L.goal.y,gk=L.S.goal;
+    if(gk==='fire'||gk==='oca')light(gx,gy-20,200);else if(gk==='gate')light(gx,gy-20,120);else if(gk==='pier')light(gx+33,gy-74,140);
+    else{light(gx-70,gy-60,110,.8);light(gx+300,gy-60,110,.8);light(gx+150,gy-30,90,.7);if(L.lit)light(gx,gy-30,120+Math.min(1,L.litT)*(260+G.seeds*3));}
+    for(const e of L.ents)if(!e.dead&&(e.type==='leaf'||e.type==='kururu'||e.type==='seed'))light(e.x,e.y,e.type==='seed'?30:50,.6);
+    c.setTransform(1,0,0,1,0,0);c.drawImage(dark,0,0);
+    c.globalCompositeOperation='lighter';const X=(P.hand.x-G.camX)*G.scale,Y=(P.hand.y+G.offY)*G.scale;
+    if(P.carry){const g=c.createRadialGradient(X,Y,0,X,Y,120*G.scale);g.addColorStop(0,'rgba(255,120,40,.18)');g.addColorStop(1,'rgba(255,120,40,0)');c.fillStyle=g;c.fillRect(0,0,cv.width,cv.height);}
+    c.globalCompositeOperation='source-over';}
+  // HUD
+  c.setTransform(G.dpr,0,0,G.dpr,0,0);const W=cv.width/G.dpr;
+  if(G.flash>0){c.fillStyle='rgba(255,90,40,'+(G.flash*.5)+')';c.fillRect(0,0,W,cv.height/G.dpr);}
+  c.font='600 13px Fredoka,sans-serif';c.textBaseline='middle';
+  c.fillStyle='rgba(10,6,18,.5)';c.beginPath();c.roundRect(12,12,Math.min(220,W-170),34,12);c.fill();
+  c.fillStyle='#fff';c.fillText(t(L.key),24,29,Math.min(200,W-190));
+  c.fillStyle='rgba(10,6,18,.5)';c.beginPath();c.roundRect(12,52,78,30,10);c.fill();
+  if(C.seed==='urucum'){c.fillStyle='#d9361e';c.beginPath();c.ellipse(30,67,5,6,0,0,6.283);c.fill();}else drawStick(c,{x:30,y:67,ph:0},0);
+  c.fillStyle='#fff';c.font='600 15px Fredoka,sans-serif';c.fillText('× '+G.seeds,44,67);
+  if(P.carry&&G.state!=='cele'){const nar=W<600,bw=nar?Math.min(240,W-80):Math.min(240,W*.5),bx=nar?48:(W-bw)/2,by=nar?90:14;
+    c.fillStyle='rgba(10,6,18,.55)';c.beginPath();c.roundRect(bx-34,by-2,bw+44,30,14);c.fill();
+    drawFlame(c,bx-16,by+18,5,tm);
+    c.fillStyle='rgba(255,255,255,.15)';c.beginPath();c.roundRect(bx,by+7,bw,12,6);c.fill();
+    const f=clamp(P.ember/100,0,1);const g=c.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'#d6301b');g.addColorStop(.5,'#ff7a2f');g.addColorStop(1,'#ffd25a');
+    c.fillStyle=g;if(f>0){c.beginPath();c.roundRect(bx,by+7,Math.max(12,bw*f),12,6);c.fill();}
+    if(f<.3&&Math.floor(tm*4)%2){c.strokeStyle='#ff5a3a';c.lineWidth=2;c.beginPath();c.roundRect(bx,by+7,bw,12,6);c.stroke();}
+    if(P.shield>0){c.fillStyle='#9be37a';c.font='600 12px Fredoka,sans-serif';c.textAlign='center';c.fillText('Kururu '+Math.ceil(P.shield)+'s',bx+bw/2,by+40);c.textAlign='left';}
+    const cxp=P.x+P.w/2;if(inRange(cxp,L.rain)&&!sheltered(cxp,P.y)&&P.shield<=0){c.fillStyle='#bfe3ff';c.font='600 12px Fredoka,sans-serif';c.textAlign='center';c.fillText('☂ !',bx+bw+20,by+13);c.textAlign='left';}}
+  if(G.toastT>0){c.globalAlpha=clamp(G.toastT,0,1);c.font='600 17px Fredoka,sans-serif';c.textAlign='center';const tw=c.measureText(G.toast).width+30,ty=W<600?136:72;
+    c.fillStyle='rgba(10,6,18,.6)';c.beginPath();c.roundRect(W/2-tw/2,ty,tw,34,17);c.fill();c.fillStyle='#ffe2b0';c.fillText(G.toast,W/2,ty+17);c.textAlign='left';c.globalAlpha=1;}
+}
+
+/* ===================== laço ===================== */
+let last=performance.now(),accum=0;const STEP=1/120;
+function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(G.state==='play'&&tela==='jogar'){accum+=dt;while(accum>=STEP&&G.state==='play'){update(STEP);accum-=STEP;}}
+  else{accum=0;if((G.state==='cele'||G.state==='done')&&G.L&&G.L.lit)stepFx(dt);}
+  if(tela==='jogar')render();requestAnimationFrame(loop);}
+
+/* ===================== entrada ===================== */
+const KEYS={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'j',ArrowUp:'j',KeyW:'j',KeyZ:'j'};
+window.addEventListener('keydown',e=>{if(tela!=='jogar')return;if(AC)musStart();const k=KEYS[e.code];
+  if(k){e.preventDefault();if(k==='j'&&!input.j)input.jp=true;input[k]=true;}
+  if(e.code==='KeyP'||e.code==='Escape'){if(G.state==='play')pause();else if(G.state==='pause')resume();}
+  if(e.code==='Enter'&&ov.classList.contains('on')){const b=card.querySelector('.btn.pri');if(b)b.click();}});
+window.addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)input[k]=false;});
+function hold(id,k){const b=$(id);const dn=e=>{e.preventDefault();ac();musStart();if(k==='j'&&!input.j)input.jp=true;input[k]=true;b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}};
+  const up=()=>{input[k]=false;b.classList.remove('dn');};
+  b.addEventListener('pointerdown',dn);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,up));b.addEventListener('contextmenu',e=>e.preventDefault());}
+hold('#tL','l');hold('#tR','r');hold('#tJ','j');
+const touchUI=()=>$('#touch').classList.add('on');
+if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)touchUI();
+window.addEventListener('touchstart',touchUI,{once:true,passive:true});
+$('#bPausa').onclick=()=>{ac();if(G.state==='play')pause();else if(G.state==='pause')resume();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC)AC.suspend().catch(()=>{});}else if(AC&&soundOn)AC.resume().catch(()=>{});});
+window.addEventListener('blur',()=>{input.l=input.r=input.j=false;document.querySelectorAll('#touch .dn').forEach(b=>b.classList.remove('dn'));});
+
+/* ===================== início ===================== */
+applyTheme();applyLang();drawSnd();drawMus();
+loadLevel(getUnlocked());resize();showMenu();
+irTela(store.get('tela','jogar'));
+requestAnimationFrame(loop);
+window.__G=G;window.__P=P;window.__input=input;
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* A Mim Mesmo — Marco Aurélio: travertino, púrpura imperial e capitulares romanas. */
+@fonte cinzel "Cinzel" 400;
+@fonte cinzel "Cinzel" 600;
+@fonte eb-garamond "EB Garamond" 400;
+@fonte eb-garamond "EB Garamond" 400 italic;
+@fonte eb-garamond "EB Garamond" 600;
+:root{--serif:"EB Garamond",Georgia,serif}
+body{font-size:17.5px}
+h1,h2,.brand h1{font-family:"Cinzel",Georgia,serif;font-weight:400;letter-spacing:.06em}
+nav .nav-base{margin-top:6px!important}

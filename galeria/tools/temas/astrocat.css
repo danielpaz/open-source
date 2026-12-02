@@ -1,0 +1,25 @@
+/* AstroCat (Astrologia Felina) — céu noturno de veludo, ouro de lua e lilás; de dia, papel creme. Mantém a estética original do app. */
+@fonte cormorant-garamond "Cormorant Garamond" 300;
+@fonte cormorant-garamond "Cormorant Garamond" 400;
+@fonte cormorant-garamond "Cormorant Garamond" 400 italic;
+@fonte cormorant-garamond "Cormorant Garamond" 600;
+@fonte inter "Inter" 300;
+@fonte inter "Inter" 400;
+@fonte inter "Inter" 500;
+@fonte inter "Inter" 600;
+/* cabeçalho fixo mínimo e trilho translúcidos sobre o céu */
+.topo-app{background:var(--nav-fundo);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--carta-borda)!important;color:var(--ouro-forte)}
+.topo-app b{font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.03em}
+[data-tema="escuro"] .topo-app b{font-weight:400}
+#trilho{border-right-color:var(--carta-borda)!important;background:color-mix(in srgb,var(--fundo) 55%,transparent);color:var(--texto-fraco)}
+#trilho nav .aba[aria-selected="true"]{background:var(--ouro-suave)!important;color:var(--ouro)!important}
+.trilho-base{border-top-color:var(--carta-borda)!important}
+.trilho-base>button:hover,#trilho nav .aba:hover{color:var(--ouro)!important}
+.btn-tema .ic svg{width:22px;height:22px}
+.btn-tema:hover{transform:none}
+/* conteúdo: o main rola; o herói e o rodapé vivem dentro dele */
+#conteudo{padding:0 20px 40px;position:relative;z-index:2}
+:where(#conteudo)>*{max-width:1040px;margin-inline:auto}
+#conteudo>footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.topo{padding:30px 0 34px;text-align:center}
+@media(max-width:560px){#conteudo{padding:0 14px 32px}}

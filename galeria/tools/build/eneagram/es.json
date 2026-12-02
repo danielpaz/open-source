@@ -1,0 +1,326 @@
+{
+"1.name": "El Reformador",
+"1.center": "Centro del cuerpo / instintivo (visceral) — la tríada de la ira",
+"1.basicFear": "Estar equivocado, ser corrupto o moralmente defectuoso — que sus deseos personales comprometan su sentido interno del bien y del mal.",
+"1.basicDesire": "Ser bueno, correcto, equilibrado e íntegro — vivir según un código moral firme y mejorar el mundo.",
+"1.summary": "Los tipo Uno son idealistas con principios, impulsados por un crítico interior poderoso y por la misión de corregir el mundo. Honestos, organizados y fiables, lo ven todo en términos de correcto e incorrecto y se exigen estándares casi imposibles. Como la ira les parece 'incorrecta', la reprimen — y se filtra en críticas y tensión corporal. Mejoradores detallistas, prosperan en trabajos con propósito — derecho, medicina, justicia — donde la precisión importa. Su crecimiento está en aceptar la imperfección, silenciar al juez interior y redescubrir la espontaneidad y la autocompasión.",
+"1.strengths": [
+"Ética sólida e integridad personal",
+"Ojo excepcional para el detalle y la precisión",
+"Autodisciplinados, responsables y fiables",
+"Defensores valientes de la justicia y la mejora",
+"Comunicadores honestos, directos y eficaces"
+],
+"1.blindSpots": [
+"Un crítico interior implacable que condena cada paso",
+"Ira reprimida que aflora como crítica y juicio",
+"Tomarse las críticas como algo personal más que cualquier otro tipo",
+"Pensamiento de todo o nada, sin espacio para los matices",
+"Evitar lo nuevo por miedo a no hacerlo a la perfección"
+],
+"1.wings.wA": "El Optimista/Idealista mezcla la calma del Nueve con el impulso de justicia del Uno: equilibrado y objetivo en su mejor versión, pero capaz de desconectarse de las personas 'imperfectas' y aferrarse a ideales inalcanzables, valorando la función por encima de la belleza.",
+"1.wings.wB": "El Activista gana calidez y capacidad de perdón del ala Dos, y disfruta sirviendo a los demás y mejorando la vida de los menos favorecidos — aunque, cuando está poco sano, eso puede volverse superioridad moral y una actitud de 'haz lo que yo digo'.",
+"1.integration": "En crecimiento, los Uno se mueven hacia el Siete sano, cambiando la rigidez de las reglas por alegría, ligereza y entusiasmo por la vida — recordando que son buenos, y punto.",
+"1.disintegration": "Bajo estrés, los Uno adoptan el lado poco sano del Cuatro: se vuelven temperamentales, melancólicos y ensimismados, hundiéndose en una subjetividad irracional y un desánimo autodestructivo.",
+"1.growth": [
+"Practica decir 'cometo errores, y eso me hace humano' para calmar al crítico interior",
+"Reserva tiempo para el juego, la espontaneidad y las salidas creativas (no analíticas)",
+"Busca la lógica detrás de las reglas en lugar de seguirlas a ciegas",
+"Aprende a reírte de ti mismo y trata la autocompasión como algo ya concedido, no ganado"
+],
+"1.relationships": "En el amor, los Uno muestran cariño con actos de servicio cotidianos — cocinar, planificar, mejorar — y necesitan palabras de afirmación a cambio. Pueden resentirse cuando la pareja no se perfecciona con la misma intensidad. Como amigos y colegas, son consejeros fiables y con principios, cuyo feedback honesto puede sonar duro; florecen cuando se les aprecia, se les saca con delicadeza de sus listas de tareas y se les recuerda que se les valora por quienes son.",
+"1.questions": [
+"Me exijo a mí mismo y a los demás estándares muy altos, y los errores me molestan profundamente.",
+"Tengo una voz interior constante que señala lo que podría haber hecho mejor.",
+"Cuando veo algo fuera de lugar o mal hecho, siento la necesidad de corregirlo.",
+"Rara vez muestro mi enfado, porque expresarlo me parece incorrecto."
+],
+"2.name": "El Ayudador",
+"2.center": "Centro del corazón / de los sentimientos — la tríada de la vergüenza",
+"2.basicFear": "No ser digno de amor — ser rechazado y desconectado por mostrar su yo auténtico.",
+"2.basicDesire": "Ser amado, querido, necesitado y apreciado por quien es.",
+"2.summary": "Los Dos son cuidadores cálidos y empáticos que perciben las necesidades ajenas antes que nadie y se entregan para atenderlas. Convencidos de que el amor se gana dando, se vuelven indispensables — quien escucha, quien recibe, quien recuerda cada cumpleaños — mientras descuidan sus propias necesidades. Sin reconocimiento, su generosidad puede agriarse en orgullo, adulación y resentimiento silencioso. Los Dos sanos asumen sus sentimientos, ponen límites, aprenden a decir no y se dejan cuidar, descubriendo que son dignos de amor incluso antes de darlo.",
+"2.strengths": [
+"Empatía profunda y natural, con alta inteligencia emocional",
+"Generosos, solidarios e incondicionalmente atentos",
+"Hábiles para leer el ambiente y anticipar necesidades",
+"Constructores natos de relaciones y comunidades",
+"Motivadores alentadores que sacan a la luz el potencial de los demás"
+],
+"2.blindSpots": [
+"Descuidar sus propias necesidades básicas hasta el agotamiento",
+"La ayuda puede volverse manipulación — dar para ser necesitado",
+"Orgullo de ser indispensable para todos",
+"Dificultad para decir no y poner límites",
+"Recibir la menor crítica como un rechazo personal"
+],
+"2.wings.wA": "El Servidor ayuda por principios y valores, no por orgullo, manteniendo estándares altos como un Uno; cuando está poco sano, se retrae y puede no ver sus propios motivos, dominando a los demás mientras insiste en que 'solo está ayudando'.",
+"2.wings.wB": "El Anfitrión suma la energía y la sociabilidad del Tres — encantador, extrovertido, compaginando proyectos y fiestas elaboradas para todos; cuando está poco sano, se vuelve emocionalmente controlador y centrado en la imagen, engañándose a sí mismo para estar a la altura de las expectativas.",
+"2.integration": "En crecimiento, los Dos se mueven hacia el Cuatro sano, conectando de forma auténtica con sus necesidades y emociones reprimidas — volviéndose honestos, vulnerables y genuinamente compasivos, sin exigir nada a cambio.",
+"2.disintegration": "Bajo estrés, los Dos adoptan el lado poco sano del Ocho: duros, bruscos, confrontativos y centrados en las tareas, exigiendo reconocimiento y resentidos con quien nunca les ofreció ayuda a cambio.",
+"2.growth": [
+"Practica decir no y trata los límites como actos de respeto propio, no de egoísmo",
+"Nombra y asume tus sentimientos en lugar de absorber los de todos",
+"Déjate cuidar — pedir ayuda es una opción necesaria",
+"Trátate como a alguien de cuyo cuidado eres responsable"
+],
+"2.relationships": "En el amor, los Dos memorizan a su pareja — hábitos, gustos, necesidades — y dedican toda su energía a apoyarla, pero sufren cuando el afecto no es correspondido y necesitan mucha afirmación y escucha atenta. Como amigos y colegas, son animadores natos y constructores de equipo que odian pedir ayuda; florecen con personas que les ofrecen apoyo concreto, les recuerdan que está bien decir no y los quieren por quienes son, no por lo que dan.",
+"2.questions": [
+"Suelo darme cuenta de lo que la gente necesita antes de que diga nada.",
+"Me resulta mucho más fácil cuidar de los demás que pedir ayuda para mí.",
+"Me duele cuando mis esfuerzos por ayudar pasan desapercibidos o no se valoran.",
+"Decir que no a alguien que me necesita me hace sentir culpable."
+],
+"3.name": "El Triunfador",
+"3.center": "Centro del corazón / de los sentimientos (su punto de anclaje) — la tríada de la vergüenza",
+"3.basicFear": "No tener valor — no ser digno de amor y aceptación más allá de sus éxitos y fracasos.",
+"3.basicDesire": "Sentirse valioso, admirado y aceptado — validado por sus logros y por la impresión que causa.",
+"3.summary": "Los Tres son triunfadores decididos, carismáticos y adaptables, que sueñan a lo grande y ejecutan con estrategia y encanto. Leyendo cada ambiente, cambian de máscara para convertirse en lo que genera aplausos — a veces perdiendo de vista quiénes son en realidad detrás de la actuación. Muy cómodos con los sentimientos positivos, pero alérgicos a la vulnerabilidad y la tristeza, igualan valor con logro y viven ocupados para huir de la vergüenza. En su mejor versión, los Tres sueltan la máscara, empoderan a otros como líderes y mentores inspiradores y descubren que son amados por ser, no solo por hacer.",
+"3.strengths": [
+"Muy eficientes, motivados y orientados a metas",
+"Líderes natos y carismáticos, mentores inspiradores",
+"Adaptables a cualquier situación o público",
+"Excelentes para identificar y desarrollar el potencial de los demás",
+"Animadores optimistas y llenos de energía para sus equipos"
+],
+"3.blindSpots": [
+"Confundir la identidad con la imagen y los logros",
+"Evitar la vulnerabilidad y la tristeza manteniéndose ocupados",
+"Tomar atajos mientras el resultado siga pareciendo bueno",
+"Parecer falsos o incoherentes al cambiar de personaje",
+"Descuidar a las personas que no asocian con metas o proyectos"
+],
+"3.wings.wA": "El Encantador es muy sociable, cálido y magnético, vive un personaje ideal y disfruta haciendo de mentor; cuando está poco sano, se vuelve arrogante, envidioso y obsesionado con parecer ideal, llegando a fingir sentimientos y relaciones.",
+"3.wings.wB": "El Profesional se centra menos en la imagen, proyecta un refinamiento sutil y compite sobre todo consigo mismo a través del trabajo o de la creación artística; cuando está poco sano, cae en una envidia pretenciosa, mal humor y tormento por lo que pudo haber sido.",
+"3.integration": "En crecimiento, los Tres adoptan el lado sano del Seis: sueltan las máscaras y el egocentrismo, se comprometen de verdad con personas y causas, abrazan la vulnerabilidad y comparten el protagonismo con gusto.",
+"3.disintegration": "Bajo estrés, los Tres toman la apatía del Nueve poco sano: se desconectan, posponen, se hunden en tareas anestesiantes y en la pasivo-agresividad, y se bloquean ante las decisiones.",
+"3.growth": [
+"Pon límites firmes, como horarios de trabajo reales, para dejar espacio para ser, no solo hacer",
+"Haz pausas en los días ajetreados para conectar contigo y con quienes te rodean",
+"Pregúntate qué necesidades no atendidas alimentan tu foco en la imagen",
+"Practica la vulnerabilidad dejando entrar a personas de confianza, de una en una"
+],
+"3.relationships": "En el amor, los Tres son parejas comprometidas y fiables que muestran cariño con actos de servicio y sueños compartidos, pero les cuesta creer que no necesitan ganarse el amor con su desempeño. Valoran parejas independientes que respeten su ambición. Como amigos y colegas, son motivadores y mentores magnéticos que creen en el potencial de todos, pero rara vez piden ayuda; solo se abren con quien demuestra ser de confianza y valora quiénes son más allá de lo que hacen.",
+"3.questions": [
+"Mi sentido de valía está muy ligado a lo que logro y consigo.",
+"Adapto con naturalidad mi forma de presentarme según con quién esté.",
+"Prefiero mantenerme ocupado y productivo antes que quedarme quieto con sentimientos incómodos.",
+"Que los demás me vean como alguien exitoso y competente me importa mucho."
+],
+"4.name": "El Individualista",
+"4.center": "Centro del Sentimiento (Corazón)",
+"4.basicFear": "No tener identidad ni importancia personal — vivir una vida sin plenitud y sin dejar una huella significativa en el mundo.",
+"4.basicDesire": "Crear una vida y una identidad llenas de sentido a través del viaje continuo de búsqueda y autodescubrimiento, expresando su individualidad y creando belleza.",
+"4.summary": "Los Cuatro son los creadores del Eneagrama: sensibles, introspectivos y a menudo melancólicos, atraviesan la vida a través de la emoción, la nostalgia y la imaginación. Movidos por el deseo de no ser como nadie, se expresan por medio del arte y la belleza, que los anclan emocionalmente. Pertenecen al centro del sentimiento y su emoción central es la vergüenza; se ven especiales, pero 'especialmente defectuosos', comparándose con los demás y sintiendo que les falta una pieza esencial. Anhelan un salvador que los comprenda de verdad. Cuando están sanos, aceptan que los sentimientos no son hechos, abrazan el presente y convierten su profundidad en una creatividad honesta y transformadora.",
+"4.strengths": [
+"Creatividad profunda y una mirada fina para la belleza y la originalidad",
+"Honestidad emocional y autoconciencia, mirando de frente su lado oscuro",
+"Fuerte empatía — una persona segura a quien los demás confían sus secretos más hondos",
+"Autenticidad; se niegan a llevar una máscara pública que oculte su verdadero yo",
+"Fuerza interior silenciosa, forjada en su propia complejidad emocional"
+],
+"4.blindSpots": [
+"Envidia y comparación — creer que los demás tienen la pieza que a ellos les falta",
+"Inestabilidad de ánimo y reactividad emocional, agrandando los hechos fuera de proporción",
+"Retraerse para provocar que los demás demuestren que les importan",
+"Romantizar el sufrimiento y aferrarse a la melancolía como parte de su identidad",
+"Un ensimismamiento que puede llevarles a desatender, sin querer, a quienes aman"
+],
+"4.wings.wA": "El Aristócrata: más extrovertido, ingenioso y ambicioso, combina la creatividad con el impulso de causar impresión y ser eficaz en el mundo; más pendiente de la imagen, aunque propenso a la soledad cuando cae la 'máscara' social.",
+"4.wings.wB": "El Bohemio: menos preocupado por la imagen y más recogido, con una creatividad profunda e intelectual y una espiritualidad propia; encuentra capas de sentido en todo y puede disfrutar de la soledad, abriéndose de forma repentina y completa cuando decide hacerlo.",
+"4.integration": "En crecimiento, los Cuatro adoptan la disciplina y la objetividad sanas del Tipo Uno: bajan de la montaña rusa emocional, vuelven al presente, celebran su humanidad y encuentran un propósito más allá de sus estados de ánimo.",
+"4.disintegration": "Bajo estrés, los Cuatro absorben el lado dependiente y poco sano del Tipo Dos: complacen en exceso, 'ayudan' de forma pasivo-agresiva para sentirse indispensables y ponen a prueba a quienes aman para asegurarse de que de verdad los valoran.",
+"4.growth": [
+"Recuérdate cada día que los sentimientos, por intensos que sean, no son hechos",
+"Crea rutinas y prácticas corporales que te anclen en el momento presente",
+"Equilibra el valioso tiempo a solas con una conexión constante con tu red de apoyo",
+"Lleva el foco hacia fuera: aporta tus dones en lugar de rumiar lo que falta"
+],
+"4.relationships": "En el amor, los Cuatro son románticos apasionados que rechazan una relación 'corriente' — quieren un vínculo único que mantenga viva la llama, y necesitan parejas que afirmen su autenticidad en lugar de llamarlos 'demasiado sensibles'. Como amigos, ofrecen una profundidad poco común, escuchando con atención y guardando secretos sin juzgar. En el trabajo, florecen en funciones creativas y autónomas, ven a sus colegas como personas con historias y necesitan un feedback dado con afecto y planteado como crecimiento.",
+"4.questions": [
+"Me siento fundamentalmente distinto de los demás, como si me faltara una pieza esencial que los otros parecen tener.",
+"Que me vean como alguien corriente o 'igual que todo el mundo' me resulta casi insoportable.",
+"Expreso quién soy de verdad a través de la belleza, el arte o un estilo personal marcado.",
+"A menudo anhelo a alguien que por fin me comprenda del todo, y prefiero estar solo a ser malinterpretado."
+],
+"5.name": "El Investigador",
+"5.center": "Centro del Pensamiento (Cabeza)",
+"5.basicFear": "Ser incompetente, inadecuado o quedarse agotado — no tener conocimiento, energía o recursos suficientes para hacer frente a la vida, y perder su privacidad.",
+"5.basicDesire": "Ser capaz y competente: autosuficiente, sabiendo lo bastante para entender el entorno, protegerse y dominar el mundo mediante la observación y el análisis.",
+"5.summary": "Los Cinco son los analistas y expertos del Eneagrama — el tipo menos común. Cerebrales, observadores e infinitamente curiosos, se repliegan en su propia mente, donde se sienten más capaces y en control, acumulando conocimiento como escudo frente a un mundo impredecible. Su pasión es la avaricia: acumular información, energía, tiempo y espacio para evitar el vacío interior. Las emociones les parecen una amenaza incontrolable, así que las explican racionalmente o las adormecen, protegiendo con ferocidad su privacidad. Cuando están sanos, sueltan el control, confían en el cuerpo y el corazón tanto como en el intelecto y comparten con generosidad su notable perspicacia.",
+"5.strengths": [
+"Lógica aguda, perspicacia y pensamiento analítico profundo",
+"Capacidad de concentrarse durante largos periodos y dominar de verdad un tema",
+"Calma y estabilidad en las crisis, aportando claridad objetiva",
+"Innovadores e independientes — sin miedo a cuestionar cómo se han hecho siempre las cosas",
+"Atención a detalles que a los demás se les escapan"
+],
+"5.blindSpots": [
+"Acumular tiempo, energía y conocimiento por miedo al agotamiento",
+"Tratar las emociones como debilidades que hay que explicar o adormecer",
+"Aislarse durante días y cortar la comunicación como defensa",
+"Parecer distante, condescendiente o antipático sin querer",
+"Un análisis interminable que retrasa la acción y los desconecta de la vida real"
+],
+"5.wings.wA": "El Iconoclasta: un matrimonio entre ciencia y arte — más creativo, abstracto y sensible al entorno, dominando campos como las artes o la filosofía, alternando entre una distancia impersonal y una calidez repentina.",
+"5.wings.wB": "El Solucionador de Problemas: detallista, metódico y profundamente leal; un experto amable y paciente que prefiere estar entre bastidores, pero que lo cuestiona todo y a veces pone a prueba los límites de la autoridad.",
+"5.integration": "En crecimiento, los Cinco avanzan hacia el Ocho sano: salen de la cabeza hacia el cuerpo y los instintos, convirtiéndose en líderes confiados, seguros y de mente abierta, que actúan con decisión en lugar de solo investigar.",
+"5.disintegration": "Bajo estrés, los Cinco adoptan el lado poco sano del Siete: se vuelven dispersos, impulsivos y escapistas, agarrándose a cualquier estímulo para mantener la mente ocupada mientras falla su habitual capacidad de resolver problemas.",
+"5.growth": [
+"Aprende a confiar en la inteligencia y la experiencia de tu cuerpo tanto como en tu intelecto",
+"Practica acoger las emociones en lugar de enterrarlas bajo argumentos intelectuales",
+"Deja que te quieran y te apoyen — los vínculos profundos llevan tiempo, y eso está permitido",
+"Busca el contacto y comparte tu conocimiento en lugar de replegarte cuando te sientas sobrecargado"
+],
+"5.relationships": "En el amor, los Cinco son parejas leales y amables que muestran cariño con soluciones y actos de servicio, no con demostraciones emocionales; necesitan franqueza, bastante espacio intencional y una pareja independiente que valore las conversaciones profundas. En la amistad, prescinden de la charla trivial, y dedicarte su tiempo es su mayor elogio. En el trabajo, destacan como estrategas, ingenieros e investigadores, movidos por el desafío intelectual; acércate a ellos con hechos antes que con sentimientos y respeta su necesidad de privacidad.",
+"5.questions": [
+"Me siento más seguro dentro de mi propia mente, donde puedo entenderlo y controlarlo todo.",
+"Protejo con cuidado mi tiempo, mi energía y mi privacidad, porque las personas y las demandas pueden agotarme rápidamente.",
+"Antes de sentirme listo para actuar o participar, necesito investigar y entender un tema a fondo.",
+"Suelo analizar mis emociones de forma lógica en lugar de simplemente sentirlas y expresarlas."
+],
+"6.name": "El Leal",
+"6.center": "Centro del Pensamiento (Cabeza)",
+"6.basicFear": "Quedarse sin apoyo ni orientación: perder la seguridad, ser traicionado o abandonado y no poder proteger a las personas que ama.",
+"6.basicDesire": "Sentirse a salvo y protegido — contar con el apoyo y la seguridad de sí mismo y de los demás, y ganar la batalla interior contra la ansiedad.",
+"6.summary": "Los Seis son los estrategas que todos quieren en el equipo: entregados, intuitivos, ingeniosos y prudentes, siempre preparados con planes A, B y C. En el corazón del centro del pensamiento, su pasión es el miedo y su virtud es el valor. Algunos Seis son fóbicos, dudando y posponiendo para mantenerse a salvo; otros son contrafóbicos, lanzándose directamente contra lo que les asusta. Profundamente leales a su comunidad, prevén los problemas mucho antes de que ocurran — pero dudan de su propio criterio y ponen a prueba el compromiso ajeno. Cuando están sanos, confían en sus instintos y se convierten en protectores firmes y valientes.",
+"6.strengths": [
+"Lealtad inquebrantable y entrega a su gente y a sus causas",
+"Intuición aguda para percibir si las personas y las situaciones son seguras y genuinas",
+"Excelencia resolviendo problemas — anticipando riesgos y preparando soluciones con antelación",
+"Fuerte empatía y cuidado por la seguridad y el bienestar del grupo",
+"Fiabilidad y dedicación; asumen responsabilidades enseguida"
+],
+"6.blindSpots": [
+"Duda crónica de sí mismos — ansiedad sobre la ansiedad y exceso de análisis en cada decisión",
+"Pensar en el peor escenario, agrandando las amenazas fuera de proporción",
+"Poner a prueba el compromiso de quienes aman en lugar de confiar en la lealtad ya demostrada",
+"Proyectar miedos y sospechas en los demás",
+"Postergación y parálisis cuando tienen que decidir solos"
+],
+"6.wings.wA": "El Defensor: más introvertido e intelectual, con muchas habilidades dominadas e interés por la historia y la tradición como herramientas para prever el futuro; desconfiado al principio, pero totalmente comprometido cuando alguien demuestra ser de confianza.",
+"6.wings.wB": "El Compañero: más extrovertido y cautivador, atrae a la gente con carisma, humor y un espíritu alegre y curioso; puede parecer indeciso o dividido en sus elecciones, pero tiene un ritmo naturalmente animado.",
+"6.integration": "En crecimiento, los Seis adoptan el Nueve sano: se relajan, fluyen con las situaciones y se vuelven genuinamente humildes y abiertos, en paz con un mundo en constante cambio, sin dejar de servir y proteger a su comunidad.",
+"6.disintegration": "Bajo estrés, los Seis actúan como un Tres poco sano: se vuelven competitivos, centrados en la imagen y en las tareas, se engrandecen para ocultar su inseguridad y se desconectan de la empatía y de las relaciones que tanto aprecian.",
+"6.growth": [
+"Anota tus buenas decisiones para reconstruir poco a poco la confianza en ti mismo",
+"Pregúntate '¿y si sale maravillosamente bien?' en lugar de ensayar solo los peores escenarios",
+"Deja que otros te ayuden a cargar con tus pesos en lugar de demostrar lealtad haciéndolo todo solo",
+"Mueve el cuerpo — un paseo, música o algo creativo te saca de la cabeza y te trae al presente"
+],
+"6.relationships": "En el amor, los Seis son parejas fieles y comprometidas, aunque viejas heridas de abandono pueden llevarlos a poner a prueba el afecto de la pareja y a buscar confirmación de vez en cuando; la paciencia y el reconocimiento honesto de sus miedos les ayudan a sentirse seguros. En la amistad, entrar en su círculo de confianza es un privilegio — nunca endulces la verdad, responde a sus preguntas con honestidad y muestra tu aprecio en voz alta. En el trabajo, son administradores, cuidadores y profesores fiables, que florecen donde se valoran la confianza, la justicia y las relaciones estables.",
+"6.questions": [
+"Repaso mentalmente todo lo que puede salir mal para que nunca me pillen desprevenido.",
+"Dudo de mi propio criterio y suelo buscar la confirmación de personas de confianza antes de tomar decisiones.",
+"Cuando alguien se gana mi confianza, le soy leal sin ninguna duda.",
+"Sentirme seguro y apoyado por mi gente me importa más que destacar o ser admirado."
+],
+"7.name": "El Entusiasta",
+"7.center": "Centro del Pensamiento (Cabeza)",
+"7.basicFear": "Quedarse atrapado sin salida, privado de algo, u obligado a soportar el dolor y el vacío.",
+"7.basicDesire": "Ser libre y estar satisfecho — explorar todas las posibilidades de la vida, mantenerse estimulado y feliz, y evitar el malestar.",
+"7.summary": "Los Siete son los optimistas y aventureros del Eneagrama — personas espontáneas, imaginativas y llenas de energía que convierten cualquier cena en una celebración. También llamados El Aventurero o El Epicúreo, representan alrededor del 13,7% de la población. Arraigados en el centro del pensamiento, su movimiento constante en realidad gestiona el miedo: mantenerse ocupados y animados aleja el dolor y las emociones negativas. Empiezan muchos proyectos, mantienen abiertas todas las opciones y temen los compromisos, que pueden significar sufrimiento. Su verdadero crecimiento empieza cuando bajan el ritmo, acogen las emociones y descubren que la satisfacción vive en el presente, no en el próximo plan.",
+"7.strengths": [
+"Optimismo contagioso y el don de encontrar el lado bueno de cualquier situación",
+"Pensamiento creativo y visionario que genera y conecta ideas con rapidez",
+"Carisma y talento para contar historias que crean vínculos y llenan de energía a cualquier grupo",
+"Resiliencia y adaptabilidad — reflejos rápidos y apertura a lo desconocido",
+"Capacidad para hacer varias cosas a la vez y productividad en muchos intereses"
+],
+"7.blindSpots": [
+"Evitar el dolor y las emociones negativas manteniéndose ocupados, lo que también adormece la alegría verdadera",
+"Empezar muchos proyectos y rara vez terminarlos, porque el compromiso parece una cárcel",
+"Mantener relaciones superficiales para evitar el apego emocional y el posible sufrimiento",
+"Impulsividad y glotonería de experiencias — siempre persiguiendo más en lugar de saborear",
+"Minimizar problemas reales (\"quizá sea solo un mal día\") para huir del conflicto"
+],
+"7.wings.wA": "El Animador: más orientado a las personas, leal y responsable, con humor sarcástico y un lado más dulce y vulnerable. El ala Seis frena sus impulsos \"por si acaso\", haciéndolo más constante en sus compromisos, aunque más ansioso y necesitado de aprobación.",
+"7.wings.wB": "El Realista: más asertivo, generoso y expansivo — un emprendedor nato centrado en metas y poco molesto por los conflictos del camino. Bajo estrés, el encanto puede volverse exigencia, y puede tomar atajos para conseguir rápido lo que quiere.",
+"7.integration": "En crecimiento, el Siete adopta el foco sano del Tipo Cinco: se vuelve más centrado, investigador y capaz de quedarse en silencio con sus propios pensamientos. Terminar las tareas gana importancia, y su sed de vida madura en aprecio por la sencillez, el sentido y la satisfacción auténtica.",
+"7.disintegration": "Bajo estrés, el Siete se desliza hacia el lado poco sano del Tipo Uno: se vuelve rígido, perfeccionista y crítico con todos a su alrededor, perdiendo su inocencia juguetona. Puede oscilar entre la distracción y la crítica dura, recurriendo a veces a actividades imprudentes para huir del aburrimiento.",
+"7.growth": [
+"Practica estar presente: saborea una experiencia a la vez en lugar de planear la siguiente en mitad de la actual",
+"Cuando surja una emoción dolorosa, quédate con ella — nómbrala y siéntela en lugar de llenar la agenda por encima",
+"Termina lo que empiezas; completar un proyecto significativo construye libertad real, no encierro",
+"Reserva tiempo tranquilo y sin agenda (diario, silencio, conciencia corporal) para escuchar lo que de verdad necesitas"
+],
+"7.relationships": "El Siete demuestra amor invitando a los demás a su mundo de diversión y convirtiendo lo negativo en positivo. En el amor, necesita una pareja fiable que lo ancle y respete su independencia, sin apego asfixiante ni control — cualquier cosa que parezca posesión genera resentimiento. En el trabajo, es un visionario productivo que florece con ideas nuevas y detesta la rutina rígida. En la amistad, es el alma de la fiesta, pero es la constancia, no solo la diversión, lo que gana su profundidad.",
+"7.questions": [
+"Mantengo mis opciones abiertas y evito los compromisos que puedan limitar mi libertad.",
+"Cuando ocurre algo doloroso, cambio rápido el foco a un plan nuevo o a una experiencia emocionante.",
+"Muchas veces ya estoy planeando mi próxima aventura cuando todavía estoy en mitad de la actual.",
+"El aburrimiento y la rutina me parecen casi insoportables — necesito variedad y estímulo."
+],
+"8.name": "El Desafiador",
+"8.center": "Centro Instintivo (Visceral)",
+"8.basicFear": "Ser controlado o manipulado por los demás; ser herido, traicionado o visto como débil.",
+"8.basicDesire": "Estar al mando de su propia vida y destino — demostrar su fuerza, protegerse a sí mismo y a los demás, y seguir siendo autosuficiente.",
+"8.summary": "Los Ocho son los líderes poderosos y movidos por la justicia del Eneagrama, alrededor del 6,3% de la población. Su motivación central suele malinterpretarse: no necesitan necesariamente controlar a los demás — se niegan a ser controlados. Directos, seguros de sí y protectores, los Ocho sanos defienden a los vulnerables y lideran con espíritu emprendedor, sintiéndose parte de algo más grande que ellos mismos. Bajo la coraza hay un miedo enterrado y un deseo profundo de aceptación; niegan la vulnerabilidad porque les parece debilidad. Su camino hacia la salud pasa por la inocencia — afrontar la vida con el corazón abierto, sin cinismo.",
+"8.strengths": [
+"Liderazgo natural y decidido que mueve a las personas hacia una visión compartida",
+"Protección feroz — defienden instintivamente a los más débiles y luchan por la justicia",
+"Comunicación directa y clara: dicen lo que piensan y respetan la honestidad a cambio",
+"Seguridad en sí mismos y resiliencia bajo presión; prosperan ante los desafíos",
+"Lealtad y generosidad con las pocas personas admitidas en su círculo íntimo"
+],
+"8.blindSpots": [
+"Negar el miedo y las emociones más suaves, lo que erosiona la empatía y oculta su verdadero yo",
+"Interpretar peticiones corrientes como intentos de manipulación o control",
+"Rechazar o abandonar primero a las personas, antes de que puedan rechazarlos o herirlos",
+"Igualar vulnerabilidad con debilidad — en sí mismos y en los demás",
+"No percibir el impacto de su ira y de sus palabras en las personas más sensibles"
+],
+"8.wings.wA": "El Inconformista: un espíritu libre, expansivo y sociable, con ambición emprendedora y un gran apetito por las personas, los proyectos y los riesgos. En desequilibrio, esta ala puede volverse una de las combinaciones más agresivas — temperamental, inflada por el ego y fascinada por el caos.",
+"8.wings.wB": "El Oso: más callado, paciente y acogedor, con una confianza tranquila e inquebrantable. Su ira funciona como una falla geológica — invisible hasta que estalla de repente; en desequilibrio, se vuelve insensible y deja que muy pocas personas se acerquen.",
+"8.integration": "En seguridad, el Ocho adopta la calidez sana del Tipo Dos: se deja cuidar, abandona la insistencia en tener siempre la razón y se vuelve receptivo y de corazón abierto. Pasa a valorar de verdad lo que aportan los demás, ampliando su comunidad en lugar de acaparar el control.",
+"8.disintegration": "Bajo estrés, el Ocho adopta el lado poco sano del Tipo Cinco: se retrae, se vuelve reservado e hipervigilante ante las traiciones, y se desconecta aún más de sus emociones. Se refugia en análisis interminables y se niega a pedir ayuda, porque le parecería debilidad.",
+"8.growth": [
+"Practica la vulnerabilidad con personas de confianza — dejar entrar a los demás es fuerza, no debilidad",
+"Libera la ira físicamente (ejercicio, deporte intenso, un instrumento) antes de que se convierta en furia",
+"Delega y deja que te cuiden; la confianza construida en equipo evita el agotamiento",
+"Haz una pausa antes de reaccionar: la mayoría de la gente no intenta controlarte — comprueba primero los hechos"
+],
+"8.relationships": "El Ocho no se enamora sin confianza — anhela a un igual capaz de plantarle cara y de defenderlo, para por fin aflojar el control. Protege ferozmente a parejas más suaves y responde con una gracia sorprendente a la verdad dicha con honestidad y amabilidad. En el trabajo, es un ejecutivo y defensor nato, que se asegura de que todos sean escuchados, aunque puede apegarse más al puesto que a las personas. Los amigos ganan profundidad al igualar su intensidad y confrontarlo con franqueza.",
+"8.questions": [
+"Prefiero afrontar un problema de frente antes que andarme con rodeos.",
+"La idea de que otra persona controle mis decisiones me resulta intolerable.",
+"Intervengo por instinto para proteger a las personas que están siendo tratadas injustamente.",
+"Mostrar vulnerabilidad me parece arriesgado, porque lo asocio con debilidad."
+],
+"9.name": "El Pacificador",
+"9.center": "Centro Instintivo (Visceral)",
+"9.basicFear": "Perder la armonía y la conexión — el conflicto, las situaciones de mucho estrés y la pérdida de la comunión profunda con quienes ama.",
+"9.basicDesire": "Paz interior y exterior — un entorno estable y armonioso donde las relaciones son sanas y los conflictos se curan.",
+"9.summary": "Los Nueve, alrededor del 16,2% de la población, ocupan la cima del Eneagrama y pueden ver de verdad todos los puntos de vista — lo que los convierte en mediadores, conectores y consoladores natos. También llamados El Diplomático o El Mediador, son cálidos, acogedores y magnéticos. Su sombra es una especie de sonambulismo: para mantener la paz, adormecen sus propias opiniones, necesidades e ira, fundiéndose con las personas y el entorno hasta perder de vista lo que ellos mismos quieren. Despertar a su propia voz, sus prioridades y su ira interiorizada es el corazón — agotador y luego liberador — de su crecimiento.",
+"9.strengths": [
+"Empatía profunda y la rara capacidad de entender todos los lados de un conflicto",
+"Una presencia tranquilizadora y sin juicios que hace que los demás se sientan seguros y aceptados",
+"Mediación y construcción de comunidad naturales — unen a las personas para sanar",
+"Constancia, fiabilidad y calidez genuina; lo que ves es lo que hay",
+"Adaptabilidad y una gran capacidad silenciosa — a menudo haciendo el trabajo invisible"
+],
+"9.blindSpots": [
+"Adormecerse ante sus propias necesidades, opiniones y deseos para no alterar la paz",
+"Fundirse con los demás y con el entorno hasta perder la propia identidad",
+"Tragarse la ira hasta que se filtra como una pasivo-agresividad sorprendente o como resentimiento",
+"Indecisión crónica y dificultad para empezar a actuar según sus propias prioridades",
+"Mantenerse ocupados o desconectados como forma de evitar mirarse a sí mismos"
+],
+"9.wings.wA": "El Árbitro: una mezcla paradójica de búsqueda de paz y espíritu desafiante, que da personas magnéticas, orientadas a metas, con límites firmes y una fuerza de voluntad silenciosa. En desequilibrio, puede pasar bruscamente de tranquilo a sorprendentemente directo y testarudo.",
+"9.wings.wB": "El Soñador: el ala mucho más común — el \"niño modelo\" con un fuerte sentido del bien y del mal y orientado a una misión. En desequilibrio, se vuelve descuidado consigo mismo y cumplidor de deberes, tolerando situaciones desiguales o dañinas mientras insiste en que todo está \"bien\".",
+"9.integration": "En crecimiento, el Nueve adopta el impulso sano del Tipo Tres: energía, foco, límites firmes y confianza para alcanzar sus metas. Deja de creer que su voz no importa y se convierte en un constructor de equipos inspirador y productivo, que expresa sus inquietudes con tacto.",
+"9.disintegration": "Bajo estrés, el Nueve adopta los rasgos poco sanos del Tipo Seis: duda de sí mismo, ansiedad, prevé los peores escenarios y tiene un plan B para todo. El optimista tranquilo se vuelve pesimista y reactivo, desahogándose sobre lo mal que está el mundo y a veces estallando de ira.",
+"9.growth": [
+"Escribe tus propias metas, prioridades y listas de tareas — decir sí para complacer a otros es decirte no a ti mismo",
+"Practica expresar preferencias en cosas pequeñas (qué café, qué película) para fortalecer tu voz",
+"Percibe la retirada en tiempo real: pregúntate \"¿Por qué me estoy alejando de esta conversación?\"",
+"Encuentra una válvula personal para las emociones — diario, un mentor, música o ejercicio — en lugar de tragarte la ira"
+],
+"9.relationships": "El Nueve ama de forma cálida e incondicional, esforzándose para que su pareja se sienta segura y aceptada — a veces a costa de expresar sus propias necesidades, lo que genera un resentimiento silencioso. Necesita parejas decididas y pacientes que saquen su voz y lo escuchen de verdad. En el trabajo, es el pegamento de la comunidad: construye equipos con empatía y ve todos los puntos de vista, aunque le cuesta priorizar sus propias tareas. En la amistad, es un confidente seguro y sin juicios, con pocos lazos pero profundos.",
+"9.questions": [
+"A menudo acepto lo que los demás quieren solo para mantener la paz, aunque no esté de acuerdo.",
+"Cuando alguien me pregunta qué quiero, muchas veces me doy cuenta de que no lo sé — o me parece demasiado costoso decirlo.",
+"Puedo ver con naturalidad e identificarme con todas las partes de un desacuerdo.",
+"Suelo tragarme el enfado en lugar de expresarlo, hasta que se filtra de forma indirecta."
+]
+}

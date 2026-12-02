@@ -1,0 +1,7 @@
+/* Tetractsys — Pitágoras em Crotona: o triângulo de dez pontos em verde-bronze, mármore claro e grego de inscrição. */
+@fonte gfs-didot "GFS Didot" 400;
+:root{--display:"GFS Didot","Didot",Georgia,serif;--verdigris:#5CC2A7}
+[data-tema=claro]{--fundo:#F1EFEA;--superficie:#FFFFFF;--elevado:#E6E3DB;--linha:#CFC9BC;--giz:#1B1D1A;--suave:#5E625A;--verdigris:#1F6E58;--ambar:#8A5A0A}
+h1,h2,h3,.marca-txt{font-family:var(--display);font-weight:400}
+#nav button{border:0}
+#nav .btn-tema{padding:9px 2px;height:auto;margin:0}

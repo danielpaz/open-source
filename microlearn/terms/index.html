@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Service · Microlearn</title><meta name="description" content="Microlearn — Terms of Service"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 26 26' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='11' height='11' rx='3' fill='%23E08A00'/%3E%3Crect x='14' y='1' width='11' height='11' rx='3' fill='%237C4DEB'/%3E%3Crect x='1' y='14' width='11' height='11' rx='3' fill='%234E9A0E'/%3E%3Crect x='14' y='14' width='11' height='11' rx='3' fill='%232B44E0'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://app.microlearn.website/terms/"><style>:root{--bg:#F6F7FB;--fg:#141821;--mut:#5B6475;--acc:#2B44E0;--card:#fff;--line:#E3E6EF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+header{position:sticky;top:0;background:rgba(246,247,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.bar{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.brand b{color:var(--acc);font-weight:800}
+nav{display:flex;gap:6px;flex:1}nav a{color:var(--mut);text-decoration:none;font-weight:700;font-size:.93rem;padding:8px 12px;border-radius:8px}nav a.on{color:var(--acc);background:rgba(43,68,224,.1)}
+.lang{display:flex;gap:4px}.lang button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font:700 .8rem system-ui;cursor:pointer;color:var(--mut)}.lang button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:880px;margin:0 auto;padding:36px 18px 80px}h1{font-size:2.1rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.date{color:var(--mut);margin:0 0 28px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:0 0 14px}h2{font-size:1.15rem;margin:0 0 8px}p{margin:0 0 10px}p:last-child{margin:0}a{color:var(--acc)}code{font-size:.9em;background:#EEF0F7;padding:1px 5px;border-radius:5px}
+footer{max-width:880px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-size:.9rem}
+@media (max-width:640px){nav a{padding:6px 8px;font-size:.85rem}.brand span{display:none}h1{font-size:1.7rem}section{padding:16px 18px}}</style><!-- Google Analytics (GA4) · MicroLearn app · só em app.microlearn.website --><script data-micro-ga>(function(){if(location.hostname!=="app.microlearn.website")return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-PZ089MYNX0";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-PZ089MYNX0",{allow_google_signals:false,allow_ad_personalization_signals:false});})();</script><script data-micro-ga-ev>
+/* MicroLearn · eventos GA4 (G-PZ089MYNX0) · script data-micro-ga-ev, logo depois de data-micro-ga.
+   Só age em app.microlearn.website (onde o gtag existe). Não envia nome, e-mail nem token.
+   Observa, sem mudar o comportamento do app:
+   - fetch ao servidor de certificação (Apps Script): progress.mark, exam.start, exam.finish, cert.checkout, cert.confirm, cert.pdf
+   - upload ao Google Drive (googleapis.com/upload/drive)
+   - login: gravação do token em sessionStorage (micro.cert.tok)
+   - cliques no painel: abrir curso (data-open) e "Compartilhar no Classroom" (a.cls)
+   Parâmetros comuns: course_id (pasta da página ou "home"), ui_lang (EN/PT/ES das preferências). */
+(function () {
+  if (location.hostname !== "app.microlearn.website" || window.__microGaEv) return;
+  window.__microGaEv = 1;
+  var seg = location.pathname.split("/")[1] || "";
+  var COURSE = /^[a-z0-9]+$/.test(seg) ? seg : "home", PRICE = 0.99;
+  function uiLang() { try { var p = JSON.parse(localStorage.getItem("microlearn.prefs") || "{}"); if (p.lang) return String(p.lang).slice(0, 5); } catch (e) {} return (document.documentElement.lang || "en").slice(0, 2); }
+  function ev(name, params) {
+    if (typeof window.gtag !== "function") return;
+    var p = { course_id: COURSE, ui_lang: uiLang() }; for (var k in params) p[k] = params[k];
+    try { window.gtag("event", name, p); } catch (e) {}
+  }
+  window.MicroGA = { ev: ev };
+  function item(c) { return [{ item_id: "cert_" + c, item_name: "Certificate " + c, item_category: "certificate", price: PRICE, quantity: 1 }]; }
+
+  /* fetch: lê a ação no corpo do pedido e o resultado na resposta (clone), sem tocar no original */
+  var of = window.fetch;
+  if (of) window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "", body = null, pr = of.apply(this, arguments);
+    try {
+      if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === "string") body = JSON.parse(init.body);
+      else if (/googleapis\.com\/upload\/drive\//.test(url)) pr.then(function (r) { if (r.ok) ev("save_to_drive", { content_type: COURSE === "home" ? "progress_report" : "certificate" }); }, function () {});
+    } catch (e) {}
+    if (body && body.action) {
+      var a = body.action, c = body.p || COURSE;
+      pr.then(function (r) { return r.clone().json(); }).then(function (j) {
+        if (!j || !j.ok) return;
+        if (a === "progress.mark") {
+          var L = body.lessons || [];
+          if (L.length > 3) ev("progress_sync", { course_id: c, lesson_count: L.length }); // 1ª sincronização depois do login: lições antigas
+          else L.forEach(function (id) { ev("lesson_complete", { course_id: c, lesson_id: String(id) }); });
+        } else if (a === "exam.start") ev("exam_start", { course_id: c });
+        else if (a === "exam.finish" && j.result) {
+          ev("exam_finish", { course_id: c, score: Number(j.result.score) || 0, passed: j.result.passed ? "yes" : "no" });
+          if (j.result.passed) ev("exam_pass", { course_id: c, score: Number(j.result.score) || 0 });
+        } else if (a === "cert.checkout" && j.checkout) {
+          if (j.checkout.url) ev("begin_checkout", { course_id: c, currency: "USD", value: PRICE, items: item(c) });
+          else ev("cert_issued", { course_id: c, paid: "no" }); // emitido sem cobrança (escola, cortesia)
+        } else if (a === "cert.confirm" && j.checkout) {
+          ev("purchase", { course_id: c, transaction_id: String(body.session || "").slice(-24), currency: "USD", value: PRICE, items: item(c) });
+          ev("cert_issued", { course_id: c, paid: "yes" });
+        } else if (a === "cert.pdf") ev("cert_download", { course_id: c });
+      }).catch(function () {});
+    }
+    return pr;
+  };
+
+  /* login: o app grava o token de login do Google em sessionStorage (painel e módulo de certificado) */
+  try {
+    var ss = window.sessionStorage, osi = ss.setItem;
+    ss.setItem = function (k, v) {
+      var had = null; try { had = k === "micro.cert.tok" ? ss.getItem(k) : null; } catch (e) {}
+      var r = osi.apply(this, arguments);
+      if (k === "micro.cert.tok" && !had) ev("login", { method: "Google" });
+      return r;
+    };
+  } catch (e) {}
+
+  /* cliques do painel */
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var o = t.closest("[data-open]");
+    if (o) return ev("select_content", { content_type: "course", item_id: o.getAttribute("data-open"), course_id: o.getAttribute("data-open") });
+    var s = t.closest("a.cls");
+    if (s) { var id = ""; try { id = new URL(new URL(s.href).searchParams.get("url") || "").pathname.split("/")[1] || ""; } catch (x) {} ev("share", { method: "Google Classroom", content_type: "course", item_id: id, course_id: id || COURSE }); }
+  }, true);
+})();
+</script></head><body>
+<header><div class="bar"><a class="brand" href="https://www.microlearn.website/"><svg viewBox="0 0 26 26" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#E08A00"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#7C4DEB"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#4E9A0E"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#2B44E0"/></svg><span>Micro<b>learn</b></span></a>
+<nav><a id="np" data-h="/privacy/" href="/privacy/" class="">Privacy Policy</a><a id="nt" data-h="/terms/" href="/terms/" class="on">Terms of Service</a></nav>
+<div class="lang"><button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="es">ES</button></div></div></header>
+<main id="c"><h1>Terms of Service</h1><p class="date">Last updated: November 4, 2026</p><section><h2>The service</h2><p>Microlearn offers free interactive micro-lessons at www.microlearn.website and in the Microlearn app (app.microlearn.website). By using them you agree to these terms. Contact: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>Free learning</h2><p>Lessons, labs, the Nano test and the certified exam are free. You do not need an account to learn on the public site.</p></section><section><h2>Account</h2><p>The certified exam and certificates require signing in with a Google account in the app. You are responsible for your account and for the information you provide, including the name printed on your certificate (which you can correct once before issuing).</p></section><section><h2>Certified exam</h2><p>The certified exam opens after you complete all lessons of the course in the app. Each attempt has 20 questions drawn by the server; you pass with 80 out of 100. You have 3 attempts per round; if you do not pass, a new round of 3 attempts opens 30 days after the last one. An attempt counts as soon as it starts. Taking the exam for someone else, sharing answers or using automated tools is not allowed and may lead to revocation of certificates.</p></section><section><h2>Certificates and prices</h2><p>After passing, you can issue the course certificate for <b>US$ 0.99</b> per certificate, paid when issuing (several pending certificates can be paid together). Schools can buy a <b>US$ 99.99 license for 1 year</b>, renewable, with unlimited certificates for all accounts of the school's Google Workspace domain. Payments are processed by Stripe. Because you only pay after passing, payments are final, except where the law grants a refund. Certificates already issued remain valid after a school license ends.</p></section><section><h2>What a certificate means</h2><p>Microlearn certificates are certificates of completion of a free course (in Brazil, <i>curso livre</i>). They have no academic validity and are not degrees, diplomas or professional licenses. The workload shown is an estimate. Each certificate has a code that anyone can check on the verification page.</p></section><section><h2>Acceptable use</h2><p>Do not attempt to disrupt the service, access other people's data, copy the exam question bank, or use the service against the law.</p></section><section><h2>Content and trademarks</h2><p>Microlearn content is provided for personal and educational use. Third-party tools and names (such as MIT App Inventor) belong to their owners; Microlearn is independent and not endorsed by them.</p></section><section><h2>No warranty and liability</h2><p>The service is provided as is. We work to keep it available and correct, but we do not guarantee it will be free of errors or interruptions. To the extent permitted by law, Microlearn is not liable for indirect damages; our total liability is limited to the amount you paid in the last 12 months.</p></section><section><h2>Changes and law</h2><p>We may change these terms; the date at the top shows the latest version. These terms are governed by the laws of Brazil, without prejudice to consumer protection rights in your country.</p></section></main><footer>Microlearn · <a href="mailto:microlearn@googlegroups.com">microlearn@googlegroups.com</a> · <a href="https://www.microlearn.website/">www.microlearn.website</a></footer><script>
+(function(){var B={"en": "<h1>Terms of Service</h1><p class=\"date\">Last updated: November 4, 2026</p><section><h2>The service</h2><p>Microlearn offers free interactive micro-lessons at www.microlearn.website and in the Microlearn app (app.microlearn.website). By using them you agree to these terms. Contact: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>Free learning</h2><p>Lessons, labs, the Nano test and the certified exam are free. You do not need an account to learn on the public site.</p></section><section><h2>Account</h2><p>The certified exam and certificates require signing in with a Google account in the app. You are responsible for your account and for the information you provide, including the name printed on your certificate (which you can correct once before issuing).</p></section><section><h2>Certified exam</h2><p>The certified exam opens after you complete all lessons of the course in the app. Each attempt has 20 questions drawn by the server; you pass with 80 out of 100. You have 3 attempts per round; if you do not pass, a new round of 3 attempts opens 30 days after the last one. An attempt counts as soon as it starts. Taking the exam for someone else, sharing answers or using automated tools is not allowed and may lead to revocation of certificates.</p></section><section><h2>Certificates and prices</h2><p>After passing, you can issue the course certificate for <b>US$ 0.99</b> per certificate, paid when issuing (several pending certificates can be paid together). Schools can buy a <b>US$ 99.99 license for 1 year</b>, renewable, with unlimited certificates for all accounts of the school's Google Workspace domain. Payments are processed by Stripe. Because you only pay after passing, payments are final, except where the law grants a refund. Certificates already issued remain valid after a school license ends.</p></section><section><h2>What a certificate means</h2><p>Microlearn certificates are certificates of completion of a free course (in Brazil, <i>curso livre</i>). They have no academic validity and are not degrees, diplomas or professional licenses. The workload shown is an estimate. Each certificate has a code that anyone can check on the verification page.</p></section><section><h2>Acceptable use</h2><p>Do not attempt to disrupt the service, access other people's data, copy the exam question bank, or use the service against the law.</p></section><section><h2>Content and trademarks</h2><p>Microlearn content is provided for personal and educational use. Third-party tools and names (such as MIT App Inventor) belong to their owners; Microlearn is independent and not endorsed by them.</p></section><section><h2>No warranty and liability</h2><p>The service is provided as is. We work to keep it available and correct, but we do not guarantee it will be free of errors or interruptions. To the extent permitted by law, Microlearn is not liable for indirect damages; our total liability is limited to the amount you paid in the last 12 months.</p></section><section><h2>Changes and law</h2><p>We may change these terms; the date at the top shows the latest version. These terms are governed by the laws of Brazil, without prejudice to consumer protection rights in your country.</p></section>", "pt": "<h1>Termos de Uso</h1><p class=\"date\">Última atualização: 4 de novembro de 2026</p><section><h2>O serviço</h2><p>O Microlearn oferece microaulas interativas gratuitas em www.microlearn.website e no app Microlearn (app.microlearn.website). Ao usá-los, você concorda com estes termos. Contato: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>Aprender é grátis</h2><p>Lições, laboratórios, o Teste Nano e a prova certificada são gratuitos. Para aprender no site público não é preciso ter conta.</p></section><section><h2>Conta</h2><p>A prova certificada e os certificados exigem login com uma conta Google no app. Você é responsável pela sua conta e pelas informações que fornece, inclusive o nome impresso no certificado (que pode ser corrigido uma vez antes da emissão).</p></section><section><h2>Prova certificada</h2><p>A prova certificada abre depois que você conclui todas as lições do curso no app. Cada tentativa tem 20 perguntas sorteadas pelo servidor; a aprovação é com 80 de 100. São 3 tentativas por rodada; sem aprovação, uma nova rodada de 3 tentativas abre 30 dias depois da última. A tentativa conta assim que começa. Não é permitido fazer a prova por outra pessoa, compartilhar respostas ou usar ferramentas automáticas; isso pode levar à revogação de certificados.</p></section><section><h2>Certificados e preços</h2><p>Depois da aprovação, você pode emitir o certificado do curso por <b>US$ 0,99</b> por certificado, pagos na emissão (vários certificados pendentes podem ser pagos juntos). Escolas podem comprar uma <b>licença de US$ 99,99 por 1 ano</b>, renovável, com certificados ilimitados para todas as contas do domínio Google Workspace da escola. Os pagamentos são processados pelo Stripe. Como você só paga depois de ser aprovado, o pagamento é definitivo, salvo quando a lei garantir reembolso. Certificados já emitidos continuam válidos depois do fim da licença da escola.</p></section><section><h2>O que o certificado significa</h2><p>Os certificados Microlearn são certificados de conclusão de curso livre. Não têm validade acadêmica e não são diplomas, graus ou habilitações profissionais. A carga horária informada é uma estimativa. Cada certificado tem um código que qualquer pessoa pode conferir na página de verificação.</p></section><section><h2>Uso aceitável</h2><p>Não tente prejudicar o funcionamento do serviço, acessar dados de outras pessoas, copiar o banco de perguntas da prova ou usar o serviço contra a lei.</p></section><section><h2>Conteúdo e marcas</h2><p>O conteúdo do Microlearn é oferecido para uso pessoal e educacional. Ferramentas e nomes de terceiros (como o MIT App Inventor) pertencem aos seus donos; o Microlearn é independente e não é endossado por eles.</p></section><section><h2>Garantia e responsabilidade</h2><p>O serviço é oferecido como está. Trabalhamos para mantê-lo disponível e correto, mas não garantimos que estará livre de erros ou interrupções. Na medida permitida por lei, o Microlearn não responde por danos indiretos; a responsabilidade total fica limitada ao valor pago por você nos últimos 12 meses.</p></section><section><h2>Mudanças e lei aplicável</h2><p>Podemos alterar estes termos; a data no alto indica a versão mais recente. Estes termos seguem as leis do Brasil, sem prejuízo dos direitos do consumidor no seu país.</p></section>", "es": "<h1>Términos de Uso</h1><p class=\"date\">Última actualización: 4 de noviembre de 2026</p><section><h2>El servicio</h2><p>Microlearn ofrece microlecciones interactivas gratuitas en www.microlearn.website y en la app Microlearn (app.microlearn.website). Al usarlos aceptas estos términos. Contacto: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>Aprender es gratis</h2><p>Las lecciones, los laboratorios, el Test Nano y el examen certificado son gratuitos. Para aprender en el sitio público no necesitas cuenta.</p></section><section><h2>Cuenta</h2><p>El examen certificado y los certificados requieren iniciar sesión con una cuenta de Google en la app. Eres responsable de tu cuenta y de la información que proporcionas, incluido el nombre impreso en el certificado (que puedes corregir una vez antes de emitirlo).</p></section><section><h2>Examen certificado</h2><p>El examen certificado se abre después de completar todas las lecciones del curso en la app. Cada intento tiene 20 preguntas sorteadas por el servidor; se aprueba con 80 de 100. Hay 3 intentos por ronda; si no apruebas, una nueva ronda de 3 intentos se abre 30 días después del último. El intento cuenta en cuanto empieza. No se permite hacer el examen por otra persona, compartir respuestas ni usar herramientas automáticas; esto puede llevar a la revocación de certificados.</p></section><section><h2>Certificados y precios</h2><p>Después de aprobar, puedes emitir el certificado del curso por <b>US$ 0,99</b> por certificado, que se pagan al emitirlo (varios certificados pendientes se pueden pagar juntos). Las escuelas pueden comprar una <b>licencia de US$ 99,99 por 1 año</b>, renovable, con certificados ilimitados para todas las cuentas del dominio de Google Workspace de la escuela. Stripe procesa los pagos. Como solo pagas después de aprobar, el pago es definitivo, salvo cuando la ley garantice un reembolso. Los certificados ya emitidos siguen siendo válidos después del fin de la licencia de la escuela.</p></section><section><h2>Qué significa el certificado</h2><p>Los certificados Microlearn son certificados de finalización de un curso libre. No tienen validez académica y no son títulos, diplomas ni habilitaciones profesionales. La carga horaria indicada es una estimación. Cada certificado tiene un código que cualquiera puede comprobar en la página de verificación.</p></section><section><h2>Uso aceptable</h2><p>No intentes perjudicar el servicio, acceder a datos de otras personas, copiar el banco de preguntas del examen ni usar el servicio contra la ley.</p></section><section><h2>Contenido y marcas</h2><p>El contenido de Microlearn se ofrece para uso personal y educativo. Las herramientas y nombres de terceros (como MIT App Inventor) pertenecen a sus dueños; Microlearn es independiente y no está respaldado por ellos.</p></section><section><h2>Garantía y responsabilidad</h2><p>El servicio se ofrece tal como está. Trabajamos para mantenerlo disponible y correcto, pero no garantizamos que esté libre de errores o interrupciones. En la medida permitida por la ley, Microlearn no responde por daños indirectos; la responsabilidad total se limita al monto que pagaste en los últimos 12 meses.</p></section><section><h2>Cambios y ley aplicable</h2><p>Podemos cambiar estos términos; la fecha de arriba indica la versión más reciente. Estos términos se rigen por las leyes de Brasil, sin perjuicio de los derechos del consumidor en tu país.</p></section>"},U={"en": {"privacy": "Privacy Policy", "terms": "Terms of Service", "home": "Microlearn"}, "pt": {"privacy": "Política de Privacidade", "terms": "Termos de Uso", "home": "Microlearn"}, "es": {"privacy": "Política de Privacidad", "terms": "Términos de Uso", "home": "Microlearn"}},K="terms";var q=new URLSearchParams(location.search).get("lang");var l=q||(function(){try{return localStorage.getItem("microlearn.legal.lang")}catch(e){return null}})()||((navigator.language||"en").slice(0,2));if(!B[l])l="en";
+function set(x){l=x;document.documentElement.lang=x==="pt"?"pt-BR":x;document.getElementById("c").innerHTML=B[x];document.title=U[x][K]+" · Microlearn";
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.classList.toggle("on",b.dataset.l===x)});
+document.getElementById("np").textContent=U[x].privacy;document.getElementById("nt").textContent=U[x].terms;
+[].forEach.call(document.querySelectorAll("nav a"),function(a){a.href=a.dataset.h+(x==="en"?"":"?lang="+x)});try{localStorage.setItem("microlearn.legal.lang",x)}catch(e){}}
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.onclick=function(){set(b.dataset.l)}});set(l);})();
+</script><script data-micro-activity>
+/* .Micro activity log (MicroLearn, 2026-11-27). Records, per day, how many lessons the person finished in each course,
+   so the progress panel (app.microlearn.website/progress/) can show the streak and the activity calendar.
+   Key "microlearn.activity" = { "_since": "YYYY-MM-DD", "YYYY-MM-DD": { course: lessons } }, last 400 days, this browser only.
+   It watches the course's own progress key (same keys the dashboard reads) and never changes what the course saves.
+   Generated by tools/build_progress.py. */
+(function () {
+  if (window.__microAct) return; window.__microAct = 1;
+  var K = "microlearn.activity";
+  var N = { sec: 20, agile: 20, career: 20, math: 20, cipher: 20, api: 20, py: 20, ai: 20, ops: 20, web: 20, ai2: 12, sql: 24, ds: 18, stats: 15, gdev: 16, git: 24, fin: 24, astro: 24, music: 24, chess: 24, go: 24, check: 24, circuit: 20, mcu: 30, phys: 20, chem: 12, sys: 40, term: 20, ml: 20, algo: 20 };
+  var LP = { ai2: ["ai2micro.v1", "ai2"], ds: ["pomar.micro.v2", "done", "pomar.micro.v1"], stats: ["statsmicro.v1", "done"], gdev: ["gdevmicro.prog", "bq"],
+    circuit: ["circuitmicro.done", "obj"], mcu: ["mcu.micro.done", "arr"], phys: ["physmicro.progress", "done"], chem: ["chemmicro.progress", "done"] };
+  ["sql", "git", "fin", "astro", "music", "chess", "go", "check", "sys", "term", "ml", "algo", "web", "ops", "ai", "py", "api", "cipher", "math", "career", "agile", "sec"].forEach(function (p) { LP[p] = [p + "micro.progress", "mq"]; });
+  var KEY = {};
+  for (var p in LP) { KEY[LP[p][0]] = p; if (LP[p][2]) KEY[LP[p][2]] = p; }
+  function count(p, raw) {
+    var c = LP[p], st; try { st = JSON.parse(raw || "null"); } catch (e) { return 0; } if (!st) return 0;
+    var n = 0, D = c[1] === "ai2" ? st.prog || {} : c[1] === "bq" || c[1] === "obj" ? st : st.done || {};
+    if (c[1] === "arr") n = (st || []).length;
+    else for (var k in D) { var v = D[k]; if (c[1] === "ai2" ? v && v.c : c[1] === "mq" ? v && v.m && v.q : c[1] === "bq" ? v && v.b && v.q : !!v) n++; }
+    return Math.min(n, N[p] || n);
+  }
+  function day(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var S; try { S = window.localStorage; } catch (e) { return; } if (!S) return;
+  var set = Storage.prototype.setItem;
+  function log(p, n) {
+    var a; try { a = JSON.parse(S.getItem(K) || "{}") || {}; } catch (e) { a = {}; }
+    var t = day(new Date()); a._since = a._since || t; a[t] = a[t] || {}; a[t][p] = (a[t][p] || 0) + n;
+    var ks = Object.keys(a).filter(function (k) { return k !== "_since"; }).sort();
+    while (ks.length > 400) delete a[ks.shift()];
+    try { set.call(S, K, JSON.stringify(a)); } catch (e) {}
+  }
+  try { if (!S.getItem(K)) set.call(S, K, JSON.stringify({ _since: day(new Date()) })); } catch (e) {}
+  Storage.prototype.setItem = function (k, v) {
+    var p = this === S && KEY[k], before = 0;
+    if (p) try { before = count(p, this.getItem(k)); } catch (e) {}
+    var r = set.apply(this, arguments);
+    if (p) try { var after = count(p, String(v)); if (after > before) log(p, after - before); } catch (e) {}
+    return r;
+  };
+})();
+</script>
+<script data-micro-prefs>
+/* .Micro shared theme and language (standard 2026-11-15). Last script of every Microlearn page.
+   When the person picks a theme or a language in any project (or in the portal), every other project and the portal
+   open with the same choice.
+   - Own domain (www.microlearn.website/<project>) and offline package (file://): pages share the browser storage,
+     key "microlearn.prefs" = { theme, lang, t }.
+   - Inside an embed (Google Sites gives every embed a random googleusercontent.com address, so storage is never shared):
+     the page talks to a hidden iframe at https://app.microlearn.website/prefs.html, which keeps the same key for all pages
+     of the site and announces changes to the pages that are open.
+   The page's own controls are used to apply a choice (theme button, language select or language menu), so each app keeps
+   its own behaviour; a language the app does not have is ignored. */
+(function () {
+  if (window.MicroPrefs) return;
+  var K = "microlearn.prefs", HUB = "https://app.microlearn.website/prefs.html";
+  var de = document.documentElement, busy = 0, lastT = 0, hub = null;
+  function theme() { var t = de.getAttribute("data-theme") || (document.body && document.body.getAttribute("data-theme")); return t === "dark" ? "dark" : "light"; }
+  function lang() { return (de.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); }
+  function head() { return document.querySelector("header") || document; }
+  function setTheme(t) {
+    if ((t !== "light" && t !== "dark") || theme() === t) return;
+    var b = head().querySelector("#themeBtn, #theme, [data-do='theme']") || document.querySelector("#themeBtn, #theme, [data-do='theme']");
+    if (b) b.click();
+  }
+  function setLang(l) {
+    if (!l || lang() === l) return;
+    var s = head().querySelector("#langSel, select#lang, .mstd-lang select, select[aria-label*='ang' i]");
+    if (s) {
+      var o = [].filter.call(s.options, function (x) { return x.value.slice(0, 2).toLowerCase() === l; })[0];
+      if (o) { s.value = o.value; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); }
+      return;
+    }
+    var b = document.querySelector('#langMenu [data-l="' + l + '"], #langMenu [data-lang="' + l + '"], [data-l="' + l + '"], [data-lang="' + l + '"]');
+    if (b) b.click();
+  }
+  function valid(v) { return v && typeof v === "object" && typeof v.t === "number"; }
+  function readLocal() { try { var v = JSON.parse(localStorage.getItem(K) || "null"); return valid(v) ? v : null; } catch (e) { return null; } }
+  function writeLocal(v) { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} }
+  function apply(v) {
+    if (!valid(v) || v.t <= lastT) return;
+    lastT = v.t; busy++;
+    try { setTheme(v.theme); setLang(v.lang); } catch (e) {}
+    setTimeout(function () { busy--; cur = { theme: theme(), lang: lang() }; }, 120);
+  }
+  // the person changed the theme or the language here: save and tell the other pages
+  var cur = { theme: theme(), lang: lang() };
+  function changed() {
+    if (busy) return;
+    var now = { theme: theme(), lang: lang() };
+    if (now.theme === cur.theme && now.lang === cur.lang) return;
+    cur = now;
+    var v = { theme: now.theme, lang: now.lang, t: Date.now() }; lastT = v.t;
+    writeLocal(v);
+    if (hub && hub.contentWindow) try { hub.contentWindow.postMessage({ mp: "set", v: v }, "*"); } catch (e) {}
+  }
+  new MutationObserver(function () { setTimeout(changed, 0); }).observe(de, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+  if (document.body) new MutationObserver(function () { setTimeout(changed, 0); }).observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+  // same storage (own domain, offline package): apply what was saved, and follow other tabs
+  apply(readLocal());
+  addEventListener("storage", function (e) { if (e.key === K) try { apply(JSON.parse(e.newValue || "null")); } catch (x) {} });
+  // inside an embed: the shared hub
+  var embedded = window.MicroRoute ? window.MicroRoute.embedded : (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
+  if (embedded && /^https?:$/.test(location.protocol) || embedded && location.protocol === "about:") {
+    addEventListener("message", function (e) {
+      var d = e.data; if (!hub || e.source !== hub.contentWindow || !d || d.mp !== "prefs") return;
+      if (valid(d.v)) { writeLocal(d.v); apply(d.v); }
+      else if (d.ready && readLocal()) try { hub.contentWindow.postMessage({ mp: "set", v: readLocal() }, "*"); } catch (x) {}
+    });
+    hub = document.createElement("iframe");
+    hub.src = HUB; hub.title = "Microlearn preferences"; hub.setAttribute("aria-hidden", "true"); hub.tabIndex = -1;
+    hub.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;border:0!important;left:-9999px!important;top:0!important;opacity:0!important;pointer-events:none!important";
+    (document.body || de).appendChild(hub);
+  }
+  window.MicroPrefs = { get: function () { return { theme: theme(), lang: lang() }; }, apply: apply };
+})();
+</script>
+</body></html>

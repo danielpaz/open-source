@@ -1,0 +1,4 @@
+fonttools==4.66.1
+Pillow==12.3.0
+# só para refazer as capturas de tela da listagem (tools/listing/shots.py):
+playwright==1.48.0

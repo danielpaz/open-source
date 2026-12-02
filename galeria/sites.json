@@ -1,0 +1,259 @@
+{
+  "site": "https://www.galer.ia.br",
+  "editor": "https://sites.google.com/d/18qlg9E6n0TGc0-eJC_8KwRc_zSdwYtSi/edit",
+  "nota": "Cada página do Google Sites tem um bloco 'Incorporar' (página inteira) com o conteúdo exato do arquivo. sha256 = hash do arquivo em UTF-8.",
+  "paginas": [
+    {
+      "arquivo": "index.html",
+      "caminho": "/",
+      "titulo_no_sites": "galer.ia.br — clássicos da sabedoria como apps interativos",
+      "sha256": "016ef9982e1628e5e8ecc8efd96276d60390cdd4f0b815f426a87f287f3fe75b"
+    },
+    {
+      "arquivo": "apps/trinta-e-dois.html",
+      "caminho": "/32",
+      "titulo_no_sites": "Trinta e Dois — os 32 caminhos da Cabala, mapa interativo",
+      "sha256": "0f09ef5ca3888da5d92fa086e01f4e27d368aceacd03b71a8c9bbaa0b2ea8837"
+    },
+    {
+      "arquivo": "apps/a-mim-mesmo.html",
+      "caminho": "/amim",
+      "titulo_no_sites": "A Mim Mesmo — Meditações de Marco Aurélio, leitura diária",
+      "sha256": "5519d99942e4fcfed4171cafb9bae925c4e892ae2fd2fa133b06c56fe8f26e29"
+    },
+    {
+      "arquivo": "apps/anjos.html",
+      "caminho": "/anjos",
+      "titulo_no_sites": "Anjos — anjo da guarda pela data de nascimento e os 72 anjos",
+      "sha256": "09cc6b6294f270c5f87944f6acb421fa297998710e8a26d027a7e857acbaaecc"
+    },
+    {
+      "arquivo": "apps/dons-e-sombras.html",
+      "caminho": "/dons",
+      "titulo_no_sites": "Dons e Sombras — mapa astral e leitura do céu de nascimento",
+      "sha256": "61443f89316509290c695e142f9564a63e3fe9071e93603ce9457b0100853b94"
+    },
+    {
+      "arquivo": "apps/eneagram.html",
+      "caminho": "/enneagram",
+      "titulo_no_sites": "Eneagrama — teste dos 9 tipos de personalidade",
+      "sha256": "b73e7a06625ec2314967d46813658b004b01f917d4803998b2c0e95e228ea893"
+    },
+    {
+      "arquivo": "apps/enoch.html",
+      "caminho": "/enoch",
+      "titulo_no_sites": "Enoch — o Livro de Enoque completo para ler online",
+      "sha256": "4e8fa08df48e248d3bd55247dddbf29e04eed90b953c9fbc4f3f0cfddd71ba2c"
+    },
+    {
+      "arquivo": "apps/gliding.html",
+      "caminho": "/gliding",
+      "titulo_no_sites": "Gliding — Transurfing de Vadim Zeland na prática diária",
+      "sha256": "765c229b7568fa181a933d8b9a7e7b6df1a6197829c1ebc82c2b29c4b5db8e28"
+    },
+    {
+      "arquivo": "apps/hashi.html",
+      "caminho": "/hashi",
+      "titulo_no_sites": "Hashi — fatura e recibo com selo criptográfico SHA-256",
+      "sha256": "5be7fad36107bc64569a0362d27a7f2b6bea200a97600f81362abb559193e687"
+    },
+    {
+      "arquivo": "apps/herbarium.html",
+      "caminho": "/herbarium",
+      "titulo_no_sites": "Herbarium — guia de fitoterapia e plantas medicinais",
+      "sha256": "c3502c1be6e8bad03d85eb7fdcb9487c14a7752c2e6599cb370823c0b8c77c50"
+    },
+    {
+      "arquivo": "apps/mindset-hill.html",
+      "caminho": "/hill",
+      "titulo_no_sites": "Mentalidade Hill — o método de Pense e Enriqueça",
+      "sha256": "89e96603c64cf10be1329d22d4380bcd90d9a87e2c4bc3054e262b0d499f7d21"
+    },
+    {
+      "arquivo": "apps/imitacao-de-cristo.html",
+      "caminho": "/imita",
+      "titulo_no_sites": "Imitação de Cristo — Tomás de Kempis, leitura diária",
+      "sha256": "481f4341e9e726f23552fad681539c10cb45963189cfcc13258797842d9573d8"
+    },
+    {
+      "arquivo": "apps/index-flow.html",
+      "caminho": "/indexflow",
+      "titulo_no_sites": "Indexflow — bancada de SEO para páginas web",
+      "sha256": "2b71f35810577a990aa95d0d0b0b6b15d37fe6b8bdffc8a04952a1299889d543"
+    },
+    {
+      "arquivo": "apps/it-works.html",
+      "caminho": "/itworks",
+      "titulo_no_sites": "It Works — o método de 1926 para realizar desejos",
+      "sha256": "85b479ff2a45f856a3018aa729af05be1924580b41fe87e0cbf800a5c655cd1a"
+    },
+    {
+      "arquivo": "apps/o-jogo-da-vida.html",
+      "caminho": "/jogodavida",
+      "titulo_no_sites": "O Jogo da Vida — as regras de Florence Scovel Shinn",
+      "sha256": "150363a83795401beab934f8d23fd4abf193e24879d4d1ea28ac96e8eb86da13"
+    },
+    {
+      "arquivo": "apps/jyotisa.html",
+      "caminho": "/jyotisa",
+      "titulo_no_sites": "Jyotiṣa — astrologia védica, mapa sideral e nakshatras",
+      "sha256": "8bb410948113828424c8bb4e253abd3f4a88b069dcd9adcb6db4e21293332da1"
+    },
+    {
+      "arquivo": "apps/kriya.html",
+      "caminho": "/kriya",
+      "titulo_no_sites": "Kriya — Autobiografia de um Iogue completa, Yogananda",
+      "sha256": "1a2a3bdba9902ab08b411986308752697cd4ca3560f109a0301c866793317097"
+    },
+    {
+      "arquivo": "apps/mahalilah.html",
+      "caminho": "/mahalilah",
+      "titulo_no_sites": "Mahalilah — o jogo védico do autoconhecimento (Leela)",
+      "sha256": "309648ccbcffe1dff6d863f717d7a4bff75a85687915b51b23950a6de4762760"
+    },
+    {
+      "arquivo": "apps/meliora.html",
+      "caminho": "/meliora",
+      "titulo_no_sites": "Meliora — método Coué de autossugestão diária",
+      "sha256": "aec63fadfdd95d050244c417fee4374b71f1b29f2351090eb4fa5c3a3f46c590"
+    },
+    {
+      "arquivo": "apps/mente-nova.html",
+      "caminho": "/mente",
+      "titulo_no_sites": "Mente Nova — prática diária de renovação da mente",
+      "sha256": "83b1c6b38dada61caaa057707879ad0000f6b9d50098ff827f6aa1a6554c945c"
+    },
+    {
+      "arquivo": "apps/microgames.html",
+      "caminho": "/microgames",
+      "titulo_no_sites": "Microgames — minijogos de uma ideia só, no navegador",
+      "sha256": "362a8f156e4a7c3a09cac6f572a7696879985d4cc9f2030796c4022323242b96"
+    },
+    {
+      "arquivo": "apps/novenario.html",
+      "caminho": "/novenario",
+      "titulo_no_sites": "Novenário — novenas completas para rezar dia a dia",
+      "sha256": "c982ad875c527e1f090f8251b2433502768aef0d3c608c8e9d3939c9bba902e7"
+    },
+    {
+      "arquivo": "apps/oitava.html",
+      "caminho": "/oitava",
+      "titulo_no_sites": "Oitava — numerologia cabalística de nomes e datas",
+      "sha256": "2c38969db99d3e228b0fe25680edb6f43a5d20ec6d89bd0ca3155ed363fe1f5a"
+    },
+    {
+      "arquivo": "apps/praia.html",
+      "caminho": "/praia",
+      "titulo_no_sites": "Praia — coleção de prompts para conversar com IA",
+      "sha256": "47e038a3d8b38a3b9c9f983463aba79a57e72f3b04c8468f7b7fc7df2df5337c"
+    },
+    {
+      "arquivo": "apps/ronin.html",
+      "caminho": "/ronin",
+      "titulo_no_sites": "Ronin — RPG solo de samurai no Japão feudal",
+      "sha256": "64502455bbc90146b37c4125f77e34c94eb1f9752dec594abe7fc2fc1c45bd19"
+    },
+    {
+      "arquivo": "apps/rosario.html",
+      "caminho": "/rosario",
+      "titulo_no_sites": "Rosário — terço guiado com os mistérios do dia",
+      "sha256": "d3724094a136c25470fd0c473eb6e5ccc8cdd8b42979ac5d815335fa8f104b1c"
+    },
+    {
+      "arquivo": "apps/santoral.html",
+      "caminho": "/santoral",
+      "titulo_no_sites": "Santoral — o santo do dia, todos os dias do ano",
+      "sha256": "d8438e3aa8816017b6ded30d31cbd42a6def11cdc0fa72ff79c75f77da34b018"
+    },
+    {
+      "arquivo": "apps/tao.html",
+      "caminho": "/tao",
+      "titulo_no_sites": "TAO — Tao Te Ching de Lao Tsé, leitura e meditação",
+      "sha256": "d4b7065284956d6b81df7bae98aa02a77441e8556394d94e79b6e8cc40228b18"
+    },
+    {
+      "arquivo": "apps/tetractsys.html",
+      "caminho": "/tetractsys",
+      "titulo_no_sites": "Tetractys — numerologia pitagórica, mapa gratuito",
+      "sha256": "642befcf817a2e1074393315076caa0f10ce3f8c9d61fed4ee3c691d18c216c7"
+    },
+    {
+      "arquivo": "apps/tonica.html",
+      "caminho": "/tonica",
+      "titulo_no_sites": "Tônica — nota contínua (drone) para cantar e meditar",
+      "sha256": "08120a2a98e01b0b54124ba3eb1adf1fb2d83ac7c4490894f5fbcc924ba70ec4"
+    },
+    {
+      "arquivo": "apps/trigono.html",
+      "caminho": "/trigono",
+      "titulo_no_sites": "Trígono — jogo de tabuleiro de triângulos e elásticos",
+      "sha256": "a45439527616f883a4d6b89041125147e34c210b7d108866cbbe2707c60ca298"
+    },
+    {
+      "arquivo": "apps/regio.html",
+      "caminho": "/regio",
+      "titulo_no_sites": "Regio — quebra-cabeça de xadrez 3×3 (The Royal Study)",
+      "sha256": "3d91fd65a5ce65f697b6508f6334339af32b746838ddf76ffb2399fb65478c19"
+    },
+    {
+      "arquivo": "apps/cartada.html",
+      "caminho": "/cartada",
+      "titulo_no_sites": "Cartada — pôquer com cartas e dados de pôquer, jogo online",
+      "sha256": "2103659142c2496171645616cdd0e009b669963aaa7f97228621e4ca893c0dfb"
+    },
+    {
+      "arquivo": "apps/imsak.html",
+      "caminho": "/imsak",
+      "titulo_no_sites": "Imsak — horários do jejum: suhoor, iftar e Ramadã",
+      "sha256": "3174334caf17b5a6de90111a14c9f2d55362a86099332f6026222502426ddd15"
+    },
+    {
+      "arquivo": "apps/specforge.html",
+      "caminho": "/specforge",
+      "titulo_no_sites": "SpecForge — gerador de constitution do GitHub Spec Kit",
+      "sha256": "4d4f821789d09944350ee1650073b185b1bc7aad19c1e1a488d2f6b4cf101894"
+    },
+    {
+      "arquivo": "apps/piqup.html",
+      "caminho": "/piqup",
+      "titulo_no_sites": "Piqup — sorteador, dados, cara ou coroa e números aleatórios",
+      "sha256": "52a959549a3d8b8830228a812a4f727a9c7d54069b68066aa17693fd4bbfe7f4"
+    },
+    {
+      "arquivo": "apps/calendarios.html",
+      "caminho": "/kalendars",
+      "titulo_no_sites": "Kalendars — conversor de calendários e festas móveis",
+      "sha256": "b4a00b77df0f4ab9be366407aab3fcc6d8250685d7e31696aeaa87d3354ada0e"
+    },
+    {
+      "arquivo": "apps/iching.html",
+      "caminho": "/iching",
+      "titulo_no_sites": "I Ching — oráculo das três moedas e os 64 hexagramas",
+      "sha256": "5e22699906285db7cf5d9f41d199a1be1625e9c505dfb1b01aeb9c01a797a7d2"
+    },
+    {
+      "arquivo": "apps/astrocat.html",
+      "caminho": "/astrocat",
+      "titulo_no_sites": "AstroCat — astrologia felina, descubra o signo do seu gato",
+      "sha256": "f0f806f1636de0525e6120159a947dffa5d7359b76d93f5ea1e420074232135b"
+    },
+    {
+      "arquivo": "apps/sifr.html",
+      "caminho": "/sifr",
+      "titulo_no_sites": "Sifr — O Homem que Calculava, de Malba Tahan, com desafios",
+      "sha256": "2e8f2eb88b66bed73cd25800941030237fcbb41c1b1acb1a5edf26d2d491aec7"
+    },
+    {
+      "arquivo": "apps/tuke.html",
+      "caminho": "/tuke",
+      "titulo_no_sites": "Tuke — histórias do fogo, jogo de plataforma guarani",
+      "sha256": "1510a69c7efcb29ab3e44f0b068c7cc507257549445ad6c22c78c9da0180e759"
+    },
+    {
+      "arquivo": "apps/saga.html",
+      "caminho": "/saga",
+      "titulo_no_sites": "A Saga do Herói — a Jornada do Herói em jogo arcade",
+      "sha256": "caebdd41af999b46a35341b6424a490b1fa6ae9546a70f549ec5f3da3bb6c8ee"
+    }
+  ]
+}

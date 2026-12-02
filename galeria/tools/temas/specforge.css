@@ -1,0 +1,5 @@
+/* SpecForge — a forja de especificações: grafite, aço e o verde-azulado do terminal, em monoespaçada de engenharia. */
+@fonte jetbrains-mono "JetBrains Mono" 400;
+@fonte jetbrains-mono "JetBrains Mono" 600;
+:root{--mono:"JetBrains Mono",ui-monospace,monospace}
+header .brand,h1,h2{font-family:var(--mono);letter-spacing:-.01em}

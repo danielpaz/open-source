@@ -1,0 +1,9 @@
+/* Kriya — Índia de Yogananda: sândalo, açafrão e o marrom dos mantos; à noite, a lamparina no ashram. */
+@fonte tiro-devanagari-hindi "Tiro Devanagari Hindi" 400;
+@fonte tiro-devanagari-hindi "Tiro Devanagari Hindi" 400 italic;
+:root{--paper:#F8EFDF;--surface:#FFF9EE;--surface2:#F0E3CB;--ink:#2B1B10;--ink2:#5E4630;--muted:#8C7258;--accent:#C25A12;--accent-soft:#F4DCC0;--deep:#6E1F2B;--rule:#E6D3B4}
+html[data-theme="dark"]{--paper:#130D09;--surface:#1D1510;--surface2:#281D16;--ink:#F1E4CF;--ink2:#CDB79A;--muted:#9A8268;--accent:#EE9440;--accent-soft:#3A2414;--deep:#E6A6A0;--rule:#33261C}
+body,.brand h1,h2.section,.card{font-family:"Tiro Devanagari Hindi",Georgia,serif}
+.brand h1{font-weight:400;font-size:20px;letter-spacing:.04em;color:var(--deep)}
+header{border-bottom:0;box-shadow:0 1px 0 var(--rule),0 3px 0 -1px var(--accent)}
+h2.section{font-weight:400;letter-spacing:.16em}

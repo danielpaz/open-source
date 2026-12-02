@@ -1,0 +1,997 @@
+[
+ {
+  "id": "web",
+  "n": 22,
+  "sym": "Wb",
+  "name": "Web.Micro",
+  "cat": "code",
+  "lessons": 20,
+  "color": [
+   "#C2410C",
+   "#FF9A62"
+  ],
+  "short": {
+   "en": "Web",
+   "pt": "Web",
+   "es": "Web"
+  },
+  "subj": {
+   "en": "HTML, CSS and JavaScript",
+   "pt": "HTML, CSS e JavaScript",
+   "es": "HTML, CSS y JavaScript"
+  },
+  "tag": {
+   "en": "Write code. See it live.",
+   "pt": "Escreva código. Veja ao vivo.",
+   "es": "Escribe código. Míralo en vivo."
+  },
+  "tool": {
+   "en": "Live editor and preview",
+   "pt": "Editor e prévia ao vivo",
+   "es": "Editor y vista previa en vivo"
+  },
+  "topics": {
+   "en": [
+    "HTML",
+    "CSS",
+    "Flexbox",
+    "JavaScript",
+    "DOM and events",
+    "fetch"
+   ],
+   "pt": [
+    "HTML",
+    "CSS",
+    "Flexbox",
+    "JavaScript",
+    "DOM e eventos",
+    "fetch"
+   ],
+   "es": [
+    "HTML",
+    "CSS",
+    "Flexbox",
+    "JavaScript",
+    "DOM y eventos",
+    "fetch"
+   ]
+  },
+  "desc": {
+   "en": "Build pages with HTML, style them with CSS and flexbox, then bring them to life with JavaScript, events and APIs, in an editor with a live preview and console.",
+   "pt": "Monte páginas com HTML, dê estilo com CSS e flexbox e dê vida com JavaScript, eventos e APIs, num editor com prévia e console ao vivo.",
+   "es": "Construye páginas con HTML, dales estilo con CSS y flexbox y dales vida con JavaScript, eventos y APIs, en un editor con vista previa y consola en vivo."
+  },
+  "task": {
+   "en": "Change one line of CSS and watch the cards rearrange themselves in the preview.",
+   "pt": "Mude uma linha de CSS e veja os cartões se reorganizarem na prévia.",
+   "es": "Cambia una línea de CSS y mira cómo las tarjetas se reorganizan en la vista previa."
+  },
+  "q": {
+   "q": {
+    "en": "Which HTML attribute gives an image its text alternative?",
+    "pt": "Qual atributo HTML dá o texto alternativo de uma imagem?",
+    "es": "¿Qué atributo HTML da el texto alternativo de una imagen?"
+   },
+   "o": [
+    [
+     "alt"
+    ],
+    [
+     "src"
+    ],
+    [
+     "title"
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "alt is read by screen readers and shown if the image fails to load.",
+    "pt": "O alt é lido por leitores de tela e aparece se a imagem não carregar.",
+    "es": "alt lo leen los lectores de pantalla y aparece si la imagen no carga."
+   }
+  }
+ },
+ {
+  "id": "ops",
+  "n": 23,
+  "sym": "Op",
+  "name": "Ops.Micro",
+  "cat": "code",
+  "lessons": 20,
+  "color": [
+   "#0E7490",
+   "#4FD1E8"
+  ],
+  "short": {
+   "en": "Ops",
+   "pt": "Ops",
+   "es": "Ops"
+  },
+  "subj": {
+   "en": "Docker, CI/CD and Kubernetes",
+   "pt": "Docker, CI/CD e Kubernetes",
+   "es": "Docker, CI/CD y Kubernetes"
+  },
+  "tag": {
+   "en": "Ship it. Keep it running.",
+   "pt": "Publique. Mantenha no ar.",
+   "es": "Despliégalo. Mantenlo en marcha."
+  },
+  "tool": {
+   "en": "Simulated terminal and cluster",
+   "pt": "Terminal e cluster simulados",
+   "es": "Terminal y clúster simulados"
+  },
+  "topics": {
+   "en": [
+    "Docker",
+    "Compose",
+    "CI/CD",
+    "Kubernetes",
+    "Rolling updates",
+    "GitOps"
+   ],
+   "pt": [
+    "Docker",
+    "Compose",
+    "CI/CD",
+    "Kubernetes",
+    "Atualização gradual",
+    "GitOps"
+   ],
+   "es": [
+    "Docker",
+    "Compose",
+    "CI/CD",
+    "Kubernetes",
+    "Actualización gradual",
+    "GitOps"
+   ]
+  },
+  "desc": {
+   "en": "Build images, run a stack with Compose, push through a CI/CD pipeline and operate a Kubernetes cluster that heals and scales itself, all in a safe simulated terminal.",
+   "pt": "Crie imagens, suba uma pilha com Compose, passe por um pipeline de CI/CD e opere um cluster Kubernetes que se recupera e escala sozinho, tudo num terminal simulado e seguro.",
+   "es": "Crea imágenes, levanta una pila con Compose, pasa por un pipeline de CI/CD y opera un clúster de Kubernetes que se repara y escala solo, todo en una terminal simulada y segura."
+  },
+  "task": {
+   "en": "Knock out a node and watch Kubernetes move its pods to the healthy machines.",
+   "pt": "Derrube um nó e veja o Kubernetes levar os pods para as máquinas saudáveis.",
+   "es": "Tumba un nodo y mira cómo Kubernetes lleva sus pods a las máquinas sanas."
+  },
+  "q": {
+   "q": {
+    "en": "Which Docker flag connects a host port to a container port?",
+    "pt": "Qual opção do Docker liga uma porta do host a uma porta do contêiner?",
+    "es": "¿Qué opción de Docker conecta un puerto del anfitrión con uno del contenedor?"
+   },
+   "o": [
+    [
+     "-p 8080:80"
+    ],
+    [
+     "-v 8080:80"
+    ],
+    [
+     "-e 8080:80"
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "-p host:container publishes the port; -v mounts volumes and -e sets variables.",
+    "pt": "-p host:contêiner publica a porta; -v monta volumes e -e define variáveis.",
+    "es": "-p anfitrión:contenedor publica el puerto; -v monta volúmenes y -e define variables."
+   }
+  }
+ },
+ {
+  "id": "ai",
+  "n": 24,
+  "sym": "Ai",
+  "name": "AI.Micro",
+  "cat": "data",
+  "lessons": 20,
+  "color": [
+   "#6D28D9",
+   "#B794F6"
+  ],
+  "short": {
+   "en": "AI",
+   "pt": "IA",
+   "es": "IA"
+  },
+  "subj": {
+   "en": "LLMs, prompts, RAG and agents",
+   "pt": "LLMs, prompts, RAG e agentes",
+   "es": "LLMs, prompts, RAG y agentes"
+  },
+  "tag": {
+   "en": "See inside the model.",
+   "pt": "Veja por dentro do modelo.",
+   "es": "Mira dentro del modelo."
+  },
+  "tool": {
+   "en": "Tiny transparent models",
+   "pt": "Modelos minúsculos e transparentes",
+   "es": "Modelos diminutos y transparentes"
+  },
+  "topics": {
+   "en": [
+    "Tokens",
+    "Temperature",
+    "Prompting",
+    "Embeddings",
+    "RAG",
+    "Agents"
+   ],
+   "pt": [
+    "Tokens",
+    "Temperatura",
+    "Prompts",
+    "Embeddings",
+    "RAG",
+    "Agentes"
+   ],
+   "es": [
+    "Tokens",
+    "Temperatura",
+    "Prompts",
+    "Embeddings",
+    "RAG",
+    "Agentes"
+   ]
+  },
+  "desc": {
+   "en": "Watch tokens, next-word probabilities and embeddings in tiny models you can poke, then build up to prompting, RAG, tool use, agents, evaluation and safe AI in production.",
+   "pt": "Veja tokens, probabilidades da próxima palavra e embeddings em modelos minúsculos que você pode mexer, e avance para prompts, RAG, ferramentas, agentes, avaliação e IA segura em produção.",
+   "es": "Mira tokens, probabilidades de la siguiente palabra y embeddings en modelos diminutos que puedes tocar, y avanza hacia prompts, RAG, herramientas, agentes, evaluación e IA segura en producción."
+  },
+  "task": {
+   "en": "Turn the temperature up and watch the model choose stranger next words.",
+   "pt": "Aumente a temperatura e veja o modelo escolher próximas palavras mais estranhas.",
+   "es": "Sube la temperatura y mira cómo el modelo elige siguientes palabras más raras."
+  },
+  "q": {
+   "q": {
+    "en": "What does RAG add to a prompt before the model answers?",
+    "pt": "O que o RAG acrescenta ao prompt antes de o modelo responder?",
+    "es": "¿Qué añade el RAG al prompt antes de que el modelo responda?"
+   },
+   "o": [
+    [
+     {
+      "en": "Relevant documents retrieved for the question",
+      "pt": "Documentos relevantes recuperados para a pergunta",
+      "es": "Documentos relevantes recuperados para la pregunta"
+     }
+    ],
+    [
+     {
+      "en": "A higher temperature",
+      "pt": "Uma temperatura mais alta",
+      "es": "Una temperatura más alta"
+     }
+    ],
+    [
+     {
+      "en": "Random examples",
+      "pt": "Exemplos aleatórios",
+      "es": "Ejemplos aleatorios"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "Retrieval-augmented generation grounds the answer in your own sources.",
+    "pt": "A geração aumentada por recuperação ancora a resposta nas suas fontes.",
+    "es": "La generación aumentada por recuperación ancla la respuesta en tus fuentes."
+   }
+  }
+ },
+ {
+  "id": "py",
+  "n": 17,
+  "sym": "Py",
+  "name": "Py.Micro",
+  "cat": "code",
+  "lessons": 20,
+  "color": [
+   "#2B5B8A",
+   "#FFD43B"
+  ],
+  "short": {
+   "en": "Python",
+   "pt": "Python",
+   "es": "Python"
+  },
+  "subj": {
+   "en": "Python programming",
+   "pt": "Programação em Python",
+   "es": "Programación en Python"
+  },
+  "tag": {
+   "en": "Your code, running.",
+   "pt": "Seu código, rodando.",
+   "es": "Tu código, en marcha."
+  },
+  "tool": {
+   "en": "Real Python 3 (CPython) in the browser",
+   "pt": "Python 3 de verdade (CPython) no navegador",
+   "es": "Python 3 real (CPython) en el navegador"
+  },
+  "topics": {
+   "en": [
+    "Variables",
+    "Decisions",
+    "Loops",
+    "Lists and dictionaries",
+    "Functions and classes"
+   ],
+   "pt": [
+    "Variáveis",
+    "Decisões",
+    "Repetição",
+    "Listas e dicionários",
+    "Funções e classes"
+   ],
+   "es": [
+    "Variables",
+    "Decisiones",
+    "Bucles",
+    "Listas y diccionarios",
+    "Funciones y clases"
+   ]
+  },
+  "desc": {
+   "en": "From print() to classes, with real Python 3 running in the page and a step-by-step view of every variable.",
+   "pt": "Do print() às classes, com Python 3 de verdade rodando na própria página e visão passo a passo de cada variável.",
+   "es": "De print() a las clases, con Python 3 real ejecutándose en la propia página y vista paso a paso de cada variable."
+  },
+  "task": {
+   "en": "Change the loop and press Run: watch each variable change line by line.",
+   "pt": "Mude o laço e aperte Rodar: veja cada variável mudar linha a linha.",
+   "es": "Cambia el bucle y pulsa Ejecutar: mira cambiar cada variable línea a línea."
+  },
+  "q": {
+   "q": {
+    "en": "What does input() always return?",
+    "pt": "O que input() sempre devolve?",
+    "es": "¿Qué devuelve siempre input()?"
+   },
+   "o": [
+    [
+     {
+      "en": "Text (a string)",
+      "pt": "Texto (uma string)",
+      "es": "Texto (un string)"
+     }
+    ],
+    [
+     {
+      "en": "A number",
+      "pt": "Um número",
+      "es": "Un número"
+     }
+    ],
+    [
+     {
+      "en": "True or False",
+      "pt": "True ou False",
+      "es": "True o False"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "Convert it with int() or float() before calculating.",
+    "pt": "Converta com int() ou float() antes de calcular.",
+    "es": "Conviértelo con int() o float() antes de calcular."
+   }
+  }
+ },
+ {
+  "id": "api",
+  "n": 25,
+  "sym": "Rq",
+  "name": "API.Micro",
+  "cat": "code",
+  "lessons": 20,
+  "color": [
+   "#15803D",
+   "#4ADE80"
+  ],
+  "short": {
+   "en": "APIs",
+   "pt": "APIs",
+   "es": "APIs"
+  },
+  "subj": {
+   "en": "Web APIs: HTTP and REST",
+   "pt": "APIs web: HTTP e REST",
+   "es": "APIs web: HTTP y REST"
+  },
+  "tag": {
+   "en": "Talk to a server.",
+   "pt": "Converse com um servidor.",
+   "es": "Habla con un servidor."
+  },
+  "tool": {
+   "en": "A live simulated API",
+   "pt": "Uma API simulada ao vivo",
+   "es": "Una API simulada en vivo"
+  },
+  "topics": {
+   "en": [
+    "HTTP",
+    "Status codes",
+    "REST and CRUD",
+    "Tokens and CORS",
+    "Webhooks"
+   ],
+   "pt": [
+    "HTTP",
+    "Códigos de status",
+    "REST e CRUD",
+    "Tokens e CORS",
+    "Webhooks"
+   ],
+   "es": [
+    "HTTP",
+    "Códigos de estado",
+    "REST y CRUD",
+    "Tokens y CORS",
+    "Webhooks"
+   ]
+  },
+  "desc": {
+   "en": "Write raw HTTP requests to a café API and read every response: status codes, JSON, REST, pagination, tokens, CORS, rate limits and webhooks.",
+   "pt": "Escreva requisições HTTP cruas para a API de um café e leia cada resposta: códigos de status, JSON, REST, paginação, tokens, CORS, limites de taxa e webhooks.",
+   "es": "Escribe peticiones HTTP en bruto a la API de un café y lee cada respuesta: códigos de estado, JSON, REST, paginación, tokens, CORS, límites de tasa y webhooks."
+  },
+  "task": {
+   "en": "Create an order, mark it ready, then delete it: watch each status code.",
+   "pt": "Crie um pedido, marque como pronto e depois apague: veja cada código de status.",
+   "es": "Crea un pedido, márcalo como listo y luego bórralo: mira cada código de estado."
+  },
+  "q": {
+   "q": {
+    "en": "Which status code means you are logged in but not allowed?",
+    "pt": "Qual código de status significa que você está logado mas sem permissão?",
+    "es": "¿Qué código de estado significa que has iniciado sesión pero no tienes permiso?"
+   },
+   "o": [
+    [
+     {
+      "en": "403 Forbidden",
+      "pt": "403 Forbidden",
+      "es": "403 Forbidden"
+     }
+    ],
+    [
+     {
+      "en": "401 Unauthorized",
+      "pt": "401 Unauthorized",
+      "es": "401 Unauthorized"
+     }
+    ],
+    [
+     {
+      "en": "404 Not Found",
+      "pt": "404 Not Found",
+      "es": "404 Not Found"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "401 asks who you are; 403 knows you and says no.",
+    "pt": "401 pergunta quem você é; 403 sabe quem você é e diz não.",
+    "es": "401 pregunta quién eres; 403 sabe quién eres y dice que no."
+   }
+  }
+ },
+ {
+  "id": "cipher",
+  "n": 26,
+  "sym": "Cy",
+  "name": "Cipher.Micro",
+  "cat": "code",
+  "lessons": 20,
+  "color": [
+   "#9F1239",
+   "#FB7185"
+  ],
+  "short": {
+   "en": "Cryptography",
+   "pt": "Criptografia",
+   "es": "Criptografía"
+  },
+  "subj": {
+   "en": "Cryptography",
+   "pt": "Criptografia",
+   "es": "Criptografía"
+  },
+  "tag": {
+   "en": "Secrets, by the numbers.",
+   "pt": "Segredos, em números.",
+   "es": "Secretos, en números."
+  },
+  "tool": {
+   "en": "A live crypto workbench",
+   "pt": "Uma bancada de criptografia ao vivo",
+   "es": "Un banco criptográfico en vivo"
+  },
+  "topics": {
+   "en": [
+    "Classical ciphers",
+    "XOR and keys",
+    "SHA-256",
+    "RSA and Diffie–Hellman",
+    "TLS"
+   ],
+   "pt": [
+    "Cifras clássicas",
+    "XOR e chaves",
+    "SHA-256",
+    "RSA e Diffie–Hellman",
+    "TLS"
+   ],
+   "es": [
+    "Cifrados clásicos",
+    "XOR y claves",
+    "SHA-256",
+    "RSA y Diffie–Hellman",
+    "TLS"
+   ]
+  },
+  "desc": {
+   "en": "From Caesar to TLS: break ciphers with frequency analysis, flip bits, hash with SHA-256, exchange keys, sign messages and read certificates.",
+   "pt": "De César ao TLS: quebre cifras com análise de frequência, inverta bits, calcule hashes SHA-256, troque chaves, assine mensagens e leia certificados.",
+   "es": "De César a TLS: rompe cifrados con análisis de frecuencias, invierte bits, calcula hashes SHA-256, intercambia claves, firma mensajes y lee certificados."
+  },
+  "task": {
+   "en": "Type a message and slide the shift: that is Caesar's cipher.",
+   "pt": "Digite uma mensagem e deslize o deslocamento: essa é a cifra de César.",
+   "es": "Escribe un mensaje y desliza el desplazamiento: ese es el cifrado César."
+  },
+  "q": {
+   "q": {
+    "en": "Which tool should a site use to store passwords?",
+    "pt": "Que ferramenta um site deve usar para guardar senhas?",
+    "es": "¿Qué herramienta debe usar un sitio para guardar contraseñas?"
+   },
+   "o": [
+    [
+     {
+      "en": "A salted, slow hash",
+      "pt": "Um hash com sal e lento",
+      "es": "Un hash con sal y lento"
+     }
+    ],
+    [
+     {
+      "en": "Caesar cipher",
+      "pt": "Cifra de César",
+      "es": "Cifrado César"
+     }
+    ],
+    [
+     {
+      "en": "Plain text",
+      "pt": "Texto puro",
+      "es": "Texto plano"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "Passwords are checked, never decrypted.",
+    "pt": "Senhas são conferidas, nunca decifradas.",
+    "es": "Las contraseñas se comprueban, nunca se descifran."
+   }
+  }
+ },
+ {
+  "id": "math",
+  "n": 27,
+  "sym": "Mx",
+  "name": "Math.Micro",
+  "cat": "data",
+  "lessons": 20,
+  "color": [
+   "#4338CA",
+   "#A5B4FC"
+  ],
+  "short": {
+   "en": "Maths",
+   "pt": "Matemática",
+   "es": "Matemáticas"
+  },
+  "subj": {
+   "en": "Mathematics",
+   "pt": "Matemática",
+   "es": "Matemáticas"
+  },
+  "tag": {
+   "en": "Maths you can move.",
+   "pt": "Matemática que se mexe.",
+   "es": "Matemáticas que se mueven."
+  },
+  "tool": {
+   "en": "Interactive figures with sliders",
+   "pt": "Figuras interativas com controles",
+   "es": "Figuras interactivas con controles"
+  },
+  "topics": {
+   "en": [
+    "Fractions and equations",
+    "Functions",
+    "Geometry and trig",
+    "Derivatives",
+    "Integrals"
+   ],
+   "pt": [
+    "Frações e equações",
+    "Funções",
+    "Geometria e trigonometria",
+    "Derivadas",
+    "Integrais"
+   ],
+   "es": [
+    "Fracciones y ecuaciones",
+    "Funciones",
+    "Geometría y trigonometría",
+    "Derivadas",
+    "Integrales"
+   ]
+  },
+  "desc": {
+   "en": "From fractions and equations to derivatives and integrals: every formula is a figure you can drag, with the numbers updating live.",
+   "pt": "De frações e equações a derivadas e integrais: cada fórmula é uma figura que você arrasta, com os números mudando ao vivo.",
+   "es": "De fracciones y ecuaciones a derivadas e integrales: cada fórmula es una figura que arrastras, con los números cambiando en vivo."
+  },
+  "task": {
+   "en": "Turn the angle: cos and sin are the point's coordinates, and the wave appears.",
+   "pt": "Gire o ângulo: cos e sin são as coordenadas do ponto, e a onda aparece.",
+   "es": "Gira el ángulo: cos y sen son las coordenadas del punto, y aparece la onda."
+  },
+  "q": {
+   "q": {
+    "en": "What is the derivative of a function at a point?",
+    "pt": "O que é a derivada de uma função num ponto?",
+    "es": "¿Qué es la derivada de una función en un punto?"
+   },
+   "o": [
+    [
+     {
+      "en": "The slope of the tangent line there",
+      "pt": "A inclinação da reta tangente ali",
+      "es": "La pendiente de la recta tangente ahí"
+     }
+    ],
+    [
+     {
+      "en": "The area under the curve",
+      "pt": "A área sob a curva",
+      "es": "El área bajo la curva"
+     }
+    ],
+    [
+     {
+      "en": "The highest value",
+      "pt": "O maior valor",
+      "es": "El mayor valor"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "The instantaneous rate of change.",
+    "pt": "A taxa de variação instantânea.",
+    "es": "La tasa de cambio instantánea."
+   }
+  }
+ },
+ {
+  "id": "career",
+  "n": 28,
+  "sym": "Cr",
+  "name": "Career.Micro",
+  "cat": "work",
+  "lessons": 20,
+  "color": [
+   "#0F766E",
+   "#5EEAD4"
+  ],
+  "short": {
+   "en": "Career",
+   "pt": "Carreira",
+   "es": "Carrera"
+  },
+  "subj": {
+   "en": "Career skills",
+   "pt": "Habilidades de carreira",
+   "es": "Habilidades profesionales"
+  },
+  "tag": {
+   "en": "Get the job. Grow in it.",
+   "pt": "Conquiste a vaga. Cresça nela.",
+   "es": "Consigue el puesto. Crece en él."
+  },
+  "tool": {
+   "en": "Practice tools and simulations",
+   "pt": "Ferramentas de prática e simulações",
+   "es": "Herramientas de práctica y simulaciones"
+  },
+  "topics": {
+   "en": [
+    "Résumé",
+    "LinkedIn",
+    "STAR interviews",
+    "Negotiation",
+    "Priorities"
+   ],
+   "pt": [
+    "Currículo",
+    "LinkedIn",
+    "Entrevistas STAR",
+    "Negociação",
+    "Prioridades"
+   ],
+   "es": [
+    "Currículum",
+    "LinkedIn",
+    "Entrevistas STAR",
+    "Negociación",
+    "Prioridades"
+   ]
+  },
+  "desc": {
+   "en": "Practise the career moves that matter: résumé lines with results, keyword matching, STAR interview answers, salary negotiation, offer comparison and clear emails.",
+   "pt": "Pratique os movimentos de carreira que importam: linhas de currículo com resultados, alinhamento às vagas, respostas STAR, negociação salarial, comparação de propostas e e-mails claros.",
+   "es": "Practica los movimientos profesionales que importan: líneas de currículum con resultados, palabras clave, respuestas STAR, negociación salarial, comparación de ofertas y correos claros."
+  },
+  "task": {
+   "en": "Tick the fixes and watch a weak résumé line become a strong one.",
+   "pt": "Marque as correções e veja uma linha fraca do currículo virar uma forte.",
+   "es": "Marca las correcciones y mira cómo una línea débil del currículum se vuelve fuerte."
+  },
+  "q": {
+   "q": {
+    "en": "In a STAR interview answer, which part should be longest?",
+    "pt": "Numa resposta STAR de entrevista, qual parte deve ser a mais longa?",
+    "es": "En una respuesta STAR de entrevista, ¿qué parte debe ser la más larga?"
+   },
+   "o": [
+    [
+     {
+      "en": "Action: what you did",
+      "pt": "Ação: o que você fez",
+      "es": "Acción: lo que hiciste"
+     }
+    ],
+    [
+     {
+      "en": "Situation",
+      "pt": "Situação",
+      "es": "Situación"
+     }
+    ],
+    [
+     {
+      "en": "Task",
+      "pt": "Tarefa",
+      "es": "Tarea"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "Interviewers evaluate your actions; end with a measurable result.",
+    "pt": "Entrevistadores avaliam suas ações; termine com um resultado mensurável.",
+    "es": "Los entrevistadores evalúan tus acciones; termina con un resultado medible."
+   }
+  }
+ },
+ {
+  "id": "agile",
+  "n": 29,
+  "sym": "Ag",
+  "name": "Agile.Micro",
+  "cat": "work",
+  "lessons": 20,
+  "color": [
+   "#B45309",
+   "#FBBF24"
+  ],
+  "short": {
+   "en": "Agile",
+   "pt": "Ágil",
+   "es": "Ágil"
+  },
+  "subj": {
+   "en": "Projects and agile",
+   "pt": "Projetos e métodos ágeis",
+   "es": "Proyectos y métodos ágiles"
+  },
+  "tag": {
+   "en": "Plan less, deliver more.",
+   "pt": "Planeje menos, entregue mais.",
+   "es": "Planifica menos, entrega más."
+  },
+  "tool": {
+   "en": "Kanban, Gantt and forecast simulators",
+   "pt": "Simuladores de Kanban, Gantt e previsão",
+   "es": "Simuladores de Kanban, Gantt y previsión"
+  },
+  "topics": {
+   "en": [
+    "Iron triangle",
+    "Critical path",
+    "Scrum",
+    "Kanban",
+    "Monte Carlo"
+   ],
+   "pt": [
+    "Triângulo de ferro",
+    "Caminho crítico",
+    "Scrum",
+    "Kanban",
+    "Monte Carlo"
+   ],
+   "es": [
+    "Triángulo de hierro",
+    "Ruta crítica",
+    "Scrum",
+    "Kanban",
+    "Monte Carlo"
+   ]
+  },
+  "desc": {
+   "en": "Run projects that deliver: iron triangle, risks, Gantt and critical path, Scrum roles and events, Kanban with WIP limits, cost of delay, planning poker and Monte Carlo forecasts.",
+   "pt": "Conduza projetos que entregam: triângulo de ferro, riscos, Gantt e caminho crítico, papéis e eventos do Scrum, Kanban com limites de WIP, custo do atraso, planning poker e previsões de Monte Carlo.",
+   "es": "Dirige proyectos que entregan: triángulo de hierro, riesgos, Gantt y ruta crítica, roles y eventos de Scrum, Kanban con límites de WIP, coste del retraso, planning poker y previsiones de Monte Carlo."
+  },
+  "task": {
+   "en": "Lower the WIP limit and watch every card finish sooner.",
+   "pt": "Baixe o limite de WIP e veja cada cartão terminar mais cedo.",
+   "es": "Baja el límite de WIP y mira cómo cada tarjeta termina antes."
+  },
+  "q": {
+   "q": {
+    "en": "A team has 12 items in progress and finishes 4 per week. Average lead time?",
+    "pt": "Um time tem 12 itens em andamento e termina 4 por semana. Tempo médio de entrega?",
+    "es": "Un equipo tiene 12 elementos en curso y termina 4 por semana. ¿Tiempo medio de entrega?"
+   },
+   "o": [
+    [
+     {
+      "en": "3 weeks",
+      "pt": "3 semanas",
+      "es": "3 semanas"
+     }
+    ],
+    [
+     {
+      "en": "48 weeks",
+      "pt": "48 semanas",
+      "es": "48 semanas"
+     }
+    ],
+    [
+     {
+      "en": "8 weeks",
+      "pt": "8 semanas",
+      "es": "8 semanas"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "Little's law: lead time = WIP ÷ throughput = 12 ÷ 4.",
+    "pt": "Lei de Little: tempo de entrega = WIP ÷ vazão = 12 ÷ 4.",
+    "es": "Ley de Little: tiempo de entrega = WIP ÷ rendimiento = 12 ÷ 4."
+   }
+  }
+ },
+ {
+  "id": "sec",
+  "n": 30,
+  "sym": "Se",
+  "name": "Sec.Micro",
+  "cat": "code",
+  "lessons": 20,
+  "color": [
+   "#B91C1C",
+   "#F87171"
+  ],
+  "short": {
+   "en": "Sec",
+   "pt": "Sec",
+   "es": "Sec"
+  },
+  "subj": {
+   "en": "Cybersecurity",
+   "pt": "Cibersegurança",
+   "es": "Ciberseguridad"
+  },
+  "tag": {
+   "en": "Think like an attacker. Defend like a pro.",
+   "pt": "Pense como atacante. Defenda como profissional.",
+   "es": "Piensa como atacante. Defiende como profesional."
+  },
+  "tool": {
+   "en": "Attack-and-defend simulators",
+   "pt": "Simuladores de ataque e defesa",
+   "es": "Simuladores de ataque y defensa"
+  },
+  "topics": {
+   "en": [
+    "Passwords and 2FA",
+    "Phishing",
+    "SQL injection",
+    "XSS",
+    "Incident response"
+   ],
+   "pt": [
+    "Senhas e 2FA",
+    "Phishing",
+    "Injeção de SQL",
+    "XSS",
+    "Resposta a incidentes"
+   ],
+   "es": [
+    "Contraseñas y 2FA",
+    "Phishing",
+    "Inyección SQL",
+    "XSS",
+    "Respuesta a incidentes"
+   ]
+  },
+  "desc": {
+   "en": "Stay safe and build safe software: password strength, 2FA and passkeys, phishing, SQL injection, XSS, session cookies, access control, privacy and LGPD, backups and incident response.",
+   "pt": "Proteja-se e construa software seguro: força de senha, 2FA e passkeys, phishing, injeção de SQL, XSS, cookies de sessão, controle de acesso, privacidade e LGPD, backups e resposta a incidentes.",
+   "es": "Protégete y construye software seguro: fuerza de contraseñas, 2FA y passkeys, phishing, inyección SQL, XSS, cookies de sesión, control de acceso, privacidad, copias de seguridad y respuesta a incidentes."
+  },
+  "task": {
+   "en": "Attack a fake login with SQL injection, then fix it with a parameterized query.",
+   "pt": "Ataque um login falso com injeção de SQL e corrija com uma consulta parametrizada.",
+   "es": "Ataca un inicio de sesión falso con inyección SQL y corrígelo con una consulta parametrizada."
+  },
+  "q": {
+   "q": {
+    "en": "What stops SQL injection best?",
+    "pt": "O que melhor impede a injeção de SQL?",
+    "es": "¿Qué evita mejor la inyección SQL?"
+   },
+   "o": [
+    [
+     {
+      "en": "Parameterized queries",
+      "pt": "Consultas parametrizadas",
+      "es": "Consultas parametrizadas"
+     }
+    ],
+    [
+     {
+      "en": "A longer password",
+      "pt": "Uma senha mais longa",
+      "es": "Una contraseña más larga"
+     }
+    ],
+    [
+     {
+      "en": "Hiding the login page",
+      "pt": "Esconder a página de login",
+      "es": "Ocultar la página de inicio de sesión"
+     }
+    ]
+   ],
+   "a": 0,
+   "x": {
+    "en": "The input is sent as data, never as part of the SQL command.",
+    "pt": "A entrada vai como dado, nunca como parte do comando SQL.",
+    "es": "La entrada se envía como dato, nunca como parte del comando SQL."
+   }
+  }
+ }
+]

@@ -1,0 +1,23 @@
+/* Enoch — manuscrito etíope e céu dos luminares: ocre, vermelho e verde das iluminuras de Ge'ez; à noite, as portas do sol e da lua. */
+@fonte spectral "Spectral" 600;
+@fonte spectral "Spectral" 300 italic;
+@fonte cardo "Cardo" 400;
+@fonte cardo "Cardo" 400 italic;
+@fonte cardo "Cardo" 700;
+:root{
+  --bg:#EEE2C8;--bg2:#E4D4B2;--card:#FAF2DF;--ink:#22180F;--ink2:#6A5841;--line:#D6C29A;
+  --gold:#A8730E;--gold2:#D49A2A;--rubric:#A8261A;--night:#1A1410;--accent:#2E5B3B;
+  --serif:"Cardo","Iowan Old Style",Georgia,serif;--display:"Spectral","Cardo",Georgia,serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0B0A12;--bg2:#08070D;--card:#15131E;--ink:#EDE3CC;--ink2:#A79E8A;--line:#2A2636;
+  --gold:#E4B24C;--gold2:#F0C870;--rubric:#E46A4E;--night:#050409;--accent:#86BF92;
+}
+header{background:linear-gradient(90deg,var(--night),#2A1A10 60%,var(--night));border-bottom:0;box-shadow:0 2px 0 var(--rubric),0 4px 0 var(--gold2),0 6px 0 var(--accent)}
+:root[data-theme="dark"] header{background:var(--night)}
+header h1,h2.tt{font-family:var(--display);font-weight:600;letter-spacing:.03em}
+header h1 small{font-family:var(--display);font-style:italic;font-weight:300;text-transform:none;letter-spacing:.03em;font-size:12.5px}
+.eyebrow{color:var(--accent)}
+:root[data-theme="dark"] main{background:radial-gradient(ellipse 60% 200px at 85% -30px,rgba(228,178,76,.14),transparent 70%) no-repeat,radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.55),transparent 60%) repeat 0 0/280px 280px,var(--bg);background-attachment:local}
+.verseday:before{height:6px;background:repeating-linear-gradient(90deg,var(--rubric) 0 14px,var(--gold2) 14px 28px,var(--accent) 28px 42px)}
+nav button[aria-current="page"]{color:var(--rubric)}

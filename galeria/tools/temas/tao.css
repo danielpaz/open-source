@@ -1,0 +1,13 @@
+/* TAO — tinta sumi sobre papel de arroz: preto de tinta, cinzas de névoa e o vermelho do selo; à noite, a pedra de tinta. */
+@fonte newsreader "Newsreader" 300;
+@fonte newsreader "Newsreader" 300 italic;
+@fonte newsreader "Newsreader" 400;
+@fonte newsreader "Newsreader" 400 italic;
+:root{--bg:#EFEBE1;--surface:#F7F4EC;--bg3:#E3DDCF;--ink:#161614;--muted:#6B675E;--seal:#B5322A;--line:#D8D1C1;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif}
+html[data-theme="dark"]{--bg:#0E0F0D;--surface:#161714;--bg3:#1F201C;--ink:#E8E3D6;--muted:#9C978B;--seal:#DE5B45;--line:#2A2B26}
+body{font-weight:300;font-size:18.5px}
+.brand h1{font-weight:300;letter-spacing:.42em}
+main{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 18a82 82 0 1 1-70 40' fill='none' stroke='%23161614' stroke-width='9' stroke-linecap='round' opacity='.06'/%3E%3C/svg%3E") no-repeat right -60px top -40px/300px 300px,var(--bg);background-attachment:local}
+html[data-theme="dark"] main{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M100 18a82 82 0 1 1-70 40' fill='none' stroke='%23E8E3D6' stroke-width='9' stroke-linecap='round' opacity='.06'/%3E%3C/svg%3E") no-repeat right -60px top -40px/300px 300px,var(--bg);background-attachment:local}
+h2,h3{font-weight:400}

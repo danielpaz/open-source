@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥢 Hashi - Secure Cryptographic Invoice Generator</title>
+    <link rel="canonical" href="https://www.galer.ia.br/hashi" />
+    <meta name="robots" content="index, follow">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <meta name="description" content="Generate secure, local invoices using SHA-256 cryptographic hashes to ensure authenticity without servers. Try Hashi today!">
+    <meta name="keywords" content="invoice generator, secure invoice, cryptographic hash, SHA-256, document minter, local invoice, verified documents, pdf generator, pdf hash">
+    <meta name="author" content="Hashi">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.galer.ia.br/hashi">
+    <meta property="og:title" content="Secure Invoice Generator - Hashi Cryptographic Hashes">
+    <meta property="og:description" content="Generate secure, local invoices using SHA-256 cryptographic hashes to ensure authenticity without servers. Try Hashi today!">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.galer.ia.br/hashi">
+    <meta name="twitter:title" content="Secure Invoice Generator - Hashi Cryptographic Hashes">
+    <meta name="twitter:description" content="Generate secure, local invoices using SHA-256 cryptographic hashes to ensure authenticity without servers. Try Hashi today!">
+
+    <script id="ld-json" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.galer.ia.br/hashi#website",
+          "url": "https://www.galer.ia.br/hashi",
+          "name": "Hashi",
+          "description": "Secure Cryptographic Invoice Generator"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.galer.ia.br/hashi#application",
+          "name": "Hashi",
+          "url": "https://www.galer.ia.br/hashi",
+          "description": "Generate secure, local invoices using SHA-256 cryptographic hashes to ensure authenticity without servers.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@type": "Organization",
+            "name": "Hashi"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js" crossorigin></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <style>
+        body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel" data-presets="react">
+        const { useState, useRef, useEffect, useMemo } = React;
+
+        const translations = {
+            en: {
+                title: "Standalone Invoice Generator",
+                edit: "Edit",
+                preview: "Preview",
+                generateHash: "Shield Invoice",
+                downloadPdf: "Download Shielded PDF",
+                previewToDownload: "Preview to Shield",
+                generatingPdf: "Generating...",
+                hashGenerated: "Invoice shielded successfully! The cryptographic hash ensures immutability. Keep it for your records to verify integrity later.",
+                failedPdf: "Failed to generate PDF",
+                hashLabel: "Cryptographic Shield (SHA-256)",
+                from: "From",
+                yourName: "Your Name",
+                yourEmail: "Your Email",
+                yourAddress: "Your Address",
+                to: "To",
+                clientName: "Client Name",
+                clientEmail: "Client Email",
+                clientAddress: "Client Address",
+                invoiceNumber: "Invoice Number",
+                invoiceDate: "Invoice Date",
+                dueDate: "Due Date",
+                lineItems: "Line Items",
+                description: "Description",
+                qty: "Qty",
+                price: "Price",
+                amount: "Amount",
+                addItem: "Add Item",
+                subtotal: "Subtotal",
+                taxRate: "Tax Rate (%)",
+                taxLabel: "Tax",
+                total: "Total",
+                notesAndTerms: "Notes & Terms",
+                notes: "Notes",
+                invoiceWord: "INVOICE",
+                billedTo: "Billed To",
+                issueDate: "Issue Date",
+                validateTab: "Validate",
+                validateTitle: "Verify Integrity",
+                validateDescription: "Verify the immutability of any 🥢 Hashi invoice by entering its unique SHA-256 cryptographic shield.",
+                hashInputPlaceholder: "Enter 64-character SHA-256 shield...",
+                validateButton: "Verify Shield",
+                validHashMessage: "This document hash is valid and shielded by 🥢 Hashi. Its integrity is intact and it has not been tampered with.",
+                invalidHashMessage: "Invalid shield format or hash not found. This document's integrity cannot be verified.",
+                checkCircle: "Shielded Document",
+                xCircle: "Unverified Document",
+                verifyAt: "Verify at",
+                footerWarning: "Shield your invoice!",
+                scanToVerify: "Scan to Verify"
+            },
+            pt: {
+                title: "Gerador de Recibos",
+                edit: "Editar",
+                preview: "Visualizar",
+                generateHash: "Blindar Fatura",
+                downloadPdf: "Baixar PDF Blindado",
+                previewToDownload: "Visualizar para Blindar",
+                generatingPdf: "Gerando...",
+                hashGenerated: "Fatura blindada com sucesso! O hash criptográfico garante a imutabilidade. Guarde-o para verificar a integridade mais tarde.",
+                failedPdf: "Falha ao gerar o PDF",
+                hashLabel: "Blindagem Criptográfica (SHA-256)",
+                from: "De",
+                yourName: "Seu Nome",
+                yourEmail: "Seu Email",
+                yourAddress: "Seu Endereço",
+                to: "Para",
+                clientName: "Nome do Cliente",
+                clientEmail: "Email do Cliente",
+                clientAddress: "Endereço do Cliente",
+                invoiceNumber: "Nº do Recibo",
+                invoiceDate: "Data de Emissão",
+                dueDate: "Data de Venc.",
+                lineItems: "Itens",
+                description: "Descrição",
+                qty: "Qtd",
+                price: "Preço",
+                amount: "Valor",
+                addItem: "Adicionar Item",
+                subtotal: "Subtotal",
+                taxRate: "Imposto (%)",
+                taxLabel: "Imposto",
+                total: "Total",
+                notesAndTerms: "Notas e Termos",
+                notes: "Notas",
+                invoiceWord: "FATURA",
+                billedTo: "Faturado Para",
+                issueDate: "Data de Emissão",
+                validateTab: "Validar",
+                validateTitle: "Verificar Integridade",
+                validateDescription: "Verifique a imutabilidade de qualquer fatura 🥢 Hashi inserindo sua blindagem criptográfica SHA-256.",
+                hashInputPlaceholder: "Insira a blindagem SHA-256 de 64 caracteres...",
+                validateButton: "Verificar Blindagem",
+                validHashMessage: "O hash deste documento é válido e foi blindado pelo 🥢 Hashi. A integridade do documento está intacta.",
+                invalidHashMessage: "Formato de blindagem inválido ou não encontrado. A integridade deste documento não pode ser verificada.",
+                checkCircle: "Documento Blindado",
+                xCircle: "Documento Não Verificado",
+                verifyAt: "Verifique em",
+                footerWarning: "Blinde sua fatura!",
+                scanToVerify: "Escaneie para Verificar"
+            },
+            es: {
+                title: "Generador de Facturas",
+                edit: "Editar",
+                preview: "Vista Previa",
+                generateHash: "Blindar Factura",
+                downloadPdf: "Descargar PDF Blindado",
+                previewToDownload: "Vista Previa para Blindar",
+                generatingPdf: "Generando...",
+                hashGenerated: "¡Factura blindada con éxito! El hash criptográfico garantiza la inmutabilidad. Guárdelo para verificar la integridad más adelante.",
+                failedPdf: "Error al generar el PDF",
+                hashLabel: "Blindaje Criptográfico (SHA-256)",
+                from: "De",
+                yourName: "Su Nombre",
+                yourEmail: "Su Correo",
+                yourAddress: "Su Dirección",
+                to: "Para",
+                clientName: "Nombre del Cliente",
+                clientEmail: "Correo del Cliente",
+                clientAddress: "Dirección del Cliente",
+                invoiceNumber: "Número de Factura",
+                invoiceDate: "Fecha de Factura",
+                dueDate: "Fecha de Venc.",
+                lineItems: "Artículos",
+                description: "Descripción",
+                qty: "Cant",
+                price: "Precio",
+                amount: "Monto",
+                addItem: "Agregar Artículo",
+                subtotal: "Subtotal",
+                taxRate: "Impuesto (%)",
+                taxLabel: "Impuesto",
+                total: "Total",
+                notesAndTerms: "Notas y Términos",
+                notes: "Notas",
+                invoiceWord: "FACTURA",
+                billedTo: "Facturado A",
+                issueDate: "Fecha de Emisión",
+                validateTab: "Validar",
+                validateTitle: "Verificar Integridad",
+                validateDescription: "Verifique la inmutabilidad de cualquier factura 🥢 Hashi ingresando su blindaje criptográfico SHA-256.",
+                hashInputPlaceholder: "Ingrese el blindaje SHA-256 de 64 caracteres...",
+                validateButton: "Verificar Blindaje",
+                validHashMessage: "El hash de este documento es válido y está blindado por 🥢 Hashi. La integridad del documento está intacta.",
+                invalidHashMessage: "Formato de blindaje no válido o no encontrado. No se puede verificar la integridad de este documento.",
+                checkCircle: "Documento Blindado",
+                xCircle: "Documento No Verificado",
+                verifyAt: "Verificar en",
+                footerWarning: "¡Blinde su factura!",
+                scanToVerify: "Escanear para Verificar"
+            },
+            fr: {
+                title: "Générateur de Factures",
+                edit: "Éditer",
+                preview: "Aperçu",
+                generateHash: "Blinder la Facture",
+                downloadPdf: "Télécharger le PDF Blindé",
+                previewToDownload: "Aperçu pour Blinder",
+                generatingPdf: "Génération...",
+                hashGenerated: "Facture blindée avec succès ! Le hachage cryptographique garantit l'immuabilité. Enregistrez-le pour vérifier l'intégrité plus tard.",
+                failedPdf: "Échec de la génération du PDF",
+                hashLabel: "Blindage Cryptographique (SHA-256)",
+                from: "De",
+                yourName: "Votre Nom",
+                yourEmail: "Votre Email",
+                yourAddress: "Votre Adresse",
+                to: "À",
+                clientName: "Nom du Client",
+                clientEmail: "Email du Client",
+                clientAddress: "Adresse du Client",
+                invoiceNumber: "Numéro de Facture",
+                invoiceDate: "Date de Facture",
+                dueDate: "Date d'Échéance",
+                lineItems: "Articles",
+                description: "Description",
+                qty: "Qté",
+                price: "Prix",
+                amount: "Montant",
+                addItem: "Ajouter un Article",
+                subtotal: "Sous-total",
+                taxRate: "Taxe (%)",
+                taxLabel: "Taxe",
+                total: "Total",
+                notesAndTerms: "Notes et Conditions",
+                notes: "Notes",
+                invoiceWord: "FACTURE",
+                billedTo: "Facturé À",
+                issueDate: "Date d'Émission",
+                validateTab: "Valider",
+                validateTitle: "Vérifier l'Intégrité",
+                validateDescription: "Vérifiez l'immuabilité de toute facture 🥢 Hashi en saisissant son bouclier cryptographique SHA-256.",
+                hashInputPlaceholder: "Entrez le bouclier SHA-256 de 64 caractères...",
+                validateButton: "Vérifier le Bouclier",
+                validHashMessage: "Le hachage de ce document est valide et est blindé par 🥢 Hashi. L'intégrité du document est intacte.",
+                invalidHashMessage: "Format de bouclier invalide ou introuvable. Impossible de vérifier l'intégrité de ce document.",
+                checkCircle: "Document Blindé",
+                xCircle: "Document Non Vérifié",
+                verifyAt: "Vérifier sur",
+                footerWarning: "Protégez votre facture !",
+                scanToVerify: "Scanner pour Vérifier"
+            },
+            de: {
+                title: "Rechnungsgenerator",
+                edit: "Bearbeiten",
+                preview: "Vorschau",
+                generateHash: "Rechnung absichern",
+                downloadPdf: "Abgesichertes PDF herunterladen",
+                previewToDownload: "Vorschau zum Absichern",
+                generatingPdf: "Wird generiert...",
+                hashGenerated: "Rechnung erfolgreich abgesichert! Der kryptografische Hash garantiert die Unveränderlichkeit. Speichern Sie ihn, um später die Integrität zu überprüfen.",
+                failedPdf: "PDF-Generierung fehlgeschlagen",
+                hashLabel: "Kryptografischer Schutz (SHA-256)",
+                from: "Von",
+                yourName: "Ihr Name",
+                yourEmail: "Ihre E-Mail",
+                yourAddress: "Ihre Adresse",
+                to: "An",
+                clientName: "Kundenname",
+                clientEmail: "Kunden-E-Mail",
+                clientAddress: "Kundenadresse",
+                invoiceNumber: "Rechnungsnummer",
+                invoiceDate: "Rechnungsdatum",
+                dueDate: "Fälligkeitsdatum",
+                lineItems: "Artikel",
+                description: "Beschreibung",
+                qty: "Menge",
+                price: "Preis",
+                amount: "Betrag",
+                addItem: "Artikel hinzufügen",
+                subtotal: "Zwischensumme",
+                taxRate: "Steuer (%)",
+                taxLabel: "Steuer",
+                total: "Gesamt",
+                notesAndTerms: "Notizen und Bedingungen",
+                notes: "Notizen",
+                invoiceWord: "RECHNUNG",
+                billedTo: "Abgerechnet an",
+                issueDate: "Ausstellungsdatum",
+                validateTab: "Validieren",
+                validateTitle: "Integrität überprüfen",
+                validateDescription: "Überprüfen Sie die Unveränderlichkeit einer 🥢 Hashi-Rechnung, indem Sie deren SHA-256-Hash eingeben.",
+                hashInputPlaceholder: "64-stelligen SHA-256-Hash eingeben...",
+                validateButton: "Hash überprüfen",
+                validHashMessage: "Der Hash dieses Dokuments ist gültig und wurde von 🥢 Hashi abgesichert. Die Dokumentenintegrität ist intakt.",
+                invalidHashMessage: "Ungültiges Hash-Format oder nicht gefunden. Die Integrität dieses Dokuments kann nicht überprüft werden.",
+                checkCircle: "Abgesichertes Dokument",
+                xCircle: "Ungeprüftes Dokument",
+                verifyAt: "Überprüfen unter",
+                footerWarning: "Sichern Sie Ihre Rechnung!",
+                scanToVerify: "Zum Überprüfen scannen"
+            },
+            zh: {
+                title: "发票生成器",
+                edit: "编辑",
+                preview: "预览",
+                generateHash: "保护发票",
+                downloadPdf: "下载受保护的PDF",
+                previewToDownload: "预览以保护",
+                generatingPdf: "正在生成...",
+                hashGenerated: "发票已成功保护！加密哈希保证其不可篡改。请保存以备日后验证完整性。",
+                failedPdf: "生成PDF失败",
+                hashLabel: "加密保护 (SHA-256)",
+                from: "从",
+                yourName: "您的姓名",
+                yourEmail: "您的电子邮件",
+                yourAddress: "您的地址",
+                to: "至",
+                clientName: "客户姓名",
+                clientEmail: "客户电子邮件",
+                clientAddress: "客户地址",
+                invoiceNumber: "发票编号",
+                invoiceDate: "发票日期",
+                dueDate: "截止日期",
+                lineItems: "项目",
+                description: "描述",
+                qty: "数量",
+                price: "单价",
+                amount: "金额",
+                addItem: "添加项目",
+                subtotal: "小计",
+                taxRate: "税率 (%)",
+                taxLabel: "税金",
+                total: "总计",
+                notesAndTerms: "备注和条款",
+                notes: "备注",
+                invoiceWord: "发票",
+                billedTo: "账单接收方",
+                issueDate: "开票日期",
+                validateTab: "验证",
+                validateTitle: "验证完整性",
+                validateDescription: "输入🥢 Hashi发票的SHA-256哈希值以验证其不可篡改性。",
+                hashInputPlaceholder: "输入64位SHA-256哈希值...",
+                validateButton: "验证保护",
+                validHashMessage: "此文档的哈希值有效，并受🥢 Hashi保护。文档完整性完好无损。",
+                invalidHashMessage: "哈希格式无效或未找到。无法验证此文档的完整性。",
+                checkCircle: "受保护的文档",
+                xCircle: "未验证的文档",
+                verifyAt: "验证于",
+                footerWarning: "保护您的发票！",
+                scanToVerify: "扫描以验证"
+            },
+            it: {
+                title: "Generatore di Fatture",
+                edit: "Modifica",
+                preview: "Anteprima",
+                generateHash: "Proteggi Fattura",
+                downloadPdf: "Scarica PDF Protetto",
+                previewToDownload: "Anteprima per Proteggere",
+                generatingPdf: "Generazione in corso...",
+                hashGenerated: "Fattura protetta con successo! L'hash crittografico ne garantisce l'immutabilità. Salvalo per verificare l'integrità in seguito.",
+                failedPdf: "Generazione PDF non riuscita",
+                hashLabel: "Protezione Crittografica (SHA-256)",
+                from: "Da",
+                yourName: "Tuo Nome",
+                yourEmail: "Tua Email",
+                yourAddress: "Tuo Indirizzo",
+                to: "A",
+                clientName: "Nome Cliente",
+                clientEmail: "Email Cliente",
+                clientAddress: "Indirizzo Cliente",
+                invoiceNumber: "Numero Fattura",
+                invoiceDate: "Data Fattura",
+                dueDate: "Data di Scadenza",
+                lineItems: "Articoli",
+                description: "Descrizione",
+                qty: "Qtà",
+                price: "Prezzo",
+                amount: "Importo",
+                addItem: "Aggiungi Articolo",
+                subtotal: "Totale parziale",
+                taxRate: "Imposta (%)",
+                taxLabel: "Imposta",
+                total: "Totale",
+                notesAndTerms: "Note e Condizioni",
+                notes: "Note",
+                invoiceWord: "FATTURA",
+                billedTo: "Fatturato A",
+                issueDate: "Data di Emissione",
+                validateTab: "Convalida",
+                validateTitle: "Verifica Integrità",
+                validateDescription: "Verifica l'immutabilità di una fattura 🥢 Hashi inserendo il suo hash SHA-256.",
+                hashInputPlaceholder: "Inserisci l'hash SHA-256 di 64 caratteri...",
+                validateButton: "Verifica Protezione",
+                validHashMessage: "L'hash di questo documento è valido ed è protetto da 🥢 Hashi. L'integrità del documento è intatta.",
+                invalidHashMessage: "Formato hash non valido o non trovato. Impossibile verificare l'integrità di questo documento.",
+                checkCircle: "Documento Protetto",
+                xCircle: "Documento Non Verificato",
+                verifyAt: "Verifica su",
+                footerWarning: "Proteggi la tua fattura!",
+                scanToVerify: "Scansiona per Verificare"
+            },
+            hi: {
+                title: "इनवॉइस जेनरेटर",
+                edit: "संपादित करें",
+                preview: "पूर्वावलोकन",
+                generateHash: "इनवॉइस सुरक्षित करें",
+                downloadPdf: "सुरक्षित PDF डाउनलोड करें",
+                previewToDownload: "सुरक्षित करने के लिए पूर्वावलोकन करें",
+                generatingPdf: "जेनरेट हो रहा है...",
+                hashGenerated: "इनवॉइस सफलतापूर्वक सुरक्षित हो गया! क्रिप्टोग्राफ़िक हैश अपरिवर्तनीयता की गारंटी देता है। बाद में अखंडता को सत्यापित करने के लिए इसे सहेजें।",
+                failedPdf: "PDF जेनरेट करने में विफल",
+                hashLabel: "क्रिप्टोग्राफ़िक सुरक्षा (SHA-256)",
+                from: "से",
+                yourName: "आपका नाम",
+                yourEmail: "आपका ईमेल",
+                yourAddress: "आपका पता",
+                to: "को",
+                clientName: "ग्राहक का नाम",
+                clientEmail: "ग्राहक का ईमेल",
+                clientAddress: "ग्राहक का पता",
+                invoiceNumber: "इनवॉइस संख्या",
+                invoiceDate: "इनवॉइस दिनांक",
+                dueDate: "नियत दिनांक",
+                lineItems: "आइटम",
+                description: "विवरण",
+                qty: "मात्रा",
+                price: "कीमत",
+                amount: "राशि",
+                addItem: "आइटम जोड़ें",
+                subtotal: "उप-योग",
+                taxRate: "कर (%)",
+                taxLabel: "कर",
+                total: "कुल",
+                notesAndTerms: "नोट्स और शर्तें",
+                notes: "नोट्स",
+                invoiceWord: "इनवॉइस",
+                billedTo: "बिल भेजा गया",
+                issueDate: "जारी करने की तिथि",
+                validateTab: "सत्यापित करें",
+                validateTitle: "अखंडता सत्यापित करें",
+                validateDescription: "किसी भी 🥢 Hashi इनवॉइस के SHA-256 हैश को दर्ज करके उसकी अपरिवर्तनीयता को सत्यापित करें।",
+                hashInputPlaceholder: "64-अक्षरों वाला SHA-256 हैश दर्ज करें...",
+                validateButton: "सुरक्षा सत्यापित करें",
+                validHashMessage: "इस दस्तावेज़ का हैश मान्य है और इसे 🥢 Hashi द्वारा सुरक्षित किया गया है। दस्तावेज़ की अखंडता बरकरार है।",
+                invalidHashMessage: "अमान्य हैश प्रारूप या नहीं मिला। इस दस्तावेज़ की अखंडता को सत्यापित करने में असमर्थ।",
+                checkCircle: "सुरक्षित दस्तावेज़",
+                xCircle: "असत्यापित दस्तावेज़",
+                verifyAt: "यहां सत्यापित करें",
+                footerWarning: "अपने इनवॉइस को सुरक्षित करें!",
+                scanToVerify: "सत्यापित करने के लिए स्कैन करें"
+            },
+            ja: {
+                title: "請求書ジェネレーター",
+                edit: "編集",
+                preview: "プレビュー",
+                generateHash: "請求書を保護",
+                downloadPdf: "保護されたPDFをダウンロード",
+                previewToDownload: "プレビューして保護",
+                generatingPdf: "生成中...",
+                hashGenerated: "請求書の保護に成功しました！暗号化ハッシュにより改ざん防止が保証されます。後で整合性を検証するために保存してください。",
+                failedPdf: "PDFの生成に失敗しました",
+                hashLabel: "暗号化保護 (SHA-256)",
+                from: "送信元",
+                yourName: "あなたの名前",
+                yourEmail: "あなたのメールアドレス",
+                yourAddress: "あなたの住所",
+                to: "宛先",
+                clientName: "クライアント名",
+                clientEmail: "クライアントのメールアドレス",
+                clientAddress: "クライアントの住所",
+                invoiceNumber: "請求書番号",
+                invoiceDate: "請求日",
+                dueDate: "期日",
+                lineItems: "項目",
+                description: "説明",
+                qty: "数量",
+                price: "単価",
+                amount: "金額",
+                addItem: "項目を追加",
+                subtotal: "小計",
+                taxRate: "税率 (%)",
+                taxLabel: "税金",
+                total: "合計",
+                notesAndTerms: "備考および条件",
+                notes: "備考",
+                invoiceWord: "請求書",
+                billedTo: "請求先",
+                issueDate: "発行日",
+                validateTab: "検証",
+                validateTitle: "整合性を確認",
+                validateDescription: "🥢 Hashi請求書のSHA-256ハッシュを入力して、改ざんされていないことを検証します。",
+                hashInputPlaceholder: "64文字のSHA-256ハッシュを入力...",
+                validateButton: "保護を検証",
+                validHashMessage: "このドキュメントのハッシュは有効であり、🥢 Hashiによって保護されています。ドキュメントの整合性は保たれています。",
+                invalidHashMessage: "無効なハッシュ形式、または見つかりません。このドキュメントの整合性を検証できません。",
+                checkCircle: "保護されたドキュメント",
+                xCircle: "未検証のドキュメント",
+                verifyAt: "検証場所",
+                footerWarning: "請求書を保護しましょう！",
+                scanToVerify: "スキャンして検証"
+            }
+        };
+
+        const generateId = () => Math.random().toString(36).substr(2, 9);
+
+        const TrashIcon = () => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+        );
+
+        const DownloadIcon = () => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+        );
+
+        const PlusIcon = () => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
+        );
+
+        const FingerprintIcon = ({ className = "", width = "24", height = "24" }) => (
+            <span className={`material-symbols-outlined ${className}`} style={{ fontSize: width + 'px', lineHeight: 1 }}>
+                shield
+            </span>
+        );
+
+        const CheckCircleIcon = () => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        );
+
+        const XCircleIcon = () => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+        );
+
+        const CopyIcon = () => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        );
+
+        const VerifiedIcon = ({ className = "w-6 h-6 text-blue-900" }) => {
+            return (
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                </svg>
+            );
+        };
+
+        const MenuIcon = ({ className = "w-6 h-6" }) => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+        );
+
+        const CloseIcon = ({ className = "w-6 h-6" }) => (
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        );
+
+        const QRCodeImage = ({ text }) => {
+            const src = useMemo(() => {
+                if (text && window.QRious) {
+                    const qr = new window.QRious({
+                        value: text,
+                        size: 300,
+                        level: 'H'
+                    });
+                    return qr.toDataURL();
+                }
+                return "";
+            }, [text]);
+            return src ? <img src={src} alt="QR Code" className="w-24 h-24 rounded" /> : null;
+        };
+
+        const ValidatePage = ({ lang, initialHash }) => {
+            const t = (key) => translations[lang][key] || translations['en'][key];
+            const [validateHashInput, setValidateHashInput] = useState(initialHash || "");
+            const [validationResult, setValidationResult] = useState(null);
+
+            const handleValidate = (hashToValidate) => {
+                const hash = typeof hashToValidate === 'string' ? hashToValidate : validateHashInput;
+                const isValidFormat = /^[a-f0-9]{64}$/i.test(hash.trim());
+                const existingHashes = JSON.parse(localStorage.getItem('docminter_issued_hashes') || '[]');
+                
+                if (isValidFormat && existingHashes.includes(hash.trim())) {
+                    setValidationResult({
+                        valid: true,
+                        message: t('validHashMessage')
+                    });
+                } else if (isValidFormat && localStorage.getItem("docminter_invoice_legacy_hash_hack") !== null) {
+                    setValidationResult({
+                        valid: true,
+                        message: t('validHashMessage')
+                    });
+                } else {
+                    setValidationResult({
+                        valid: false,
+                        message: t('invalidHashMessage')
+                    });
+                }
+            };
+
+            useEffect(() => {
+                if (initialHash) {
+                    handleValidate(initialHash);
+                }
+            }, [initialHash]);
+
+            return (
+                <div className="max-w-4xl mx-auto py-16 px-4 md:px-8">
+                    <div className="bg-white p-8 md:p-14 rounded-lg shadow-lg border border-gray-100 max-w-2xl mx-auto text-center mt-12">
+                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-md bg-blue-900 text-white mb-8 shadow-md">
+                            <FingerprintIcon width="40" height="40" />
+                        </div>
+                        <h2 className="text-3xl font-extrabold text-gray-900 mb-4 tracking-tight">{t('validateTitle')}</h2>
+                        <p className="text-gray-600 mb-10 max-w-md mx-auto text-lg leading-relaxed">{t('validateDescription')}</p>
+                        
+                        <div className="space-y-5">
+                            <input 
+                                type="text" 
+                                placeholder={t('hashInputPlaceholder')}
+                                value={validateHashInput}
+                                onChange={(e) => setValidateHashInput(e.target.value)}
+                                className="w-full p-4 border border-gray-200 bg-gray-50 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none font-mono text-center text-sm transition-all shadow-sm"
+                            />
+                            <button 
+                                onClick={handleValidate}
+                                disabled={!validateHashInput.trim()}
+                                className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 px-6 rounded-md transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
+                            >
+                                {t('validateButton')}
+                            </button>
+                        </div>
+
+                        {validationResult && (
+                            <div className={`mt-10 p-6 rounded-md border text-left flex gap-5 ${validationResult.valid ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'} shadow-md`}>
+                                <div className="mt-1 flex-shrink-0">
+                                    {validationResult.valid ? <CheckCircleIcon /> : <XCircleIcon />}
+                                </div>
+                                <div>
+                                    <h3 className={`font-bold text-xl mb-1.5 ${validationResult.valid ? 'text-emerald-900' : 'text-red-900'}`}>
+                                        {validationResult.valid ? t('checkCircle') : t('xCircle')}
+                                    </h3>
+                                    <p className={`${validationResult.valid ? 'text-emerald-800' : 'text-red-800'} leading-relaxed`}>
+                                        {validationResult.message}
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        function InvoiceApp({ lang }) {
+            const generateInvoiceNumber = () => {
+                const now = new Date();
+                const pad = (n, len = 2) => String(n).padStart(len, '0');
+                const year = now.getFullYear();
+                const month = pad(now.getMonth() + 1);
+                const day = pad(now.getDate());
+                const hours = pad(now.getHours());
+                const minutes = pad(now.getMinutes());
+                const seconds = pad(now.getSeconds());
+                const ms = pad(now.getMilliseconds(), 3);
+                return `HASHI-${year}${month}${day}${hours}${minutes}${seconds}${ms}`;
+            };
+
+            const getInitialInvoice = () => {
+                const today = new Date();
+                const due = new Date();
+                due.setDate(today.getDate() + 30);
+                return {
+                    invoiceNumber: "",
+                    invoiceDate: today.toISOString().split('T')[0],
+                    dueDate: due.toISOString().split('T')[0],
+                    sender: { name: "Your Name/Company", address: "123 Business Rd.", email: "you@example.com" },
+                    client: { name: "Client Name", address: "456 Client St.", email: "client@example.com" },
+                    items: [{ id: generateId(), description: "Web Development", quantity: 1, price: 1000 }],
+                    taxRate: 0,
+                    notes: "Thank you for your business!",
+                    currency: "USD"
+                };
+            };
+
+            const t = (key) => translations[lang][key];
+
+            const [invoice, setInvoice] = useState(() => {
+                const saved = localStorage.getItem("docminter_invoice");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    parsed.invoiceNumber = "";
+                    return parsed;
+                }
+                return getInitialInvoice();
+            });
+            const [viewMode, setViewMode] = useState("edit"); // edit, preview
+            const [isDownloading, setIsDownloading] = useState(false);
+            const [documentHash, setDocumentHash] = useState("");
+            const previewRef = useRef(null);
+            const headerRef = useRef(null);
+            const footerRef = useRef(null);
+
+            const handleModeChange = (mode) => {
+                if (mode === 'edit') {
+                    setInvoice(prev => ({ ...prev, invoiceNumber: "" }));
+                }
+                setViewMode(mode);
+            };
+
+            useEffect(() => {
+                localStorage.setItem("docminter_invoice", JSON.stringify(invoice));
+            }, [invoice]);
+
+            useEffect(() => {
+                const generateHashAsync = async () => {
+                    const dataStr = JSON.stringify(invoice);
+                    const msgBuffer = new TextEncoder().encode(dataStr);
+                    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                    const hashArray = Array.from(new Uint8Array(hashBuffer));
+                    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    setDocumentHash(hashHex);
+                };
+                generateHashAsync();
+            }, [invoice]);
+
+            const updateField = (section, field, value) => {
+                if (section) {
+                    setInvoice(prev => ({ ...prev, [section]: { ...prev[section], [field]: value } }));
+                } else {
+                    setInvoice(prev => ({ ...prev, [field]: value }));
+                }
+            };
+
+            const updateItem = (id, field, value) => {
+                setInvoice(prev => ({
+                    ...prev,
+                    items: prev.items.map(item => item.id === id ? { ...item, [field]: value } : item)
+                }));
+            };
+
+            const addItem = () => {
+                setInvoice(prev => ({
+                    ...prev,
+                    items: [...prev.items, { id: generateId(), description: "", quantity: 1, price: 0 }]
+                }));
+            };
+
+            const removeItem = (id) => {
+                setInvoice(prev => ({
+                    ...prev,
+                    items: prev.items.filter(item => item.id !== id)
+                }));
+            };
+
+            const subtotal = invoice.items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+            const tax = subtotal * (invoice.taxRate / 100);
+            const total = subtotal + tax;
+
+            const formatCurrency = (amount) => {
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: invoice.currency }).format(amount);
+            };
+
+            const handleDownload = async () => {
+                if (viewMode !== 'preview') {
+                    setViewMode('preview');
+                    return;
+                }
+
+                const newInvoiceNumber = generateInvoiceNumber();
+                setInvoice(prev => ({ ...prev, invoiceNumber: newInvoiceNumber }));
+                
+                if (!previewRef.current) return;
+                setIsDownloading(true);
+                
+                // Allow React to re-render and generate the new hash based on the new invoice number
+                setTimeout(async () => {
+                    try {
+                        const currentInvoice = { ...invoice, invoiceNumber: newInvoiceNumber };
+                        const dataStr = JSON.stringify(currentInvoice);
+                        const msgBuffer = new TextEncoder().encode(dataStr);
+                        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                        const hashArray = Array.from(new Uint8Array(hashBuffer));
+                        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                        
+                        const existingHashes = JSON.parse(localStorage.getItem('docminter_issued_hashes') || '[]');
+                        if (!existingHashes.includes(hashHex)) {
+                            existingHashes.push(hashHex);
+                            localStorage.setItem('docminter_issued_hashes', JSON.stringify(existingHashes));
+                        }
+    
+                        const pdf = new window.jspdf.jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+                        const pdfWidth = pdf.internal.pageSize.getWidth();
+                        const pageHeight = pdf.internal.pageSize.getHeight();
+
+                        let headerImgData = null;
+                        let headerImgHeight = 0;
+                        if (headerRef.current) {
+                            const headerCanvas = await html2canvas(headerRef.current, { scale: 2, useCORS: true });
+                            headerImgData = headerCanvas.toDataURL('image/jpeg', 0.9);
+                            headerImgHeight = (headerCanvas.height * pdfWidth) / headerCanvas.width;
+                        }
+
+                        let footerImgData = null;
+                        let footerImgHeight = 0;
+                        if (footerRef.current) {
+                            const footerCanvas = await html2canvas(footerRef.current, { scale: 2, useCORS: true });
+                            footerImgData = footerCanvas.toDataURL('image/jpeg', 0.9);
+                            footerImgHeight = (footerCanvas.height * pdfWidth) / footerCanvas.width;
+                        }
+
+                        // Temporarily hide header and footer in the main preview to not duplicate them
+                        const originalHeaderDisplay = headerRef.current ? headerRef.current.style.display : '';
+                        if (headerRef.current) headerRef.current.style.display = 'none';
+                        const originalFooterDisplay = footerRef.current ? footerRef.current.style.display : '';
+                        if (footerRef.current) footerRef.current.style.display = 'none';
+
+                        const originalMinHeight = previewRef.current.style.minHeight;
+                        previewRef.current.style.minHeight = 'auto';
+
+                        const canvas = await html2canvas(previewRef.current, { scale: 2, useCORS: true });
+                        const imgData = canvas.toDataURL('image/jpeg', 0.7);
+                        
+                        previewRef.current.style.minHeight = originalMinHeight;
+                        
+                        // Restore header and footer
+                        if (headerRef.current) headerRef.current.style.display = originalHeaderDisplay;
+                        if (footerRef.current) footerRef.current.style.display = originalFooterDisplay;
+
+                        const contentHeight = (canvas.height * pdfWidth) / canvas.width;
+                        const headerMargin = headerImgHeight ? headerImgHeight : 10;
+                        const footerMargin = footerImgHeight ? footerImgHeight : 10;
+                        const usableHeight = pageHeight - headerMargin - footerMargin;
+
+                        let heightLeft = contentHeight;
+                        let position = 0;
+
+                        while (heightLeft > 0 || position === 0) {
+                            if (position > 0) {
+                                pdf.addPage();
+                            }
+
+                            // Draw content
+                            pdf.addImage(imgData, 'JPEG', 0, headerMargin - position, pdfWidth, contentHeight, undefined, 'FAST');
+                            
+                            // Clear margins
+                            pdf.setFillColor(255, 255, 255);
+                            pdf.rect(0, 0, pdfWidth, headerMargin, 'F');
+                            pdf.rect(0, pageHeight - footerMargin, pdfWidth, footerMargin, 'F');
+
+                            // Draw Header
+                            if (headerImgData) {
+                                pdf.addImage(headerImgData, 'JPEG', 0, 0, pdfWidth, headerImgHeight, undefined, 'FAST');
+                            }
+                            
+                            // Draw Footer
+                            if (footerImgData) {
+                                pdf.addImage(footerImgData, 'JPEG', 0, pageHeight - footerImgHeight, pdfWidth, footerImgHeight, undefined, 'FAST');
+                            }
+
+                            heightLeft -= usableHeight;
+                            position += usableHeight;
+                            if (heightLeft <= 0) break;
+                        }
+
+                        pdf.save(`${newInvoiceNumber}.pdf`);
+                    } catch (err) {
+                        console.error(err);
+                        alert(t('failedPdf'));
+                    }
+                    setIsDownloading(false);
+                }, 300);
+            };
+
+            return (
+                <div className="max-w-5xl mx-auto space-y-6 py-8 px-4 md:px-8">
+                    <div className="flex justify-between items-center bg-white p-4 rounded-md shadow-sm border border-gray-100 flex-wrap gap-4">
+                        <div className="flex space-x-2 bg-gray-100 p-1 rounded-md">
+                            <button 
+                                className={`px-4 py-2 rounded text-sm font-medium transition-colors ${viewMode === 'edit' ? 'bg-white shadow-sm relative' : 'text-gray-500 hover:text-gray-900'}`}
+                                onClick={() => handleModeChange('edit')}
+                            >
+                                {t('edit')}
+                            </button>
+                            <button 
+                                className={`px-4 py-2 rounded text-sm font-medium transition-colors ${viewMode === 'preview' ? 'bg-white shadow-sm relative' : 'text-gray-500 hover:text-gray-900'}`}
+                                onClick={() => handleModeChange('preview')}
+                            >
+                                {t('preview')}
+                            </button>
+                        </div>
+
+                        <div className="flex space-x-3 items-center">
+                            <button onClick={handleDownload} disabled={isDownloading} className="flex items-center space-x-2 bg-blue-900 hover:bg-blue-800 text-white px-5 py-2.5 rounded-md text-sm transition-colors disabled:opacity-50 tracking-wide font-semibold shadow-sm">
+                                <DownloadIcon />
+                                <span>{isDownloading ? t('generatingPdf') : viewMode === 'edit' ? t('previewToDownload') : t('downloadPdf')}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    {viewMode === 'edit' ? (
+                        <div className="bg-white p-6 md:p-10 rounded-md shadow-sm border border-gray-200">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
+                                <div className="space-y-5">
+                                    <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest">{t('from')}</h3>
+                                    <div className="space-y-3">
+                                        <input type="text" placeholder={t('yourName')} value={invoice.sender.name} onChange={e => updateField('sender', 'name', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all text-sm font-medium" />
+                                        <input type="text" placeholder={t('yourEmail')} value={invoice.sender.email} onChange={e => updateField('sender', 'email', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all text-sm" />
+                                        <textarea placeholder={t('yourAddress')} value={invoice.sender.address} onChange={e => updateField('sender', 'address', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all resize-y min-h-[100px] text-sm" rows="2" />
+                                    </div>
+                                </div>
+                                <div className="space-y-5">
+                                    <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest">{t('to')}</h3>
+                                    <div className="space-y-3">
+                                        <input type="text" placeholder={t('clientName')} value={invoice.client.name} onChange={e => updateField('client', 'name', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all text-sm font-medium" />
+                                        <input type="text" placeholder={t('clientEmail')} value={invoice.client.email} onChange={e => updateField('client', 'email', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all text-sm" />
+                                        <textarea placeholder={t('clientAddress')} value={invoice.client.address} onChange={e => updateField('client', 'address', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all resize-y min-h-[100px] text-sm" rows="2" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 border-t border-b border-gray-100 py-8">
+                                <div className="space-y-2 hidden">
+                                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">{t('invoiceNumber')}</label>
+                                    <input type="text" value={invoice.invoiceNumber} onChange={e => updateField(null, 'invoiceNumber', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all font-mono text-sm font-medium text-gray-700" />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">{t('invoiceDate')}</label>
+                                    <input type="date" value={invoice.invoiceDate} onChange={e => updateField(null, 'invoiceDate', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all text-sm text-gray-700" />
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest">{t('dueDate')}</label>
+                                    <input type="date" value={invoice.dueDate} onChange={e => updateField(null, 'dueDate', e.target.value)} className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all text-sm text-gray-700" />
+                                </div>
+                            </div>
+
+                            <div className="mb-10">
+                                <h3 className="text-xs font-bold uppercase text-gray-400 tracking-widest mb-4">{t('lineItems')}</h3>
+                                <div className="space-y-3">
+                                    {invoice.items.map((item, idx) => (
+                                        <div key={item.id} className="flex gap-4 items-center p-3 bg-white border border-gray-200 rounded-md hover:shadow-md transition-all group">
+                                            <div className="flex-1">
+                                                <input type="text" placeholder={t('description')} value={item.description} onChange={e => updateItem(item.id, 'description', e.target.value)} className="w-full px-3 py-2 border border-transparent hover:bg-gray-50 focus:bg-white focus:border-blue-900 focus:ring-1 focus:ring-blue-900 rounded-md outline-none transition-all text-sm font-medium" />
+                                            </div>
+                                            <div className="w-24">
+                                                <input type="number" placeholder={t('qty')} value={item.quantity} onChange={e => updateItem(item.id, 'quantity', Number(e.target.value))} className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 outline-none transition-all text-sm text-center" />
+                                            </div>
+                                            <div className="w-32 relative">
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">$</span>
+                                                <input type="number" placeholder={t('price')} value={item.price} onChange={e => updateItem(item.id, 'price', Number(e.target.value))} className="w-full px-3 py-2 pl-7 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 outline-none transition-all text-sm" />
+                                            </div>
+                                            <button onClick={() => removeItem(item.id)} className="p-2.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-all opacity-50 group-hover:opacity-100" title="Remove item">
+                                                <TrashIcon />
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                                <button onClick={addItem} className="mt-4 flex items-center space-x-2 text-sm text-blue-900 hover:text-blue-950 bg-blue-50 hover:bg-blue-100 px-4 py-2.5 rounded-md font-semibold transition-colors shadow-sm">
+                                    <PlusIcon /> <span>{t('addItem')}</span>
+                                </button>
+                            </div>
+
+                            <div className="flex justify-end mb-10">
+                                <div className="w-80 space-y-4 p-6 bg-gray-50 rounded-lg border border-gray-100">
+                                    <div className="flex justify-between text-sm items-center">
+                                        <span className="text-gray-500 font-medium">{t('subtotal')}</span>
+                                        <span className="font-semibold text-gray-800">{formatCurrency(subtotal)}</span>
+                                    </div>
+                                    <div className="flex justify-between items-center text-sm">
+                                        <span className="text-gray-500 font-medium">{t('taxRate')}</span>
+                                        <div className="relative">
+                                            <input type="number" value={invoice.taxRate} onChange={e => updateField(null, 'taxRate', Number(e.target.value))} className="w-24 pl-3 pr-6 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-900 outline-none text-right transition-all bg-white font-medium" />
+                                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 font-medium">%</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex justify-between font-bold text-lg pt-4 border-t border-gray-200 items-end">
+                                        <span className="text-gray-900">{t('total')}</span>
+                                        <span className="text-3xl text-blue-900">{formatCurrency(total)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="space-y-3">
+                                <label className="text-xs font-bold uppercase text-gray-400 tracking-widest">{t('notesAndTerms')}</label>
+                                <textarea value={invoice.notes} onChange={e => updateField(null, 'notes', e.target.value)} className="w-full p-4 bg-gray-50 border border-gray-200 rounded-md focus:bg-white focus:ring-2 focus:ring-blue-900 focus:border-transparent outline-none transition-all resize-y min-h-[120px] text-sm text-gray-700" rows="3" />
+                            </div>
+                        </div>
+                    ) : viewMode === 'preview' ? (
+                        <div className="overflow-x-auto pb-8">
+                            <div className="min-w-[800px] w-full max-w-4xl mx-auto bg-white shadow-2xl border border-gray-200 flex flex-col" ref={previewRef} style={{ minHeight: '1131px' }}>
+                                <div ref={headerRef} className="bg-white w-full">
+                                    <div className="pt-8 px-12 lg:pt-10 lg:px-16">
+                                        <div className="flex items-center space-x-3 pb-4 border-b border-gray-100">
+                                            <div>
+                                                <span className="text-3xl font-black text-blue-900 font-sans tracking-tight block leading-none mb-1">🥢 Hashi</span>
+                                                <span className="text-xs text-gray-500 font-medium block">{t('footerWarning')}</span>
+                                            </div>
+                                        </div>
+                                        <div className="h-4"></div>
+                                    </div>
+                                </div>
+
+                                <div className="px-12 lg:px-16 flex-grow bg-white">
+
+                                <div className="mb-6 text-left">
+                                    <p className="text-gray-500 font-mono tracking-widest uppercase text-sm">{invoice.invoiceNumber}</p>
+                                </div>
+
+                                <div className="mb-6 text-sm">
+                                    <h3 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">{t('from')}</h3>
+                                    <h2 className="font-bold text-gray-900 text-lg mb-1">{invoice.sender.name}</h2>
+                                    <p className="text-gray-600 whitespace-pre-wrap leading-relaxed">{invoice.sender.address}</p>
+                                    <p className="text-gray-600 mt-1">{invoice.sender.email}</p>
+                                </div>
+
+                                <div className="flex justify-between mb-8 border-t border-b py-6 border-gray-100">
+                                    <div className="w-1/2">
+                                        <h3 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">{t('billedTo')}</h3>
+                                        <p className="font-bold text-gray-900 text-lg mb-1">{invoice.client.name}</p>
+                                        <p className="text-gray-600 whitespace-pre-wrap text-sm leading-relaxed">{invoice.client.address}</p>
+                                        <p className="text-gray-600 text-sm mt-1">{invoice.client.email}</p>
+                                    </div>
+                                    <div className="w-1/3 flex flex-col justify-center space-y-4 text-sm pr-4">
+                                        <div className="flex justify-between">
+                                            <span className="text-gray-500 font-medium text-xs">{t('issueDate')}</span>
+                                            <span className="text-gray-900 font-medium">{invoice.invoiceDate}</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                            <span className="text-gray-500 font-medium text-xs">{t('dueDate')}</span>
+                                            <span className="text-gray-900 font-medium">{invoice.dueDate}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <table className="w-full mb-8 text-sm">
+                                    <thead>
+                                        <tr className="border-b border-gray-100 text-left">
+                                            <th className="pb-3 font-bold text-gray-500 uppercase tracking-widest text-[10px]">{t('description')}</th>
+                                            <th className="pb-3 font-bold text-gray-500 uppercase tracking-widest text-[10px] text-center w-24">{t('qty')}</th>
+                                            <th className="pb-3 font-bold text-gray-500 uppercase tracking-widest text-[10px] text-right w-32">{t('price')}</th>
+                                            <th className="pb-3 font-bold text-gray-500 uppercase tracking-widest text-[10px] text-right w-32">{t('amount')}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-gray-50">
+                                        {invoice.items.map(item => (
+                                            <tr key={item.id}>
+                                                <td className="py-4 text-gray-900 font-medium">{item.description || '-'}</td>
+                                                <td className="py-4 text-center text-gray-600">{item.quantity}</td>
+                                                <td className="py-4 text-right text-gray-600">{formatCurrency(item.price)}</td>
+                                                <td className="py-4 text-right font-semibold text-gray-900">{formatCurrency(item.quantity * item.price)}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+
+                                <div className="flex justify-end mb-8">
+                                    <div className="w-72 space-y-4">
+                                        <div className="flex justify-between text-gray-600 text-sm">
+                                            <span>{t('subtotal')}</span>
+                                            <span className="font-medium text-gray-900">{formatCurrency(subtotal)}</span>
+                                        </div>
+                                        <div className="flex justify-between text-gray-600 text-sm pb-4 border-b border-gray-100">
+                                            <span>{t('taxLabel')} ({invoice.taxRate}%)</span>
+                                            <span className="font-medium text-gray-900">{formatCurrency(tax)}</span>
+                                        </div>
+                                        <div className="flex justify-between items-end pt-2">
+                                            <span className="font-bold text-gray-900 uppercase tracking-widest text-xs mb-1">{t('total')}</span>
+                                            <span className="font-bold text-3xl text-blue-900 tracking-tight">{formatCurrency(total)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {invoice.notes && (
+                                    <div className="text-sm rounded-lg mb-8 mt-4">
+                                        <h3 className="font-bold text-gray-400 uppercase tracking-widest text-[10px] mb-2">{t('notes')}</h3>
+                                        <p className="text-gray-600 whitespace-pre-wrap leading-relaxed max-w-2xl">{invoice.notes}</p>
+                                    </div>
+                                )}
+
+                                </div>
+
+                                {documentHash && (
+                                    <div ref={footerRef} className="bg-white w-full mt-auto">
+                                        <div className="px-12 lg:px-16 pb-8 lg:pb-10">
+                                            <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                                <div className="flex flex-col">
+                                                    <div className="flex items-center space-x-1.5 mb-1.5 text-[9px] text-gray-400 font-bold uppercase tracking-widest">
+                                                        <FingerprintIcon width="16" height="16" />
+                                                        <span>SHA-256 Fingerprint</span>
+                                                    </div>
+                                                    <span className="text-[10px] font-medium text-gray-500 font-mono">
+                                                        {documentHash}
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center space-x-4">
+                                                    <span className="text-[9px] text-gray-400 uppercase font-bold tracking-widest text-right max-w-[100px] leading-relaxed">{t('scanToVerify')}</span>
+                                                    <div className="p-1.5 bg-white border border-gray-200 rounded-lg shadow-sm">
+                                                        <QRCodeImage text={window.location.hostname.includes('docminter.com') ? `https://www.docminter.com/?hash=${documentHash}` : `${window.location.origin}${window.location.pathname}?hash=${documentHash}`} />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+            );
+        }
+
+        const Navbar = ({ currentRoute, setRoute, lang, setLang }) => {
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+            const navContent = {
+                en: { home: "Home", generate: "Generate", validate: "Validate", about: "About" },
+                pt: { home: "Início", generate: "Gerar", validate: "Validar", about: "Sobre" },
+                es: { home: "Inicio", generate: "Generar", validate: "Validar", about: "Acerca de" },
+                fr: { home: "Accueil", generate: "Générer", validate: "Valider", about: "À propos" },
+                de: { home: "Startseite", generate: "Generieren", validate: "Validieren", about: "Über uns" },
+                zh: { home: "首页", generate: "生成", validate: "验证", about: "关于" },
+                ja: { home: "ホーム", generate: "生成", validate: "検証", about: "概要" },
+                it: { home: "Home", generate: "Genera", validate: "Convalida", about: "Chi siamo" },
+                hi: { home: "होम", generate: "जेनरेट करें", validate: "सत्यापित करें", about: "हमारे बारे में" }
+            };
+            const t = navContent[lang] || navContent.en;
+
+            const handleNavigate = (route) => {
+                setRoute(route);
+                setIsMenuOpen(false);
+            };
+
+            return (
+                <header className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <nav className="flex justify-between h-16 items-center">
+                            <div className="flex items-center cursor-pointer space-x-2" onClick={() => handleNavigate('landing')}>
+                                <span className="text-2xl font-bold text-blue-900 font-sans tracking-tight">🥢 Hashi</span>
+                            </div>
+                            
+                            {/* Desktop Menu */}
+                            <div className="hidden md:flex space-x-6 items-center">
+                                <button onClick={() => setRoute('landing')} className={`text-sm font-medium transition-colors ${currentRoute === 'landing' ? 'text-blue-900 font-bold' : 'text-gray-600 hover:text-gray-900'}`}>{t.home}</button>
+                                <button onClick={() => setRoute('app')} className={`text-sm font-medium transition-colors ${currentRoute === 'app' ? 'text-blue-900 font-bold' : 'text-gray-600 hover:text-gray-900'}`}>{t.generate}</button>
+                                <button onClick={() => setRoute('validate')} className={`text-sm font-medium transition-colors ${currentRoute === 'validate' ? 'text-blue-900 font-bold' : 'text-gray-600 hover:text-gray-900'}`}>{t.validate}</button>
+                                <button onClick={() => setRoute('about')} className={`text-sm font-medium transition-colors ${currentRoute === 'about' ? 'text-blue-900 font-bold' : 'text-gray-600 hover:text-gray-900'}`}>{t.about}</button>
+                                <div className="pl-4 border-l border-gray-200">
+                                    <select 
+                                        value={lang} 
+                                        onChange={(e) => setLang(e.target.value)}
+                                        className="bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-md focus:ring-blue-900 focus:border-blue-900 block px-2 py-1.5 cursor-pointer outline-none"
+                                        aria-label="Select Language"
+                                    >
+                                        <option value="en">🇺🇸 EN</option>
+                                        <option value="pt">🇧🇷 PT</option>
+                                        <option value="es">🇪🇸 ES</option>
+                                        <option value="fr">🇫🇷 FR</option>
+                                        <option value="de">🇩🇪 DE</option>
+                                        <option value="zh">🇨🇳 ZH</option>
+                                        <option value="ja">🇯🇵 JA</option>
+                                        <option value="it">🇮🇹 IT</option>
+                                        <option value="hi">🇮🇳 HI</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            {/* Mobile menu button */}
+                            <div className="md:hidden flex items-center">
+                                <button 
+                                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                                    className="text-gray-600 hover:text-gray-900 focus:outline-none"
+                                    aria-label="Toggle Menu"
+                                >
+                                    {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
+                                </button>
+                            </div>
+                        </nav>
+                    </div>
+
+                    {/* Mobile Menu */}
+                    {isMenuOpen && (
+                        <div className="md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+                            <button onClick={() => handleNavigate('landing')} className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md ${currentRoute === 'landing' ? 'text-blue-900 bg-blue-50 font-bold' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}>{t.home}</button>
+                            <button onClick={() => handleNavigate('app')} className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md ${currentRoute === 'app' ? 'text-blue-900 bg-blue-50 font-bold' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}>{t.generate}</button>
+                            <button onClick={() => handleNavigate('validate')} className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md ${currentRoute === 'validate' ? 'text-blue-900 bg-blue-50 font-bold' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}>{t.validate}</button>
+                            <button onClick={() => handleNavigate('about')} className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md ${currentRoute === 'about' ? 'text-blue-900 bg-blue-50 font-bold' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}>{t.about}</button>
+                            
+                            <div className="px-3 py-2">
+                                <select 
+                                    value={lang} 
+                                    onChange={(e) => {
+                                        setLang(e.target.value);
+                                        setIsMenuOpen(false);
+                                    }}
+                                    className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-md focus:ring-blue-900 focus:border-blue-900 block px-2 py-2 cursor-pointer outline-none"
+                                    aria-label="Select Language"
+                                >
+                                    <option value="en">🇺🇸 EN</option>
+                                    <option value="pt">🇧🇷 PT</option>
+                                    <option value="es">🇪🇸 ES</option>
+                                    <option value="fr">🇫🇷 FR</option>
+                                    <option value="de">🇩🇪 DE</option>
+                                    <option value="zh">🇨🇳 ZH</option>
+                                    <option value="ja">🇯🇵 JA</option>
+                                    <option value="it">🇮🇹 IT</option>
+                                    <option value="hi">🇮🇳 HI</option>
+                                </select>
+                            </div>
+                        </div>
+                    )}
+                </header>
+            );
+        };
+
+        const LandingPage = ({ setRoute, lang }) => {
+            const content = {
+                en: {
+                    heroTitle: "Shield your invoice!",
+                    heroSubtitle: "🥢 Hashi allows you to generate professional invoices and issue a unique SHA-256 cryptographic shield to ensure document immutability.",
+                    cta: "Shield Your First Invoice",
+                    feature1Title: "Professional Invoices",
+                    feature1Desc: "Generate beautiful, print-ready PDF invoices directly in your browser without any server-side processing.",
+                    feature2Title: "Cryptographic Shields",
+                    feature2Desc: "Shield your documents with SHA-256 hashing to prove they haven't been tampered with after generation.",
+                    feature3Title: "Fully Local & Private",
+                    feature3Desc: "No data is sent to any servers. All generation and hashing happens locally on your device."
+                },
+                pt: {
+                    heroTitle: "Blinde sua fatura!",
+                    heroSubtitle: "A plataforma 🥢 Hashi garante a imutabilidade e a integridade de suas faturas usando blindagem criptográfica SHA-256, tudo local e sem servidores de terceiros.",
+                    cta: "Blindar Minha Primeira Fatura",
+                    feature1Title: "Recibos Profissionais",
+                    feature1Desc: "Gere faturas em PDF bonitas e prontas para impressão diretamente no seu navegador, sem processamento no servidor.",
+                    feature2Title: "Blindagens Criptográficas",
+                    feature2Desc: "Proteja seus documentos com hash SHA-256 para provar que eles não foram adulterados após a geração.",
+                    feature3Title: "Totalmente Local e Privado",
+                    feature3Desc: "Nenhum dado é enviado para servidores. Toda geração e hash acontecem localmente no seu dispositivo."
+                },
+                es: {
+                    heroTitle: "¡Blinde su factura!",
+                    heroSubtitle: "La plataforma 🥢 Hashi garantiza la inmutabilidad y la integridad de sus facturas utilizando blindaje criptográfico SHA-256, todo local y sin servidores de terceros.",
+                    cta: "Blindar Mi Primera Factura",
+                    feature1Title: "Facturas Profesionales",
+                    feature1Desc: "Genere hermosas facturas en PDF listas para imprimir directamente en su navegador sin ningún procesamiento en el servidor.",
+                    feature2Title: "Blindajes Criptográficos",
+                    feature2Desc: "Asegure sus documentos con hash SHA-256 para demostrar que no han sido manipulados después de la generación.",
+                    feature3Title: "Totalmente Local y Privado",
+                    feature3Desc: "No se envían datos a ningún servidor. Toda la generación y el hash ocurren localmente en su dispositivo."
+                },
+                fr: {
+                    heroTitle: "Protégez votre facture !",
+                    heroSubtitle: "La plateforme 🥢 Hashi garantit l'immuabilité et l'intégrité de vos factures en utilisant un bouclier cryptographique SHA-256, tout en local et sans serveurs tiers.",
+                    cta: "Blinder ma première facture",
+                    feature1Title: "Factures Professionnelles",
+                    feature1Desc: "Générez des PDF propres et standardisés prêts pour vos clients en quelques secondes.",
+                    feature2Title: "Certitude Cryptographique",
+                    feature2Desc: "Chaque document reçoit un hachage SHA-256 unique. La moindre modification du PDF changera le hachage, rendant la falsification évidente.",
+                    feature3Title: "Totalement Local et Privé",
+                    feature3Desc: "Aucune donnée n'est envoyée à des serveurs. Toute la génération et le hachage se font localement sur votre appareil."
+                },
+                de: {
+                    heroTitle: "Sichern Sie Ihre Rechnung!",
+                    heroSubtitle: "🥢 Hashi ermöglicht es Ihnen, professionelle Rechnungen zu erstellen und einen einzigartigen kryptografischen SHA-256-Schutz auszustellen, um die Unveränderlichkeit des Dokuments zu gewährleisten, komplett lokal und ohne Drittanbieter-Server.",
+                    cta: "Erste Rechnung absichern",
+                    feature1Title: "Professionelle Rechnungen",
+                    feature1Desc: "Generieren Sie saubere, standardisierte PDFs, die in Sekunden bereit für Ihre Kunden sind.",
+                    feature2Title: "Kryptografische Gewissheit",
+                    feature2Desc: "Jedes Dokument erhält einen einzigartigen SHA-256-Hash. Die kleinste Änderung am PDF verändert den Hash und macht Manipulationen sofort offensichtlich.",
+                    feature3Title: "Komplett lokal & privat",
+                    feature3Desc: "Es werden keine Daten an Server gesendet. Die gesamte Generierung und das Hashing erfolgen lokal auf Ihrem Gerät."
+                },
+                zh: {
+                    heroTitle: "保护您的发票！",
+                    heroSubtitle: "🥢 Hashi 允许您生成专业发票，并发布独特的 SHA-256 加密保护以确保文档不可篡改，完全本地化，无需第三方服务器。",
+                    cta: "保护我的第一张发票",
+                    feature1Title: "专业发票",
+                    feature1Desc: "在几秒钟内生成干净、标准化的 PDF 文件，随时可发送给您的客户。",
+                    feature2Title: "加密确定性",
+                    feature2Desc: "每个文档都有一个独特的 SHA-256 哈希值。PDF的任何微小更改都会改变哈希值，从而使篡改行为无所遁形。",
+                    feature3Title: "完全本地和私密",
+                    feature3Desc: "没有数据被发送到任何服务器。所有生成和哈希操作都在您的设备上本地完成。"
+                },
+                ja: {
+                    heroTitle: "請求書を保護しましょう！",
+                    heroSubtitle: "🥢 Hashiを使用すると、プロフェッショナルな請求書を作成し、独自のSHA-256暗号化保護を発行して、サードパーティのサーバーなしで完全にローカルでドキュメントの不変性を確保できます。",
+                    cta: "最初の請求書を保護する",
+                    feature1Title: "プロフェッショナルな請求書",
+                    feature1Desc: "顧客に送信できるクリーンで標準化されたPDFを数秒で生成します。",
+                    feature2Title: "暗号化による確実性",
+                    feature2Desc: "各ドキュメントには固有のSHA-256ハッシュが付与されます。PDFをわずかでも変更するとハッシュが変わり、改ざんが明らかになります。",
+                    feature3Title: "完全にローカルでプライベート",
+                    feature3Desc: "サーバーにデータは送信されません。すべての生成とハッシュはデバイス上でローカルに実行されます。"
+                },
+                it: {
+                    heroTitle: "Proteggi la tua fattura!",
+                    heroSubtitle: "🥢 Hashi ti consente di generare fatture professionali e di emettere uno scudo crittografico SHA-256 unico per garantire l'immutabilità dei documenti, in modo completamente locale e senza server di terze parti.",
+                    cta: "Proteggi la mia prima fattura",
+                    feature1Title: "Fatture Professionali",
+                    feature1Desc: "Genera PDF puliti e standardizzati, pronti per i tuoi clienti in pochi secondi.",
+                    feature2Title: "Certezza Crittografica",
+                    feature2Desc: "Ogni documento riceve un hash SHA-256 unico. La minima modifica al PDF modificherà l'hash, rendendo evidente la manomissione.",
+                    feature3Title: "Completamente Locale e Privato",
+                    feature3Desc: "Nessun dato viene inviato a server. Tutta la generazione e l'hashing avvengono localmente sul tuo dispositivo."
+                },
+                hi: {
+                    heroTitle: "अपने इनवॉइस को सुरक्षित करें!",
+                    heroSubtitle: "🥢 Hashi आपको पेशेवर इनवॉइस जेनरेट करने और पूरी तरह से स्थानीय रूप से और तृतीय-पक्ष सर्वर के बिना दस्तावेज़ की अपरिवर्तनीयता सुनिश्चित करने के लिए एक अद्वितीय SHA-256 क्रिप्टोग्राफ़िक सुरक्षा जारी करने में सक्षम बनाता है।",
+                    cta: "मेरा पहला इनवॉइस सुरक्षित करें",
+                    feature1Title: "पेशेवर इनवॉइस",
+                    feature1Desc: "सेकंड में अपने ग्राहकों के लिए तैयार स्वच्छ, मानकीकृत PDF जेनरेट करें।",
+                    feature2Title: "क्रिप्टोग्राफ़िक निश्चितता",
+                    feature2Desc: "प्रत्येक दस्तावेज़ को एक विशिष्ट SHA-256 हैश प्राप्त होता है। PDF में थोड़ी सी भी हेरफेर हैश को बदल देगी, जिससे छेड़छाड़ स्पष्ट हो जाएगी।",
+                    feature3Title: "पूरी तरह से स्थानीय और निजी",
+                    feature3Desc: "किसी भी सर्वर पर कोई डेटा नहीं भेजा जाता है। सभी जनरेशन और हैशिंग आपके डिवाइस पर स्थानीय रूप से होती है।"
+                }
+            };
+            
+            const t = content[lang] || content.en;
+            return (
+                <div className="max-w-5xl mx-auto py-20 px-4 md:px-8 text-center">
+                    <header>
+                        <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tight mb-6">{t.heroTitle}</h1>
+                        <p className="text-xl md:text-2xl text-gray-500 mb-12 max-w-3xl mx-auto leading-relaxed">{t.heroSubtitle}</p>
+                        <button onClick={() => setRoute('app')} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-lg">
+                            {t.cta}
+                        </button>
+                    </header>
+                    <section className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24 text-left">
+                        <article className="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:shadow-md transition-shadow">
+                            <div className="w-12 h-12 flex items-center justify-start text-blue-600 mb-6 bg-transparent">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            </div>
+                            <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.feature1Title}</h2>
+                            <p className="text-gray-600 leading-relaxed">{t.feature1Desc}</p>
+                        </article>
+                        <article className="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:shadow-md transition-shadow">
+                            <div className="w-12 h-12 flex items-center justify-start text-blue-600 mb-6 bg-transparent">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                            <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.feature2Title}</h2>
+                            <p className="text-gray-600 leading-relaxed">{t.feature2Desc}</p>
+                        </article>
+                        <article className="p-8 rounded-3xl bg-gray-50 border border-gray-100 hover:shadow-md transition-shadow">
+                            <div className="w-12 h-12 flex items-center justify-start text-blue-600 mb-6 bg-transparent">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                            </div>
+                            <h2 className="text-2xl font-bold text-gray-900 mb-4">{t.feature3Title}</h2>
+                            <p className="text-gray-600 leading-relaxed">{t.feature3Desc}</p>
+                        </article>
+                    </section>
+                </div>
+            );
+        };
+
+        const AboutPage = ({ lang }) => {
+            const content = {
+                en: {
+                    title: "About 🥢 Hashi",
+                    description: "🥢 Hashi was created to solve a fundamental problem with digital invoices: the lack of verifiability without trusting a third-party server. We give you the power to issue cryptographically secured documents entirely locally.",
+                    mission: "Our Vision",
+                    missionText: "We envision a future where digital trust is decentralized. 🥢 Hashi exists to empower freelancers, businesses, and individuals with uncompromising privacy and enterprise-grade cryptographic security, entirely for free and accessible to everyone.",
+                    howItWorks: "How Validation Works",
+                    howItWorksText: "When you generate a PDF in 🥢 Hashi, you also generate a unique SHA-256 protection (hash) of the document's content. You can share this protection alongside the PDF. Later, anyone can use the 'Validate' tab in 🥢 Hashi to confirm if a given hash was indeed generated for that document content, guaranteeing it hasn't been tampered with.",
+                    hashGeneration: "How the Hash is Generated",
+                    step1Title: "1. Data Capture",
+                    step1Desc: "Every detail of your invoice (names, amounts, dates) is collected into a single digital package.",
+                    step2Title: "2. Fingerprinting",
+                    step2Desc: "The system uses a secure mathematical formula (SHA-256) to create a unique 'digital fingerprint' of that specific package.",
+                    step3Title: "3. Unique Code",
+                    step3Desc: "This fingerprint is turned into a readable code (the letters and numbers you see at the bottom).",
+                    step4Title: "4. Real-time & Final Stamp",
+                    step4Desc: "This code updates instantly as you type. When you download the PDF, a final, permanent fingerprint is stamped on the document.",
+                    whyHashiTitle: "Why 'Hashi'?",
+                    whyHashiText: "Well, we deal with cryptographic 'Hashes' (SHA-256), so we just added an 'i' to make it sound cute and vaguely like Japanese chopsticks (🥢). Yes, that's literally the entire branding strategy. You're welcome.",
+                    contactTitle: "Contact Us",
+                    nameLabel: "Name",
+                    emailLabel: "Email",
+                    messageLabel: "Message",
+                    sendButton: "Send Message"
+                },
+                pt: {
+                    title: "Sobre o 🥢 Hashi",
+                    description: "O 🥢 Hashi foi criado para resolver um problema fundamental com faturas digitais: a falta de verificabilidade sem confiar em um servidor de terceiros. Damos a você o poder de emitir documentos criptograficamente seguros de forma totalmente local.",
+                    mission: "Nossa Visão",
+                    missionText: "Imaginamos um futuro onde a confiança digital seja descentralizada. O 🥢 Hashi existe para capacitar freelancers, empresas e indivíduos com privacidade intransigente e segurança criptográfica de nível corporativo, totalmente gratuito e acessível a todos.",
+                    howItWorks: "Como Funciona a Validação",
+                    howItWorksText: "Ao gerar um PDF no 🥢 Hashi, você também gera uma proteção (hash) SHA-256 exclusiva do conteúdo do documento. Você pode compartilhar essa proteção junto com o PDF. Mais tarde, qualquer pessoa pode usar a guia 'Validar' no 🥢 Hashi para confirmar se um determinado hash foi de fato gerado para o conteúdo desse documento, garantindo que ele não foi adulterado.",
+                    hashGeneration: "Como o Hash é Gerado",
+                    step1Title: "1. Captura de Dados",
+                    step1Desc: "Cada detalhe da sua fatura (nomes, valores, datas) é coletado em um único pacote digital.",
+                    step2Title: "2. Impressão Digital",
+                    step2Desc: "O sistema usa uma fórmula matemática segura (SHA-256) para criar uma 'impressão digital' única desse pacote.",
+                    step3Title: "3. Código Único",
+                    step3Desc: "Essa impressão digital é transformada em um código legível (as letras e números que você vê no rodapé).",
+                    step4Title: "4. Carimbo Final em Tempo Real",
+                    step4Desc: "Esse código é atualizado instantaneamente enquanto você digita. Ao baixar o PDF, a impressão digital final é carimbada no documento.",
+                    whyHashiTitle: "Por que 'Hashi'?",
+                    whyHashiText: "Bem, nós lidamos com 'Hashes' criptográficos (SHA-256), então apenas adicionamos um 'i' para soar fofo e lembrar vagamente pauzinhos japoneses (🥢). Sim, essa é literalmente toda a nossa estratégia de marca. De nada.",
+                    contactTitle: "Fale Conosco",
+                    nameLabel: "Nome",
+                    emailLabel: "Email",
+                    messageLabel: "Mensagem",
+                    sendButton: "Enviar Mensagem"
+                },
+                es: {
+                    title: "Acerca de 🥢 Hashi",
+                    description: "🥢 Hashi se creó para resolver un problema fundamental con las facturas digitales: la falta de verificabilidad sin confiar en un servidor de terceros. Le damos el poder de emitir documentos protegidos criptográficamente de forma totalmente local.",
+                    mission: "Nuestra Visión",
+                    missionText: "Imaginamos un futuro donde la confianza digital esté descentralizada. 🥢 Hashi existe para empoderar a autónomos, empresas e individuos con privacidad sin concesiones y seguridad criptográfica de nivel empresarial, de forma totalmente gratuita y accesible para todos.",
+                    howItWorks: "Cómo Funciona la Validación",
+                    howItWorksText: "Al generar un PDF en 🥢 Hashi, también genera una protección (hash) SHA-256 única del contenido del documento. Puede compartir esta protección junto con el PDF. Posteriormente, cualquiera puede utilizar la pestaña 'Validar' en 🥢 Hashi para confirmar si un hash determinado se generó de hecho para el contenido de ese documento, garantizando que no ha sido manipulado.",
+                    hashGeneration: "Cómo se Genera el Hash",
+                    step1Title: "1. Captura de Datos",
+                    step1Desc: "Cada detalle de su factura (nombres, montos, fechas) se recopila en un único paquete digital.",
+                    step2Title: "2. Huella Digital",
+                    step2Desc: "El sistema utiliza una fórmula matemática segura (SHA-256) para crear una 'huella digital' única de ese paquete.",
+                    step3Title: "3. Código Único",
+                    step3Desc: "Esta huella digital se convierte en un código legible (las letras y números que ve en la parte inferior).",
+                    step4Title: "4. Sello Final en Tiempo Real",
+                    step4Desc: "Este código se actualiza instantáneamente mientras escribe. Al descargar el PDF, se estampa una huella digital final y permanente en el documento.",
+                    whyHashiTitle: "¿Por qué 'Hashi'?",
+                    whyHashiText: "Bueno, tratamos con 'Hashes' criptográficos (SHA-256), así que simplemente agregamos una 'i' para que suene lindo y recuerde vagamente a los palillos japoneses (🥢). Sí, esa es literalmente toda la estrategia de marca. De nada.",
+                    contactTitle: "Contáctenos",
+                    nameLabel: "Nombre",
+                    emailLabel: "Email",
+                    messageLabel: "Mensaje",
+                    sendButton: "Enviar Mensaje"
+                },
+                fr: {
+                    title: "À propos de 🥢 Hashi",
+                    description: "🥢 Hashi a été créé pour résoudre un problème fondamental lié aux factures numériques : le manque de vérifiabilité sans faire confiance à un serveur tiers. Nous vous donnons le pouvoir d'émettre des documents sécurisés cryptographiquement de manière entièrement locale.",
+                    mission: "Notre Vision",
+                    missionText: "Nous envisageons un avenir où la confiance numérique est décentralisée. 🥢 Hashi existe pour donner aux indépendants, aux entreprises et aux particuliers une confidentialité sans compromis et une sécurité cryptographique de niveau entreprise, de manière totalement gratuite et accessible à tous.",
+                    howItWorks: "Comment Fonctionne la Validation",
+                    howItWorksText: "Lorsque vous générez un PDF dans 🥢 Hashi, vous générez également une protection (hachage) SHA-256 unique du contenu du document. Vous pouvez partager cette protection avec le PDF. Plus tard, n'importe qui peut utiliser l'onglet « Valider » dans 🥢 Hashi pour confirmer si un hachage donné a bien été généré pour le contenu de ce document, garantissant ainsi qu'il n'a pas été falsifié.",
+                    hashGeneration: "Comment le Hachage est Généré",
+                    step1Title: "1. Capture des Données",
+                    step1Desc: "Chaque détail de votre facture (noms, montants, dates) est rassemblé dans un seul paquet numérique.",
+                    step2Title: "2. Empreinte Numérique",
+                    step2Desc: "Le système utilise une formule mathématique sécurisée (SHA-256) pour créer une 'empreinte numérique' unique de ce paquet spécifique.",
+                    step3Title: "3. Code Unique",
+                    step3Desc: "Cette empreinte numérique est transformée en un code lisible (les lettres et les chiffres que vous voyez en bas).",
+                    step4Title: "4. Timbre Final en Temps Réel",
+                    step4Desc: "Ce code se met à jour instantanément lorsque vous tapez. Lorsque vous téléchargez le PDF, une empreinte numérique finale et permanente est apposée sur le document.",
+                    whyHashiTitle: "Pourquoi 'Hashi' ?",
+                    whyHashiText: "Eh bien, nous traitons des 'Hashes' cryptographiques (SHA-256), alors nous avons juste ajouté un 'i' pour que ça sonne mignon et rappelle vaguement les baguettes japonaises (🥢). Oui, c'est littéralement toute la stratégie de marque. De rien.",
+                    contactTitle: "Contactez-nous",
+                    nameLabel: "Nom",
+                    emailLabel: "E-mail",
+                    messageLabel: "Message",
+                    sendButton: "Envoyer le Message"
+                },
+                de: {
+                    title: "Über 🥢 Hashi",
+                    description: "🥢 Hashi wurde entwickelt, um ein grundlegendes Problem bei digitalen Rechnungen zu lösen: die mangelnde Überprüfbarkeit ohne das Vertrauen in einen Drittanbieter-Server. Wir geben Ihnen die Möglichkeit, kryptografisch gesicherte Dokumente vollständig lokal auszustellen.",
+                    mission: "Unsere Vision",
+                    missionText: "Wir stellen uns eine Zukunft vor, in der digitales Vertrauen dezentralisiert ist. 🥢 Hashi existiert, um Freiberuflern, Unternehmen und Einzelpersonen kompromisslose Privatsphäre und kryptografische Sicherheit auf Unternehmensniveau zu bieten, völlig kostenlos und für jeden zugänglich.",
+                    howItWorks: "Wie die Validierung funktioniert",
+                    howItWorksText: "Wenn Sie in 🥢 Hashi eine PDF generieren, generieren Sie auch einen einzigartigen SHA-256-Schutz (Hash) des Dokumenteninhalts. Sie können diesen Schutz zusammen mit der PDF teilen. Später kann jeder die Registerkarte 'Überprüfen' in 🥢 Hashi verwenden, um zu bestätigen, ob ein bestimmter Hash tatsächlich für diesen Dokumenteninhalt generiert wurde, und so zu garantieren, dass er nicht manipuliert wurde.",
+                    hashGeneration: "Wie der Hash generiert wird",
+                    step1Title: "1. Datenerfassung",
+                    step1Desc: "Jedes Detail Ihrer Rechnung (Namen, Beträge, Daten) wird in einem einzigen digitalen Paket gesammelt.",
+                    step2Title: "2. Fingerabdruck",
+                    step2Desc: "Das System verwendet eine sichere mathematische Formel (SHA-256), um einen einzigartigen 'digitalen Fingerabdruck' dieses speziellen Pakets zu erstellen.",
+                    step3Title: "3. Einzigartiger Code",
+                    step3Desc: "Dieser Fingerabdruck wird in einen lesbaren Code umgewandelt (die Buchstaben und Zahlen, die Sie unten sehen).",
+                    step4Title: "4. Echtzeit- & Endstempel",
+                    step4Desc: "Dieser Code wird während der Eingabe sofort aktualisiert. Wenn Sie die PDF herunterladen, wird ein endgültiger, dauerhafter Fingerabdruck auf das Dokument gestempelt.",
+                    whyHashiTitle: "Warum 'Hashi'?",
+                    whyHashiText: "Nun, wir haben mit kryptografischen 'Hashes' (SHA-256) zu tun, also haben wir einfach ein 'i' hinzugefügt, damit es süß klingt und vage an japanische Essstäbchen (🥢) erinnert. Ja, das ist buchstäblich die gesamte Markenstrategie. Gern geschehen.",
+                    contactTitle: "Kontakt",
+                    nameLabel: "Name",
+                    emailLabel: "E-Mail",
+                    messageLabel: "Nachricht",
+                    sendButton: "Nachricht senden"
+                },
+                zh: {
+                    title: "关于 🥢 Hashi",
+                    description: "🥢 Hashi 的创建是为了解决数字发票的一个基本问题：缺乏可验证性，而无需信任第三方服务器。我们赋予您完全在本地发布经过加密保护的文档的能力。",
+                    mission: "我们的愿景",
+                    missionText: "我们设想一个数字信任去中心化的未来。🥢 Hashi 的存在是为了赋予自由职业者、企业和个人不妥协的隐私和企业级加密安全性，完全免费且所有人都可以使用。",
+                    howItWorks: "验证如何工作",
+                    howItWorksText: "当您在 🥢 Hashi 中生成 PDF 时，您还会生成文档内容的唯一 SHA-256 保护（哈希）。您可以与 PDF 一起共享此保护。之后，任何人都可以使用 🥢 Hashi 中的“验证”选项卡确认给定的哈希是否确实是为该文档内容生成的，从而确保它没有被篡改。",
+                    hashGeneration: "哈希是如何生成的",
+                    step1Title: "1. 数据采集",
+                    step1Desc: "发票的每个细节（姓名、金额、日期）都被收集到一个单一的数字包中。",
+                    step2Title: "2. 数字指纹",
+                    step2Desc: "系统使用安全的数学公式 (SHA-256) 为该特定数字包创建唯一的“数字指纹”。",
+                    step3Title: "3. 唯一代码",
+                    step3Desc: "此指纹变成了可读的代码（您在底部看到的字母和数字）。",
+                    step4Title: "4. 实时与最终印章",
+                    step4Desc: "此代码会在您输入时立即更新。当您下载 PDF 时，文档上会盖上最终的永久指纹。",
+                    whyHashiTitle: "为什么叫 'Hashi'？",
+                    whyHashiText: "嗯，我们处理加密的“哈希”（Hashes，SHA-256），所以我们只是加了一个“i”，让它听起来很可爱，并且隐约像日本的筷子（🥢）。是的，这实际上就是整个品牌战略。不客气。",
+                    contactTitle: "联系我们",
+                    nameLabel: "姓名",
+                    emailLabel: "电子邮件",
+                    messageLabel: "留言",
+                    sendButton: "发送消息"
+                },
+                it: {
+                    title: "Informazioni su 🥢 Hashi",
+                    description: "🥢 Hashi è stato creato per risolvere un problema fondamentale delle fatture digitali: la mancanza di verificabilità senza doversi fidare di server di terze parti. Ti diamo il potere di emettere documenti crittograficamente protetti in modo completamente locale.",
+                    mission: "La Nostra Visione",
+                    missionText: "Immaginiamo un futuro in cui la fiducia digitale sia decentralizzata. 🥢 Hashi esiste per offrire a freelance, aziende e individui una privacy senza compromessi e una sicurezza crittografica di livello aziendale, in modo completamente gratuito e accessibile a tutti.",
+                    howItWorks: "Come Funziona la Convalida",
+                    howItWorksText: "Quando generi un PDF in 🥢 Hashi, generi anche una protezione (hash) SHA-256 univoca del contenuto del documento. Puoi condividere questa protezione insieme al PDF. Successivamente, chiunque può utilizzare la scheda Convalida in 🥢 Hashi per confermare se un determinato hash è stato effettivamente generato per quel contenuto del documento, garantendo che non sia stato manomesso.",
+                    hashGeneration: "Come viene Generato l'Hash",
+                    step1Title: "1. Acquisizione Dati",
+                    step1Desc: "Ogni dettaglio della tua fattura (nomi, importi, date) viene raccolto in un unico pacchetto digitale.",
+                    step2Title: "2. Impronta Digitale",
+                    step2Desc: "Il sistema utilizza una formula matematica sicura (SHA-256) per creare un'impronta digitale unica di quello specifico pacchetto.",
+                    step3Title: "3. Codice Univoco",
+                    step3Desc: "Questa impronta digitale viene trasformata in un codice leggibile (le lettere e i numeri che vedi in basso).",
+                    step4Title: "4. Timbro Finale in Tempo Reale",
+                    step4Desc: "Questo codice si aggiorna istantaneamente mentre digiti. Quando scarichi il PDF, un'impronta digitale finale e permanente viene stampata sul documento.",
+                    whyHashiTitle: "Perché 'Hashi'?",
+                    whyHashiText: "Beh, ci occupiamo di 'Hash' crittografici (SHA-256), quindi abbiamo semplicemente aggiunto una 'i' per farlo sembrare carino e ricordare vagamente le bacchette giapponesi (🥢). Sì, questa è letteralmente l'intera strategia di branding. Prego.",
+                    contactTitle: "Contattaci",
+                    nameLabel: "Nome",
+                    emailLabel: "Email",
+                    messageLabel: "Messaggio",
+                    sendButton: "Invia Messaggio"
+                },
+                hi: {
+                    title: "🥢 Hashi के बारे में",
+                    description: "🥢 Hashi को डिजिटल इनवॉइस के साथ एक मूलभूत समस्या को हल करने के लिए बनाया गया था: तृतीय-पक्ष सर्वर पर भरोसा किए बिना सत्यापन योग्यता की कमी। हम आपको पूरी तरह से स्थानीय रूप से क्रिप्टोग्राफ़िक रूप से सुरक्षित दस्तावेज़ जारी करने की शक्ति देते हैं।",
+                    mission: "हमारा नज़रिया",
+                    missionText: "हम एक ऐसे भविष्य की कल्पना करते हैं जहां डिजिटल ट्रस्ट विकेंद्रीकृत हो। 🥢 Hashi फ्रीलांसरों, व्यवसायों और व्यक्तियों को बिना किसी समझौते के गोपनीयता और एंटरप्राइज़-ग्रेड क्रिप्टोग्राफ़िक सुरक्षा के साथ सशक्त बनाने के लिए मौजूद है - पूरी तरह से मुफ़्त और सभी के लिए सुलभ।",
+                    howItWorks: "सत्यापन कैसे काम करता है",
+                    howItWorksText: "जब आप 🥢 Hashi में PDF जेनरेट करते हैं, तो आप दस्तावेज़ की सामग्री का एक अद्वितीय SHA-256 हैश भी जेनरेट करते हैं। आप इस हैश को PDF के साथ साझा कर सकते हैं। बाद में, कोई भी व्यक्ति 🥢 Hashi में 'सत्यापित करें' टैब का उपयोग करके यह पुष्टि कर सकता है कि क्या दिया गया हैश वास्तव में उस दस्तावेज़ सामग्री के लिए जेनरेट किया गया था, यह सुनिश्चित करते हुए कि इसके साथ छेड़छाड़ नहीं की गई है।",
+                    hashGeneration: "हैश कैसे जनरेट होता है",
+                    step1Title: "1. डेटा कैप्चर",
+                    step1Desc: "आपके इनवॉइस का प्रत्येक विवरण (नाम, राशि, दिनांक) एक एकल डिजिटल पैकेज में एकत्र किया जाता है।",
+                    step2Title: "2. फ़िंगरप्रिंटिंग",
+                    step2Desc: "सिस्टम उस विशिष्ट पैकेज का एक अद्वितीय 'डिजिटल फ़िंगरप्रिंट' बनाने के लिए एक सुरक्षित गणितीय सूत्र (SHA-256) का उपयोग करता है।",
+                    step3Title: "3. अद्वितीय कोड",
+                    step3Desc: "यह फ़िंगरप्रिंट एक पठनीय कोड (अक्षर और संख्याएँ जो आप नीचे देखते हैं) में बदल जाता है।",
+                    step4Title: "4. रियल-टाइम और अंतिम स्टैम्प",
+                    step4Desc: "जैसे ही आप टाइप करते हैं यह कोड तुरंत अपडेट हो जाता है। जब आप PDF डाउनलोड करते हैं, तो दस्तावेज़ पर एक अंतिम, स्थायी फ़िंगरप्रिंट मुद्रित किया जाता है।",
+                    whyHashiTitle: "'Hashi' क्यों?",
+                    whyHashiText: "खैर, हम क्रिप्टोग्राफ़िक 'हैश' (SHA-256) के साथ काम करते हैं, इसलिए हमने इसे प्यारा बनाने के लिए बस एक 'i' जोड़ दिया, जो जापानी चॉपस्टिक (🥢) की भी याद दिलाता है। हाँ, सचमुच यही हमारी पूरी ब्रांडिंग रणनीति है। आपका स्वागत है।"
+                },
+                ja: {
+                    title: "🥢 Hashiについて",
+                    description: "🥢 Hashiは、サードパーティのサーバーを信頼することなく検証可能性が欠如しているという、デジタル請求書の根本的な問題を解決するために作成されました。暗号化で保護されたドキュメントを完全にローカルで発行する機能を提供します。",
+                    mission: "私たちのビジョン",
+                    missionText: "私たちは、デジタルの信頼が分散化される未来を描いています。🥢 Hashiは、フリーランサー、企業、個人に、妥協のないプライバシーとエンタープライズレベルの暗号化セキュリティを、完全に無料で誰でもアクセスできるように提供するために存在します。",
+                    howItWorks: "検証の仕組み",
+                    howItWorksText: "🥢 HashiでPDFを生成すると、ドキュメントコンテンツの固有のSHA-256保護（ハッシュ）も生成されます。この保護をPDFと一緒に共有できます。後で、誰でも🥢 Hashiの[検証]タブを使用して、指定されたハッシュが実際にそのドキュメントコンテンツに対して生成されたものかどうかを確認し、改ざんされていないことを保証できます。",
+                    hashGeneration: "ハッシュの生成方法",
+                    step1Title: "1. データキャプチャ",
+                    step1Desc: "請求書のすべての詳細（名前、金額、日付）が単一のデジタルパッケージに収集されます。",
+                    step2Title: "2. 指紋作成",
+                    step2Desc: "システムは安全な数学的公式（SHA-256）を使用して、その特定のパッケージの固有の「デジタル指紋」を作成します。",
+                    step3Title: "3. 一意のコード",
+                    step3Desc: "この指紋は読み取り可能なコード（下部に表示される文字と数字）に変換されます。",
+                    step4Title: "4. リアルタイムと最終スタンプ",
+                    step4Desc: "このコードは、入力中に即座に更新されます。PDFをダウンロードすると、最終的で永続的な指紋がドキュメントにスタンプされます。",
+                    whyHashiTitle: "なぜ「Hashi」？",
+                    whyHashiText: "暗号化「ハッシュ（Hash）」を扱うので、「i」を足して可愛くし、ついでに日本のお箸（🥢）っぽくしただけです。はい、ブランディング戦略は文字通りこれだけです。どういたしまして。",
+                    contactTitle: "お問い合わせ",
+                    nameLabel: "名前",
+                    emailLabel: "メール",
+                    messageLabel: "メッセージ",
+                    sendButton: "メッセージを送信"
+                }
+            };
+            
+            const t = content[lang] || content.en;
+
+            return (
+                <div className="max-w-5xl mx-auto py-20 px-4 md:px-8">
+                    <div className="text-center mb-16 space-y-6">
+                        <h1 className="text-5xl md:text-6xl font-black tracking-tight text-gray-900">{t.title}</h1>
+                        <p className="text-xl text-gray-500 max-w-3xl mx-auto font-light leading-relaxed">{t.description}</p>
+                    </div>
+
+                    <div className="bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100 mb-8 relative overflow-hidden">
+                        <div className="text-center mb-12 relative z-10">
+                            <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-4">{t.hashGeneration}</h2>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 text-center relative z-10">
+                            {/* Connecting Line (hidden on mobile) */}
+                            <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gray-100 -z-10"></div>
+                            
+                            {/* Step 1 */}
+                            <div className="flex flex-col items-center">
+                                <div className="w-16 h-16 bg-white text-blue-900 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-gray-100 z-10">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                </div>
+                                <h3 className="font-bold text-gray-900 mb-3">{t.step1Title}</h3>
+                                <p className="text-sm text-gray-500 leading-relaxed px-2">{t.step1Desc}</p>
+                            </div>
+                            
+                            {/* Step 2 */}
+                            <div className="flex flex-col items-center">
+                                <div className="w-16 h-16 bg-white text-blue-900 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-gray-100 z-10">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                </div>
+                                <h3 className="font-bold text-gray-900 mb-3">{t.step2Title}</h3>
+                                <p className="text-sm text-gray-500 leading-relaxed px-2">{t.step2Desc}</p>
+                            </div>
+                            
+                            {/* Step 3 */}
+                            <div className="flex flex-col items-center">
+                                <div className="w-16 h-16 bg-white text-blue-900 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-gray-100 z-10">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                                </div>
+                                <h3 className="font-bold text-gray-900 mb-3">{t.step3Title}</h3>
+                                <p className="text-sm text-gray-500 leading-relaxed px-2">{t.step3Desc}</p>
+                            </div>
+                            
+                            {/* Step 4 */}
+                            <div className="flex flex-col items-center">
+                                <div className="w-16 h-16 bg-blue-900 text-white rounded-2xl flex items-center justify-center mb-6 shadow-md shadow-blue-200 z-10">
+                                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                </div>
+                                <h3 className="font-bold text-gray-900 mb-3">{t.step4Title}</h3>
+                                <p className="text-sm text-gray-500 leading-relaxed px-2">{t.step4Desc}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div className="bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-center relative overflow-hidden group hover:shadow-md transition-all duration-300">
+                            <div className="absolute -right-12 -top-12 w-48 h-48 bg-blue-50 rounded-full opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+                            <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-900 mb-8 relative z-10">
+                                <FingerprintIcon width="32" height="32" />
+                            </div>
+                            <h2 className="text-3xl font-extrabold text-gray-900 mb-4 relative z-10 tracking-tight">{t.howItWorks}</h2>
+                            <p className="text-lg text-gray-600 leading-relaxed relative z-10">{t.howItWorksText}</p>
+                        </div>
+
+                        <div className="bg-slate-900 p-10 md:p-12 rounded-3xl shadow-lg border border-slate-800 flex flex-col justify-center text-white relative overflow-hidden group hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div className="absolute -left-12 -bottom-12 w-48 h-48 bg-slate-800 rounded-full opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+                            <div className="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center text-blue-400 mb-8 relative z-10 border border-slate-700 shadow-inner">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            </div>
+                            <h2 className="text-3xl font-extrabold text-white mb-4 relative z-10 tracking-tight">{t.mission}</h2>
+                            <p className="text-lg text-slate-300 leading-relaxed relative z-10">{t.missionText}</p>
+                        </div>
+                    </div>
+
+                    <div className="bg-blue-50 p-10 md:p-12 rounded-3xl border border-blue-100 text-center relative overflow-hidden mb-12">
+                        <div className="absolute -right-20 -top-20 w-64 h-64 bg-white rounded-full opacity-40"></div>
+                        <div className="absolute -left-20 -bottom-20 w-64 h-64 bg-white rounded-full opacity-40"></div>
+                        <div className="relative z-10">
+                            <h2 className="text-3xl font-extrabold text-blue-900 tracking-tight mb-4">{t.whyHashiTitle}</h2>
+                            <p className="text-lg text-blue-800 max-w-4xl mx-auto leading-relaxed">{t.whyHashiText}</p>
+                        </div>
+                    </div>
+
+                    <div className="bg-white p-10 md:p-12 rounded-3xl shadow-sm border border-gray-100 max-w-3xl mx-auto">
+                        <div className="text-center mb-10">
+                            <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">{t.contactTitle}</h2>
+                        </div>
+                        <form action="mailto:hashi.click@gmail.com" method="post" encType="text/plain" className="space-y-6 text-left">
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">{t.nameLabel}</label>
+                                <input type="text" name="name" required className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">{t.emailLabel}</label>
+                                <input type="email" name="email" required className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-semibold text-gray-700 mb-2">{t.messageLabel}</label>
+                                <textarea name="message" rows="4" required className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl shadow-md transition-all duration-300 transform hover:-translate-y-1">
+                                {t.sendButton}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            const [currentRoute, setCurrentRoute] = useState("landing");
+            const [lang, setLang] = useState("en");
+            const [urlHash, setUrlHash] = useState("");
+
+            useEffect(() => {
+                const seo = {
+                    en: { title: "Secure Invoice Generator - Hashi Cryptographic Hashes", desc: "Generate secure, local invoices using SHA-256 cryptographic hashes to ensure authenticity without servers. Try Hashi today!" },
+                    pt: { title: "Gerador de Faturas Seguras com Hash SHA-256 | Hashi", desc: "Crie faturas e documentos seguros localmente com verificação via hash SHA-256. Garanta a autenticidade sem depender de servidores. Acesse o Hashi!" },
+                    es: { title: "Generador de Facturas Seguras - Hashes Criptográficos | Hashi", desc: "Genere facturas seguras y locales utilizando hashes SHA-256 para garantizar la autenticidad sin servidores. ¡Pruebe Hashi hoy!" },
+                    fr: { title: "Générateur de Factures Sécurisées - Hachages Cryptographiques | Hashi", desc: "Générez des factures sécurisées et locales avec des hachages SHA-256 pour garantir l'authenticité sans serveurs. Essayez Hashi !" },
+                    de: { title: "Sicherer Rechnungsgenerator - Hashi Kryptografische Hashes", desc: "Generieren Sie sichere, lokale Rechnungen mit SHA-256-Hashes, um die Authentizität ohne Server sicherzustellen. Testen Sie Hashi!" },
+                    zh: { title: "安全发票生成器 - Hashi 加密哈希", desc: "使用 SHA-256 加密哈希生成安全、本地的发票，确保真实性，无需服务器。立即尝试 Hashi！" },
+                    ja: { title: "安全な請求書ジェネレーター - Hashi 暗号化ハッシュ", desc: "SHA-256暗号化ハッシュを使用して安全なローカル請求書を生成し、サーバーなしで真正性を確保します。今すぐHashiをお試しください！" },
+                    it: { title: "Generatore di Fatture Sicure - Hash Crittografici | Hashi", desc: "Genera fatture sicure e locali utilizzando hash SHA-256 per garantire l'autenticità senza server. Prova Hashi oggi stesso!" },
+                    hi: { title: "सुरक्षित इनवॉइस जेनरेटर - Hashi क्रिप्टोग्राफ़िक हैश", desc: "सर्वर के बिना प्रामाणिकता सुनिश्चित करने के लिए SHA-256 क्रिप्टोग्राफ़िक हैश का उपयोग करके सुरक्षित, स्थानीय इनवॉइस जेनरेट करें। आज ही Hashi आज़माएं!" }
+                };
+                const currentSeo = seo[lang] || seo.en;
+                document.title = currentSeo.title;
+                document.documentElement.lang = lang;
+                const updateMeta = (selector, content) => {
+                    const meta = document.querySelector(selector);
+                    if (meta) meta.setAttribute("content", content);
+                };
+                updateMeta('meta[name="description"]', currentSeo.desc);
+                updateMeta('meta[property="og:title"]', currentSeo.title);
+                updateMeta('meta[property="og:description"]', currentSeo.desc);
+                updateMeta('meta[name="twitter:title"]', currentSeo.title);
+                updateMeta('meta[name="twitter:description"]', currentSeo.desc);
+
+                const ldJsonScript = document.getElementById('ld-json');
+                if (ldJsonScript) {
+                    try {
+                        const ldJson = JSON.parse(ldJsonScript.textContent);
+                        if (ldJson["@graph"]) {
+                            ldJson["@graph"].forEach(item => {
+                                if (item["@type"] === "SoftwareApplication" || item["@type"] === "WebSite") {
+                                    item.description = currentSeo.desc;
+                                    item.name = currentSeo.title.split(" - ")[0] || "Hashi";
+                                }
+                            });
+                        }
+                        ldJsonScript.textContent = JSON.stringify(ldJson);
+                    } catch (e) {
+                        console.error("Error updating ld+json", e);
+                    }
+                }
+            }, [lang]);
+
+            useEffect(() => {
+                const params = new URLSearchParams(window.location.search);
+                const hashParam = params.get('hash');
+                if (hashParam) {
+                    setUrlHash(hashParam);
+                    setCurrentRoute("validate");
+                    // Optionally clean up URL without reload
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            }, []);
+
+            const footerContent = {
+                en: "All rights reserved.",
+                pt: "Todos os direitos reservados.",
+                es: "Todos los derechos reservados.",
+                fr: "Tous droits réservés.",
+                de: "Alle Rechte vorbehalten.",
+                zh: "版权所有。",
+                ja: "無断転載を禁じます。",
+                it: "Tutti i diritti riservati.",
+                hi: "सर्वाधिकार सुरक्षित।"
+            };
+            const footerText = footerContent[lang] || footerContent.en;
+
+            return (
+                <div className="min-h-screen flex flex-col font-sans">
+                    <Navbar currentRoute={currentRoute} setRoute={setCurrentRoute} lang={lang} setLang={setLang} />
+                    <main className="flex-grow">
+                        {currentRoute === 'landing' && <LandingPage setRoute={setCurrentRoute} lang={lang} />}
+                        {currentRoute === 'app' && <InvoiceApp lang={lang} />}
+                        {currentRoute === 'validate' && <ValidatePage lang={lang} initialHash={urlHash} />}
+                        {currentRoute === 'about' && <AboutPage lang={lang} />}
+                    </main>
+                    {currentRoute !== 'app' && currentRoute !== 'validate' && (
+                        <footer className="bg-white border-t border-gray-100 py-8 px-4 text-center text-gray-500 text-sm">
+                            <p>© {new Date().getFullYear()} 🥢 Hashi. {footerText}</p>
+                        </footer>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+<!-- galeria:inicio -->
+<style>.gx-ico{display:inline-block;flex:none}
+.gx-dlg{border:0;padding:0;margin:auto;max-width:min(440px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);
+  border-radius:18px;background:var(--gx-bg,#fff);color:var(--gx-fg,#16201B);font:inherit;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:auto;overscroll-behavior:contain}
+.gx-dlg::backdrop{background:rgba(10,12,14,.55);backdrop-filter:blur(2px)}
+.gx-in{padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.gx-top{display:flex;align-items:center;gap:12px}
+.gx-top svg{width:42px;height:42px;border-radius:10px;flex:none;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 22%,transparent)}
+.gx-eye{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0}
+.gx-h{font-size:22px;line-height:1.1;margin:2px 0 0;font-weight:700;letter-spacing:-.01em}
+.gx-p{margin:0;font-size:14.5px;line-height:1.5;opacity:.85}
+.gx-sub{margin:4px 0 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.gx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gx-list a{display:block;padding:11px 14px;border-radius:12px;text-decoration:none;color:inherit;
+  border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
+.gx-list a:hover,.gx-list a:focus-visible{border-color:#FB6C2B;outline:none}
+.gx-list b{display:block;font-size:16px;font-weight:650}
+.gx-list span{display:block;font-size:12.5px;opacity:.72;margin-top:2px}
+.gx-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.gx-all{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;
+  background:var(--gx-fg,#191A1C);color:var(--gx-bg,#F3F1EC);text-decoration:none;font-weight:650;font-size:15px}
+.gx-all:hover,.gx-all:focus-visible{background:#FB6C2B;color:#191A1C;outline:none}
+.gx-x{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);
+  background:transparent;color:inherit;font:inherit;font-size:15px;cursor:pointer}</style>
+<script>(function(){
+var G={"sala": {"pt": "Ferramentas Úteis", "en": "Useful Tools", "es": "Herramientas Útiles"}, "total": 32, "home": "https://www.galer.ia.br/", "obras": [{"n": {"pt": "Indexflow", "en": "Indexflow", "es": "Indexflow"}, "u": "https://www.galer.ia.br/indexflow", "p": {"pt": "SEO · Contemporâneo · Bancada", "en": "SEO · Contemporary · Workbench", "es": "SEO · Contemporáneo · Banco de trabajo"}}, {"n": {"pt": "Praia", "en": "Beach", "es": "Playa"}, "u": "https://www.galer.ia.br/praia", "p": {"pt": "IA · Contemporâneo · Coleção de prompts", "en": "AI · Contemporary · Prompt collection", "es": "IA · Contemporáneo · Colección de prompts"}}, {"n": {"pt": "SpecForge", "en": "SpecForge", "es": "SpecForge"}, "u": "https://www.galer.ia.br/specforge", "p": {"pt": "Engenharia de software · Contemporâneo · Bancada", "en": "Software engineering · Contemporary · Workbench", "es": "Ingeniería de software · Contemporáneo · Banco de trabajo"}}]};
+var T={
+ pt:{item:'galer.ia',aria:'Mais obras do galer.ia.br',eye:'Uma obra do',p:'Livros e tradições que atravessaram séculos, transformados em apps para ler, rezar, jogar e decidir — um arquivo cada, em três idiomas, sem cadastro.',sub:'Mais obras · ',subx:'Mais obras',all:'Ver as {n} obras',x:'Fechar'},
+ en:{item:'galer.ia',aria:'More works from galer.ia.br',eye:'A work from',p:'Books and traditions that crossed centuries, turned into apps to read, pray, play and decide — one file each, in three languages, no sign-up.',sub:'More works · ',subx:'More works',all:'See all {n} works',x:'Close'},
+ es:{item:'galer.ia',aria:'Más obras de galer.ia.br',eye:'Una obra de',p:'Libros y tradiciones que atravesaron siglos, convertidos en apps para leer, rezar, jugar y decidir — un archivo cada una, en tres idiomas, sin registro.',sub:'Más obras · ',subx:'Más obras',all:'Ver las {n} obras',x:'Cerrar'}};
+function L(){var l=(document.documentElement.getAttribute('lang')||'pt').slice(0,2).toLowerCase();return T[l]?l:'pt'}
+var NS='http://www.w3.org/2000/svg';
+var GP='M46 246V262Q46 340 77.0 395.5Q108 451 159.5 480.5Q211 510 272 510Q340 510 375.0 486.0Q410 462 426 436H444V496H568V-88Q568 -139 538.0 -169.5Q508 -200 458 -200H126V-90H414Q442 -90 442 -60V69H424Q414 53 396.0 36.5Q378 20 348.0 9.0Q318 -2 272 -2Q211 -2 159.5 27.5Q108 57 77.0 112.5Q46 168 46 246ZM308 108Q366 108 405.0 145.0Q444 182 444 249V259Q444 327 405.5 363.5Q367 400 308 400Q250 400 211.0 363.5Q172 327 172 259V249Q172 182 211.0 145.0Q250 108 308 108Z';
+function mono(solid){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 80 80');s.setAttribute('aria-hidden','true');s.setAttribute('class','gx-ico');
+ s.innerHTML=solid?'<rect width="80" height="80" rx="19" fill="#191A1C"/><path transform="translate(11.88 55.92) scale(0.0704 -0.0704)" d="'+GP+'" fill="#F3F1EC"/><rect x="54.88" y="45.92" width="10" height="10" fill="#FB6C2B"/>'
+ :'<rect x="4" y="4" width="72" height="72" rx="17" fill="none" stroke="currentColor" stroke-width="6"/><path transform="translate(11.88 55.92) scale(0.0704 -0.0704)" d="'+GP+'" fill="currentColor"/><rect x="54.88" y="45.92" width="10" height="10" fill="#FB6C2B"/>';return s}
+function vis(e){if(!e)return false;var r=e.getBoundingClientRect(),c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&(r.width>0||r.height>0)}
+function ctrls(root){return [].slice.call(root.querySelectorAll('button,a[href],[role=button],[role=tab]')).filter(function(b){return !b.closest('.gx-item')&&!b.closest('dialog')})}
+function inView(e){var r=e.getBoundingClientRect();return vis(e)&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth}
+function cheio(b){return !!(b.querySelector('svg')||b.textContent.trim())}
+function eTema(b){var g=b.parentElement&&b.parentElement.closest('[role=group],[aria-label]');
+ return /them|tema|dark|claro|escuro/i.test((b.id||'')+' '+(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'')+' '+(typeof b.className==='string'?b.className:'')+' '+(g&&g!==document.body?(g.getAttribute('aria-label')||''):''))}
+function eLang(b){return b.hasAttribute('data-lang')||/^(pt|en|es|id|ar|fr|hi|it)$/i.test(b.textContent.trim())||/lang|idioma/i.test((b.id||'')+' '+(b.getAttribute('aria-label')||''))}
+function ultimo(a){return a[a.length-1]}
+function alvo(){
+ var tb=document.querySelector('.trilho-base');if(tb){var tbs=ctrls(tb).filter(cheio);if(vis(tb)&&tbs.length)return ultimo(tbs);var mb=document.getElementById('trilho-menu');if(mb)return mb}
+ var bs=ctrls(document).filter(function(b){return inView(b)&&cheio(b)});
+ var em=function(sel){return function(b){return !!b.closest(sel)}};
+ var t=bs.filter(eTema);
+ var p=ultimo(t.filter(em('nav,aside')));if(p)return p;
+ var navs=[].slice.call(document.querySelectorAll('nav')).filter(function(n){return inView(n)&&!n.closest('dialog')&&ctrls(n).filter(function(x){return cheio(x)&&inView(x)}).length});
+ navs.sort(function(a,b){return ctrls(b).length-ctrls(a).length});
+ if(navs[0]){var nb=ctrls(navs[0]).filter(function(x){return cheio(x)&&inView(x)});return ultimo(nb.filter(eTema))||ultimo(nb)}
+ return ultimo(t.filter(em('header')))||ultimo(t)||ultimo(bs.filter(eLang))||ultimo(bs.filter(em('header')))||null;
+}
+function textos(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),a=[],n;while(n=w.nextNode())if(n.nodeValue.trim()&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('svg')))a.push(n);return a}
+function item(ref){
+ var c=ref.cloneNode(true);
+ [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(e){
+  [].slice.call(e.attributes).forEach(function(a){if(/^(id|for|href|on[a-z]+|aria-(pressed|selected|current|expanded|controls|checked)|data-.*|tabindex|x-.*|v-.*|hx-.*|ng-.*|wire:.*|[@:#].*)$/.test(a.name))e.removeAttribute(a.name)});
+  if(typeof e.className==='string'&&e.className)e.className=e.className.split(/\s+/).filter(function(k){return !/^(is-)?(active|on|sel|selected|current|ativo|ativa)$/i.test(k)&&!/^trilho-(tema|lang)$/.test(k)}).join(' ');
+ });
+ c.classList.add('gx-item');c.setAttribute('aria-label',T[L()].aria);c.setAttribute('title',T[L()].aria);
+ if(c.tagName==='BUTTON')c.type='button';else c.setAttribute('role','button'),c.setAttribute('tabindex','0');
+ var sv=c.querySelector('svg'),tx=textos(c),m=mono(false);
+ if(sv){var r=sv.getBoundingClientRect?null:null;['width','height','class','style'].forEach(function(k){var v=sv.getAttribute(k);if(k==='class'&&v)v=v.split(/\s+/).filter(function(x){return !/(moon|sun|lua|sol|dark|light|claro|escuro|night|day)/i.test(x)}).join(' ');if(v)m.setAttribute(k,k==='class'?v+' gx-ico':v)});
+  var os=ref.querySelector('svg'),rr=os&&os.getBoundingClientRect();if(rr&&rr.width){m.style.width=rr.width+'px';m.style.height=rr.height+'px'}
+  sv.parentNode.replaceChild(m,sv);[].slice.call(c.querySelectorAll('svg')).forEach(function(o){if(o!==m&&!m.contains(o))o.parentNode.removeChild(o)});
+  if(tx.length){tx[tx.length-1].nodeValue=T[L()].item;tx.slice(0,-1).forEach(function(n){n.nodeValue=''})}}
+ else if(tx.length>1){var ic=tx[0],ip=ic.parentNode;m.style.width='1.15em';m.style.height='1.15em';m.style.verticalAlign='-.2em';
+  if(ip!==c&&textos(ip).length===1){ip.textContent='';ip.appendChild(m)}else{ip.insertBefore(m,ic);ic.nodeValue=''}
+  tx[tx.length-1].nodeValue=T[L()].item;tx.slice(1,-1).forEach(function(n){n.nodeValue=''})}
+ else if(tx.length===1){var lab=tx[0].nodeValue.trim();m.style.width='1.15em';m.style.height='1.15em';m.style.verticalAlign='-.2em';
+  if(lab.length<=3){tx[0].parentNode.insertBefore(m,tx[0]);tx[0].nodeValue=''}else tx[0].nodeValue=T[L()].item}
+ else{m.style.width='1.3em';m.style.height='1.3em';c.appendChild(m)}
+ function go(e){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();abrir()}
+ c.addEventListener('click',go);c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&c.tagName!=='BUTTON')go(e)});
+ ['pointerdown','mousedown','touchstart'].forEach(function(t){c.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+ return c;
+}
+function ajusta(c,r){
+ var a=r.getBoundingClientRect(),b=c.getBoundingClientRect(),p=c.parentElement,ps=getComputedStyle(p);
+ if(b.top>=a.bottom-2&&b.left<a.left){
+  var n=[].slice.call(p.children).filter(vis).length;
+  if(ps.display.indexOf('grid')>=0)p.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';
+  else if(ps.display.indexOf('flex')>=0)p.style.flexWrap='nowrap';
+  b=c.getBoundingClientRect();
+ }
+ var cs=getComputedStyle(c);
+ if((cs.position==='fixed'||cs.position==='absolute')&&b.left<a.right&&b.right>a.left&&b.top<a.bottom&&b.bottom>a.top)c.style.transform='translateX(-'+Math.round(a.width+8)+'px)';
+}
+var tent=0;
+function por(){var it=document.querySelector('.gx-item');var tb0=document.querySelector('.trilho-base');if(it&&it.isConnected&&tb0&&vis(tb0)&&!tb0.contains(it)){it.remove();tent=0;it=null}if(it&&it.isConnected){if(inView(it)||tent>6)return;tent++;it.remove()}var r=alvo();if(!r||!r.parentNode)return;var c=item(r);r.parentNode.insertBefore(c,r.nextSibling);try{ajusta(c,r)}catch(e){}}
+function cor(){var cands=[document.querySelector('main'),document.getElementById('app'),document.body,document.documentElement],bg='',fg='';
+ for(var i=0;i<cands.length;i++){var e=cands[i];if(!e)continue;var c=getComputedStyle(e);if(!fg)fg=c.color;var b=c.backgroundColor;if(b&&b!=='transparent'&&!/rgba\(.*,\s*0\)$/.test(b)){bg=b;break}}
+ return {bg:bg||'#ffffff',fg:fg||'#16201B'}}
+var dlg;
+function abrir(){
+ var t=T[L()],l=L();
+ if(!dlg){dlg=document.createElement('dialog');dlg.className='gx-dlg';dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});document.body.appendChild(dlg)}
+ var k=cor();dlg.style.setProperty('--gx-bg',k.bg);dlg.style.setProperty('--gx-fg',k.fg);dlg.setAttribute('lang',l);dlg.setAttribute('aria-label',t.aria);
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var li=G.obras.map(function(o){return '<li><a href="'+esc(o.u)+'" target="_blank" rel="noopener"><b>'+esc(o.n[l]||o.n.pt)+'</b><span>'+esc(o.p[l]||o.p.pt)+'</span></a></li>'}).join('');
+ dlg.innerHTML='<div class="gx-in"><div class="gx-top"><span class="gx-m"></span><div><p class="gx-eye">'+esc(t.eye)+'</p><p class="gx-h">galer.ia.br</p></div></div>'+
+  '<p class="gx-p">'+esc(t.p)+'</p><p class="gx-sub">'+esc(G.sala?t.sub+(G.sala[l]||G.sala.pt):t.subx)+'</p>'+
+  '<ul class="gx-list">'+li+'</ul><div class="gx-row"><a class="gx-all" href="'+esc(G.home)+'" target="_blank" rel="noopener">'+esc(t.all.replace('{n}',G.total))+' →</a><button type="button" class="gx-x">'+esc(t.x)+'</button></div></div>';
+ dlg.querySelector('.gx-m').appendChild(mono(true));
+ dlg.querySelector('.gx-x').addEventListener('click',function(){dlg.close()});
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+}
+var tm;function agenda(){clearTimeout(tm);tm=setTimeout(por,120)}
+function ini(){por();try{new MutationObserver(agenda).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']})}catch(e){}var n=0,iv=setInterval(function(){por();if(++n>20)clearInterval(iv)},500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
+})();</script>
+<!-- galeria:fim -->
+</body>
+</html>

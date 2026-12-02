@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Microlearn</title><meta name="description" content="Microlearn — Privacy Policy"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 26 26' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='11' height='11' rx='3' fill='%23E08A00'/%3E%3Crect x='14' y='1' width='11' height='11' rx='3' fill='%237C4DEB'/%3E%3Crect x='1' y='14' width='11' height='11' rx='3' fill='%234E9A0E'/%3E%3Crect x='14' y='14' width='11' height='11' rx='3' fill='%232B44E0'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://app.microlearn.website/privacy/"><style>:root{--bg:#F6F7FB;--fg:#141821;--mut:#5B6475;--acc:#2B44E0;--card:#fff;--line:#E3E6EF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+header{position:sticky;top:0;background:rgba(246,247,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.bar{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;color:var(--fg);text-decoration:none;letter-spacing:-.01em}.brand b{color:var(--acc);font-weight:800}
+nav{display:flex;gap:6px;flex:1}nav a{color:var(--mut);text-decoration:none;font-weight:700;font-size:.93rem;padding:8px 12px;border-radius:8px}nav a.on{color:var(--acc);background:rgba(43,68,224,.1)}
+.lang{display:flex;gap:4px}.lang button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font:700 .8rem system-ui;cursor:pointer;color:var(--mut)}.lang button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:880px;margin:0 auto;padding:36px 18px 80px}h1{font-size:2.1rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.date{color:var(--mut);margin:0 0 28px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:0 0 14px}h2{font-size:1.15rem;margin:0 0 8px}p{margin:0 0 10px}p:last-child{margin:0}a{color:var(--acc)}code{font-size:.9em;background:#EEF0F7;padding:1px 5px;border-radius:5px}
+footer{max-width:880px;margin:0 auto;padding:0 18px 40px;color:var(--mut);font-size:.9rem}
+@media (max-width:640px){nav a{padding:6px 8px;font-size:.85rem}.brand span{display:none}h1{font-size:1.7rem}section{padding:16px 18px}}</style><!-- Google Analytics (GA4) · MicroLearn app · só em app.microlearn.website --><script data-micro-ga>(function(){if(location.hostname!=="app.microlearn.website")return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-PZ089MYNX0";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-PZ089MYNX0",{allow_google_signals:false,allow_ad_personalization_signals:false});})();</script><script data-micro-ga-ev>
+/* MicroLearn · eventos GA4 (G-PZ089MYNX0) · script data-micro-ga-ev, logo depois de data-micro-ga.
+   Só age em app.microlearn.website (onde o gtag existe). Não envia nome, e-mail nem token.
+   Observa, sem mudar o comportamento do app:
+   - fetch ao servidor de certificação (Apps Script): progress.mark, exam.start, exam.finish, cert.checkout, cert.confirm, cert.pdf
+   - upload ao Google Drive (googleapis.com/upload/drive)
+   - login: gravação do token em sessionStorage (micro.cert.tok)
+   - cliques no painel: abrir curso (data-open) e "Compartilhar no Classroom" (a.cls)
+   Parâmetros comuns: course_id (pasta da página ou "home"), ui_lang (EN/PT/ES das preferências). */
+(function () {
+  if (location.hostname !== "app.microlearn.website" || window.__microGaEv) return;
+  window.__microGaEv = 1;
+  var seg = location.pathname.split("/")[1] || "";
+  var COURSE = /^[a-z0-9]+$/.test(seg) ? seg : "home", PRICE = 0.99;
+  function uiLang() { try { var p = JSON.parse(localStorage.getItem("microlearn.prefs") || "{}"); if (p.lang) return String(p.lang).slice(0, 5); } catch (e) {} return (document.documentElement.lang || "en").slice(0, 2); }
+  function ev(name, params) {
+    if (typeof window.gtag !== "function") return;
+    var p = { course_id: COURSE, ui_lang: uiLang() }; for (var k in params) p[k] = params[k];
+    try { window.gtag("event", name, p); } catch (e) {}
+  }
+  window.MicroGA = { ev: ev };
+  function item(c) { return [{ item_id: "cert_" + c, item_name: "Certificate " + c, item_category: "certificate", price: PRICE, quantity: 1 }]; }
+
+  /* fetch: lê a ação no corpo do pedido e o resultado na resposta (clone), sem tocar no original */
+  var of = window.fetch;
+  if (of) window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "", body = null, pr = of.apply(this, arguments);
+    try {
+      if (/script\.google(usercontent)?\.com\/macros\//.test(url) && init && typeof init.body === "string") body = JSON.parse(init.body);
+      else if (/googleapis\.com\/upload\/drive\//.test(url)) pr.then(function (r) { if (r.ok) ev("save_to_drive", { content_type: COURSE === "home" ? "progress_report" : "certificate" }); }, function () {});
+    } catch (e) {}
+    if (body && body.action) {
+      var a = body.action, c = body.p || COURSE;
+      pr.then(function (r) { return r.clone().json(); }).then(function (j) {
+        if (!j || !j.ok) return;
+        if (a === "progress.mark") {
+          var L = body.lessons || [];
+          if (L.length > 3) ev("progress_sync", { course_id: c, lesson_count: L.length }); // 1ª sincronização depois do login: lições antigas
+          else L.forEach(function (id) { ev("lesson_complete", { course_id: c, lesson_id: String(id) }); });
+        } else if (a === "exam.start") ev("exam_start", { course_id: c });
+        else if (a === "exam.finish" && j.result) {
+          ev("exam_finish", { course_id: c, score: Number(j.result.score) || 0, passed: j.result.passed ? "yes" : "no" });
+          if (j.result.passed) ev("exam_pass", { course_id: c, score: Number(j.result.score) || 0 });
+        } else if (a === "cert.checkout" && j.checkout) {
+          if (j.checkout.url) ev("begin_checkout", { course_id: c, currency: "USD", value: PRICE, items: item(c) });
+          else ev("cert_issued", { course_id: c, paid: "no" }); // emitido sem cobrança (escola, cortesia)
+        } else if (a === "cert.confirm" && j.checkout) {
+          ev("purchase", { course_id: c, transaction_id: String(body.session || "").slice(-24), currency: "USD", value: PRICE, items: item(c) });
+          ev("cert_issued", { course_id: c, paid: "yes" });
+        } else if (a === "cert.pdf") ev("cert_download", { course_id: c });
+      }).catch(function () {});
+    }
+    return pr;
+  };
+
+  /* login: o app grava o token de login do Google em sessionStorage (painel e módulo de certificado) */
+  try {
+    var ss = window.sessionStorage, osi = ss.setItem;
+    ss.setItem = function (k, v) {
+      var had = null; try { had = k === "micro.cert.tok" ? ss.getItem(k) : null; } catch (e) {}
+      var r = osi.apply(this, arguments);
+      if (k === "micro.cert.tok" && !had) ev("login", { method: "Google" });
+      return r;
+    };
+  } catch (e) {}
+
+  /* cliques do painel */
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var o = t.closest("[data-open]");
+    if (o) return ev("select_content", { content_type: "course", item_id: o.getAttribute("data-open"), course_id: o.getAttribute("data-open") });
+    var s = t.closest("a.cls");
+    if (s) { var id = ""; try { id = new URL(new URL(s.href).searchParams.get("url") || "").pathname.split("/")[1] || ""; } catch (x) {} ev("share", { method: "Google Classroom", content_type: "course", item_id: id, course_id: id || COURSE }); }
+  }, true);
+})();
+</script></head><body>
+<header><div class="bar"><a class="brand" href="https://www.microlearn.website/"><svg viewBox="0 0 26 26" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="11" height="11" rx="3" fill="#E08A00"/><rect x="14" y="1" width="11" height="11" rx="3" fill="#7C4DEB"/><rect x="1" y="14" width="11" height="11" rx="3" fill="#4E9A0E"/><rect x="14" y="14" width="11" height="11" rx="3" fill="#2B44E0"/></svg><span>Micro<b>learn</b></span></a>
+<nav><a id="np" data-h="/privacy/" href="/privacy/" class="on">Privacy Policy</a><a id="nt" data-h="/terms/" href="/terms/" class="">Terms of Service</a></nav>
+<div class="lang"><button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="es">ES</button></div></div></header>
+<main id="c"><h1>Privacy Policy</h1><p class="date">Last updated: November 18, 2026</p><section><h2>Who we are</h2><p>Microlearn (www.microlearn.website) is an independent educational project with free interactive micro-lessons. The Microlearn app (app.microlearn.website), offered through the Google Workspace Marketplace, adds Google sign-in, a certified exam and certificates. Contact: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>What we collect</h2><p><b>On the public site</b> we collect no personal data. Your lesson progress, theme and language stay only in your browser (local storage).</p><p><b>In the app, when you sign in with Google</b>, we receive from Google your name, e-mail address, Google account ID and, for Google Workspace accounts, your organization's domain. We do not receive your password.</p><p><b>While you use the app</b> we store which lessons you completed, your certified exam attempts (questions drawn, answers, score and dates) and your language.</p><p><b>Certificates and payments</b> (when available): the certificate code, the name printed on it, the course, score and date; for payments, only the payment reference from Stripe. Card data is handled by Stripe and never reaches Microlearn.</p></section><section><h2>Why we use it</h2><p>To sign you in, record your progress, run and grade the certified exam, issue and verify certificates, manage school licenses, and answer your requests. We do not sell your data, do not show ads and do not use your data to train AI models.</p></section><section><h2>Google user data</h2><p>We request the OpenID scopes <code>openid</code>, <code>email</code> and <code>profile</code> to sign you in, and the Google Drive scope <code>drive.file</code>. With <code>drive.file</code> the app can only create and open the files it saves itself, in a "Microlearn" folder of your Google Drive: your progress report (a Google Doc) and your certificate PDF, and only when you click a "Save to Google Drive" button. It cannot see, read or change any other file in your Drive. Microlearn's use of information received from Google APIs adheres to the <a href='https://developers.google.com/terms/api-services-user-data-policy'>Google API Services User Data Policy</a>, including the Limited Use requirements.</p></section><section><h2>Where it is stored and who processes it</h2><p>Data is stored in Google Workspace services (Google Apps Script and Google Sheets) under the Microlearn account. Stripe processes payments. The app pages are served by GitHub Pages and Cloudflare, which may log technical data such as IP address to deliver and protect the site.</p></section><section><h2>Usage statistics</h2><p>The app pages (app.microlearn.website) use Google Analytics to count visits and see which pages and platforms are used: pages viewed, approximate country, device and browser, and course milestones (lessons completed, exam started or passed and its score, certificate purchased or downloaded, sharing to Google Classroom and saving to Google Drive). Google Analytics uses cookies. We do not send your name or e-mail to it, do not use it for advertising and have turned off Google signals and ad personalization. The public site (www.microlearn.website) redirects to these pages. You can block it in your browser's privacy settings or with the <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics opt-out add-on</a>.</p></section><section><h2>Usage statistics</h2><p>The app pages (app.microlearn.website) use Google Analytics to count visits and see which pages and platforms are used: pages viewed, approximate country, device and browser. Google Analytics uses cookies. We do not send your name or e-mail to it, do not use it for advertising and have turned off Google signals and ad personalization. The public site (www.microlearn.website) redirects to these pages. You can block it in your browser's privacy settings or with the <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics opt-out add-on</a>.</p></section><section><h2>How long we keep it</h2><p>Progress and exam data are kept while your account is in use. Certificate records are kept so that anyone can verify a certificate you share; you can ask us to revoke and delete them. Payment references are kept as long as the law requires.</p></section><section><h2>Your rights</h2><p>You can ask to access, correct, export or delete your data, or withdraw consent, by writing to <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>. These rights include those under Brazil's General Data Protection Law (LGPD) and similar laws. You can also remove the app's access at any time in your <a href='https://myaccount.google.com/connections'>Google account</a>.</p></section><section><h2>Schools and minors</h2><p>When a school uses Microlearn with Google Workspace for Education accounts, the school's administrator installs the app and is responsible for authorizing its use by students. The certificate verification page shows only the printed name, course, date and status.</p></section><section><h2>Changes</h2><p>We may update this policy. The date at the top shows the latest version; important changes will be announced in the app.</p></section></main><footer>Microlearn · <a href="mailto:microlearn@googlegroups.com">microlearn@googlegroups.com</a> · <a href="https://www.microlearn.website/">www.microlearn.website</a></footer><script>
+(function(){var B={"en": "<h1>Privacy Policy</h1><p class=\"date\">Last updated: November 18, 2026</p><section><h2>Who we are</h2><p>Microlearn (www.microlearn.website) is an independent educational project with free interactive micro-lessons. The Microlearn app (app.microlearn.website), offered through the Google Workspace Marketplace, adds Google sign-in, a certified exam and certificates. Contact: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>What we collect</h2><p><b>On the public site</b> we collect no personal data. Your lesson progress, theme and language stay only in your browser (local storage).</p><p><b>In the app, when you sign in with Google</b>, we receive from Google your name, e-mail address, Google account ID and, for Google Workspace accounts, your organization's domain. We do not receive your password.</p><p><b>While you use the app</b> we store which lessons you completed, your certified exam attempts (questions drawn, answers, score and dates) and your language.</p><p><b>Certificates and payments</b> (when available): the certificate code, the name printed on it, the course, score and date; for payments, only the payment reference from Stripe. Card data is handled by Stripe and never reaches Microlearn.</p></section><section><h2>Why we use it</h2><p>To sign you in, record your progress, run and grade the certified exam, issue and verify certificates, manage school licenses, and answer your requests. We do not sell your data, do not show ads and do not use your data to train AI models.</p></section><section><h2>Google user data</h2><p>We request the OpenID scopes <code>openid</code>, <code>email</code> and <code>profile</code> to sign you in, and the Google Drive scope <code>drive.file</code>. With <code>drive.file</code> the app can only create and open the files it saves itself, in a \"Microlearn\" folder of your Google Drive: your progress report (a Google Doc) and your certificate PDF, and only when you click a \"Save to Google Drive\" button. It cannot see, read or change any other file in your Drive. Microlearn's use of information received from Google APIs adheres to the <a href='https://developers.google.com/terms/api-services-user-data-policy'>Google API Services User Data Policy</a>, including the Limited Use requirements.</p></section><section><h2>Where it is stored and who processes it</h2><p>Data is stored in Google Workspace services (Google Apps Script and Google Sheets) under the Microlearn account. Stripe processes payments. The app pages are served by GitHub Pages and Cloudflare, which may log technical data such as IP address to deliver and protect the site.</p></section><section><h2>Usage statistics</h2><p>The app pages (app.microlearn.website) use Google Analytics to count visits and see which pages and platforms are used: pages viewed, approximate country, device and browser, and course milestones (lessons completed, exam started or passed and its score, certificate purchased or downloaded, sharing to Google Classroom and saving to Google Drive). Google Analytics uses cookies. We do not send your name or e-mail to it, do not use it for advertising and have turned off Google signals and ad personalization. The public site (www.microlearn.website) redirects to these pages. You can block it in your browser's privacy settings or with the <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics opt-out add-on</a>.</p></section><section><h2>Usage statistics</h2><p>The app pages (app.microlearn.website) use Google Analytics to count visits and see which pages and platforms are used: pages viewed, approximate country, device and browser. Google Analytics uses cookies. We do not send your name or e-mail to it, do not use it for advertising and have turned off Google signals and ad personalization. The public site (www.microlearn.website) redirects to these pages. You can block it in your browser's privacy settings or with the <a href='https://tools.google.com/dlpage/gaoptout'>Google Analytics opt-out add-on</a>.</p></section><section><h2>How long we keep it</h2><p>Progress and exam data are kept while your account is in use. Certificate records are kept so that anyone can verify a certificate you share; you can ask us to revoke and delete them. Payment references are kept as long as the law requires.</p></section><section><h2>Your rights</h2><p>You can ask to access, correct, export or delete your data, or withdraw consent, by writing to <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>. These rights include those under Brazil's General Data Protection Law (LGPD) and similar laws. You can also remove the app's access at any time in your <a href='https://myaccount.google.com/connections'>Google account</a>.</p></section><section><h2>Schools and minors</h2><p>When a school uses Microlearn with Google Workspace for Education accounts, the school's administrator installs the app and is responsible for authorizing its use by students. The certificate verification page shows only the printed name, course, date and status.</p></section><section><h2>Changes</h2><p>We may update this policy. The date at the top shows the latest version; important changes will be announced in the app.</p></section>", "pt": "<h1>Política de Privacidade</h1><p class=\"date\">Última atualização: 18 de novembro de 2026</p><section><h2>Quem somos</h2><p>O Microlearn (www.microlearn.website) é um projeto educacional independente com microaulas interativas gratuitas. O app Microlearn (app.microlearn.website), oferecido pelo Google Workspace Marketplace, acrescenta o login com Google, a prova certificada e os certificados. Contato: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>O que coletamos</h2><p><b>No site público</b> não coletamos dados pessoais. Seu progresso nas lições, o tema e o idioma ficam só no seu navegador (armazenamento local).</p><p><b>No app, quando você entra com o Google</b>, recebemos do Google seu nome, e-mail, o identificador da conta Google e, em contas do Google Workspace, o domínio da sua organização. Não recebemos sua senha.</p><p><b>Durante o uso do app</b> guardamos as lições que você concluiu, suas tentativas na prova certificada (perguntas sorteadas, respostas, nota e datas) e seu idioma.</p><p><b>Certificados e pagamentos</b> (quando disponíveis): o código do certificado, o nome impresso, o curso, a nota e a data; nos pagamentos, só a referência do pagamento no Stripe. Os dados do cartão ficam com o Stripe e nunca chegam ao Microlearn.</p></section><section><h2>Para que usamos</h2><p>Para fazer seu login, registrar seu progresso, aplicar e corrigir a prova certificada, emitir e verificar certificados, gerenciar licenças de escolas e responder seus pedidos. Não vendemos seus dados, não mostramos anúncios e não usamos seus dados para treinar modelos de IA.</p></section><section><h2>Dados de usuários do Google</h2><p>Pedimos os escopos OpenID <code>openid</code>, <code>email</code> e <code>profile</code> para fazer seu login, e o escopo do Google Drive <code>drive.file</code>. Com o <code>drive.file</code> o app só pode criar e abrir os arquivos que ele mesmo salva, numa pasta \"Microlearn\" do seu Google Drive: seu relatório de progresso (um Google Docs) e o PDF do seu certificado, e só quando você clica num botão \"Salvar no Google Drive\". Ele não vê, não lê e não altera nenhum outro arquivo do seu Drive. O uso que o Microlearn faz das informações recebidas das APIs do Google segue a <a href='https://developers.google.com/terms/api-services-user-data-policy'>Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p></section><section><h2>Onde ficam e quem trata</h2><p>Os dados ficam em serviços do Google Workspace (Google Apps Script e Google Planilhas) na conta do Microlearn. O Stripe processa os pagamentos. As páginas do app são servidas pelo GitHub Pages e pelo Cloudflare, que podem registrar dados técnicos, como o endereço IP, para entregar e proteger o site.</p></section><section><h2>Estatísticas de uso</h2><p>As páginas do app (app.microlearn.website) usam o Google Analytics para contar visitas e ver quais páginas e plataformas são usadas: páginas vistas, país aproximado, aparelho e navegador, e as etapas dos cursos (lições concluídas, prova iniciada ou aprovada e sua nota, certificado comprado ou baixado, compartilhamento no Google Classroom e gravação no Google Drive). O Google Analytics usa cookies. Não enviamos a ele seu nome nem seu e-mail, não o usamos para publicidade e desligamos os indicadores do Google e a personalização de anúncios. O site público (www.microlearn.website) redireciona para estas páginas. Você pode bloqueá-lo nas configurações de privacidade do navegador ou com o <a href='https://tools.google.com/dlpage/gaoptout'>complemento de desativação do Google Analytics</a>.</p></section><section><h2>Estatísticas de uso</h2><p>As páginas do app (app.microlearn.website) usam o Google Analytics para contar visitas e ver quais páginas e plataformas são usadas: páginas vistas, país aproximado, aparelho e navegador. O Google Analytics usa cookies. Não enviamos a ele seu nome nem seu e-mail, não o usamos para publicidade e desligamos os indicadores do Google e a personalização de anúncios. O site público (www.microlearn.website) redireciona para estas páginas. Você pode bloqueá-lo nas configurações de privacidade do navegador ou com o <a href='https://tools.google.com/dlpage/gaoptout'>complemento de desativação do Google Analytics</a>.</p></section><section><h2>Por quanto tempo</h2><p>Progresso e dados das provas ficam guardados enquanto sua conta estiver em uso. Os registros de certificados são mantidos para que qualquer pessoa possa verificar um certificado que você compartilhar; você pode pedir a revogação e a exclusão. Referências de pagamento ficam pelo tempo exigido por lei.</p></section><section><h2>Seus direitos</h2><p>Você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados, ou revogar o consentimento, escrevendo para <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>, nos termos da Lei Geral de Proteção de Dados (LGPD) e leis semelhantes. Você também pode remover o acesso do app a qualquer momento na sua <a href='https://myaccount.google.com/connections'>conta Google</a>.</p></section><section><h2>Escolas e menores de idade</h2><p>Quando uma escola usa o Microlearn com contas do Google Workspace for Education, o administrador da escola instala o app e é responsável por autorizar o uso pelos alunos. A página de verificação de certificados mostra só o nome impresso, o curso, a data e a situação.</p></section><section><h2>Mudanças</h2><p>Podemos atualizar esta política. A data no alto indica a versão mais recente; mudanças importantes serão avisadas no app.</p></section>", "es": "<h1>Política de Privacidad</h1><p class=\"date\">Última actualización: 18 de noviembre de 2026</p><section><h2>Quiénes somos</h2><p>Microlearn (www.microlearn.website) es un proyecto educativo independiente con microlecciones interactivas gratuitas. La app Microlearn (app.microlearn.website), ofrecida en Google Workspace Marketplace, agrega el inicio de sesión con Google, el examen certificado y los certificados. Contacto: <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>.</p></section><section><h2>Qué recopilamos</h2><p><b>En el sitio público</b> no recopilamos datos personales. Tu progreso, el tema y el idioma quedan solo en tu navegador (almacenamiento local).</p><p><b>En la app, cuando inicias sesión con Google</b>, recibimos de Google tu nombre, correo, el identificador de la cuenta de Google y, en cuentas de Google Workspace, el dominio de tu organización. No recibimos tu contraseña.</p><p><b>Mientras usas la app</b> guardamos las lecciones completadas, tus intentos en el examen certificado (preguntas sorteadas, respuestas, nota y fechas) y tu idioma.</p><p><b>Certificados y pagos</b> (cuando estén disponibles): el código del certificado, el nombre impreso, el curso, la nota y la fecha; en los pagos, solo la referencia del pago en Stripe. Los datos de la tarjeta quedan en Stripe y nunca llegan a Microlearn.</p></section><section><h2>Para qué los usamos</h2><p>Para iniciar tu sesión, registrar tu progreso, aplicar y corregir el examen certificado, emitir y verificar certificados, gestionar licencias de escuelas y responder tus solicitudes. No vendemos tus datos, no mostramos anuncios y no usamos tus datos para entrenar modelos de IA.</p></section><section><h2>Datos de usuarios de Google</h2><p>Pedimos los alcances OpenID <code>openid</code>, <code>email</code> y <code>profile</code> para iniciar tu sesión, y el alcance de Google Drive <code>drive.file</code>. Con <code>drive.file</code> la app solo puede crear y abrir los archivos que ella misma guarda, en una carpeta \"Microlearn\" de tu Google Drive: tu informe de progreso (un documento de Google Docs) y el PDF de tu certificado, y solo cuando haces clic en un botón \"Guardar en Google Drive\". No puede ver, leer ni cambiar ningún otro archivo de tu Drive. El uso que Microlearn hace de la información recibida de las API de Google cumple la <a href='https://developers.google.com/terms/api-services-user-data-policy'>Política de Datos del Usuario de los Servicios de API de Google</a>, incluidos los requisitos de Uso Limitado.</p></section><section><h2>Dónde se guardan y quién los trata</h2><p>Los datos se guardan en servicios de Google Workspace (Google Apps Script y Hojas de cálculo de Google) en la cuenta de Microlearn. Stripe procesa los pagos. Las páginas de la app se sirven por GitHub Pages y Cloudflare, que pueden registrar datos técnicos, como la dirección IP, para entregar y proteger el sitio.</p></section><section><h2>Estadísticas de uso</h2><p>Las páginas de la app (app.microlearn.website) usan Google Analytics para contar visitas y ver qué páginas y plataformas se usan: páginas vistas, país aproximado, dispositivo y navegador, y las etapas de los cursos (lecciones completadas, examen iniciado o aprobado y su nota, certificado comprado o descargado, compartir en Google Classroom y guardar en Google Drive). Google Analytics usa cookies. No le enviamos tu nombre ni tu correo, no lo usamos para publicidad y desactivamos las señales de Google y la personalización de anuncios. El sitio público (www.microlearn.website) redirige a estas páginas. Puedes bloquearlo en la configuración de privacidad del navegador o con el <a href='https://tools.google.com/dlpage/gaoptout'>complemento de inhabilitación de Google Analytics</a>.</p></section><section><h2>Estadísticas de uso</h2><p>Las páginas de la app (app.microlearn.website) usan Google Analytics para contar visitas y ver qué páginas y plataformas se usan: páginas vistas, país aproximado, dispositivo y navegador. Google Analytics usa cookies. No le enviamos tu nombre ni tu correo, no lo usamos para publicidad y desactivamos las señales de Google y la personalización de anuncios. El sitio público (www.microlearn.website) redirige a estas páginas. Puedes bloquearlo en la configuración de privacidad del navegador o con el <a href='https://tools.google.com/dlpage/gaoptout'>complemento de inhabilitación de Google Analytics</a>.</p></section><section><h2>Por cuánto tiempo</h2><p>El progreso y los datos de los exámenes se guardan mientras tu cuenta esté en uso. Los registros de certificados se mantienen para que cualquiera pueda verificar un certificado que compartas; puedes pedir su revocación y eliminación. Las referencias de pago se guardan el tiempo que exija la ley.</p></section><section><h2>Tus derechos</h2><p>Puedes pedir acceso, corrección, portabilidad o eliminación de tus datos, o retirar el consentimiento, escribiendo a <a href='mailto:microlearn@googlegroups.com'>microlearn@googlegroups.com</a>, según la Ley General de Protección de Datos de Brasil (LGPD) y leyes similares. También puedes quitar el acceso de la app en cualquier momento en tu <a href='https://myaccount.google.com/connections'>cuenta de Google</a>.</p></section><section><h2>Escuelas y menores</h2><p>Cuando una escuela usa Microlearn con cuentas de Google Workspace for Education, el administrador de la escuela instala la app y es responsable de autorizar su uso por los alumnos. La página de verificación de certificados muestra solo el nombre impreso, el curso, la fecha y el estado.</p></section><section><h2>Cambios</h2><p>Podemos actualizar esta política. La fecha de arriba indica la versión más reciente; los cambios importantes se avisarán en la app.</p></section>"},U={"en": {"privacy": "Privacy Policy", "terms": "Terms of Service", "home": "Microlearn"}, "pt": {"privacy": "Política de Privacidade", "terms": "Termos de Uso", "home": "Microlearn"}, "es": {"privacy": "Política de Privacidad", "terms": "Términos de Uso", "home": "Microlearn"}},K="privacy";var q=new URLSearchParams(location.search).get("lang");var l=q||(function(){try{return localStorage.getItem("microlearn.legal.lang")}catch(e){return null}})()||((navigator.language||"en").slice(0,2));if(!B[l])l="en";
+function set(x){l=x;document.documentElement.lang=x==="pt"?"pt-BR":x;document.getElementById("c").innerHTML=B[x];document.title=U[x][K]+" · Microlearn";
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.classList.toggle("on",b.dataset.l===x)});
+document.getElementById("np").textContent=U[x].privacy;document.getElementById("nt").textContent=U[x].terms;
+[].forEach.call(document.querySelectorAll("nav a"),function(a){a.href=a.dataset.h+(x==="en"?"":"?lang="+x)});try{localStorage.setItem("microlearn.legal.lang",x)}catch(e){}}
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.onclick=function(){set(b.dataset.l)}});set(l);})();
+</script><script data-micro-activity>
+/* .Micro activity log (MicroLearn, 2026-11-27). Records, per day, how many lessons the person finished in each course,
+   so the progress panel (app.microlearn.website/progress/) can show the streak and the activity calendar.
+   Key "microlearn.activity" = { "_since": "YYYY-MM-DD", "YYYY-MM-DD": { course: lessons } }, last 400 days, this browser only.
+   It watches the course's own progress key (same keys the dashboard reads) and never changes what the course saves.
+   Generated by tools/build_progress.py. */
+(function () {
+  if (window.__microAct) return; window.__microAct = 1;
+  var K = "microlearn.activity";
+  var N = { sec: 20, agile: 20, career: 20, math: 20, cipher: 20, api: 20, py: 20, ai: 20, ops: 20, web: 20, ai2: 12, sql: 24, ds: 18, stats: 15, gdev: 16, git: 24, fin: 24, astro: 24, music: 24, chess: 24, go: 24, check: 24, circuit: 20, mcu: 30, phys: 20, chem: 12, sys: 40, term: 20, ml: 20, algo: 20 };
+  var LP = { ai2: ["ai2micro.v1", "ai2"], ds: ["pomar.micro.v2", "done", "pomar.micro.v1"], stats: ["statsmicro.v1", "done"], gdev: ["gdevmicro.prog", "bq"],
+    circuit: ["circuitmicro.done", "obj"], mcu: ["mcu.micro.done", "arr"], phys: ["physmicro.progress", "done"], chem: ["chemmicro.progress", "done"] };
+  ["sql", "git", "fin", "astro", "music", "chess", "go", "check", "sys", "term", "ml", "algo", "web", "ops", "ai", "py", "api", "cipher", "math", "career", "agile", "sec"].forEach(function (p) { LP[p] = [p + "micro.progress", "mq"]; });
+  var KEY = {};
+  for (var p in LP) { KEY[LP[p][0]] = p; if (LP[p][2]) KEY[LP[p][2]] = p; }
+  function count(p, raw) {
+    var c = LP[p], st; try { st = JSON.parse(raw || "null"); } catch (e) { return 0; } if (!st) return 0;
+    var n = 0, D = c[1] === "ai2" ? st.prog || {} : c[1] === "bq" || c[1] === "obj" ? st : st.done || {};
+    if (c[1] === "arr") n = (st || []).length;
+    else for (var k in D) { var v = D[k]; if (c[1] === "ai2" ? v && v.c : c[1] === "mq" ? v && v.m && v.q : c[1] === "bq" ? v && v.b && v.q : !!v) n++; }
+    return Math.min(n, N[p] || n);
+  }
+  function day(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  var S; try { S = window.localStorage; } catch (e) { return; } if (!S) return;
+  var set = Storage.prototype.setItem;
+  function log(p, n) {
+    var a; try { a = JSON.parse(S.getItem(K) || "{}") || {}; } catch (e) { a = {}; }
+    var t = day(new Date()); a._since = a._since || t; a[t] = a[t] || {}; a[t][p] = (a[t][p] || 0) + n;
+    var ks = Object.keys(a).filter(function (k) { return k !== "_since"; }).sort();
+    while (ks.length > 400) delete a[ks.shift()];
+    try { set.call(S, K, JSON.stringify(a)); } catch (e) {}
+  }
+  try { if (!S.getItem(K)) set.call(S, K, JSON.stringify({ _since: day(new Date()) })); } catch (e) {}
+  Storage.prototype.setItem = function (k, v) {
+    var p = this === S && KEY[k], before = 0;
+    if (p) try { before = count(p, this.getItem(k)); } catch (e) {}
+    var r = set.apply(this, arguments);
+    if (p) try { var after = count(p, String(v)); if (after > before) log(p, after - before); } catch (e) {}
+    return r;
+  };
+})();
+</script>
+<script data-micro-prefs>
+/* .Micro shared theme and language (standard 2026-11-15). Last script of every Microlearn page.
+   When the person picks a theme or a language in any project (or in the portal), every other project and the portal
+   open with the same choice.
+   - Own domain (www.microlearn.website/<project>) and offline package (file://): pages share the browser storage,
+     key "microlearn.prefs" = { theme, lang, t }.
+   - Inside an embed (Google Sites gives every embed a random googleusercontent.com address, so storage is never shared):
+     the page talks to a hidden iframe at https://app.microlearn.website/prefs.html, which keeps the same key for all pages
+     of the site and announces changes to the pages that are open.
+   The page's own controls are used to apply a choice (theme button, language select or language menu), so each app keeps
+   its own behaviour; a language the app does not have is ignored. */
+(function () {
+  if (window.MicroPrefs) return;
+  var K = "microlearn.prefs", HUB = "https://app.microlearn.website/prefs.html";
+  var de = document.documentElement, busy = 0, lastT = 0, hub = null;
+  function theme() { var t = de.getAttribute("data-theme") || (document.body && document.body.getAttribute("data-theme")); return t === "dark" ? "dark" : "light"; }
+  function lang() { return (de.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); }
+  function head() { return document.querySelector("header") || document; }
+  function setTheme(t) {
+    if ((t !== "light" && t !== "dark") || theme() === t) return;
+    var b = head().querySelector("#themeBtn, #theme, [data-do='theme']") || document.querySelector("#themeBtn, #theme, [data-do='theme']");
+    if (b) b.click();
+  }
+  function setLang(l) {
+    if (!l || lang() === l) return;
+    var s = head().querySelector("#langSel, select#lang, .mstd-lang select, select[aria-label*='ang' i]");
+    if (s) {
+      var o = [].filter.call(s.options, function (x) { return x.value.slice(0, 2).toLowerCase() === l; })[0];
+      if (o) { s.value = o.value; s.dispatchEvent(new Event("input", { bubbles: true })); s.dispatchEvent(new Event("change", { bubbles: true })); }
+      return;
+    }
+    var b = document.querySelector('#langMenu [data-l="' + l + '"], #langMenu [data-lang="' + l + '"], [data-l="' + l + '"], [data-lang="' + l + '"]');
+    if (b) b.click();
+  }
+  function valid(v) { return v && typeof v === "object" && typeof v.t === "number"; }
+  function readLocal() { try { var v = JSON.parse(localStorage.getItem(K) || "null"); return valid(v) ? v : null; } catch (e) { return null; } }
+  function writeLocal(v) { try { localStorage.setItem(K, JSON.stringify(v)); } catch (e) {} }
+  function apply(v) {
+    if (!valid(v) || v.t <= lastT) return;
+    lastT = v.t; busy++;
+    try { setTheme(v.theme); setLang(v.lang); } catch (e) {}
+    setTimeout(function () { busy--; cur = { theme: theme(), lang: lang() }; }, 120);
+  }
+  // the person changed the theme or the language here: save and tell the other pages
+  var cur = { theme: theme(), lang: lang() };
+  function changed() {
+    if (busy) return;
+    var now = { theme: theme(), lang: lang() };
+    if (now.theme === cur.theme && now.lang === cur.lang) return;
+    cur = now;
+    var v = { theme: now.theme, lang: now.lang, t: Date.now() }; lastT = v.t;
+    writeLocal(v);
+    if (hub && hub.contentWindow) try { hub.contentWindow.postMessage({ mp: "set", v: v }, "*"); } catch (e) {}
+  }
+  new MutationObserver(function () { setTimeout(changed, 0); }).observe(de, { attributes: true, attributeFilter: ["data-theme", "lang"] });
+  if (document.body) new MutationObserver(function () { setTimeout(changed, 0); }).observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+  // same storage (own domain, offline package): apply what was saved, and follow other tabs
+  apply(readLocal());
+  addEventListener("storage", function (e) { if (e.key === K) try { apply(JSON.parse(e.newValue || "null")); } catch (x) {} });
+  // inside an embed: the shared hub
+  var embedded = window.MicroRoute ? window.MicroRoute.embedded : (function () { try { return window.top !== window.self; } catch (e) { return true; } })();
+  if (embedded && /^https?:$/.test(location.protocol) || embedded && location.protocol === "about:") {
+    addEventListener("message", function (e) {
+      var d = e.data; if (!hub || e.source !== hub.contentWindow || !d || d.mp !== "prefs") return;
+      if (valid(d.v)) { writeLocal(d.v); apply(d.v); }
+      else if (d.ready && readLocal()) try { hub.contentWindow.postMessage({ mp: "set", v: readLocal() }, "*"); } catch (x) {}
+    });
+    hub = document.createElement("iframe");
+    hub.src = HUB; hub.title = "Microlearn preferences"; hub.setAttribute("aria-hidden", "true"); hub.tabIndex = -1;
+    hub.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;border:0!important;left:-9999px!important;top:0!important;opacity:0!important;pointer-events:none!important";
+    (document.body || de).appendChild(hub);
+  }
+  window.MicroPrefs = { get: function () { return { theme: theme(), lang: lang() }; }, apply: apply };
+})();
+</script>
+</body></html>

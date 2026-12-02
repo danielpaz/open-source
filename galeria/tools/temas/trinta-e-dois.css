@@ -1,0 +1,13 @@
+/* Trinta e Dois — a Árvore da Vida da Golden Dawn: pergaminho de templo, violeta de Yesod e o ouro de Tiphareth; à noite, o véu de Paroketh. */
+@fonte bodoni-moda "Bodoni Moda" 400;
+@fonte bodoni-moda "Bodoni Moda" 500;
+@fonte cormorant-garamond "Cormorant Garamond" 500;
+@fonte cormorant-garamond "Cormorant Garamond" 500 italic;
+:root{--tinta:#1E1630;--papel:#EEE9DE;--veu:#CFC5B3;--sussurro:#F7F3EA;--acento:#5B2E8E;
+  --display:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--corpo:"Cormorant Garamond",Georgia,serif}
+[data-tema="noite"]{--tinta:#E3DCEB;--papel:#0D0A15;--veu:#2C2440;--sussurro:#16111F;--acento:#D2B062}
+@media (prefers-color-scheme: dark){:root:not([data-tema="dia"]){--tinta:#E3DCEB;--papel:#0D0A15;--veu:#2C2440;--sussurro:#16111F;--acento:#D2B062}}
+body{font-size:1.06em}
+.marca{font-weight:400}
+.marca span{color:var(--acento)}
+#nav.abas button[aria-current] svg{stroke:var(--acento)}
